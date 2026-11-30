@@ -3,7 +3,6 @@ import '../styles/global.css';
 interface Props { title: string; page: 'maze' | 'index' | 'map'; }
 const { title, page } = Astro.props;
 const links = [
-  { href: '/', id: 'maze', label: 'MAZE' },
   { href: '/tiers', id: 'index', label: 'INDEX' },
   { href: '/map', id: 'map', label: 'MAP' },
 ];
