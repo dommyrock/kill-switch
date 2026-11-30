@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Index" page="index">
+  <div class="wrap">
+    <section aria-labelledby="h-tiers" class="sec">
+      <div class="head">
+        <div>
+          <h2 id="h-tiers">SEVERITY TIERS</h2>
+          <p>Each attack scored 0–5 on six dimensions. Tier comes from the weighted composite, never hand-set.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Sort" id="sorts">
+          <span class="kicker">SORT</span>
+          <button class="chip" data-k="score" aria-pressed="true">SEVERITY</button>
+          <button class="chip" data-k="year" aria-pressed="false">YEAR</button>
+        </div>
+      </div>
+      <div class="cols" id="cols"></div>
+      <p class="pix note">bars: economic · physical · scale · societal · strategic · novelty — click a row to open it in the maze</p>
+    </section>
+
+    <section aria-labelledby="h-surface" class="sec">
+      <div>
+        <h2 id="h-surface">ATTACK SURFACE</h2>
+        <p>Which layer of the stack each kind of attack hit, from people at the top to physical equipment at the bottom. Each cell counts attacks.</p>
+      </div>
+      <div class="panel mx-box"><div id="matrix" class="mx"></div></div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  .wrap { max-width: 1400px; width: 100%; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 40px; }
+  .sec { display: flex; flex-direction: column; gap: 16px; }
+  .sec h2 { margin: 0; font: 700 26px var(--f-display); color: #fff; }
+  .sec p { margin: 6px 0 0; font-size: 13px; color: var(--text-dim); max-width: 720px; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; justify-content: space-between; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .note { font-size: 17px; color: var(--text-mute); margin: 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .col { display: flex; flex-direction: column; min-width: 0; }
+  .col-h { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 2px solid; }
+  .col-h .tier { font-size: 20px; width: 34px; height: 34px; }
+  .col-h b { display: block; font: 400 14px var(--f-display); color: #fff; }
+  .col-h small { font: 17px var(--f-pixel); color: var(--text-mute); }
+  .col-l { max-height: 470px; overflow-y: auto; }
+  .row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 7px 14px; border-bottom: 1px solid #141414; text-decoration: none; color: inherit; }
+  .row:hover { background: #140808; }
+  .row .nm { font-size: 13px; color: #ececec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .mt { font: 15px var(--f-pixel); color: #858585; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 20px; }
+  .bars i { width: 4px; }
+  .row .sc { font: 22px var(--f-pixel); color: var(--sig-hot); width: 26px; text-align: right; }
+  .mx-box { overflow-x: auto; padding: 14px; }
+  .mx { min-width: 1080px; display: grid; gap: 2px; }
+  .mx .hd { font: 16px var(--f-pixel); color: #b5b5b5; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; align-self: end; white-space: nowrap; height: 110px; }
+  .mx .lb { font: 18px var(--f-pixel); color: #d0d0d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: center; }
+  .mx .c { display: flex; align-items: center; justify-content: center; height: 26px; font: 18px var(--f-pixel); }
+  .mx .tot { color: var(--sig-hot); }
+</style>
+
+<script>
+  import { loadData, esc, setStats, TIER_LABEL, TIER_MIN } from '../scripts/data.js';
+  const LAYERS = ['human', 'email-collaboration', 'removable-media', 'iot-embedded', 'financial-messaging', 'managed-service-provider', 'software-supply-chain', 'cloud-saas', 'database-data-store', 'enterprise-application', 'web-application', 'internet-infrastructure', 'space-satellite', 'telecom-core', 'network-edge', 'pki-trust', 'identity-auth', 'endpoint-os', 'os-kernel', 'boot', 'firmware-hardware', 'ics-supervisory', 'ics-field', 'physical-process'];
+  const CATS = ['espionage', 'pre-positioning', 'sabotage', 'destruction-wiper', 'ransomware', 'extortion-data-theft', 'data-breach', 'financial-theft', 'ddos', 'worm', 'supply-chain', 'mass-exploitation', 'influence-operation', 'hacktivism'];
+
+  const d = await loadData();
+  const A = d.attacks;
+  setStats(A);
+  let sort = 'score';
+
+  const renderCols = () => {
+    document.getElementById('cols')!.innerHTML = (['S', 'A', 'B', 'C'] as const).map((t) => {
+      const items = A.filter((a: any) => a.t === t).sort((p: any, q: any) => (sort === 'year' ? p.y - q.y : q.s - p.s));
+      return `<div class="panel col"><div class="col-h" style="border-color:var(--tier-${t})"><span class="tier t-${t}">${t}</span><div><b>${TIER_LABEL[t]}</b><small>${items.length} attacks · score ≥ ${TIER_MIN[t]}</small></div></div>
+        <div class="col-l">${items.map((a: any) => `<a class="row" href="/#${a.id}"><div style="min-width:0"><div class="nm">${esc(a.n)}</div><div class="mt">${a.y} · ${esc(a.ac.filter((x: string) => x !== 'unknown')[0] || 'unattributed')}</div></div>
+          <div class="bars" aria-hidden="true">${a.d.map((v: number) => `<i style="height:${3 + v * 3.4}px;background:${v >= 4 ? '#ff3b30' : v >= 2 ? '#a3241d' : '#4a4a4a'}"></i>`).join('')}</div><span class="sc">${a.s}</span></a>`).join('')}</div></div>`;
+    }).join('');
+  };
+
+  const renderMatrix = () => {
+    const mx = d.matrix;
+    let max = 1;
+    LAYERS.forEach((l) => CATS.forEach((c) => { max = Math.max(max, mx[l]?.[c] || 0); }));
+    const el = document.getElementById('matrix')!;
+    el.style.gridTemplateColumns = `210px repeat(${CATS.length}, minmax(0, 1fr)) 56px`;
+    let html = '<span></span>' + CATS.map((c) => `<span class="hd">${c}</span>`).join('') + '<span class="hd" style="font-family:var(--f-display);font-size:10px">ALL</span>';
+    for (const l of LAYERS) {
+      html += `<span class="lb">${l}</span>`;
+      for (const c of CATS) {
+        const v = mx[l]?.[c] || 0, k = v / max;
+        html += v ? `<span class="c" style="background:rgba(224,32,27,${(0.12 + 0.78 * k).toFixed(2)});color:#fff" title="${l} × ${c}: ${v}">${v}</span>` : `<span class="c" style="background:rgba(13,13,13,.8);color:#3d3d3d">·</span>`;
+      }
+      html += `<span class="c tot">${A.filter((a: any) => a.ly.includes(l)).length}</span>`;
+    }
+    el.innerHTML = html;
+  };
+
+  document.getElementById('sorts')!.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (!b) return;
+    sort = b.dataset.k!;
+    document.querySelectorAll('#sorts button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderCols();
+  });
+  renderCols();
+  renderMatrix();
+</script>

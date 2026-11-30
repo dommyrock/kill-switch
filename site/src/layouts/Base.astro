@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+interface Props { title: string; page: 'maze' | 'index' | 'map'; }
+const { title, page } = Astro.props;
+const links = [
+  { href: '/', id: 'maze', label: 'MAZE' },
+  { href: '/tiers', id: 'index', label: 'INDEX' },
+  { href: '/map', id: 'map', label: 'MAP' },
+];
+---
+<!doctype html>
+<html lang="en" data-bg="fibers">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · not-not-petya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&family=VT323&display=swap" />
+  <script is:inline>
+    try { const b = localStorage.getItem('nnp-bg'); if (b) document.documentElement.dataset.bg = b; } catch {}
+  </script>
+</head>
+<body>
+  <div class="fx-bg" id="fx-bg"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="fx-vig" aria-hidden="true"></div>
+  <div class="app">
+    <header class="top">
+      <a class="brand" href="/">NOT-NOT-<span>PETYA</span></a>
+      <nav class="nav" aria-label="Views">
+        {links.map((l) => <a href={l.href} aria-current={l.id === page ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+      <div class="spacer"></div>
+      <div class="stats" id="stats"></div>
+      <button class="tog" id="bg-toggle" aria-pressed="true" title="Toggle Ghost Fibers background">BG: FIBERS</button>
+    </header>
+    <slot />
+  </div>
+  <script>
+    import { mountGhostFibers } from '../lib/ghost-fibers.js';
+    const host = document.getElementById('fx-bg')!;
+    const btn = document.getElementById('bg-toggle')!;
+    const FIBERS = {
+      glowColor: '#e0201b', secondaryColor: '#5a0907', lineColor: '#ff9a8f', gradient: 'depth',
+      layers: 3, twist: 1.2, threads: 72, fiberStyle: 'dots', depthOfField: 0.85, particles: 0.45,
+      sparkle: 0.5, glow: 0.75, brightness: 0.85, vignette: 0.35, grain: 0.06, rotation: 18,
+      hoverEffect: 'focus', mouseInteraction: true, pulseOnClick: true, intro: true,
+    };
+    let fx: ReturnType<typeof mountGhostFibers> | null = null;
+    const apply = () => {
+      const on = document.documentElement.dataset.bg !== 'off';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? 'BG: FIBERS' : 'BG: OFF';
+      if (on && !fx) fx = mountGhostFibers(host, FIBERS);
+      if (!on && fx) { fx.destroy(); fx = null; }
+    };
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.bg === 'off' ? 'fibers' : 'off';
+      document.documentElement.dataset.bg = next;
+      try { localStorage.setItem('nnp-bg', next); } catch {}
+      apply();
+    });
+    apply();
+  </script>
+</body>
+</html>

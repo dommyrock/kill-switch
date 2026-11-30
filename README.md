@@ -63,3 +63,15 @@ on the current distribution.
 - Vulnerability ids for non-CVE techniques are free-form slugs; normalise to the `tech-` prefix.
 - Candidates for v0.2: Iranian attacks on US water/ICS 2026 (AA26-097A), Oracle EBS / Cl0p 2025,
   Asahi 2025, Shai-Hulud npm worm, Coupang, Saudi Aramco follow-ups, Pegasus/NSO.
+
+## Site (`site/`)
+
+Astro + plain JS, no framework. Three views over the dataset: **Maze** (radial graph, `/#<attack-id>`),
+**Index** (`/tiers`: tier columns + layer × attack-type grid), **Map** (`/map`: origin → target, advanced vs developing).
+Background: React Bits **GhostFibers** ported to vanilla WebGL2 (`site/src/lib/ghost-fibers.js`), toggled with the BG button.
+
+```sh
+cd site && npm install
+npm run dev      # rebuilds dist/ + public/data.json, then serves
+npm run build    # static output in site/dist/ → Cloudflare Pages
+```

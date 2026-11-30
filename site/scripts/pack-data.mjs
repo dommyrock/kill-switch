@@ -1,0 +1,29 @@
+// Packs ../dist + ../data into one compact public/data.json for the client views.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, '../..');
+const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+const idx = rd('dist/index.json').attacks;
+const C = rd('data/shared/countries.json').countries;
+const attacks = idx.map((x) => {
+  const f = rd(`data/attacks/${x.id}.json`);
+  const s = x.severity;
+  return {
+    id: x.id, n: x.name, y: x.year, t: s.tier, s: s.composite,
+    d: ['economic', 'physical', 'scale', 'societal', 'strategic', 'novelty'].map((k) => s[k]),
+    ac: x.actors, tl: x.tools, v: x.vulnerabilities, ly: x.layers, ct: x.categories,
+    tc: x.target_countries.map((t) => [t.country, t.role[0]]), oc: x.origin_countries,
+    loss: x.economic_loss_usd, conf: x.attribution_confidence,
+    an: f.attribution.actors.map((a) => a.name), al: (f.aliases || []).slice(0, 3),
+    sum: f.summary, why: f.why_it_matters || '', src: f.sources.length,
+    sources: f.sources.slice(0, 6).map((z) => ({ t: z.title, u: z.url, p: z.publisher || '' })),
+    ds: f.dates.start, de: f.dates.end || null,
+    rel: (f.relations || []).map((r) => [r.target, r.type]),
+  };
+});
+const countries = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [v.name, v.development[0], v.lat, v.lon]]));
+const out = { attacks, countries, matrix: rd('dist/layer-category-matrix.json') };
+fs.writeFileSync(path.join(here, '../public/data.json'), JSON.stringify(out));
+console.log(`public/data.json: ${attacks.length} attacks`);
