@@ -1,0 +1,132 @@
+{
+  "id": "colonial-pipeline-2021",
+  "name": "Colonial Pipeline ransomware attack",
+  "aliases": ["Colonial Pipeline hack", "DarkSide Colonial attack"],
+  "summary": "On 7 May 2021 a DarkSide ransomware affiliate encrypted Colonial Pipeline's IT systems after entering through a legacy VPN account without MFA and stealing about 100 GB of data. Colonial pre-emptively shut down its 5,500-mile pipeline, which carries roughly 45% of the US East Coast's fuel, for five days, causing panic buying and fuel shortages across the south-east. The company paid 75 bitcoin (~$4.4M) the next day; the FBI later seized 63.7 BTC of it.",
+  "why_it_matters": "The ransomware incident that made ransomware a US national-security issue: an IT-only intrusion stopped critical fuel infrastructure, leading to the first mandatory federal pipeline cybersecurity directives, the international Counter Ransomware Initiative and the first major DOJ clawback of a ransom.",
+  "dates": {
+    "start": "2021-04-29",
+    "end": "2021-05-12",
+    "discovered": "2021-05-07",
+    "disclosed": "2021-05-08",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "extortion-data-theft"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "darkside",
+        "name": "DarkSide (ransomware-as-a-service; affiliate unidentified)",
+        "aliases": ["Carbon Spider (overlap)", "BlackMatter (successor)"],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["FBI", "US DOJ"],
+    "motive": ["financial"],
+    "notes": "FBI confirmed DarkSide on 10 May 2021. DarkSide publicly said it was 'apolitical' and only wanted money. The group announced its shutdown on 14 May 2021 after losing servers and funds, and was widely assessed to have rebranded as BlackMatter."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "primary"}
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["energy-oil-gas", "logistics-shipping"],
+    "organizations": [
+      {"name": "Colonial Pipeline Company", "country": "US", "sector": "energy-oil-gas", "impact": "IT network encrypted, ~100 GB stolen; entire pipeline shut down 7-12 May 2021; billing system unavailable."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["network-edge", "identity-auth", "endpoint-os", "database-data-store", "physical-process"],
+  "kill_chain": {
+    "initial_access": ["Compromised password for a legacy, supposedly inactive VPN account without multi-factor authentication (CEO testimony)"],
+    "propagation": ["Lateral movement across the IT network; data staged and exfiltrated (~100 GB) the day before encryption"],
+    "persistence": [],
+    "payload_effect": ["DarkSide ransomware encrypted IT systems including billing", "Operator shut down OT/pipeline operations as a precaution because it could not bill or verify segmentation"],
+    "mitre_techniques": ["T1133", "T1078", "T1486", "T1567", "T1490"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "darkside", "name": "DarkSide ransomware", "kind": "ransomware", "role": "Encryption of Colonial IT systems"}
+    ],
+    "vulnerabilities": [
+      {"id": "colonial-legacy-vpn-no-mfa", "name": "Legacy VPN account without MFA (misconfiguration, no CVE)", "vendor": "Colonial Pipeline", "product": "VPN", "zero_day": false}
+    ],
+    "infrastructure_notes": "Ransom of 75 BTC paid to a DarkSide wallet on 8 May 2021; 63.7 BTC traced by the FBI to an address whose private key it obtained and seized under a warrant from ND California."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 4400000,
+      "high": null,
+      "best_estimate": null,
+      "basis": "Ransom ~$4.4M (75 BTC) per Colonial; remediation and lost revenue not disclosed. Broader economic effect of the shortage (price spikes, emergency waivers) not authoritatively quantified."
+    },
+    "ransom_paid_usd": 4400000,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Pipeline halted 7 May; restart began 12 May; normal deliveries resumed over following days.",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "Shutdown of the largest refined-products pipeline in the US (~2.5M barrels/day, ~45% of East Coast fuel)",
+      "Panic buying; thousands of filling stations in the south-east ran dry",
+      "Emergency declarations in several states and federal hours-of-service waivers for fuel truckers",
+      "Some airports adjusted flights because of jet-fuel supply concerns",
+      "FBI recovered 63.7 BTC (~$2.3M at seizure) of the ransom"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 2, "physical": 3, "scale": 1, "societal": 3, "strategic": 4, "novelty": 1},
+    "rationale": "Economic 2: direct costs in the tens of millions; regional shortage costs unquantified. Physical 3: an outage of critical fuel infrastructure hit civilians (stations dry), though no equipment damage and the stop was precautionary. Scale 1: one large organisation. Societal 3: multi-state essential-service disruption with emergency declarations. Strategic 4: reshaped US policy — TSA mandatory directives, ransomware elevated to national-security priority, Counter Ransomware Initiative. Novelty 1: commodity RaaS intrusion via stale VPN credentials."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "May 2021: TSA Security Directive Pipeline-2021-01 (mandatory incident reporting, cyber coordinator); July 2021: SD-02 with mandatory technical controls",
+      "12 May 2021: Executive Order 14028 signed days after the attack",
+      "Oct 2021: White House-convened Counter Ransomware Initiative",
+      "2022: PHMSA proposed civil penalty against Colonial for control-room management failures linked to the restart",
+      "Nov 2021: US State Department reward of up to $10M for DarkSide leadership"
+    ],
+    "takedowns": ["7 June 2021: DOJ seized 63.7 BTC of the ransom (Ransomware and Digital Extortion Task Force)"]
+  },
+  "timeline": [
+    {"date": "2021-04-29", "event": "Attackers access Colonial network via legacy VPN account."},
+    {"date": "2021-05-06", "event": "~100 GB of data exfiltrated."},
+    {"date": "2021-05-07", "event": "Ransom note found; Colonial halts pipeline operations."},
+    {"date": "2021-05-08", "event": "Colonial pays 75 BTC (~$4.4M)."},
+    {"date": "2021-05-10", "event": "FBI confirms DarkSide responsibility."},
+    {"date": "2021-05-12", "event": "Pipeline restart begins; EO 14028 signed."},
+    {"date": "2021-05-14", "event": "DarkSide announces it is shutting down."},
+    {"date": "2021-06-07", "event": "DOJ announces seizure of 63.7 BTC."},
+    {"date": "2021-06-08", "event": "CEO Joseph Blount testifies to the Senate HSGAC."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "The OT pipeline control systems were not encrypted; the shutdown was a business decision driven partly by the inability to bill customers.",
+    "The decryptor supplied by DarkSide was so slow that Colonial relied largely on its own backups.",
+    "The account's password was found in a batch of leaked credentials on the dark web, per Mandiant, though how the attackers obtained it was not established."
+  ],
+  "disputed": [
+    "Ransom value is quoted as $4.4M (at payment) versus ~$5M in some reports; recovered amount quoted as $2.3M because bitcoin had fallen."
+  ],
+  "sources": [
+    {"title": "DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks (AA21-131A)", "publisher": "CISA / FBI", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a", "type": "government", "date": "2021-05-11", "supports": ["attribution", "tooling"]},
+    {"title": "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside", "publisher": "US DOJ", "url": "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside", "type": "court-indictment", "date": "2021-06-07", "supports": ["impact.ransom_paid_usd", "response.takedowns"]},
+    {"title": "Colonial Pipeline CEO: Legacy VPN account was entry point for ransomware attack", "publisher": "Cybersecurity Dive", "url": "https://www.cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523/", "type": "journalism", "date": "2021-06-08", "supports": ["kill_chain.initial_access"]},
+    {"title": "Executive Order on Improving the Nation's Cybersecurity", "publisher": "The White House", "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/", "type": "government", "date": "2021-05-12", "supports": ["response.policy_changes"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Total cost to Colonial not disclosed", "Affiliate identity unknown", "Exact credential-theft path unknown"],
+    "last_reviewed": "2026-11-30"
+  }
+}

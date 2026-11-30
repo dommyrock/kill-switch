@@ -1,0 +1,131 @@
+{
+  "id": "industroyer2-2022",
+  "name": "Industroyer2 attack on Ukrainian energy company",
+  "aliases": ["Industroyer2", "INDUSTROYER.V2", "Sandworm April 2022 grid attack"],
+  "summary": "In April 2022 Sandworm attempted to cut power to a region of Ukraine by deploying Industroyer2 — a new, IEC 60870-5-104-only variant of the 2016 Industroyer ICS malware — against high-voltage substations of a Ukrainian energy company, scheduled to fire on 8 April 2022 at 16:10 UTC. CaddyWiper was set to wipe the substation workstations and Linux/Solaris wipers (ORCSHRED, SOLOSHRED, AWFULSHRED) to destroy servers. CERT-UA, with ESET and Microsoft, says the attack was detected and prevented before the blackout took effect.",
+  "why_it_matters": "The first observed reuse of a purpose-built grid-attack capability, showing Russia's GRU had retained and adapted Industroyer for wartime use; its disruption is one of the clearest public examples of defenders stopping a cyber-physical attack in progress.",
+  "dates": {
+    "start": "2022-02",
+    "end": "2022-04-08",
+    "discovered": "2022-04",
+    "disclosed": "2022-04-12",
+    "precision": "month"
+  },
+  "categories": ["sabotage", "destruction-wiper"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "sandworm",
+        "name": "Sandworm (GRU Unit 74455)",
+        "aliases": ["UAC-0082 (CERT-UA)", "Seashell Blizzard"],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 74455",
+        "mitre_group": "G0034"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": ["CERT-UA", "ESET", "Mandiant"],
+    "motive": ["military"],
+    "notes": "ESET assessed with high confidence that Sandworm was responsible, based on code reuse from Industroyer (2016). CERT-UA tracked the activity as UAC-0082 and linked it to Sandworm."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [
+      {"country": "UA", "role": "primary"}
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["energy-electric"],
+    "organizations": [
+      {"name": "Unnamed Ukrainian regional energy company (high-voltage substations)", "country": "UA", "sector": "energy-electric", "impact": "Industroyer2 and wipers deployed; CERT-UA says the planned outage was prevented."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["ics-field", "ics-supervisory", "endpoint-os", "physical-process"],
+  "kill_chain": {
+    "initial_access": ["Compromise no later than February 2022 (CERT-UA); vector not disclosed"],
+    "propagation": ["Lateral movement into OT network; Industroyer2 and CaddyWiper deployed via Group Policy / scheduled tasks"],
+    "persistence": ["Scheduled task set to execute Industroyer2 at 2022-04-08 16:10 UTC"],
+    "payload_effect": ["Industroyer2 sends IEC-104 commands to RTUs/protection devices to open breakers on hard-coded IOAs", "CaddyWiper scheduled to wipe workstations to hamper recovery and erase traces", "ORCSHRED/SOLOSHRED/AWFULSHRED shell-script wipers for Linux and Solaris servers"],
+    "mitre_techniques": ["T1053.005", "T1484.001", "T1485", "T1561.002", "T0855", "T0831", "T0813", "T0816"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "industroyer2", "name": "Industroyer2", "kind": "ics-malware", "role": "IEC 60870-5-104 breaker-manipulation payload with target-specific hard-coded configuration", "mitre_software": "S1072"},
+      {"id": "caddywiper", "name": "CaddyWiper", "kind": "wiper", "role": "Windows wiper to hinder recovery", "mitre_software": "S0693"},
+      {"id": "awfulshred", "name": "AWFULSHRED", "kind": "wiper", "role": "Linux bash wiper"},
+      {"id": "soloshred", "name": "SOLOSHRED", "kind": "wiper", "role": "Solaris wiper"},
+      {"id": "orcshred", "name": "ORCSHRED", "kind": "worm", "role": "Linux/Solaris spreader for the wipers"},
+      {"id": "arguepatch", "name": "ArguePatch", "kind": "loader-dropper", "role": "Patched IDA Pro remote-debugger used to launch CaddyWiper"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Unlike Industroyer (2016), which was modular and supported four ICS protocols, Industroyer2 is a single compiled binary with victim-specific IP addresses and IOAs hard-coded, indicating it was built for this exact target."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "Attack reportedly prevented; no loss estimate."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "None publicly confirmed.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Planned blackout affecting a region reportedly of ~2 million people (Ukrainian officials) was averted",
+      "CERT-UA reported at least two waves of attack against the facility",
+      "Some reporting suggests an earlier TLP:AMBER CERT-UA alert described partially successful actions"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 0, "physical": 1, "scale": 1, "societal": 1, "strategic": 3, "novelty": 3},
+    "rationale": "Economic 0: no material losses known. Physical 1: attempted breaker manipulation; no confirmed outage. Scale 1: single large utility. Societal 1: a regional outage was threatened but averted. Strategic 3: demonstrated GRU wartime grid-attack capability retained since 2016; prominent in Western defensive posture. Novelty 3: adaptation of a dedicated grid-attack tool with multi-OS wipers; second-generation of a rare ICS malware family."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["Publication of IoCs by CERT-UA and ESET; CISA/FBI and international partners amplified detection guidance for IEC-104 abuse"],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2022-02", "event": "Initial compromise of the energy company (CERT-UA)."},
+    {"date": "2022-03-23", "event": "Industroyer2 sample compile timestamp."},
+    {"date": "2022-04-08", "event": "Scheduled execution time of Industroyer2 (16:10 UTC) and CaddyWiper (16:20 UTC); attack prevented."},
+    {"date": "2022-04-12", "event": "CERT-UA and ESET publish findings."},
+    {"date": "2022-04-25", "event": "Mandiant publishes INDUSTROYER.V2 analysis."}
+  ],
+  "relations": [
+    {"target": "industroyer-2016", "type": "code-lineage", "note": "Industroyer2 was built from the Industroyer/CrashOverride source code."},
+    {"target": "ukraine-grid-2015", "type": "successor", "note": "Third known Sandworm attempt to black out Ukrainian electricity."},
+    {"target": "ukraine-wipers-2022", "type": "same-campaign", "note": "CaddyWiper deployed alongside Industroyer2."}
+  ],
+  "notable_facts": [
+    "Industroyer2 contained hard-coded IP addresses of specific substation devices, implying detailed reconnaissance.",
+    "The scheduled execution time was a Friday afternoon, when operators would be fewer.",
+    "Mandiant later documented a separate Sandworm OT attack in October 2022 that did cause a power outage using native SCADA commands (MicroSCADA)."
+  ],
+  "disputed": [
+    "Whether any substations were briefly switched off: CERT-UA said the attack was prevented, while reporting on an earlier TLP:AMBER alert suggested partial success.",
+    "Claimed population at risk (~2 million) comes from Ukrainian officials and is unverified."
+  ],
+  "sources": [
+    {"title": "Industroyer2: Industroyer reloaded", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/", "type": "vendor-report", "date": "2022-04-12", "supports": ["tooling", "attribution", "kill_chain", "timeline"]},
+    {"title": "Cyberattack by Sandworm group (UAC-0082) on energy facilities of Ukraine using malware INDUSTROYER2 and CADDYWIPER (CERT-UA#4435)", "publisher": "CERT-UA", "url": "https://cert.gov.ua/article/39518", "type": "government", "date": "2022-04-12", "supports": ["attribution", "kill_chain", "impact"]},
+    {"title": "INDUSTROYER.V2: Old Malware Learns New Tricks", "publisher": "Mandiant", "url": "https://cloud.google.com/blog/topics/threat-intelligence/industroyer-v2-old-malware-new-tricks", "type": "vendor-report", "date": "2022-04-25", "supports": ["tooling"]},
+    {"title": "Industroyer2 Variant Surfaces in Foiled Attack Against Ukraine Electricity Provider", "publisher": "Claroty Team82", "url": "https://www.claroty.com/team82/blog/industroyer2-variant-surfaces-in-foiled-attack-against-ukraine-electricity-provider", "type": "vendor-report", "date": "2022-04", "supports": ["tooling"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Victim name and initial access not disclosed", "Whether partial effects occurred is unclear"],
+    "last_reviewed": "2026-11-30"
+  }
+}

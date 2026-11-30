@@ -1,0 +1,249 @@
+{
+  "software-supply-chain": {
+    "destruction-wiper": 2,
+    "supply-chain": 14,
+    "worm": 3,
+    "ransomware": 5,
+    "sabotage": 2,
+    "espionage": 7,
+    "extortion-data-theft": 2,
+    "data-breach": 2,
+    "financial-theft": 3,
+    "hacktivism": 1,
+    "influence-operation": 1,
+    "pre-positioning": 1
+  },
+  "endpoint-os": {
+    "destruction-wiper": 15,
+    "supply-chain": 16,
+    "worm": 13,
+    "ransomware": 20,
+    "sabotage": 9,
+    "extortion-data-theft": 11,
+    "data-breach": 7,
+    "influence-operation": 5,
+    "ddos": 3,
+    "hacktivism": 5,
+    "espionage": 22,
+    "pre-positioning": 3,
+    "financial-theft": 6
+  },
+  "identity-auth": {
+    "destruction-wiper": 12,
+    "supply-chain": 13,
+    "worm": 6,
+    "ransomware": 13,
+    "extortion-data-theft": 13,
+    "data-breach": 12,
+    "sabotage": 5,
+    "espionage": 17,
+    "pre-positioning": 3,
+    "influence-operation": 2,
+    "ddos": 1,
+    "hacktivism": 2,
+    "financial-theft": 4
+  },
+  "boot": {
+    "destruction-wiper": 7,
+    "supply-chain": 1,
+    "worm": 2,
+    "ransomware": 3,
+    "sabotage": 1,
+    "hacktivism": 2,
+    "espionage": 3,
+    "influence-operation": 2,
+    "extortion-data-theft": 1
+  },
+  "database-data-store": {
+    "destruction-wiper": 6,
+    "supply-chain": 9,
+    "worm": 3,
+    "ransomware": 15,
+    "extortion-data-theft": 14,
+    "data-breach": 11,
+    "sabotage": 1,
+    "espionage": 8,
+    "hacktivism": 1,
+    "influence-operation": 2,
+    "financial-theft": 1
+  },
+  "enterprise-application": {
+    "destruction-wiper": 4,
+    "supply-chain": 8,
+    "worm": 1,
+    "ransomware": 14,
+    "extortion-data-theft": 6,
+    "data-breach": 4,
+    "espionage": 8,
+    "influence-operation": 2,
+    "hacktivism": 1
+  },
+  "network-edge": {
+    "ransomware": 6,
+    "worm": 2,
+    "destruction-wiper": 4,
+    "sabotage": 3,
+    "extortion-data-theft": 6,
+    "data-breach": 4,
+    "supply-chain": 3,
+    "influence-operation": 1,
+    "espionage": 4,
+    "pre-positioning": 1
+  },
+  "physical-process": {
+    "sabotage": 9,
+    "worm": 1,
+    "supply-chain": 1,
+    "destruction-wiper": 4,
+    "hacktivism": 2,
+    "pre-positioning": 1,
+    "ransomware": 1,
+    "extortion-data-theft": 1,
+    "influence-operation": 1
+  },
+  "ics-field": {
+    "sabotage": 8,
+    "worm": 1,
+    "supply-chain": 1,
+    "destruction-wiper": 4,
+    "hacktivism": 1,
+    "pre-positioning": 1
+  },
+  "ics-supervisory": {
+    "sabotage": 9,
+    "worm": 2,
+    "supply-chain": 1,
+    "destruction-wiper": 4,
+    "hacktivism": 3,
+    "pre-positioning": 2,
+    "influence-operation": 1,
+    "espionage": 1,
+    "ddos": 1
+  },
+  "os-kernel": {
+    "sabotage": 1,
+    "worm": 1,
+    "supply-chain": 1,
+    "data-breach": 1,
+    "influence-operation": 1,
+    "destruction-wiper": 1,
+    "hacktivism": 1,
+    "espionage": 1
+  },
+  "pki-trust": {
+    "sabotage": 1,
+    "worm": 2,
+    "supply-chain": 4,
+    "espionage": 4,
+    "financial-theft": 1
+  },
+  "removable-media": {
+    "sabotage": 1,
+    "worm": 4,
+    "supply-chain": 1,
+    "espionage": 2
+  },
+  "human": {
+    "sabotage": 3,
+    "worm": 6,
+    "supply-chain": 8,
+    "destruction-wiper": 4,
+    "ransomware": 5,
+    "extortion-data-theft": 6,
+    "data-breach": 5,
+    "espionage": 7,
+    "influence-operation": 2,
+    "ddos": 1,
+    "financial-theft": 5,
+    "pre-positioning": 1
+  },
+  "telecom-core": {
+    "destruction-wiper": 3,
+    "sabotage": 3,
+    "worm": 1,
+    "espionage": 1
+  },
+  "firmware-hardware": {
+    "destruction-wiper": 3,
+    "sabotage": 4,
+    "data-breach": 1,
+    "influence-operation": 1,
+    "pre-positioning": 1,
+    "espionage": 1
+  },
+  "iot-embedded": {
+    "destruction-wiper": 1,
+    "sabotage": 2,
+    "worm": 1,
+    "ddos": 2,
+    "hacktivism": 2,
+    "supply-chain": 1,
+    "espionage": 2,
+    "ransomware": 1,
+    "pre-positioning": 1
+  },
+  "managed-service-provider": {
+    "ransomware": 7,
+    "extortion-data-theft": 5,
+    "data-breach": 5,
+    "supply-chain": 8,
+    "espionage": 3,
+    "destruction-wiper": 3,
+    "hacktivism": 1,
+    "financial-theft": 1,
+    "worm": 1
+  },
+  "web-application": {
+    "ddos": 4,
+    "hacktivism": 6,
+    "worm": 2,
+    "sabotage": 1,
+    "extortion-data-theft": 1,
+    "data-breach": 5,
+    "supply-chain": 6,
+    "espionage": 8,
+    "ransomware": 5,
+    "destruction-wiper": 3,
+    "influence-operation": 1,
+    "financial-theft": 2
+  },
+  "internet-infrastructure": {
+    "ddos": 7,
+    "hacktivism": 4,
+    "worm": 6,
+    "espionage": 2,
+    "supply-chain": 1
+  },
+  "financial-messaging": {
+    "ddos": 2,
+    "hacktivism": 2,
+    "worm": 1,
+    "financial-theft": 5,
+    "data-breach": 1,
+    "supply-chain": 3
+  },
+  "email-collaboration": {
+    "ddos": 2,
+    "hacktivism": 2,
+    "worm": 4,
+    "destruction-wiper": 5,
+    "sabotage": 2,
+    "espionage": 11,
+    "supply-chain": 6,
+    "ransomware": 3,
+    "extortion-data-theft": 3,
+    "data-breach": 4,
+    "influence-operation": 3,
+    "financial-theft": 2
+  },
+  "cloud-saas": {
+    "espionage": 4,
+    "supply-chain": 9,
+    "extortion-data-theft": 4,
+    "data-breach": 3,
+    "ransomware": 3,
+    "destruction-wiper": 1,
+    "hacktivism": 1,
+    "financial-theft": 2
+  }
+}

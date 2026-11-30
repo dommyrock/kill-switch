@@ -1,0 +1,372 @@
+{
+  "id": "3cx-2023",
+  "name": "3CX DesktopApp supply-chain compromise",
+  "aliases": [
+    "SmoothOperator",
+    "3CX supply chain attack",
+    "X_TRADER / 3CX cascading supply chain"
+  ],
+  "summary": "In March 2023 North Korean operators distributed trojanized, validly signed builds of 3CX's VoIP softphone (Windows 18.12.407/18.12.416 and several macOS builds) through 3CX's normal update channel. The malicious app side-loaded a backdoored ffmpeg.dll that pulled C2 addresses from icon files on GitHub and dropped an infostealer, with selective follow-on backdoors for chosen victims. Mandiant traced 3CX's own breach to an employee installing a trojanized copy of Trading Technologies' X_TRADER, making it the first publicly documented supply-chain attack that was itself caused by another supply-chain attack.",
+  "why_it_matters": "First documented 'cascading' software supply-chain compromise: one poisoned vendor package (X_TRADER) was used to poison a second vendor's build pipeline (3CX) whose product sat on hundreds of thousands of business desktops. It showed DPRK financially motivated units operating at SolarWinds-class supply-chain sophistication.",
+  "dates": {
+    "start": "2022-02",
+    "end": "2023-03",
+    "discovered": "2023-03-29",
+    "disclosed": "2023-03-29",
+    "precision": "month"
+  },
+  "categories": [
+    "supply-chain",
+    "espionage",
+    "financial-theft"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group (AppleJeus / Labyrinth Chollima cluster)",
+        "aliases": [
+          "UNC4736",
+          "Labyrinth Chollima",
+          "AppleJeus",
+          "Citrine Sleet"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "AppleJeus / Labyrinth Chollima (RGB); Mandiant UNC4736",
+        "mitre_group": "G1049"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "CrowdStrike (Labyrinth Chollima, high confidence)",
+      "Mandiant (UNC4736, moderate confidence link to AppleJeus)",
+      "MITRE ATT&CK (campaign C0057 -> AppleJeus G1049)",
+      "Symantec"
+    ],
+    "motive": [
+      "financial",
+      "espionage"
+    ],
+    "notes": "CrowdStrike matched beacon structure and encryption key to a 7 March 2023 Labyrinth Chollima campaign. Mandiant's link is via POOLRAT (previously in CISA-reported AppleJeus CoinGoTrade app), Google TAG's report of the tradingtechnologies[.]com watering hole in Feb 2022, and weak overlaps with APT43 clusters. Targeting of crypto/fintech firms among second-stage victims supports a revenue motive."
+  },
+  "geography": {
+    "origin_countries": [
+      "KP"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Large share of 3CX installs; one US energy critical-infrastructure X_TRADER victim (Symantec)."
+      },
+      {
+        "country": "CY",
+        "role": "collateral",
+        "note": "3CX is headquartered in Cyprus (vendor compromised)."
+      },
+      {
+        "country": "NZ",
+        "role": "collateral",
+        "note": "CERT NZ issued an advisory for local 3CX users."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "technology",
+      "telecom",
+      "finance-banking",
+      "crypto",
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "3CX",
+        "country": "CY",
+        "sector": "technology",
+        "impact": "Build environment compromised (Windows and macOS build servers); signed trojanized releases shipped to customers."
+      },
+      {
+        "name": "Trading Technologies",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Website compromised Feb 2022; discontinued X_TRADER installer trojanized and still signed with a valid certificate."
+      },
+      {
+        "name": "Two energy critical-infrastructure operators (US and Europe)",
+        "sector": "energy-electric",
+        "impact": "Infected via trojanized X_TRADER per Symantec."
+      },
+      {
+        "name": "Two financial-trading organizations",
+        "sector": "finance-banking",
+        "impact": "Infected via trojanized X_TRADER per Symantec."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "software-supply-chain",
+    "pki-trust",
+    "endpoint-os",
+    "cloud-saas"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "3CX employee installed trojanized X_TRADER (itself a supply-chain compromise of Trading Technologies) on a personal/corporate machine",
+      "Customers received signed trojanized 3CX DesktopApp via official installer/updates"
+    ],
+    "propagation": [
+      "Attacker moved from the employee host to 3CX Windows and macOS build servers using stolen credentials and Fast Reverse Proxy (FRP)",
+      "Poisoned builds distributed through 3CX's legitimate update channel"
+    ],
+    "persistence": [
+      "TAXHAUL and COLDCAT via DLL search-order hijacking on 3CX Windows build hosts",
+      "POOLRAT as a Launch Daemon on macOS build hosts"
+    ],
+    "payload_effect": [
+      "SUDDENICON loader waited ~7 days, then fetched AES-encrypted C2 addresses from icon files hosted on GitHub",
+      "ICONICSTEALER harvested browser data for victim triage",
+      "Selective second-stage backdoors on chosen high-value (largely crypto/fintech) victims"
+    ],
+    "mitre_techniques": [
+      "T1195.002",
+      "T1189",
+      "T1553.002",
+      "T1574.001",
+      "T1027.009",
+      "T1027.013",
+      "T1102.001",
+      "T1071.001",
+      "T1573.001",
+      "T1217",
+      "T1543.004",
+      "T1218.007",
+      "T1055.002",
+      "T1078"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "suddenicon",
+        "name": "SUDDENICON (backdoored ffmpeg.dll + d3dcompiler_47.dll)",
+        "kind": "loader-dropper",
+        "role": "Loader inside trojanized 3CX DesktopApp; retrieves C2 from GitHub-hosted icons"
+      },
+      {
+        "id": "iconicstealer",
+        "name": "ICONICSTEALER",
+        "kind": "infostealer",
+        "role": "Browser data stealer delivered to 3CX victims"
+      },
+      {
+        "id": "veiledsignal",
+        "name": "VEILEDSIGNAL",
+        "kind": "rat-backdoor",
+        "role": "Modular backdoor delivered via trojanized X_TRADER"
+      },
+      {
+        "id": "taxhaul",
+        "name": "TAXHAUL",
+        "kind": "loader-dropper",
+        "role": "Windows launcher on 3CX build servers"
+      },
+      {
+        "id": "coldcat",
+        "name": "COLDCAT",
+        "kind": "rat-backdoor",
+        "role": "Downloader/backdoor on 3CX Windows hosts"
+      },
+      {
+        "id": "poolrat",
+        "name": "POOLRAT (SIMPLESEA)",
+        "kind": "rat-backdoor",
+        "role": "macOS backdoor on 3CX build servers; links to AppleJeus"
+      },
+      {
+        "id": "frp",
+        "name": "Fast Reverse Proxy (FRP)",
+        "kind": "legit-tool-abused",
+        "role": "Tunnelling for lateral movement",
+        "mitre_software": "S1144"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "x-trader-installer-trojanized",
+        "name": "Trojanized X_TRADER installer signed with valid Trading Technologies certificate",
+        "vendor": "Trading Technologies",
+        "product": "X_TRADER",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "C2 domains were stored AES-encrypted and base64-encoded in the tail of .ico files in a GitHub repository (dead-drop resolver); the repo was taken down after disclosure. Google TAG reported tradingtechnologies[.]com hosting a hidden exploit iframe in Feb 2022. SentinelOne telemetry placed the earliest 3CX infection attempt at 8 March 2023; Huntress saw binaries signed 13 March 2023."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public loss estimate. 3CX did not disclose costs; second-stage theft losses (if any) at crypto victims are undisclosed."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Customers were told to uninstall the desktop app and use the web client for weeks while 3CX rebuilt and re-signed releases.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Huntress alone issued 2,783 incident reports for hosts running malicious, 3CX-signed binaries (13 March 2023 signing date) out of ~8,000 3CX hosts it monitored.",
+      "3CX claims >600,000 customer organizations and ~12M daily users; the share that installed a trojanized build is unknown.",
+      "Symantec found X_TRADER trojan also on two energy critical-infrastructure operators (US and Europe) and two financial-trading firms.",
+      "Second-stage payloads were deployed only to a small, chosen subset of victims, consistent with crypto-theft targeting."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 4
+    },
+    "rationale": "Economic 1: no disclosed losses; cleanup costs across customers real but unquantified, theft from crypto victims undisclosed. Physical 0. Scale 3: a signed trojan reached thousands of organizations worldwide (Huntress alone ~2,800 hosts), but meaningful compromise beyond the infostealer was narrow. Societal 1: business phone software disrupted for customers, no essential service outage. Strategic 2: reinforced US supply-chain/SBOM policy push and DPRK concern but no specific sanctions or indictments. Novelty 4: first publicly documented cascading supply-chain compromise globally (Mandiant), plus dead-drop C2 via GitHub icons and signed cross-platform builds."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Multiple national CERTs (incl. CERT NZ) issued advisories; vendors revoked trust in affected builds."
+    ],
+    "takedowns": [
+      "GitHub repository hosting encrypted C2 icon files removed."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2022-02",
+      "event": "Trading Technologies website compromised (Google TAG); trojanized X_TRADER distributed in 2022."
+    },
+    {
+      "date": "2022-11",
+      "event": "MITRE campaign C0057 'first seen' date."
+    },
+    {
+      "date": "2023-03-08",
+      "event": "Earliest 3CX infection attempt seen in SentinelOne telemetry."
+    },
+    {
+      "date": "2023-03-13",
+      "event": "Trojanized Windows binaries signed by 3CX."
+    },
+    {
+      "date": "2023-03-29",
+      "event": "CrowdStrike, SentinelOne, Sophos publicly report malicious 3CX DesktopApp."
+    },
+    {
+      "date": "2023-03-31",
+      "event": "CrowdStrike attributes to Labyrinth Chollima with high confidence."
+    },
+    {
+      "date": "2023-04-20",
+      "event": "Mandiant reveals X_TRADER as root cause: first cascading supply-chain attack."
+    },
+    {
+      "date": "2023-04-21",
+      "event": "Symantec reports additional X_TRADER victims incl. two energy critical-infrastructure operators."
+    }
+  ],
+  "relations": [
+    {
+      "target": "solarwinds-2020",
+      "type": "inspired",
+      "note": "Widely compared to SUNBURST: signed build-pipeline poisoning with delayed beaconing and selective second stage; no shared code or actor."
+    }
+  ],
+  "notable_facts": [
+    "X_TRADER had been discontinued in 2020 but remained downloadable, with a code-signing certificate valid until October 2022.",
+    "The malicious loader slept ~7 days before beaconing, a tactic to outlast sandbox analysis.",
+    "Early EDR alerts were dismissed by some 3CX users and forum moderators as false positives before vendors confirmed the compromise."
+  ],
+  "disputed": [
+    "Number of truly affected organizations is unknown; '600,000 customers / 12M users' is 3CX's own marketing reach, not infection count.",
+    "Attribution confidence differs: CrowdStrike high confidence (Labyrinth Chollima); Mandiant moderate confidence (UNC4736 linked to AppleJeus).",
+    "Huntress analysis suggested macOS activity might reach back to January 2023; exact start of 3CX build compromise is not public."
+  ],
+  "sources": [
+    {
+      "title": "3CX Software Supply Chain Compromise Initiated by a Prior Software Supply Chain Compromise; Suspected North Korean Actor Responsible",
+      "publisher": "Mandiant / Google Cloud",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise",
+      "type": "vendor-report",
+      "date": "2023-04-20",
+      "supports": [
+        "kill_chain",
+        "tooling",
+        "attribution",
+        "timeline"
+      ]
+    },
+    {
+      "title": "CrowdStrike Falcon Platform Detects and Prevents Active Intrusion Campaign Targeting 3CXDesktopApp Customers",
+      "publisher": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-detects-and-prevents-active-intrusion-campaign-targeting-3cxdesktopapp-customers/",
+      "type": "vendor-report",
+      "date": "2023-03-29",
+      "supports": [
+        "attribution",
+        "dates",
+        "tooling"
+      ]
+    },
+    {
+      "title": "X_Trader Supply Chain Attack Affects Critical Infrastructure Organizations in U.S. and Europe",
+      "publisher": "Symantec (Broadcom)",
+      "url": "https://www.security.com/threat-intelligence/xtrader-3cx-supply-chain",
+      "type": "vendor-report",
+      "date": "2023-04-21",
+      "supports": [
+        "targets.organizations",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "3CX VoIP Software Compromise & Supply Chain Threats",
+      "publisher": "Huntress",
+      "url": "https://www.huntress.com/blog/3cx-voip-software-compromise-supply-chain-threats",
+      "type": "vendor-report",
+      "date": "2023-03-30",
+      "supports": [
+        "impact.effects",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "3CX Supply Chain Attack (Campaign C0057)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0057",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques",
+        "attribution"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No count of organizations that installed trojanized builds or received second-stage payloads.",
+      "No disclosed financial losses for 3CX, customers, or crypto victims.",
+      "Target-country list beyond US is illustrative of the customer base rather than confirmed victims."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

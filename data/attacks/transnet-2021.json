@@ -1,0 +1,218 @@
+{
+  "id": "transnet-2021",
+  "name": "Transnet ports ransomware attack",
+  "aliases": [
+    "Transnet cyberattack",
+    "Transnet Port Terminals attack",
+    "Death Kitty Transnet"
+  ],
+  "summary": "On 22 July 2021 ransomware disrupted IT systems of Transnet, South Africa's state-owned port, rail and pipeline operator, forcing its container terminals in Durban, Cape Town, Ngqura and Port Elizabeth to revert to manual, paper-based processes. Transnet declared force majeure at its container terminals — the first such declaration at South African ports due to a cyberattack — until systems were restored and the declaration lifted on 2 August 2021. The ransomware was identified by researchers as Death Kitty / HelloKitty.",
+  "why_it_matters": "A rare ransomware attack on a developing country's national port system, coming days after deadly civil unrest in KwaZulu-Natal, it showed how a single IT compromise can freeze the main trade gateway of an entire regional economy.",
+  "dates": {
+    "start": "2021-07-22",
+    "end": "2021-08-02",
+    "discovered": "2021-07-22",
+    "disclosed": "2021-07-22",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "hellokitty",
+        "name": "HelloKitty / Death Kitty ransomware operators",
+        "aliases": [
+          "Death Kitty",
+          "FiveHands (related)"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [
+      "Bloomberg-cited researchers",
+      "CrowdStrike (comment on likely Eastern European origin)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Transnet never publicly confirmed the ransomware family. A ransom note seen by Bloomberg pointed to Death Kitty; CrowdStrike's Adam Meyers said the operators were likely Eastern European or Russian. No government attribution."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "ZA",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "logistics-shipping",
+      "transportation-rail",
+      "government"
+    ],
+    "organizations": [
+      {
+        "name": "Transnet SOC Ltd / Transnet Port Terminals",
+        "country": "ZA",
+        "sector": "logistics-shipping",
+        "impact": "Terminal operating and IT systems disrupted; force majeure declared at container terminals in Durban, Ngqura, Port Elizabeth and Cape Town."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "endpoint-os",
+    "enterprise-application"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Not publicly disclosed"
+    ],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": [
+      "Encryption of IT systems including terminal operating systems; website offline",
+      "Ports operated manually"
+    ],
+    "mitre_techniques": [
+      "T1486"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "hellokitty",
+        "name": "HelloKitty / Death Kitty ransomware",
+        "kind": "ransomware",
+        "role": "Encryption payload (per ransom note reported by Bloomberg)"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Transnet did not disclose technical details; the ransomware identification rests on a ransom note reported by Bloomberg."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No official estimate; Transnet did not disclose costs. Durban alone handles ~60% of South Africa's container traffic."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "About 10 days of severely degraded container operations (22 July - 2 August 2021).",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Force majeure declared at four container terminals",
+      "Manual tracking of ship movements and paper-based cargo clearance",
+      "Backlogs at Durban, Africa's busiest container port, compounded the July 2021 unrest disruptions",
+      "Exporters (incl. citrus season) and importers faced delays"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 1,
+      "scale": 2,
+      "societal": 3,
+      "strategic": 1,
+      "novelty": 1
+    },
+    "rationale": "Economic 2: likely tens of millions in trade disruption, but undisclosed. Physical 1: port logistics slowed, no damage. Scale 2: one SOE but all its major container ports. Societal 3: national-scale trade disruption to the country's main ports. Strategic 1: limited policy response, no attribution. Novelty 1: commodity ransomware."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2021-07-22",
+      "event": "Transnet IT systems disrupted; manual operations begin."
+    },
+    {
+      "date": "2021-07-27",
+      "event": "Force majeure at container terminals reported (effective from 22 July); systems begin coming back online at Durban overnight."
+    },
+    {
+      "date": "2021-08-02",
+      "event": "Transnet lifts force majeure."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Believed to be the first time South African ports declared force majeure because of a cyberattack.",
+    "Occurred within two weeks of the July 2021 unrest that also blocked logistics routes around Durban."
+  ],
+  "disputed": [
+    "Ransomware family (Death Kitty/HelloKitty) was never confirmed by Transnet.",
+    "Exact date force majeure was declared versus its effective date varies across reports."
+  ],
+  "sources": [
+    {
+      "title": "Transnet likely hit by 'Death Kitty' ransomware attack: experts",
+      "publisher": "TechCentral",
+      "url": "https://techcentral.co.za/transnet-likely-hit-by-death-kitty-ransomware-attack-experts/109642",
+      "type": "journalism",
+      "date": "2021-07-28",
+      "supports": [
+        "attribution",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Transnet to lift force majeure after ransomware attack",
+      "publisher": "TechCentral",
+      "url": "https://techcentral.co.za/transnet-to-lift-force-majeure-after-ransomware-attack/109703/",
+      "type": "journalism",
+      "date": "2021-07-30",
+      "supports": [
+        "timeline"
+      ]
+    },
+    {
+      "title": "South Africa Will Lift Force Majeure at Ports as Operations Resume",
+      "publisher": "The Maritime Executive",
+      "url": "https://maritime-executive.com/article/south-africa-will-lift-force-majeure-at-ports-as-operations-resume",
+      "type": "journalism",
+      "date": "2021-07-30",
+      "supports": [
+        "impact",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Cyber attacks expose the vulnerability of South Africa's ports",
+      "publisher": "Institute for Security Studies (ISS Africa)",
+      "url": "https://issafrica.org/iss-today/cyber-attacks-expose-the-vulnerability-of-south-africas-ports",
+      "type": "academic",
+      "date": "2021-08",
+      "supports": [
+        "impact.effects",
+        "disputed"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official technical report",
+      "Initial access unknown",
+      "Costs undisclosed",
+      "Ransomware family unconfirmed"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

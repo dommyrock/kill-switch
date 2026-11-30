@@ -1,0 +1,126 @@
+{
+  "id": "dnc-hack-2016",
+  "name": "DNC / DCCC / Podesta hack-and-leak (2016 US election)",
+  "aliases": ["DNC hack", "Grizzly Steppe", "Guccifer 2.0 / DCLeaks operation", "Podesta emails"],
+  "summary": "Russian military intelligence (GRU Units 26165 and 74455) spearphished Clinton campaign chairman John Podesta and hundreds of campaign and party staff from March 2016, broke into the Democratic Congressional Campaign Committee and Democratic National Committee networks in April 2016, and exfiltrated emails, opposition research and donor data using X-Agent and X-Tunnel. The material was laundered through the DCLeaks site, the 'Guccifer 2.0' persona and WikiLeaks, which published ~20,000 DNC emails on the eve of the Democratic convention and ~50,000 Podesta emails from 7 October 2016. A separate SVR (APT29) intrusion had sat in the DNC network since mid-2015.",
+  "why_it_matters": "The defining hack-and-leak influence operation: it fused cyber espionage with information operations to intervene in a US presidential election, triggering the resignation of the DNC chair, years of investigations (the Mueller report), US sanctions and diplomatic expulsions, and a lasting shift in how democracies treat election infrastructure and political parties as critical targets.",
+  "dates": {"start": "2015-07", "end": "2016-11", "discovered": "2016-04-29", "disclosed": "2016-06-14", "precision": "month"},
+  "categories": ["espionage", "influence-operation", "data-breach"],
+  "attribution": {
+    "actors": [
+      {"id": "apt28", "name": "APT28 / Fancy Bear", "aliases": ["Sofacy", "Forest Blizzard", "STRONTIUM"], "type": "nation-state", "sponsor_country": "RU", "unit": "GRU Unit 26165 (intrusion) and Unit 74455 (dissemination via DCLeaks/Guccifer 2.0)", "mitre_group": "G0007"},
+      {"id": "apt29", "name": "APT29 / Cozy Bear", "aliases": ["The Dukes", "Midnight Blizzard"], "type": "nation-state", "sponsor_country": "RU", "unit": "Russian intelligence (SVR per later assessments)", "mitre_group": "G0016"}
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["CrowdStrike (June 2016)", "US ODNI/DHS joint statement (7 Oct 2016)", "US Intelligence Community Assessment (6 Jan 2017)", "Special Counsel Robert Mueller (indictment July 2018; report April 2019)", "US Senate Select Committee on Intelligence", "US Treasury (sanctions)"],
+    "motive": ["political-influence", "espionage", "geopolitical"],
+    "notes": "The July 2018 indictment charged 12 GRU officers (incl. Viktor Netyksho, Boris Antonov, Ivan Yermakov, Aleksey Lukashev) and alleged Unit 74455 ran DCLeaks/Guccifer 2.0 release infrastructure. APT29's presence (from summer 2015) was identified by CrowdStrike but the leaked material is attributed to the GRU operation. Russia denied involvement; WikiLeaks denied a state source."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [{"country": "US", "role": "primary"}],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["elections-political", "civil-society"],
+    "organizations": [
+      {"name": "Democratic National Committee", "country": "US", "sector": "elections-political", "impact": "At least 33 computers compromised; emails, opposition research and analytics stolen; ~20,000 emails leaked 22 Jul 2016."},
+      {"name": "Democratic Congressional Campaign Committee", "country": "US", "sector": "elections-political", "impact": "At least 29 computers compromised from 12 Apr 2016; documents leaked targeting House races."},
+      {"name": "Hillary for America / John Podesta", "country": "US", "sector": "elections-political", "impact": "Podesta Gmail account phished 19 Mar 2016; ~50,000 emails leaked by WikiLeaks from 7 Oct 2016."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["email-collaboration", "human", "identity-auth", "endpoint-os", "enterprise-application"],
+  "kill_chain": {
+    "initial_access": ["Spearphishing with spoofed Google security alerts and Bitly-shortened credential-harvesting links (Podesta, campaign staff)", "Stolen DCCC employee credentials used to enter DCCC network, then pivot to DNC via VPN"],
+    "propagation": ["Credential harvesting (Mimikatz), keylogging and screenshots on ~10 DCCC computers; lateral movement to DNC servers"],
+    "persistence": ["X-Agent implant on DCCC/DNC hosts; X-Tunnel encrypted tunnelling to an Arizona-leased server; later access to DNC cloud analytics (Sept 2016)"],
+    "payload_effect": ["Exfiltration of emails, documents and voter analytics", "Staged public release via DCLeaks (from 8 Jun 2016), Guccifer 2.0 (15 Jun 2016) and WikiLeaks (22 Jul and 7 Oct 2016)"],
+    "mitre_techniques": ["T1566.002", "T1078", "T1056.001", "T1113", "T1003.001", "T1572", "T1041", "T1070", "T1583.001", "T1585.001"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "x-agent", "name": "X-Agent (CHOPSTICK / Sofacy)", "kind": "rat-backdoor", "role": "Implant for keylogging, screenshots and file theft", "mitre_software": "S0161"},
+      {"id": "x-tunnel", "name": "X-Tunnel", "kind": "rat-backdoor", "role": "Encrypted exfiltration tunnel", "mitre_software": "S0117"},
+      {"id": "mimikatz", "name": "Mimikatz", "kind": "credential-stealer", "role": "Credential dumping", "mitre_software": "S0002"},
+      {"id": "seaduke", "name": "SeaDuke / CozyDuke (APT29)", "kind": "rat-backdoor", "role": "Separate SVR access to DNC since 2015"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Leased servers in Arizona and Illinois; bitcoin-funded infrastructure; DCLeaks.com registered April 2016; Guccifer 2.0 WordPress blog and Twitter persona."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public loss estimate; direct costs (remediation, legal) were small relative to political impact."},
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": 62,
+    "organizations_affected": 3,
+    "records_exposed": 70000,
+    "people_affected": null,
+    "downtime": null,
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "DNC chair Debbie Wasserman Schultz resigned on the eve of the July 2016 convention.",
+      "Leaked emails dominated coverage during the convention and the final month of the campaign.",
+      "DNC rebuilt its network; parties and campaigns globally adopted hardware keys and security programs."
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 1, "physical": 0, "scale": 1, "societal": 3, "strategic": 5, "novelty": 3},
+    "rationale": "Economic 1: low direct cost. Physical 0. Scale 1: a few political organisations. Societal 3: national-level impact on a presidential election information environment. Strategic 5: landmark: led to sanctions, expulsions, indictments, the Mueller investigation and a new global norm of treating elections as critical infrastructure. Novelty 3: first large-scale state hack-and-leak in a major-power national election."
+  },
+  "response": {
+    "indictments": ["US v. Viktor Borisovich Netyksho et al. (D.D.C., 13 Jul 2018): 12 GRU officers of Units 26165 and 74455 charged."],
+    "sanctions": [
+      "29 Dec 2016: US sanctions on GRU and FSB, expulsion of 35 Russian diplomats and closure of two compounds (amended EO 13694).",
+      "15 Mar 2018: US Treasury sanctions on Russian cyber actors for election interference."
+    ],
+    "policy_changes": [
+      "Jan 2017: DHS designated election infrastructure as critical infrastructure.",
+      "Special Counsel investigation (May 2017-Mar 2019) and report (Apr 2019).",
+      "Defending Digital Democracy and party security programs; CISA election security mission."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2015-07", "event": "APT29 gains access to DNC network."},
+    {"date": "2016-03-19", "event": "John Podesta's Gmail account successfully phished by Unit 26165."},
+    {"date": "2016-04-12", "event": "GRU enters DCCC network with stolen credentials."},
+    {"date": "2016-04-18", "event": "GRU accesses DNC network via DCCC."},
+    {"date": "2016-06-08", "event": "DCLeaks.com begins publishing stolen documents."},
+    {"date": "2016-06-14", "event": "Washington Post and CrowdStrike disclose Russian intrusion into DNC."},
+    {"date": "2016-06-15", "event": "'Guccifer 2.0' persona claims the hack and publishes documents."},
+    {"date": "2016-07-22", "event": "WikiLeaks publishes ~20,000 DNC emails before the Democratic convention."},
+    {"date": "2016-10-07", "event": "ODNI/DHS attribute the hacks to Russia; WikiLeaks begins Podesta email releases the same day."},
+    {"date": "2016-12-29", "event": "US sanctions and diplomatic expulsions."},
+    {"date": "2017-01-06", "event": "ICA 'Assessing Russian Activities and Intentions in Recent US Elections' published."},
+    {"date": "2018-07-13", "event": "Indictment of 12 GRU officers."},
+    {"date": "2019-04-18", "event": "Mueller report released."}
+  ],
+  "relations": [
+    {"target": "notpetya-2017", "type": "same-actor", "note": "GRU Unit 74455, which ran DCLeaks/Guccifer 2.0 dissemination, also conducted NotPetya."},
+    {"target": "olympic-destroyer-2018", "type": "same-actor", "note": "Unit 74455; APT28 also leaked WADA athlete data in 2016 after Olympic doping sanctions."}
+  ],
+  "notable_facts": [
+    "Two separate Russian services were independently inside the DNC (APT28 and APT29) - an example of intelligence-service competition.",
+    "The Podesta phishing link was a Bitly short URL; a campaign IT aide reportedly called it 'legitimate' instead of 'illegitimate'.",
+    "Guccifer 2.0's claim to be a lone Romanian hacker was undermined when the persona logged in once without its VPN, exposing a GRU Moscow IP (reported)."
+  ],
+  "disputed": [
+    "Russia denied involvement; WikiLeaks claimed its source was not a state actor.",
+    "Effect on the election outcome is unknowable and politically contested."
+  ],
+  "sources": [
+    {"title": "Report On The Investigation Into Russian Interference In The 2016 Presidential Election (Mueller Report), Vol. I", "publisher": "US Department of Justice, Special Counsel's Office", "url": "https://www.justice.gov/archives/sco/file/1373816/dl", "type": "government", "date": "2019-04-18", "supports": ["attribution", "kill_chain", "timeline", "targets.organizations"]},
+    {"title": "CrowdStrike's work with the Democratic National Committee: Setting the record straight", "publisher": "CrowdStrike", "url": "https://www.crowdstrike.com/blog/bears-midst-intrusion-democratic-national-committee/", "type": "vendor-report", "date": "2016-06-14", "supports": ["attribution", "tooling"]},
+    {"title": "Treasury Sanctions Russian Cyber Actors for Interference with the 2016 U.S. Elections and Malicious Cyber-Attacks", "publisher": "US Department of the Treasury", "url": "https://home.treasury.gov/news/press-releases/sm0312", "type": "government", "date": "2018-03-15", "supports": ["response.sanctions"]},
+    {"title": "DNC email leak (2016)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/DNC_email_leak_(2016)", "type": "academic", "supports": ["attribution", "response"]},
+    {"title": "APT28, Group G0007", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0007/", "type": "standards-body", "supports": ["attribution.actors"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["DOJ indictment press release and ODNI ICA PDF blocked automated fetch; facts taken from the Mueller report and knowledge of the indictment.", "No economic figures."],
+    "last_reviewed": "2026-11-30"
+  }
+}

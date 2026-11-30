@@ -1,0 +1,257 @@
+{
+  "id": "mydoom-2004",
+  "name": "MyDoom",
+  "aliases": [
+    "Mydoom",
+    "W32/Novarg",
+    "Novarg",
+    "Shimgapi",
+    "W32.Mydoom@mm",
+    "MyDoom.A",
+    "MyDoom.B"
+  ],
+  "summary": "A mass-mailing and peer-to-peer (KaZaA) Windows worm first seen on 26 January 2004 that disguised itself as a mail delivery error, opened a backdoor on TCP ports 3127–3198, and turned infected machines into a botnet programmed to flood the SCO Group's website from 1 February 2004; the MyDoom.B variant added Microsoft.com as a target and blocked antivirus sites via the hosts file. At its peak one in every 12 emails scanned by MessageLabs carried the worm, making it the fastest-spreading email worm to that date.",
+  "why_it_matters": "MyDoom marked the shift from notoriety worms to commercially useful botnets: its backdoors were harvested for spam relaying and DDoS-for-extortion, and its source code was later reused (including in the July 2009 DDoS attacks on US and South Korean government sites).",
+  "dates": {
+    "start": "2004-01-26",
+    "end": "2004-02-12",
+    "discovered": "2004-01-26",
+    "disclosed": "2004-01-26",
+    "precision": "day"
+  },
+  "categories": [
+    "worm",
+    "ddos"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unknown author(s)",
+        "type": "criminal"
+      }
+    ],
+    "confidence": "unknown",
+    "attributed_by": [],
+    "motive": [
+      "financial",
+      "unknown"
+    ],
+    "notes": "Never attributed despite $250,000 rewards from both SCO and Microsoft. Earliest messages reportedly originated from Russian IP space. Suspected motives include building a spam botnet, with the SCO DDoS possibly a diversion or an anti-SCO (Linux-licensing dispute) gesture; the worm's code contained the string 'andy; I'm just doing my job, nothing personal, sorry'."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "SCO Group (Utah) and Microsoft were DDoS targets; largest infected population."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "technology",
+      "consumer",
+      "internet-services"
+    ],
+    "organizations": [
+      {
+        "name": "SCO Group",
+        "country": "US",
+        "sector": "technology",
+        "impact": "www.sco.com knocked offline by DDoS from 1 Feb 2004 (25,000–50,000 attacking hosts per Network Associates); SCO moved its site to a new domain."
+      },
+      {
+        "name": "Microsoft",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Targeted by MyDoom.B DDoS from 3 Feb; little effect due to limited spread of B."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "email-collaboration",
+    "human",
+    "endpoint-os",
+    "internet-infrastructure"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Spoofed email ('Mail Delivery System', 'hello', 'Error') with .exe/.scr/.pif/.cmd/.bat or zipped attachment",
+      "Fake files in KaZaA shared folder"
+    ],
+    "propagation": [
+      "Harvesting addresses from local files and mailing via own SMTP engine",
+      "P2P file-sharing (KaZaA)"
+    ],
+    "persistence": [
+      "Registry Run key ('TaskMon' / 'Explorer')",
+      "Backdoor component shimgapi.dll / ctfmon.dll injected into explorer.exe"
+    ],
+    "payload_effect": [
+      "Backdoor proxy on TCP 3127–3198 used for spam relaying",
+      "Scheduled HTTP DDoS on www.sco.com (A) and www.microsoft.com (B)",
+      "MyDoom.B overwrote hosts file to block antivirus and Windows Update sites"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1204.002",
+      "T1547.001",
+      "T1498",
+      "T1584.005",
+      "T1090",
+      "T1562.001"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "mydoom",
+        "name": "MyDoom / Novarg",
+        "kind": "worm",
+        "role": "Mass-mailer, backdoor and DDoS bot"
+      },
+      {
+        "id": "doomjuice",
+        "name": "Doomjuice",
+        "kind": "worm",
+        "role": "Follow-on worm propagating via MyDoom backdoors (Feb 2004)"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "No exploit; relied on user execution. MyDoom.A programmed to stop spreading on 12 Feb 2004 while leaving the backdoor active."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No methodologically sound estimate. Widely repeated figures (e.g., ~$38B attributed to consultancy mi2g) have no published methodology and are not used here."
+    },
+    "systems_affected": null,
+    "organizations_affected": null,
+    "downtime": "SCO website offline for days from 1 Feb 2004; worst of outbreak over by ~4 Feb.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "1 in 12 emails intercepted by MessageLabs at peak (26–27 Jan 2004); 1.2 million copies stopped in first 24 hours",
+      "F-Secure estimated 200,000–300,000 infected machines in the first days; later estimates ran to the hundreds of thousands to low millions",
+      "SCO.com taken offline; SCO relocated site",
+      "Backdoors reused for spam relaying and by follow-on worms (Doomjuice)"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 5,
+      "societal": 1,
+      "strategic": 1,
+      "novelty": 2
+    },
+    "rationale": "Plausibly hundreds of millions in cleanup and lost productivity, but headline figures are unreliable; scored 3. Scale 5: global, fastest email worm to date, hundreds of thousands to millions of machines. Societal and strategic effects were limited (corporate targets only; no policy change beyond bounties). Novelty 2: combined mass-mailer, P2P spread, backdoor proxy and scheduled DDoS—an early commercially oriented botnet."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "SCO Group offered $250,000 reward (27 Jan 2004)",
+      "Microsoft offered $250,000 reward for the MyDoom.B author (28 Jan 2004)",
+      "US-CERT/CERT-CC alerts SA04-028A and TA04-028A"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2004-01-26",
+      "event": "MyDoom.A identified (~08:00 EST); spreads explosively."
+    },
+    {
+      "date": "2004-01-27",
+      "event": "SCO confirms DDoS risk and offers $250,000 reward."
+    },
+    {
+      "date": "2004-01-28",
+      "event": "MyDoom.B discovered, adding microsoft.com as a target; US-CERT issues SA04-028A/TA04-028A; Microsoft offers $250,000 reward."
+    },
+    {
+      "date": "2004-02-01",
+      "event": "Infected machines begin DDoS against www.sco.com; site knocked offline."
+    },
+    {
+      "date": "2004-02-03",
+      "event": "MyDoom.B DDoS on Microsoft scheduled; minimal impact."
+    },
+    {
+      "date": "2004-02-12",
+      "event": "MyDoom.A stops mass-mailing per its kill date."
+    },
+    {
+      "date": "2009-07",
+      "event": "MyDoom-derived code used in DDoS attacks on US and South Korean government websites."
+    }
+  ],
+  "relations": [
+    {
+      "target": "iloveyou-2000",
+      "type": "inspired",
+      "note": "Followed the socially engineered mass-mailer model established by ILOVEYOU/Melissa."
+    }
+  ],
+  "notable_facts": [
+    "Code contained the text 'andy; I'm just doing my job, nothing personal, sorry', fuelling speculation it was commissioned.",
+    "MyDoom is frequently cited as the costliest malware outbreak ever, but the figure underlying that claim is unverified."
+  ],
+  "disputed": [
+    "Economic loss figures ($38B+) are unsourced consultancy estimates.",
+    "Whether the SCO DDoS reflected anti-SCO sentiment from the Linux community or was a distraction by spam-botnet operators is unresolved.",
+    "Infection counts vary widely between vendors (hundreds of thousands to millions)."
+  ],
+  "sources": [
+    {
+      "title": "US-CERT Alert SA04-028A: W32/MyDoom.B Virus",
+      "publisher": "US-CERT / CISA",
+      "url": "https://www.cisa.gov/uscert/ncas/archives/alerts/SA04-028A",
+      "type": "government",
+      "date": "2004-01-28",
+      "supports": [
+        "kill_chain",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "MyDoom one year later: more zombies, more spam",
+      "publisher": "InfoWorld",
+      "url": "https://www.infoworld.com/article/2214513/mydoom-one-year-later-more-zombies-more-spam.html",
+      "type": "journalism",
+      "date": "2005-01",
+      "supports": [
+        "impact.effects",
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Timeline: The life of the email virus MyDoom",
+      "publisher": "ITPro",
+      "url": "https://www.itpro.com/609642/timeline-the-life-of-the-email-virus-mydoom",
+      "type": "journalism",
+      "supports": [
+        "timeline",
+        "impact.effects",
+        "attribution.notes"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No credible damage figure.",
+      "Backdoor port range and 'andy' string from vendor write-ups recalled, not re-fetched."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

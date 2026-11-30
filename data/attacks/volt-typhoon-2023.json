@@ -1,0 +1,377 @@
+{
+  "id": "volt-typhoon-2023",
+  "name": "Volt Typhoon critical-infrastructure pre-positioning",
+  "aliases": [
+    "Volt Typhoon campaign",
+    "VOLTZITE",
+    "Bronze Silhouette",
+    "Vanguard Panda",
+    "KV botnet"
+  ],
+  "summary": "Volt Typhoon is a PRC state-sponsored campaign that, from at least mid-2021 (and in some victims for five years or more), quietly burrowed into US communications, energy, water and transportation networks, including on Guam, using hands-on-keyboard 'living off the land' techniques and a botnet of hijacked end-of-life SOHO routers to hide its traffic. Microsoft exposed it in May 2023; in February 2024 the Five Eyes agencies assessed with high confidence that the actors were pre-positioning on IT networks to enable lateral movement to OT and disruptive or destructive attacks in a future crisis, such as a conflict over Taiwan. The FBI wiped the KV botnet from hundreds of routers under court order in December 2023-January 2024.",
+  "why_it_matters": "The first campaign Western governments publicly framed not as espionage but as wartime pre-positioning against civilian infrastructure, prompting the FBI director to warn of China's ability to 'wreak havoc' and reshaping US critical-infrastructure and edge-device security policy. It made 'living off the land' a top defensive priority.",
+  "dates": {
+    "start": "2021",
+    "discovered": "2023-05",
+    "disclosed": "2023-05-24",
+    "precision": "approx"
+  },
+  "categories": [
+    "pre-positioning",
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "volt-typhoon",
+        "name": "Volt Typhoon",
+        "aliases": [
+          "Bronze Silhouette",
+          "Vanguard Panda",
+          "VOLTZITE",
+          "Insidious Taurus",
+          "DEV-0391"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "mitre_group": "G1017"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "Microsoft",
+      "CISA, NSA, FBI, DOE, EPA, TSA",
+      "ASD ACSC (Australia)",
+      "CCCS (Canada)",
+      "NCSC-UK",
+      "NCSC-NZ",
+      "US DOJ",
+      "Dragos",
+      "Secureworks",
+      "CrowdStrike"
+    ],
+    "motive": [
+      "military",
+      "geopolitical",
+      "espionage"
+    ],
+    "notes": "Joint advisory AA24-038A (Feb 2024) attributes to PRC state-sponsored actors with high confidence. China's CVERC published three reports (Apr-Oct 2024) claiming Volt Typhoon was a US intelligence fabrication or a ransomware gang ('Dark Power'); researchers whose work it cited (Trellix, Mandiant) rejected those readings. The WSJ reported (Apr 2025) that Chinese officials indirectly acknowledged the campaign in a December 2024 Geneva meeting, linking it to US support for Taiwan."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Continental US and US territories; communications, energy, water, transportation."
+      },
+      {
+        "country": "GU",
+        "role": "primary",
+        "note": "Guam, home to major US military bases; Microsoft highlighted it in the 2023 disclosure."
+      },
+      {
+        "country": "CA",
+        "role": "secondary",
+        "note": "Co-sealing partner (CCCS) of AA24-038A warning domestic infrastructure could be similarly targeted; no confirmed public victims."
+      },
+      {
+        "country": "AU",
+        "role": "collateral",
+        "note": "Co-sealing partner warning of possible similar targeting."
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "Co-sealing partner warning of possible similar targeting."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "telecom",
+      "energy-electric",
+      "water",
+      "transportation-aviation",
+      "logistics-shipping",
+      "government",
+      "military-defense",
+      "manufacturing",
+      "technology",
+      "education-research"
+    ],
+    "organizations": [
+      {
+        "name": "Littleton Electric Light and Water Departments (LELWD)",
+        "country": "US",
+        "sector": "energy-electric",
+        "impact": "Intruders present from ~Feb 2023 until FBI notification Nov 2023; sought OT operating procedures and spatial layout data (Dragos)."
+      },
+      {
+        "name": "Hundreds of SOHO router owners",
+        "country": "US",
+        "sector": "consumer",
+        "impact": "End-of-life Cisco and NETGEAR routers conscripted into the KV botnet."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "network-edge",
+    "iot-embedded",
+    "identity-auth",
+    "endpoint-os",
+    "ics-supervisory"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Exploitation of internet-facing network appliances (Fortinet FortiGate/FortiGuard, Ivanti Connect Secure, Citrix, Cisco, NETGEAR)",
+      "Valid accounts obtained from compromised appliances"
+    ],
+    "propagation": [
+      "Credential dumping of NTDS.dit via shadow copies and LSASS via comsvcs.dll MiniDump",
+      "RDP with valid admin credentials",
+      "Discovery of OT-adjacent assets"
+    ],
+    "persistence": [
+      "Valid accounts and long dwell time (five-plus years in some victims)",
+      "Netsh portproxy and FRP tunnels"
+    ],
+    "payload_effect": [
+      "No disruptive effect observed; assessed as pre-positioning for disruptive/destructive attacks on OT in a crisis",
+      "Exfiltration of credentials, network and OT documentation"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1078",
+      "T1003.001",
+      "T1003.003",
+      "T1021.001",
+      "T1218",
+      "T1070.001",
+      "T1090.003",
+      "T1584.005",
+      "T1059.001",
+      "T1047"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "kv-botnet",
+        "name": "KV Botnet",
+        "kind": "botnet",
+        "role": "Implant on end-of-life SOHO routers used as covert proxy network"
+      },
+      {
+        "id": "frp",
+        "name": "Fast Reverse Proxy (FRP)",
+        "kind": "legit-tool-abused",
+        "role": "Tunnelling / C2 proxy",
+        "mitre_software": "S1144"
+      },
+      {
+        "id": "living-off-the-land-binaries",
+        "name": "Native Windows tools (PowerShell, wmic, ntdsutil, vssadmin, netsh)",
+        "kind": "legit-tool-abused",
+        "role": "LOTL discovery, credential dumping and proxying"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2022-42475",
+        "name": "FortiOS SSL-VPN heap overflow",
+        "vendor": "Fortinet",
+        "product": "FortiOS SSL-VPN",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Traffic proxied through compromised SOHO routers (ASUS, Cisco, D-Link, NETGEAR, Zyxel) to appear as US residential traffic. Lumen Black Lotus Labs assessed the KV botnet was a separate operation used by Volt Typhoon among others. The DOJ/FBI operation (court order Dec 2023, announced 31 Jan 2024) deleted the malware and severed C2 on hundreds of routers; mitigation is reversible by reboot."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate; no disruptive effect has been executed. Costs are remediation and defensive investment."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "None reported.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Persistent, undetected access to US communications, energy, water and transportation IT networks, some for at least five years.",
+      "OT-relevant documentation (operating procedures, spatial layouts) exfiltrated from at least one electric utility.",
+      "Hundreds of end-of-life routers wiped of KV botnet malware by FBI operation.",
+      "Large-scale defensive mobilization across US critical infrastructure and Five Eyes partners."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 4,
+      "novelty": 3
+    },
+    "rationale": "Economic 1: no executed effect; remediation costs only. Physical 0: no manipulation of processes observed (the threat is latent). Scale 3: many organizations across multiple US critical-infrastructure sectors nationwide plus hundreds of botnet routers. Societal 1: no public service impact yet, but significant public alarm. Strategic 4: reframed PRC cyber activity as wartime pre-positioning, triggered a Five Eyes+ joint advisory, congressional hearings, FBI court-authorized botnet removal and a durable US policy focus on critical-infrastructure resilience; Chinese counter-narrative campaign. Novelty 3: first openly assessed state pre-positioning across civilian CI at this breadth, with near-malware-free LOTL tradecraft."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Joint advisory AA24-038A plus LOTL guidance (Feb 2024) co-sealed by US, Australia, Canada, UK and New Zealand.",
+      "FBI Director Wray and CISA Director Easterly testified to Congress (Jan 2024) on PRC pre-positioning.",
+      "Push for vendors to eliminate SOHO-router defects (CISA Secure by Design alert)."
+    ],
+    "takedowns": [
+      "KV botnet disruption: court-authorized FBI operation (Dec 2023), announced by DOJ 31 Jan 2024."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2019",
+      "event": "Earliest access in some victims per CISA ('at least five years' as of Feb 2024)."
+    },
+    {
+      "date": "2021",
+      "event": "Microsoft observes activity from mid-2021."
+    },
+    {
+      "date": "2023-02",
+      "event": "Intrusion into Littleton Electric Light and Water begins."
+    },
+    {
+      "date": "2023-05-24",
+      "event": "Microsoft and Five Eyes partners publicly expose Volt Typhoon."
+    },
+    {
+      "date": "2023-11",
+      "event": "FBI notifies Littleton utility of compromise."
+    },
+    {
+      "date": "2023-12",
+      "event": "FBI obtains court authorization and begins KV botnet disruption."
+    },
+    {
+      "date": "2024-01-31",
+      "event": "DOJ announces KV botnet disruption; Wray testifies to House China committee."
+    },
+    {
+      "date": "2024-02-07",
+      "event": "Joint advisory AA24-038A assesses pre-positioning for disruptive attacks."
+    },
+    {
+      "date": "2024-07",
+      "event": "China's CVERC claims Volt Typhoon is a US disinformation campaign (further reports Oct 2024)."
+    },
+    {
+      "date": "2024-12",
+      "event": "Chinese officials reportedly tacitly acknowledge the campaign in Geneva meeting (reported by WSJ Apr 2025)."
+    },
+    {
+      "date": "2025-03",
+      "event": "Dragos publishes Littleton utility case study."
+    }
+  ],
+  "relations": [
+    {
+      "target": "salt-typhoon-2024",
+      "type": "same-campaign",
+      "note": "Parallel PRC 'Typhoon' operations against US telecom and critical infrastructure, discussed together by US and Chinese officials in Dec 2024; distinct actors (pre-positioning vs espionage)."
+    }
+  ],
+  "notable_facts": [
+    "Microsoft assessed the goal was capability to disrupt US-Asia communications during a future crisis.",
+    "The group used almost no custom malware on victim networks, relying on built-in admin tools.",
+    "The utility victim (Littleton, MA) serves only ~two towns, illustrating that the campaign swept small utilities too.",
+    "The FBI operation was among the first to remotely remove state-actor malware from private US devices under a Rule 41 warrant."
+  ],
+  "disputed": [
+    "China officially denies the campaign and its CVERC alleges a US false flag; no independent evidence supports the CVERC claims.",
+    "The reported December 2024 Chinese 'acknowledgement' was indirect and is known only via anonymously sourced WSJ reporting.",
+    "Start date: Microsoft says mid-2021; CISA cites five-year footholds in some victims, implying ~2019.",
+    "Whether the KV botnet is Volt Typhoon's own or a shared PRC proxy network (Lumen: Volt Typhoon is 'at least one user')."
+  ],
+  "sources": [
+    {
+      "title": "PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure (AA24-038A)",
+      "publisher": "CISA, NSA, FBI and partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "type": "government",
+      "date": "2024-02-07",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "tooling",
+        "targets.sectors",
+        "dates"
+      ]
+    },
+    {
+      "title": "Volt Typhoon targets US critical infrastructure with living-off-the-land techniques",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/",
+      "type": "vendor-report",
+      "date": "2023-05-24",
+      "supports": [
+        "dates",
+        "targets",
+        "kill_chain",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Volt Typhoon hackers inside Massachusetts utility for months (The Record report on Dragos case study)",
+      "publisher": "The Record",
+      "url": "https://therecord.media/volt-typhoon-hackers-utility-months",
+      "type": "journalism",
+      "supports": [
+        "targets.organizations",
+        "timeline"
+      ]
+    },
+    {
+      "title": "China accused of misusing Western cybersecurity research to cast doubt on Volt Typhoon",
+      "publisher": "The Record",
+      "url": "https://therecord.media/china-accused-misusing-western-cybersecurity-research-volt-typhoon",
+      "type": "journalism",
+      "supports": [
+        "disputed",
+        "attribution.notes"
+      ]
+    },
+    {
+      "title": "China Admitted to US That It Conducted Volt Typhoon Attacks: Report",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/china-admitted-to-us-that-it-conducted-volt-typhoon-attacks-report/",
+      "type": "journalism",
+      "date": "2025-04-11",
+      "supports": [
+        "attribution.notes",
+        "disputed",
+        "timeline"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Number of victim organizations never published.",
+      "KV botnet takedown details from DOJ press release could not be opened directly; based on corroborating search excerpts and CISA advisory.",
+      "Non-US victims (if any) not publicly confirmed; partner-country entries reflect advisory warnings.",
+      "Later Volt Typhoon activity (e.g. Versa Director exploitation 2024) not covered here."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "id": "poland-energy-2025",
+  "name": "Polish energy-sector destructive attacks",
+  "aliases": [
+    "29 December 2025 Poland energy incident",
+    "2025 cyberattack on the Polish power grid",
+    "DynoWiper attacks"
+  ],
+  "summary": "On 29 December 2025, during a cold snap, attackers ran coordinated destructive operations against more than 30 Polish wind and solar farms, a large combined heat and power (CHP) plant serving nearly half a million customers, a second smaller CHP plant and a manufacturing firm. At renewable-farm grid connection points they damaged controller firmware on RTUs, protection relays and serial servers and ran a wiper on HMIs, cutting remote control and visibility for the distribution operator; at the large CHP plant a wiper (DynoWiper) pushed through Active Directory was blocked by EDR. Electricity production and heat supply continued; the smaller CHP plant suffered a short steam-turbine and water-treatment shutdown.",
+  "why_it_matters": "The first publicly documented destructive cyberattack on the power sector of an EU/NATO member, and the first to hit distributed renewable generation at scale. It moved Russian grid-sabotage tradecraft from Ukraine onto allied territory, and CERT Polska's follow-up identified private mobile APNs as a real-world OT access vector for the first time.",
+  "dates": {
+    "start": "2025-03",
+    "end": "2025-12-30",
+    "discovered": "2025-12-29",
+    "disclosed": "2026-01-30",
+    "precision": "approx"
+  },
+  "categories": [
+    "sabotage",
+    "destruction-wiper"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "dragonfly",
+        "name": "Static Tundra / Berserk Bear (FSB Center 16)",
+        "aliases": [
+          "Static Tundra",
+          "Berserk Bear",
+          "Ghost Blizzard",
+          "Dragonfly"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "FSB Center 16",
+        "mitre_group": "G0035"
+      },
+      {
+        "id": "sandworm",
+        "name": "Sandworm",
+        "aliases": [
+          "APT44",
+          "Seashell Blizzard"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 74455",
+        "mitre_group": "G0034"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "CERT Polska (infrastructure overlap with Static Tundra/Berserk Bear/Ghost Blizzard/Dragonfly)",
+      "ESET (Sandworm, medium confidence)"
+    ],
+    "motive": [
+      "geopolitical",
+      "military"
+    ],
+    "notes": "Attribution conflicts. CERT Polska linked attack infrastructure (compromised VPS, routers, anonymisation network) to the FSB Center 16 cluster and called it the first publicly described destructive activity by that cluster; it said the HMI-executed wiper could not be used for attribution and its similarity to Sandworm tooling was not strong enough. ESET attributed DynoWiper to Sandworm with medium confidence based on TTP overlap with the ZOV wiper and GPO deployment, noting possible hand-off from UAC-0099. Both point to the Russian state; the specific service is unresolved."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "PL",
+        "role": "primary",
+        "note": "30+ wind/PV farms, two CHP plants, one manufacturer"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "energy-electric",
+      "manufacturing"
+    ],
+    "organizations": [
+      {
+        "name": "30+ wind and photovoltaic farms (grid connection substations)",
+        "country": "PL",
+        "sector": "energy-electric",
+        "impact": "RTU/relay/serial-server firmware damaged, system files deleted, HMI wiped; DSO lost remote control and communication; generation continued"
+      },
+      {
+        "name": "Large CHP plant (unnamed, ~500,000 heat customers)",
+        "country": "PL",
+        "sector": "energy-electric",
+        "impact": "Long-term intrusion and data theft from ~March 2025; DynoWiper deployment via AD blocked by EDR; heat supply not disrupted"
+      },
+      {
+        "name": "Smaller CHP plant (unnamed, ~50,000 residents)",
+        "country": "PL",
+        "sector": "energy-electric",
+        "impact": "Steam turbine and process-water treatment shut down; short cogeneration outage; heat supply maintained (disclosed Aug 2026)"
+      },
+      {
+        "name": "Private manufacturing company (unnamed)",
+        "country": "PL",
+        "sector": "manufacturing",
+        "impact": "Opportunistic wiper attack with the same wiper as the CHP plant"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "ics-field",
+    "ics-supervisory",
+    "firmware-hardware",
+    "endpoint-os",
+    "identity-auth",
+    "telecom-core",
+    "network-edge",
+    "physical-process"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Renewable substations: access to internal grid-connection networks; follow-up report identifies abuse of a private APN in which arbitrary devices could reach one another",
+      "CHP plant: long-term infiltration with theft of operational information and privileged accounts (method not published)"
+    ],
+    "propagation": [
+      "Privileged account abuse and lateral movement at the CHP plant",
+      "Attempted Rubeus download and LSASS dump via Task Manager; rsocx reverse SOCKS5 proxy"
+    ],
+    "persistence": [
+      "Months-long presence at the large CHP plant (from ~March 2025)"
+    ],
+    "payload_effect": [
+      "Partially automated destructive plan on renewable substations: damaged firmware of RTUs, protection relays, serial port servers, modems/routers/switches; deleted system files; wiper on HMIs",
+      "DynoWiper (three builds) run from a network share via PowerShell on a domain controller at the CHP plant; blocked by EDR",
+      "Smaller CHP: steam turbine and water treatment shut down"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1003.001",
+      "T1558",
+      "T1090",
+      "T1059.001",
+      "T1484.001",
+      "T1485",
+      "T1529",
+      "T0857",
+      "T0827",
+      "T0829"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "dynowiper",
+        "name": "DynoWiper",
+        "kind": "wiper",
+        "role": "Three-phase file-overwrite/delete wiper with forced reboot, deployed against CHP plant and manufacturer"
+      },
+      {
+        "id": "rubeus",
+        "name": "Rubeus",
+        "kind": "legit-tool-abused",
+        "role": "Kerberos abuse tool (download attempted)"
+      },
+      {
+        "id": "rsocx",
+        "name": "rsocx",
+        "kind": "legit-tool-abused",
+        "role": "Reverse SOCKS5 proxy to C2"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "private-apn-flat-network",
+        "name": "Private APN without device isolation",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "CERT Polska: compromised VPS servers and routers plus anonymisation infrastructure overlapping with the FSB Center 16 cluster. ESET: rsocx connected to a server likely compromised at a Vladivostok programming school. DynoWiper PDB path contains user 'vagrant'."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public cost estimate; damage mainly to substation controllers at 30+ sites and IT at CHP plants."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 34,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Loss of remote control/visibility at renewable sites (duration not published); short cogeneration outage at the smaller CHP plant",
+    "physical_damage": true,
+    "casualties": "None reported; commentators noted the attempt to cut heat to ~500,000 customers in sub-zero weather could have been dangerous",
+    "effects": [
+      "Firmware of field devices damaged at 30+ wind/PV grid connection points",
+      "DSO lost remote control of affected renewable generation; ongoing generation unaffected",
+      "Attempted destruction of IT at a CHP plant serving ~500k heat customers, blocked by EDR",
+      "Steam turbine and water treatment shutdown at a second CHP plant",
+      "Sensitive operational data stolen from CHP plant over ~9 months"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 3,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 4
+    },
+    "rationale": "Physical 3: field-device firmware was damaged and a turbine shut down, but no civilian power or heat outage occurred. Scale 2: ~34 organizations in one sector in one country. Societal 1: no supply interruption, though intent was clearly to cut heat in winter. Economic 1: no figure published; likely modest replacement/restoration costs. Strategic 3: first destructive attack on an EU/NATO grid, publicly attributed to Russian state services by Poland's national CERT; no sanctions identified. Novelty 4: first documented destructive attack on distributed renewable generation and first real-world use of a private APN as an OT access vector."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "CERT Polska published incident report (Jan 2026) and follow-up with private-APN hardening recommendations (Aug 2026), presented at DEF CON"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2025-03",
+      "event": "Earliest data theft at the large CHP plant (per ESET/CERT Polska reporting)"
+    },
+    {
+      "date": "2025-12-29",
+      "event": "Coordinated destructive attacks on 30+ renewable sites, two CHP plants and a manufacturer; DynoWiper blocked at CHP"
+    },
+    {
+      "date": "2025-12-30",
+      "event": "Activity continues into following day per government statements"
+    },
+    {
+      "date": "2026-01-30",
+      "event": "CERT Polska incident report and ESET DynoWiper analysis published"
+    },
+    {
+      "date": "2026-08-08",
+      "event": "CERT Polska follow-up: second CHP plant, private APN vector"
+    }
+  ],
+  "relations": [
+    {
+      "target": "ukraine-grid-2015",
+      "type": "inspired",
+      "note": "Same playbook class as Sandworm's 2015 Ukraine operation: firmware damage to substation serial/RTU devices plus wiper on HMIs to strand operators"
+    }
+  ],
+  "notable_facts": [
+    "Timed for a pre-New-Year cold snap and snowstorms",
+    "EDR blocked the wiper at the large CHP plant; attackers rebuilt it three times",
+    "CERT Polska likened the intent to deliberate arson"
+  ],
+  "disputed": [
+    "Attribution: CERT Polska (FSB Center 16 / Static Tundra / Berserk Bear) vs ESET (Sandworm / GRU, medium confidence)",
+    "Whether the attack was 'unsuccessful' (Polish energy minister) or caused physical effects - the Aug 2026 follow-up disclosed a turbine shutdown at a second CHP plant"
+  ],
+  "sources": [
+    {
+      "title": "Energy Sector Incident Report - 29 December 2025",
+      "publisher": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
+      "type": "government",
+      "date": "2026-01-30",
+      "supports": [
+        "targets",
+        "kill_chain",
+        "attribution",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Follow-Up Report of the December 2025 Energy Sector Incident",
+      "publisher": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/08/incident-follow-up-report-energy-sector-2025/",
+      "type": "government",
+      "date": "2026-08-08",
+      "supports": [
+        "kill_chain.initial_access",
+        "targets.organizations",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "DynoWiper update: Technical analysis and attribution",
+      "publisher": "ESET",
+      "url": "https://www.eset.com/blog/en/research/dynowiper-update-technical-analysis-attribution",
+      "type": "vendor-report",
+      "date": "2026-01-30",
+      "supports": [
+        "tooling.malware",
+        "attribution",
+        "kill_chain.propagation"
+      ]
+    },
+    {
+      "title": "2025 cyberattack on the Polish power grid",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_cyberattack_on_the_Polish_power_grid",
+      "type": "other",
+      "supports": [
+        "timeline",
+        "disputed"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "CERT Polska PDF (device vendors/models, full TTPs, IoCs) not reviewed; only summary pages",
+      "Initial access to the CHP plant not published",
+      "No cost figures",
+      "Names of affected operators withheld",
+      "Polish government political statements not directly sourced"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "id": "hse-ireland-2021",
+  "name": "Health Service Executive (Ireland) Conti ransomware attack",
+  "aliases": [
+    "HSE cyber attack",
+    "Conti HSE attack"
+  ],
+  "summary": "On 14 May 2021 Conti ransomware was detonated across Ireland's national Health Service Executive after an intrusion that began on 18 March 2021 when a staff member opened a malicious Excel attachment. The HSE shut down all of its IT systems nationwide, forcing hospitals back to paper for weeks, cancelling appointments and delaying diagnostics; about 700 GB of data was stolen. Conti later handed over a decryptor for free but still threatened to leak data.",
+  "why_it_matters": "The largest known cyberattack on a national health service, it demonstrated that ransomware can paralyse an entire country's healthcare system, and its frank independent post-incident review (PwC) became a widely used case study on missed warnings and a 'frail' IT estate.",
+  "dates": {
+    "start": "2021-03-18",
+    "end": "2021-09",
+    "discovered": "2021-05-14",
+    "disclosed": "2021-05-14",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware",
+    "extortion-data-theft"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "conti",
+        "name": "Conti / Wizard Spider",
+        "aliases": [
+          "Wizard Spider",
+          "Gold Ulrick"
+        ],
+        "type": "criminal",
+        "mitre_group": "G0102"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "Ireland NCSC",
+      "PwC post-incident review",
+      "HSE"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Conti ransomware and its operators' negotiation portal were used; the group reportedly demanded about $20M. Irish authorities did not pay. Conti was assessed as a Russia-based criminal group."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "IE",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "healthcare",
+      "government"
+    ],
+    "organizations": [
+      {
+        "name": "Health Service Executive (HSE)",
+        "country": "IE",
+        "sector": "healthcare",
+        "impact": "Around 80% of IT environment encrypted; all national and local systems shut down; ~700 GB exfiltrated."
+      },
+      {
+        "name": "Department of Health (Ireland)",
+        "country": "IE",
+        "sector": "government",
+        "impact": "Separate Conti intrusion attempt on 13 May 2021 detected and contained."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "email-collaboration",
+    "human",
+    "endpoint-os",
+    "identity-auth",
+    "enterprise-application",
+    "database-data-store"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Phishing email with malicious Microsoft Excel attachment opened on an HSE workstation on 18 March 2021"
+    ],
+    "propagation": [
+      "Over eight weeks the attacker compromised domain admin accounts and moved across statutory and voluntary hospitals' networks using Cobalt Strike",
+      "Several antivirus alerts and a hospital's detection of suspicious activity were not escalated"
+    ],
+    "persistence": [
+      "Cobalt Strike beacons",
+      "Compromised privileged accounts"
+    ],
+    "payload_effect": [
+      "Conti ransomware executed 14 May 2021",
+      "Data exfiltration (~700 GB) and leak threat"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1204.002",
+      "T1078.002",
+      "T1021.002",
+      "T1486",
+      "T1567"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "conti",
+        "name": "Conti ransomware",
+        "kind": "ransomware",
+        "role": "Encryption payload",
+        "mitre_software": "S0575"
+      },
+      {
+        "id": "cobalt-strike",
+        "name": "Cobalt Strike",
+        "kind": "framework",
+        "role": "Post-exploitation and lateral movement",
+        "mitre_software": "S0154"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "On 20 May 2021 Conti posted a free decryptor; the HSE took months to verify and restore systems. The High Court granted an injunction against publication of stolen data."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 110000000,
+      "high": null,
+      "best_estimate": 110000000,
+      "basis": "HSE reported total direct cost of €102.1M (April 2025 parliamentary reply); Comptroller and Auditor General put costs near €100M by 2022 (~$110M at contemporaneous rates). Excludes voluntary agencies, staff time and the ~€657M multi-year cyber-uplift programme."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "All HSE systems offline from 14 May 2021; ~95% of servers and devices restored by late September 2021.",
+    "physical_damage": false,
+    "casualties": "No deaths publicly attributed; PwC review noted significant risk to patient safety from delayed diagnostics and treatment.",
+    "effects": [
+      "Hospitals and community services reverted to pen and paper for weeks",
+      "Outpatient, radiology and maternity appointments cancelled nationwide; radiotherapy disrupted",
+      "Personal and medical data of patients and staff stolen; some later published",
+      "HSE notified data subjects and faced class-action style data-protection claims",
+      "Independent PwC review made major recommendations and found the HSE had a 'frail' IT estate"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 2,
+      "scale": 3,
+      "societal": 4,
+      "strategic": 2,
+      "novelty": 1
+    },
+    "rationale": "Economic 3: ~€100M direct cost. Physical 2: delayed treatment created real patient-safety risk, though no deaths attributed. Scale 3: national health system with ~4,000 locations and dozens of hospitals. Societal 4: severe multi-week disruption of a nation's healthcare. Strategic 2: national cyber-security investment programme and NCSC Ireland expansion, no sanctions. Novelty 1: commodity Conti playbook."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "HSE commissioned independent PwC post-incident review (published Dec 2021)",
+      "HSE cyber transformation programme; C&AG estimated ~€657M needed over seven years",
+      "Expansion and statutory footing of Ireland's National Cyber Security Centre"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2021-03-18",
+      "event": "Malicious Excel file opened on an HSE workstation (patient zero)."
+    },
+    {
+      "date": "2021-03-31",
+      "event": "Antivirus detects Cobalt Strike on patient-zero machine but is in monitor mode."
+    },
+    {
+      "date": "2021-05-13",
+      "event": "Conti intrusion attempt on Department of Health detected; HSE hospitals report suspicious activity."
+    },
+    {
+      "date": "2021-05-14",
+      "event": "Conti ransomware executed; HSE shuts down all IT."
+    },
+    {
+      "date": "2021-05-20",
+      "event": "Conti releases decryptor at no cost."
+    },
+    {
+      "date": "2021-09",
+      "event": "HSE reports most systems restored."
+    },
+    {
+      "date": "2021-12-10",
+      "event": "PwC post-incident review published."
+    }
+  ],
+  "relations": [
+    {
+      "target": "costa-rica-2022",
+      "type": "same-actor",
+      "note": "Both Conti attacks on state services; Costa Rica was Conti's last major operation."
+    }
+  ],
+  "notable_facts": [
+    "Conti gave the HSE a decryptor for free, reportedly after backlash and pressure, but still demanded payment over the stolen data.",
+    "The attacker was present for eight weeks; several alerts during that period were missed.",
+    "Ireland refused to pay, consistent with government policy."
+  ],
+  "disputed": [
+    "Ransom demand reported as ~$20M; never officially confirmed by the HSE."
+  ],
+  "sources": [
+    {
+      "title": "Conti cyber attack on the HSE – Independent Post Incident Review",
+      "publisher": "HSE / PwC",
+      "url": "https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/",
+      "type": "government",
+      "date": "2021-12-03",
+      "supports": [
+        "kill_chain",
+        "timeline",
+        "impact"
+      ]
+    },
+    {
+      "title": "Ransomware Attack on Health Sector – UPDATE 2021-05-16",
+      "publisher": "National Cyber Security Centre (Ireland)",
+      "url": "https://www.ncsc.gov.ie/pdfs/HSE_Conti_140521_UPDATE.pdf",
+      "type": "government",
+      "date": "2021-05-16",
+      "supports": [
+        "attribution",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Report on the Accounts of the Public Services 2021 — Chapter 12: Financial impact of cyber security attack",
+      "publisher": "Comptroller and Auditor General (Ireland)",
+      "url": "https://www.audit.gov.ie/en/find-report/publications/2022/12-financial-impact-of-cyber-security-attack.pdf",
+      "type": "government",
+      "date": "2022-09-30",
+      "supports": [
+        "impact.economic_loss_usd",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Irish health service ransomware report: missed alerts, frail IT",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2021/12/10/ireland_health_conti_ransomware_attack_report/",
+      "type": "journalism",
+      "date": "2021-12-10",
+      "supports": [
+        "kill_chain",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Parliamentary Question 17191/25 response: total cost of HSE cyber attack",
+      "publisher": "HSE",
+      "url": "https://www.hse.ie/eng/about/personalpq/pq/2025-pq-responses/april-2025/pq-17191-25-peadar-toibin.pdf",
+      "type": "government",
+      "date": "2025-04",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Exact number of patients whose data was published",
+      "Patient-harm outcomes not systematically studied"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "id": "norsk-hydro-2019",
+  "name": "Norsk Hydro LockerGoga ransomware attack",
+  "aliases": [
+    "Hydro cyber attack",
+    "LockerGoga attack on Norsk Hydro"
+  ],
+  "summary": "In the early hours of 19 March 2019, LockerGoga ransomware encrypted thousands of servers and PCs at Norwegian aluminium producer Norsk Hydro, forcing its 35,000 employees in 40 countries onto pen and paper and halting or slowing production at several extrusion and rolled-products plants in Europe and the US. Attackers had entered about three months earlier through a phishing email sent from a trusted customer's account, escalated to domain admin and pushed the ransomware from Hydro's own domain controllers. Hydro refused to pay, restored from backups with Microsoft's DART team, and became a model of transparent incident communication; losses reached roughly NOK 550-650 million (~US$70M).",
+  "why_it_matters": "A landmark 'big-game' ransomware case against heavy industry that showed IT encryption alone can stop physical production in a global manufacturer. Hydro's refusal to pay and its radical transparency (daily webcasts, open press access) became a widely cited playbook, while the low insurance recovery highlighted the cyber-insurance gap. Its operator was finally charged by the US in 2025.",
+  "dates": {
+    "start": "2018-12",
+    "end": "2019-03",
+    "discovered": "2019-03-19",
+    "disclosed": "2019-03-19",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lockergoga-megacortex-group",
+        "name": "LockerGoga / MegaCortex / Nefilim operators (Volodymyr Tymoshchuk et al.)",
+        "aliases": [
+          "deadforz",
+          "Boba",
+          "msfv",
+          "farnetwork"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "US DOJ, E.D. New York (superseding indictment unsealed 9 Sept 2025)",
+      "Norwegian Kripos",
+      "Europol / Eurojust (Oct 2021 arrests)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "DOJ charged Ukrainian national Volodymyr Viktorovich Tymoshchuk as an administrator of LockerGoga, MegaCortex and Nefilim (Dec 2018-Oct 2021); The Record notes LockerGoga was best known for the Norsk Hydro attack. In Oct 2021 a Europol/Norway-led operation targeted 12 suspects in Ukraine and Switzerland linked to LockerGoga, MegaCortex and Dharma. Some early TrickBot/FIN6 links were suggested by vendors; the US later offered up to US$11M for Tymoshchuk, who remains a fugitive."
+  },
+  "geography": {
+    "origin_countries": [
+      "UA"
+    ],
+    "target_countries": [
+      {
+        "country": "NO",
+        "role": "primary",
+        "note": "HQ in Oslo."
+      },
+      {
+        "country": "US",
+        "role": "collateral",
+        "note": "Extruded Solutions plants affected."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "metals-mining",
+      "manufacturing",
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "Norsk Hydro ASA",
+        "country": "NO",
+        "sector": "metals-mining",
+        "impact": "All 35,000 employees in 40 countries affected; extrusion plants halted or manual; smelters run manually; NOK 550-650M losses in H1 2019."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "email-collaboration",
+    "human",
+    "identity-auth",
+    "endpoint-os"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Weaponised email attachment sent from a trusted customer's compromised account to a Hydro employee (Dec 2018)"
+    ],
+    "propagation": [
+      "Compromise of standard user accounts then capture of administrative credentials; ransomware distributed from Hydro's domain controllers (Group Policy)"
+    ],
+    "persistence": [
+      "Trojan foothold for ~3 months before deployment"
+    ],
+    "payload_effect": [
+      "LockerGoga encryption of files on thousands of servers and PCs, changing local passwords and logging users off; ransom note demanding bitcoin"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1078.002",
+      "T1484.001",
+      "T1486",
+      "T1531",
+      "T1489",
+      "T1070.004"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "lockergoga",
+        "name": "LockerGoga",
+        "kind": "ransomware",
+        "role": "Encryption payload",
+        "mitre_software": "S0372"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "LockerGoga binaries were signed with valid code-signing certificates (later revoked); no network propagation inside the malware - spread relied on admin tooling."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 60000000,
+      "high": 75000000,
+      "best_estimate": 71000000,
+      "basis": "Hydro quarterly reports: NOK 300-350M first week, NOK 400-450M in Q1, NOK 550-650M for H1 2019; Microsoft cites ~US$71M. Insurance paid ~US$3.6M by Q3 2019 (CyberScoop)."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Weeks of manual operation; core systems restored over several weeks.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Production stopped at several Extruded Solutions plants in Europe and the US; smelters switched to manual.",
+      "Staff used pen and paper; retirees returned to help.",
+      "Daily webcasts and press conferences; Hydro became a model of transparent response.",
+      "LockerGoga also hit Altran, Hexion and Momentive in 2019."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 1,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 2
+    },
+    "rationale": "Economic 2: ~US$70M. Physical 1: industrial production halted/manual, no damage. Scale 1: single large multinational. Societal 1: limited customer impact. Strategic 2: Europol operation and US indictment years later; influential response model. Novelty 2: early big-game ransomware deployed via domain controllers against heavy industry."
+  },
+  "response": {
+    "indictments": [
+      "US v. Volodymyr Viktorovich Tymoshchuk (E.D.N.Y., superseding indictment unsealed 9 Sept 2025) - LockerGoga, MegaCortex, Nefilim; up to US$11M reward."
+    ],
+    "sanctions": [],
+    "policy_changes": [],
+    "takedowns": [
+      "Europol/Eurojust operation (Oct 2021) targeting 12 suspects in Ukraine and Switzerland linked to LockerGoga/MegaCortex/Dharma.",
+      "LockerGoga decryptor published via No More Ransom (2022)."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2018-12",
+      "event": "Phishing email from a trusted customer's account installs a trojan."
+    },
+    {
+      "date": "2019-03-19",
+      "event": "LockerGoga deployed overnight; Hydro switches to manual operations and discloses."
+    },
+    {
+      "date": "2019-03-22",
+      "event": "Hydro estimates first-week impact at NOK 300-350M."
+    },
+    {
+      "date": "2019-04-30",
+      "event": "Q1 report puts impact at NOK 400-450M."
+    },
+    {
+      "date": "2021-10-28",
+      "event": "Europol-coordinated action against LockerGoga/MegaCortex suspects."
+    },
+    {
+      "date": "2025-09-09",
+      "event": "DOJ unseals indictment of Volodymyr Tymoshchuk."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Hydro opened its control rooms to journalists and posted updates on Facebook while its website was down.",
+    "Insurance covered only a small fraction of losses in the first months."
+  ],
+  "disputed": [
+    "Loss figures vary by period and exchange rate (US$35M first week to ~US$71-80M overall).",
+    "Early vendor speculation linked LockerGoga deployment to FIN6/TrickBot affiliates."
+  ],
+  "sources": [
+    {
+      "title": "Hydro subject to cyber attack",
+      "publisher": "Norsk Hydro",
+      "url": "https://www.hydro.com/en/global/media/news/2019/hydro-subject-to-cyber-attack/",
+      "type": "company-disclosure",
+      "date": "2019-03-19",
+      "supports": [
+        "dates",
+        "impact"
+      ]
+    },
+    {
+      "title": "Hackers hit Norsk Hydro with ransomware. The company responded with transparency",
+      "publisher": "Microsoft",
+      "url": "https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/",
+      "type": "vendor-report",
+      "date": "2019-12-16",
+      "supports": [
+        "kill_chain",
+        "impact.economic_loss_usd",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Norsk Hydro's cyber insurance has paid just a fraction of its breach-related losses so far",
+      "publisher": "CyberScoop",
+      "url": "https://www.cyberscoop.com/cyber-insurance-norsk-hydro-lockergoga-attack/",
+      "type": "journalism",
+      "date": "2019-10",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "US unseals indictment against alleged LockerGoga, MegaCortex, Nefilim ransomware operator",
+      "publisher": "The Record by Recorded Future",
+      "url": "https://therecord.media/lockergoga-megacortex-nefilim-ransomware-ukrainian-indictment-unsealed",
+      "type": "journalism",
+      "date": "2025-09-09",
+      "supports": [
+        "attribution",
+        "response.indictments"
+      ]
+    },
+    {
+      "title": "Huge aluminium plants hit by 'severe' ransomware attack",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/technology-47624207",
+      "type": "journalism",
+      "date": "2019-03-19",
+      "supports": [
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "12 targeted for involvement in ransomware attacks against critical infrastructure",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/12-targeted-for-involvement-in-ransomware-attacks-against-critical-infrastructure",
+      "type": "government",
+      "date": "2021-10-29",
+      "supports": [
+        "response.takedowns"
+      ]
+    },
+    {
+      "title": "LockerGoga, Software S0372",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0372/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Europol page body did not render for automated fetch; details from memory.",
+      "Number of affected machines not officially published.",
+      "Actor id 'lockergoga-megacortex-group' is new."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

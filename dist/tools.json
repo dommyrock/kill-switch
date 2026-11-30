@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "mimikatz",
+    "name": "Mimikatz",
+    "kind": "credential-stealer",
+    "mitre_software": "S0002",
+    "attacks": [
+      "albania-2022",
+      "bad-rabbit-2017",
+      "cloud-hopper-2016",
+      "costa-rica-2022",
+      "dnc-hack-2016",
+      "log4shell-2021",
+      "marriott-starwood-2018",
+      "notpetya-2017",
+      "sharepoint-toolshell-2025",
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "psexec",
+    "name": "PsExec",
+    "kind": "legit-tool-abused",
+    "mitre_software": "S0029",
+    "attacks": [
+      "cloud-hopper-2016",
+      "costa-rica-2022",
+      "exchange-proxylogon-2021",
+      "notpetya-2017",
+      "olympic-destroyer-2018",
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "cobalt-strike",
+    "name": "Cobalt Strike",
+    "kind": "framework",
+    "mitre_software": "S0154",
+    "attacks": [
+      "costa-rica-2022",
+      "hse-ireland-2021",
+      "log4shell-2021",
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "eternalromance",
+    "name": "EternalRomance (modified)",
+    "kind": "exploit",
+    "attacks": [
+      "bad-rabbit-2017",
+      "notpetya-2017",
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "eternalblue",
+    "name": "EternalBlue",
+    "kind": "exploit",
+    "attacks": [
+      "notpetya-2017",
+      "shadow-brokers-2016",
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "frp",
+    "name": "Fast Reverse Proxy (FRP)",
+    "kind": "legit-tool-abused",
+    "mitre_software": "S1144",
+    "attacks": [
+      "3cx-2023",
+      "volt-typhoon-2023"
+    ]
+  },
+  {
+    "id": "plugx",
+    "name": "PlugX (Sogu)",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0013",
+    "attacks": [
+      "cloud-hopper-2016",
+      "opm-2015"
+    ]
+  },
+  {
+    "id": "poison-ivy",
+    "name": "Poison Ivy",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0012",
+    "attacks": [
+      "cloud-hopper-2016",
+      "rsa-securid-2011"
+    ]
+  },
+  {
+    "id": "conti",
+    "name": "Conti ransomware",
+    "kind": "ransomware",
+    "mitre_software": "S0575",
+    "attacks": [
+      "costa-rica-2022",
+      "hse-ireland-2021"
+    ]
+  },
+  {
+    "id": "web-shell",
+    "name": "Web shells",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "equifax-2017",
+      "marriott-starwood-2018"
+    ]
+  },
+  {
+    "id": "caddywiper",
+    "name": "CaddyWiper",
+    "kind": "wiper",
+    "mitre_software": "S0693",
+    "attacks": [
+      "industroyer2-2022",
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "revil",
+    "name": "REvil / Sodinokibi ransomware",
+    "kind": "ransomware",
+    "mitre_software": "S0496",
+    "attacks": [
+      "jbs-2021",
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "doublepulsar",
+    "name": "DoublePulsar",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "shadow-brokers-2016",
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "rawdisk",
+    "name": "EldoS RawDisk driver",
+    "kind": "legit-tool-abused",
+    "mitre_software": "S0364",
+    "attacks": [
+      "shamoon-2012",
+      "sony-pictures-2014"
+    ]
+  },
+  {
+    "id": "brambul",
+    "name": "Brambul",
+    "kind": "worm",
+    "attacks": [
+      "sony-pictures-2014",
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "suddenicon",
+    "name": "SUDDENICON (backdoored ffmpeg.dll + d3dcompiler_47.dll)",
+    "kind": "loader-dropper",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "iconicstealer",
+    "name": "ICONICSTEALER",
+    "kind": "infostealer",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "veiledsignal",
+    "name": "VEILEDSIGNAL",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "taxhaul",
+    "name": "TAXHAUL",
+    "kind": "loader-dropper",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "coldcat",
+    "name": "COLDCAT",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "poolrat",
+    "name": "POOLRAT (SIMPLESEA)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "roadsweep",
+    "name": "ROADSWEEP",
+    "kind": "ransomware",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "chimneysweep",
+    "name": "CHIMNEYSWEEP",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "zerocleare",
+    "name": "ZeroCleare",
+    "kind": "wiper",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "bad-rabbit",
+    "name": "Bad Rabbit",
+    "kind": "ransomware",
+    "mitre_software": "S0606",
+    "attacks": [
+      "bad-rabbit-2017"
+    ]
+  },
+  {
+    "id": "diskcryptor",
+    "name": "DiskCryptor",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "bad-rabbit-2017"
+    ]
+  },
+  {
+    "id": "evtdiag-swift-malware",
+    "name": "evtdiag.exe SWIFT Alliance Access tamperer",
+    "kind": "other",
+    "attacks": [
+      "bangladesh-bank-2016"
+    ]
+  },
+  {
+    "id": "nestegg",
+    "name": "Nestegg",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "bangladesh-bank-2016"
+    ]
+  },
+  {
+    "id": "blaster",
+    "name": "Blaster / MSBlast / Lovsan",
+    "kind": "worm",
+    "attacks": [
+      "blaster-2003"
+    ]
+  },
+  {
+    "id": "welchia",
+    "name": "Welchia / Nachi",
+    "kind": "worm",
+    "attacks": [
+      "blaster-2003"
+    ]
+  },
+  {
+    "id": "rhysida-ransomware",
+    "name": "Rhysida ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "british-library-2023"
+    ]
+  },
+  {
+    "id": "agent-btz",
+    "name": "agent.btz",
+    "kind": "worm",
+    "mitre_software": "S0092",
+    "attacks": [
+      "buckshot-yankee-2008"
+    ]
+  },
+  {
+    "id": "comrat",
+    "name": "ComRAT (later evolution)",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0126",
+    "attacks": [
+      "buckshot-yankee-2008"
+    ]
+  },
+  {
+    "id": "safe-wallet-js-implant",
+    "name": "Malicious Safe{Wallet} JavaScript",
+    "kind": "other",
+    "attacks": [
+      "bybit-2025"
+    ]
+  },
+  {
+    "id": "blacksuit-ransomware",
+    "name": "BlackSuit ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "cdk-global-2024"
+    ]
+  },
+  {
+    "id": "blackcat",
+    "name": "ALPHV / BlackCat ransomware",
+    "kind": "ransomware",
+    "mitre_software": "S1068",
+    "attacks": [
+      "change-healthcare-2024"
+    ]
+  },
+  {
+    "id": "redleaves",
+    "name": "RedLeaves",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0153",
+    "attacks": [
+      "cloud-hopper-2016"
+    ]
+  },
+  {
+    "id": "chches",
+    "name": "ChChes",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0144",
+    "attacks": [
+      "cloud-hopper-2016"
+    ]
+  },
+  {
+    "id": "quasarrat",
+    "name": "QuasarRAT",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0262",
+    "attacks": [
+      "cloud-hopper-2016"
+    ]
+  },
+  {
+    "id": "code-red",
+    "name": "Code Red (v1/v2)",
+    "kind": "worm",
+    "attacks": [
+      "code-red-2001"
+    ]
+  },
+  {
+    "id": "code-red-ii",
+    "name": "Code Red II",
+    "kind": "worm",
+    "attacks": [
+      "code-red-2001"
+    ]
+  },
+  {
+    "id": "hardbit",
+    "name": "HardBit ransomware (reported, unconfirmed)",
+    "kind": "ransomware",
+    "attacks": [
+      "collins-aerospace-2025"
+    ]
+  },
+  {
+    "id": "darkside",
+    "name": "DarkSide ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "colonial-pipeline-2021"
+    ]
+  },
+  {
+    "id": "conficker",
+    "name": "Conficker / Downadup",
+    "kind": "worm",
+    "mitre_software": "S0608",
+    "attacks": [
+      "conficker-2008"
+    ]
+  },
+  {
+    "id": "waledac",
+    "name": "Waledac",
+    "kind": "botnet",
+    "attacks": [
+      "conficker-2008"
+    ]
+  },
+  {
+    "id": "hive",
+    "name": "Hive ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "atera",
+    "name": "Atera RMM",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "rclone",
+    "name": "Rclone",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "jokra",
+    "name": "Jokra / DarkSeoul wiper (Trojan.Jokra)",
+    "kind": "wiper",
+    "attacks": [
+      "dark-seoul-2013"
+    ]
+  },
+  {
+    "id": "troy-backdoor",
+    "name": "Troy family (NSTar, Tdrop, Concealment Troy)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "dark-seoul-2013"
+    ]
+  },
+  {
+    "id": "castov",
+    "name": "Trojan.Castov",
+    "kind": "botnet",
+    "attacks": [
+      "dark-seoul-2013"
+    ]
+  },
+  {
+    "id": "x-agent",
+    "name": "X-Agent (CHOPSTICK / Sofacy)",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0161",
+    "attacks": [
+      "dnc-hack-2016"
+    ]
+  },
+  {
+    "id": "x-tunnel",
+    "name": "X-Tunnel",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0117",
+    "attacks": [
+      "dnc-hack-2016"
+    ]
+  },
+  {
+    "id": "seaduke",
+    "name": "SeaDuke / CozyDuke (APT29)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "dnc-hack-2016"
+    ]
+  },
+  {
+    "id": "china-chopper",
+    "name": "China Chopper",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0020",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "procdump",
+    "name": "ProcDump",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "nishang",
+    "name": "Nishang",
+    "kind": "framework",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "dearcry",
+    "name": "DearCry ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "flame",
+    "name": "Flame (sKyWIper)",
+    "kind": "framework",
+    "mitre_software": "S0143",
+    "attacks": [
+      "flame-2012"
+    ]
+  },
+  {
+    "id": "fofa",
+    "name": "FOFA",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "france-refrigeration-2026"
+    ]
+  },
+  {
+    "id": "doshttp",
+    "name": "DoSHTTP",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "georgia-2008"
+    ]
+  },
+  {
+    "id": "machbot",
+    "name": "Machbot / BlackEnergy-family botnets",
+    "kind": "botnet",
+    "attacks": [
+      "georgia-2008"
+    ]
+  },
+  {
+    "id": "gh0st-rat",
+    "name": "gh0st RAT",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0032",
+    "attacks": [
+      "ghostnet-2009"
+    ]
+  },
+  {
+    "id": "iloveyou",
+    "name": "VBS/LoveLetter (ILOVEYOU)",
+    "kind": "worm",
+    "attacks": [
+      "iloveyou-2000"
+    ]
+  },
+  {
+    "id": "win-bugsfix",
+    "name": "WIN-BUGSFIX.exe (Barok password stealer)",
+    "kind": "credential-stealer",
+    "attacks": [
+      "iloveyou-2000"
+    ]
+  },
+  {
+    "id": "brain-cipher",
+    "name": "Brain Cipher ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "indonesia-pdn-2024"
+    ]
+  },
+  {
+    "id": "lockbit-3",
+    "name": "LockBit 3.0 (leaked builder)",
+    "kind": "ransomware",
+    "attacks": [
+      "indonesia-pdn-2024"
+    ]
+  },
+  {
+    "id": "industroyer",
+    "name": "Industroyer / CrashOverride",
+    "kind": "ics-malware",
+    "mitre_software": "S0604",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "industroyer-wiper",
+    "name": "Industroyer data wiper module",
+    "kind": "wiper",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "siprotec-dos",
+    "name": "SIPROTEC DoS tool",
+    "kind": "exploit",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "industroyer2",
+    "name": "Industroyer2",
+    "kind": "ics-malware",
+    "mitre_software": "S1072",
+    "attacks": [
+      "industroyer2-2022"
+    ]
+  },
+  {
+    "id": "awfulshred",
+    "name": "AWFULSHRED",
+    "kind": "wiper",
+    "attacks": [
+      "industroyer2-2022"
+    ]
+  },
+  {
+    "id": "soloshred",
+    "name": "SOLOSHRED",
+    "kind": "wiper",
+    "attacks": [
+      "industroyer2-2022"
+    ]
+  },
+  {
+    "id": "orcshred",
+    "name": "ORCSHRED",
+    "kind": "worm",
+    "attacks": [
+      "industroyer2-2022"
+    ]
+  },
+  {
+    "id": "arguepatch",
+    "name": "ArguePatch",
+    "kind": "loader-dropper",
+    "attacks": [
+      "industroyer2-2022"
+    ]
+  },
+  {
+    "id": "kaseya-vsa",
+    "name": "Kaseya VSA agent",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "dtrack",
+    "name": "DTrack",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0567",
+    "attacks": [
+      "kudankulam-2019"
+    ]
+  },
+  {
+    "id": "charmpower",
+    "name": "CharmPower",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "xmrig",
+    "name": "XMRig",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "khonsari",
+    "name": "Khonsari ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "dragonforce-ransomware",
+    "name": "DragonForce ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "marks-spencer-2025"
+    ]
+  },
+  {
+    "id": "alphv-blackcat",
+    "name": "ALPHV/BlackCat ransomware (ESXi variant)",
+    "kind": "ransomware",
+    "mitre_software": "S1068",
+    "attacks": [
+      "mgm-caesars-2023"
+    ]
+  },
+  {
+    "id": "mirai",
+    "name": "Mirai",
+    "kind": "botnet",
+    "attacks": [
+      "mirai-dyn-2016"
+    ]
+  },
+  {
+    "id": "loki2",
+    "name": "LOKI2 (modified)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "moonlight-maze-1996"
+    ]
+  },
+  {
+    "id": "penquin-turla",
+    "name": "Penquin Turla (ancestor)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "moonlight-maze-1996"
+    ]
+  },
+  {
+    "id": "morris-worm",
+    "name": "Morris worm",
+    "kind": "worm",
+    "attacks": [
+      "morris-worm-1988"
+    ]
+  },
+  {
+    "id": "lemurloot",
+    "name": "LEMURLOOT",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "moveit-2023"
+    ]
+  },
+  {
+    "id": "mydoom",
+    "name": "MyDoom / Novarg",
+    "kind": "worm",
+    "attacks": [
+      "mydoom-2004"
+    ]
+  },
+  {
+    "id": "doomjuice",
+    "name": "Doomjuice",
+    "kind": "worm",
+    "attacks": [
+      "mydoom-2004"
+    ]
+  },
+  {
+    "id": "lockergoga",
+    "name": "LockerGoga",
+    "kind": "ransomware",
+    "mitre_software": "S0372",
+    "attacks": [
+      "norsk-hydro-2019"
+    ]
+  },
+  {
+    "id": "notpetya",
+    "name": "NotPetya (ExPetr / Nyetya / Diskcoder.C)",
+    "kind": "wiper",
+    "mitre_software": "S0368",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "wmic",
+    "name": "WMIC",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "medoc-backdoor",
+    "name": "M.E.Doc backdoor (TeleBots)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "petya",
+    "name": "Petya (bootloader code reused)",
+    "kind": "ransomware",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "olympic-destroyer",
+    "name": "Olympic Destroyer",
+    "kind": "wiper",
+    "mitre_software": "S0365",
+    "attacks": [
+      "olympic-destroyer-2018"
+    ]
+  },
+  {
+    "id": "itsoknoproblembro",
+    "name": "itsoknoproblembro (Brobot) DDoS toolkit",
+    "kind": "botnet",
+    "attacks": [
+      "operation-ababil-2012"
+    ]
+  },
+  {
+    "id": "hydraq",
+    "name": "Hydraq (Trojan.Hydraq / Aurora backdoor)",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0203",
+    "attacks": [
+      "operation-aurora-2009"
+    ]
+  },
+  {
+    "id": "aurora-ie-exploit",
+    "name": "Aurora IE exploit",
+    "kind": "exploit",
+    "attacks": [
+      "operation-aurora-2009"
+    ]
+  },
+  {
+    "id": "hikit",
+    "name": "Hikit",
+    "kind": "rootkit",
+    "mitre_software": "S0009",
+    "attacks": [
+      "opm-2015"
+    ]
+  },
+  {
+    "id": "sakula",
+    "name": "Sakula",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0074",
+    "attacks": [
+      "opm-2015"
+    ]
+  },
+  {
+    "id": "doppelpaymer",
+    "name": "DoppelPaymer",
+    "kind": "ransomware",
+    "attacks": [
+      "pemex-2019"
+    ]
+  },
+  {
+    "id": "dridex",
+    "name": "Dridex",
+    "kind": "loader-dropper",
+    "mitre_software": "S0384",
+    "attacks": [
+      "pemex-2019"
+    ]
+  },
+  {
+    "id": "dynowiper",
+    "name": "DynoWiper",
+    "kind": "wiper",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "rubeus",
+    "name": "Rubeus",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "rsocx",
+    "name": "rsocx",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "chaplin",
+    "name": "Chaplin",
+    "kind": "other",
+    "attacks": [
+      "predatory-sparrow-steel-2022"
+    ]
+  },
+  {
+    "id": "meteor",
+    "name": "Meteor",
+    "kind": "wiper",
+    "mitre_software": "S0688",
+    "attacks": [
+      "predatory-sparrow-steel-2022"
+    ]
+  },
+  {
+    "id": "trufflehog",
+    "name": "TruffleHog",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
+    "id": "salesforce-cli",
+    "name": "Salesforce CLI / Bulk API scripts",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
+    "id": "jumbledpath",
+    "name": "JumbledPath",
+    "kind": "other",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "demodex",
+    "name": "Demodex",
+    "kind": "rootkit",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "ghostspider",
+    "name": "GHOSTSPIDER",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "eternalchampion",
+    "name": "EternalChampion",
+    "kind": "exploit",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "eternalsynergy",
+    "name": "EternalSynergy",
+    "kind": "exploit",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "fuzzbunch",
+    "name": "FuzzBunch",
+    "kind": "framework",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "extrabacon",
+    "name": "EXTRABACON",
+    "kind": "exploit",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "shamoon",
+    "name": "Shamoon (Disttrack)",
+    "kind": "wiper",
+    "mitre_software": "S0140",
+    "attacks": [
+      "shamoon-2012"
+    ]
+  },
+  {
+    "id": "spinstall0-webshell",
+    "name": "spinstall0.aspx web shell",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "warlock-ransomware",
+    "name": "Warlock ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "impacket",
+    "name": "Impacket",
+    "kind": "legit-tool-abused",
+    "mitre_software": "S0357",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "frostbite",
+    "name": "FROSTBITE (rapeflake)",
+    "kind": "other",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "dbeaver",
+    "name": "DBeaver Ultimate",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "vidar",
+    "name": "Vidar",
+    "kind": "infostealer",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "redline",
+    "name": "RedLine Stealer",
+    "kind": "infostealer",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "lumma",
+    "name": "Lumma Stealer",
+    "kind": "infostealer",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "raccoon-stealer",
+    "name": "Raccoon Stealer",
+    "kind": "infostealer",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "risepro",
+    "name": "RisePro",
+    "kind": "infostealer",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "metastealer",
+    "name": "MetaStealer",
+    "kind": "infostealer",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
+    "id": "statd-exploit-1998",
+    "name": "rpc.statd exploit",
+    "kind": "exploit",
+    "attacks": [
+      "solar-sunrise-1998"
+    ]
+  },
+  {
+    "id": "sunspot",
+    "name": "SUNSPOT",
+    "kind": "other",
+    "mitre_software": "S0562",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "sunburst",
+    "name": "SUNBURST / Solorigate",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0559",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "teardrop",
+    "name": "TEARDROP",
+    "kind": "loader-dropper",
+    "mitre_software": "S0560",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "raindrop",
+    "name": "Raindrop",
+    "kind": "loader-dropper",
+    "mitre_software": "S0565",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "sunshuttle",
+    "name": "SUNSHUTTLE / GoldMax",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0588",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "destover",
+    "name": "Destover (Wiper.Destover / SMB worm tool)",
+    "kind": "wiper",
+    "attacks": [
+      "sony-pictures-2014"
+    ]
+  },
+  {
+    "id": "sql-slammer",
+    "name": "SQL Slammer / Sapphire",
+    "kind": "worm",
+    "attacks": [
+      "sql-slammer-2003"
+    ]
+  },
+  {
+    "id": "microsoft-intune",
+    "name": "Microsoft Intune",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "stryker-2026"
+    ]
+  },
+  {
+    "id": "stuxnet",
+    "name": "Stuxnet",
+    "kind": "ics-malware",
+    "mitre_software": "S0603",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "qilin-ransomware",
+    "name": "Qilin (Agenda) ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "synnovis-2024"
+    ]
+  },
+  {
+    "id": "blackpos",
+    "name": "BlackPOS / Kaptoxa (Trojan.POSRAM)",
+    "kind": "infostealer",
+    "attacks": [
+      "target-2013"
+    ]
+  },
+  {
+    "id": "citadel",
+    "name": "Citadel",
+    "kind": "credential-stealer",
+    "attacks": [
+      "target-2013"
+    ]
+  },
+  {
+    "id": "hellokitty",
+    "name": "HelloKitty / Death Kitty ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "transnet-2021"
+    ]
+  },
+  {
+    "id": "triton",
+    "name": "TRITON / TRISIS / HatMan",
+    "kind": "ics-malware",
+    "mitre_software": "S0609",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "cryptcat",
+    "name": "Cryptcat",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "plink",
+    "name": "PLINK",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "blackenergy-3",
+    "name": "BlackEnergy 3",
+    "kind": "rat-backdoor",
+    "mitre_software": "S0089",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "killdisk",
+    "name": "KillDisk",
+    "kind": "wiper",
+    "mitre_software": "S0607",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "dropbear-ssh-backdoor",
+    "name": "Backdoored Dropbear SSH server",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "malicious-serial-to-ethernet-firmware",
+    "name": "Malicious serial-to-Ethernet gateway firmware",
+    "kind": "ics-malware",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "whispergate",
+    "name": "WhisperGate",
+    "kind": "wiper",
+    "mitre_software": "S0689",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "hermeticwiper",
+    "name": "HermeticWiper / FoxBlade",
+    "kind": "wiper",
+    "mitre_software": "S0697",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "hermeticwizard",
+    "name": "HermeticWizard",
+    "kind": "worm",
+    "mitre_software": "S0698",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "hermeticransom",
+    "name": "HermeticRansom / SonicVote",
+    "kind": "ransomware",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "isaacwiper",
+    "name": "IsaacWiper",
+    "kind": "wiper",
+    "mitre_software": "S0691",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "doublezero",
+    "name": "DoubleZero",
+    "kind": "wiper",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "prestige",
+    "name": "Prestige ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "acidrain",
+    "name": "AcidRain",
+    "kind": "wiper",
+    "mitre_software": "S1125",
+    "attacks": [
+      "viasat-kasat-2022"
+    ]
+  },
+  {
+    "id": "kv-botnet",
+    "name": "KV Botnet",
+    "kind": "botnet",
+    "attacks": [
+      "volt-typhoon-2023"
+    ]
+  },
+  {
+    "id": "living-off-the-land-binaries",
+    "name": "Native Windows tools (PowerShell, wmic, ntdsutil, vssadmin, netsh)",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "volt-typhoon-2023"
+    ]
+  },
+  {
+    "id": "wannacry",
+    "name": "WannaCry",
+    "kind": "ransomware",
+    "mitre_software": "S0366",
+    "attacks": [
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "tor",
+    "name": "Tor client",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "xz-backdoor",
+    "name": "XZ / liblzma backdoor",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "xz-utils-2024"
+    ]
+  }
+]

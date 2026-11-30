@@ -1,0 +1,107 @@
+{
+  "id": "mirai-dyn-2016",
+  "name": "Mirai botnet and the Dyn DNS DDoS",
+  "aliases": ["Mirai", "Dyn attack", "October 21 2016 DDoS", "Anna-senpai botnet"],
+  "summary": "Mirai was an IoT botnet that brute-forced Telnet on cameras, DVRs and routers using about 60 factory-default credentials, peaking at roughly 600,000 infected devices. After record attacks on KrebsOnSecurity (~620 Gbps) and OVH (~1 Tbps) in September 2016 and the public release of its source code, a Mirai botnet hit managed-DNS provider Dyn in waves on 21 October 2016, making Twitter, Netflix, Reddit, GitHub, Spotify, PayPal and many other major sites unreachable for hours across the US East Coast and Europe. Mirai's authors, three young Americans, pleaded guilty in 2017; whoever directed the Dyn attack was never charged.",
+  "why_it_matters": "The first time insecure consumer IoT devices were weaponised to degrade core internet infrastructure at scale, showing that a single DNS provider was a systemic chokepoint for many of the world's largest websites. It catalysed IoT security regulation (default-password bans in California and the UK, ETSI EN 303 645) and DNS redundancy practices, and Mirai's leaked code spawned countless variants still active today.",
+  "dates": {"start": "2016-08", "end": "2016-10-21", "discovered": "2016-09", "disclosed": "2016-10-21", "precision": "day"},
+  "categories": ["ddos"],
+  "attribution": {
+    "actors": [
+      {"id": "mirai-authors", "name": "Paras Jha, Josiah White, Dalton Norman (Mirai authors)", "aliases": ["Anna-senpai"], "type": "individual"},
+      {"id": "unknown", "name": "Unknown operator(s) of the Dyn attack", "type": "unknown"}
+    ],
+    "confidence": "medium",
+    "attributed_by": ["US DOJ (guilty pleas, Dec 2017) - for creating Mirai", "Flashpoint (assessment that Dyn attackers were likely amateurs)", "Dyn"],
+    "motive": ["notoriety", "unknown"],
+    "notes": "Mirai's creators built it to profit from Minecraft server DDoS protection and DDoS-for-hire; Jha leaked the source on 30 Sept 2016 as 'Anna-senpai'. The Dyn attack used a botnet built from the leaked code and was not charged against them; Flashpoint assessed with moderate confidence that it was not a nation-state, possibly script kiddies linked to gaming forums. A WikiLeaks-sympathiser claim was not credited."
+  },
+  "geography": {
+    "origin_countries": ["US"],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Dyn (Manchester, NH) and users mainly on the US East Coast."},
+      {"country": "GB", "role": "collateral", "note": "European users lost access to major sites."},
+      {"country": "DE", "role": "collateral"}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["internet-services", "technology", "media-entertainment", "consumer"],
+    "organizations": [
+      {"name": "Dyn (managed DNS)", "country": "US", "sector": "internet-services", "impact": "Three waves of DDoS degraded DNS resolution for hours; reported customer churn."},
+      {"name": "Twitter, Netflix, Reddit, GitHub, Spotify, PayPal, Airbnb, Amazon (parts), The New York Times and others", "country": "US", "sector": "internet-services", "impact": "Unreachable or degraded for users relying on Dyn DNS."},
+      {"name": "KrebsOnSecurity", "country": "US", "sector": "media-entertainment", "impact": "~620 Gbps attack on 20 Sept 2016 forced Akamai to drop pro-bono protection."},
+      {"name": "OVH", "country": "FR", "sector": "internet-services", "impact": "~1 Tbps attack in Sept 2016."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["iot-embedded", "internet-infrastructure", "identity-auth"],
+  "kill_chain": {
+    "initial_access": ["Internet-wide scanning of Telnet (TCP 23/2323) and brute force with ~60 hard-coded default username/password pairs on IoT devices (e.g. XiongMai-based cameras and DVRs)"],
+    "propagation": ["Infected bots scanned for further victims and reported to a loader/report server"],
+    "persistence": ["Memory-resident only; killed competing processes and closed Telnet/SSH ports to keep devices; reboot cleared infection"],
+    "payload_effect": ["Volumetric and application-layer floods (GRE, TCP SYN/ACK, UDP, DNS water-torture with random subdomains, HTTP)", "Dyn: DNS 'water torture' and TCP SYN floods against Dyn's anycast name servers"],
+    "mitre_techniques": ["T1110.001", "T1078.001", "T1498", "T1499", "T1595.001", "T1584.005"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "mirai", "name": "Mirai", "kind": "botnet", "role": "IoT DDoS botnet"}
+    ],
+    "vulnerabilities": [
+      {"id": "iot-default-credentials", "name": "Factory-default Telnet credentials on IoT devices", "vendor": "Various (incl. Hangzhou XiongMai)", "product": "IP cameras, DVRs, routers", "zero_day": false}
+    ],
+    "infrastructure_notes": "C2 written in Go; bots in C. Source released on HackForums 30 Sept 2016, spawning many competing Mirai botnets. Dyn estimated up to ~100,000 malicious endpoints in the attack."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No credible aggregate estimate; Dyn reportedly lost a portion of customers. Jha et al. ordered to pay ~US$8.6M restitution for a separate Rutgers DDoS case."},
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": 600000,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Several hours over three waves on 21 Oct 2016.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Major consumer sites unreachable for many users in North America and Europe.",
+      "XiongMai recalled some webcam components in the US.",
+      "Mirai variants later knocked ~900,000 Deutsche Telekom routers offline (Nov 2016) and attacked Liberia's Lonestar Cell."
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 2, "physical": 0, "scale": 4, "societal": 2, "strategic": 3, "novelty": 3},
+    "rationale": "Economic 2: hours-long disruption across major platforms; no audited figure. Physical 0. Scale 4: ~600k bots worldwide and impact on users in many countries via one DNS provider. Societal 2: regional internet service disruption for hours. Strategic 3: prompted IoT security laws and standards and DNS resilience changes; prosecutions. Novelty 3: first IoT botnet to disrupt core internet infrastructure at this scale."
+  },
+  "response": {
+    "indictments": ["Paras Jha, Josiah White and Dalton Norman pleaded guilty (D. Alaska, Dec 2017) to creating and operating Mirai; Jha also pleaded guilty in D. New Jersey for Rutgers University DDoS attacks. Sentenced 2018 to probation, community service (assisting the FBI) and restitution."],
+    "sanctions": [],
+    "policy_changes": ["California SB-327 (2018) and UK Product Security and Telecommunications Infrastructure Act (2022) banned universal default passwords.", "ETSI EN 303 645 consumer IoT security standard (2019).", "US-CERT alert TA16-288A on Mirai.", "Widespread adoption of multi-provider DNS by large sites."],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2016-08-01", "event": "Mirai first observed scanning (USENIX study)."},
+    {"date": "2016-09-20", "event": "~620 Gbps attack on KrebsOnSecurity."},
+    {"date": "2016-09", "event": "~1 Tbps attack on OVH."},
+    {"date": "2016-09-30", "event": "Anna-senpai releases Mirai source code."},
+    {"date": "2016-10-14", "event": "US-CERT alert on Mirai and IoT botnets."},
+    {"date": "2016-10-21", "event": "Three DDoS waves against Dyn disrupt major websites."},
+    {"date": "2016-11-27", "event": "Mirai variant knocks ~900,000 Deutsche Telekom routers offline."},
+    {"date": "2017-12-13", "event": "DOJ announces guilty pleas of Mirai creators."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Mirai is named after the anime 'Mirai Nikki'.",
+    "Krebs's investigation identified Paras Jha as Anna-senpai in January 2017.",
+    "Mirai's creators were later credited with helping the FBI on other cases as part of their sentence."
+  ],
+  "disputed": ["Who directed the Dyn attack and why remains unknown.", "Botnet size estimates vary (Dyn: up to 100,000 endpoints in the Dyn attack; USENIX: ~600,000 peak overall)."],
+  "sources": [
+    {"title": "Understanding the Mirai Botnet (USENIX Security 2017)", "publisher": "Antonakakis et al., USENIX", "url": "https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis", "type": "academic", "date": "2017-08", "supports": ["impact.systems_affected", "kill_chain", "timeline"]},
+    {"title": "Heightened DDoS Threat Posed by Mirai and Other Botnets (TA16-288A)", "publisher": "US-CERT / CISA", "url": "https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets", "type": "government", "date": "2016-10-14", "supports": ["kill_chain", "response.policy_changes"]},
+    {"title": "Hacked Cameras, DVRs Powered Today's Massive Internet Outage", "publisher": "KrebsOnSecurity", "url": "https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/", "type": "journalism", "date": "2016-10-21", "supports": ["targets.organizations", "tooling"]},
+    {"title": "'Smart' home devices used as weapons in website attack", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-37738823", "type": "journalism", "date": "2016-10-22", "supports": ["targets.organizations"]}
+  ],
+  "data_quality": {"confidence": "medium", "gaps": ["DOJ press release on guilty pleas and Dyn's own analysis page blocked automated fetch.", "No economic estimate.", "Actor id 'mirai-authors' is new."], "last_reviewed": "2026-11-30"}
+}

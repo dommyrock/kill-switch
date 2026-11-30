@@ -1,0 +1,270 @@
+{
+  "id": "sony-psn-2011",
+  "name": "Sony PlayStation Network breach",
+  "aliases": [
+    "2011 PlayStation Network outage",
+    "PSN and Qriocity intrusion",
+    "Sony Online Entertainment breach (related)"
+  ],
+  "summary": "Between April 17 and 19, 2011, an unknown intruder breached Sony's PlayStation Network and Qriocity services, stealing personal data (names, addresses, emails, birthdates, password data, possibly credit card details) for about 77 million accounts. Sony shut the network down on April 20 and kept it offline for roughly 23 days while rebuilding its infrastructure, and a related intrusion at Sony Online Entertainment exposed a further ~24.6 million accounts. Sony estimated the cost at about ¥14 billion ($170M) and the UK ICO later fined it £250,000.",
+  "why_it_matters": "At the time one of the largest consumer data breaches ever and the longest outage of a major online consumer platform, it made data-breach disclosure timing a mainstream political issue (Sony waited about a week to warn users), prompted congressional scrutiny and regulator fines, and occurred amid Anonymous' campaign against Sony over the PS3 jailbreak lawsuit.",
+  "dates": {
+    "start": "2011-04-17",
+    "end": "2011-05-15",
+    "discovered": "2011-04-19",
+    "disclosed": "2011-04-26",
+    "precision": "day"
+  },
+  "categories": [
+    "data-breach"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unknown intruder",
+        "type": "unknown"
+      }
+    ],
+    "confidence": "unknown",
+    "attributed_by": [],
+    "motive": [
+      "unknown"
+    ],
+    "notes": "Sony told the US Congress it found a file named 'Anonymous' with the words 'We are Legion' on a server and suggested Anonymous' DDoS campaign was a distraction; Anonymous denied stealing data. The intrusion has never been publicly traced to any person or group."
+  },
+  "geography": {
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Sony Computer Entertainment America / Sony Network Entertainment; largest user base"
+      },
+      {
+        "country": "JP",
+        "role": "secondary",
+        "note": "Sony parent company; Japanese users affected"
+      },
+      {
+        "country": "GB",
+        "role": "secondary",
+        "note": "UK users; ICO fine against Sony Computer Entertainment Europe"
+      },
+      {
+        "country": "DE",
+        "role": "collateral",
+        "note": "European users"
+      },
+      {
+        "country": "FR",
+        "role": "collateral",
+        "note": "European users"
+      },
+      {
+        "country": "AU",
+        "role": "collateral",
+        "note": "Australian users"
+      },
+      {
+        "country": "CA",
+        "role": "collateral",
+        "note": "Canadian users"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "media-entertainment",
+      "consumer",
+      "technology"
+    ],
+    "organizations": [
+      {
+        "name": "Sony Network Entertainment / Sony Computer Entertainment",
+        "country": "JP",
+        "sector": "media-entertainment",
+        "impact": "~77 million PSN/Qriocity accounts compromised; network offline ~23 days"
+      },
+      {
+        "name": "Sony Online Entertainment",
+        "country": "US",
+        "sector": "media-entertainment",
+        "impact": "~24.6 million accounts exposed in related May 2011 intrusion"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "web-application",
+    "database-data-store",
+    "identity-auth"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Intrusion into PSN application/database servers, reportedly exploiting outdated, unpatched server software (as reported by Sony testimony and ICO findings)"
+    ],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": [
+      "Exfiltration of account data: names, addresses, emails, birth dates, PSN passwords (hashed per Sony), security answers, possibly credit card numbers and expiry dates"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1005",
+      "T1530"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [
+      {
+        "id": "psn-unpatched-server-software",
+        "name": "Outdated/unpatched server software on PSN infrastructure",
+        "vendor": "Sony",
+        "product": "PlayStation Network",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Sony engaged Guidance Software, Protiviti and Data Forte for forensics. Occurred in the wake of Anonymous 'OpSony' DDoS attacks (early April 2011) over Sony's lawsuit against PS3 jailbreaker George Hotz."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 171000000,
+      "high": 250000000,
+      "best_estimate": 171000000,
+      "basis": "Sony forecast ¥14 billion (~$170-171M) in breach costs for FY2011 (May 2011, CSO/IDG); analyst estimates (IDC) suggested total could exceed $250M. Excludes lost sales and later class-action settlement (~$15M in games/services, 2014)."
+    },
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": 77000000,
+    "people_affected": null,
+    "downtime": "PSN and Qriocity offline from April 20 to about May 14-15, 2011 (~23 days).",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "~77 million accounts' personal data compromised; credit card data possibly exposed",
+      "PSN and Qriocity offline for ~23 days, blocking online play and purchases worldwide",
+      "Sony offered 'Welcome Back' free content and identity-theft protection",
+      "UK ICO fined Sony £250,000 (January 2013) for security failings",
+      "US congressional inquiries over delay in notifying users"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 4,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 1
+    },
+    "rationale": "Economic 3: Sony's own estimate ~$171M. Scale 4: ~77M accounts across dozens of countries. Societal 1: consumer entertainment service outage, no essential service. Strategic 2: regulator fines and political pressure on breach notification, but no state actor or doctrinal change. Novelty 1: competent intrusion exploiting unpatched software."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "UK ICO monetary penalty of £250,000 against Sony Computer Entertainment Europe (January 2013)",
+      "US House Energy and Commerce subcommittee letter and hearings on data security; momentum for federal breach-notification proposals",
+      "Sony created a Chief Information Security Officer role and rebuilt PSN infrastructure"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2011-04-04",
+      "event": "Anonymous announces OpSony and launches DDoS against Sony sites over the Hotz lawsuit."
+    },
+    {
+      "date": "2011-04-17",
+      "event": "Intrusion into PSN begins (April 17-19)."
+    },
+    {
+      "date": "2011-04-20",
+      "event": "Sony takes PSN and Qriocity offline."
+    },
+    {
+      "date": "2011-04-26",
+      "event": "Sony discloses that personal information was compromised."
+    },
+    {
+      "date": "2011-05-02",
+      "event": "Sony Online Entertainment discloses related breach (~24.6M accounts)."
+    },
+    {
+      "date": "2011-05-04",
+      "event": "Sony responds to US Congress, citing a file named 'Anonymous' found on its servers."
+    },
+    {
+      "date": "2011-05-14",
+      "event": "PSN services begin phased restoration."
+    },
+    {
+      "date": "2013-01-24",
+      "event": "UK ICO fines Sony £250,000."
+    }
+  ],
+  "relations": [
+    {
+      "target": "sony-pictures-2014",
+      "type": "same-target",
+      "note": "Sony group hit again three years later by the far more destructive North Korean attack on Sony Pictures; critics cited the 2011 breach as an unheeded warning."
+    }
+  ],
+  "notable_facts": [
+    "Sony waited about a week after shutting the network down before telling users their data had been taken.",
+    "In the following months Sony group companies suffered a string of further breaches, many claimed by LulzSec (e.g. Sony Pictures website, June 2011)."
+  ],
+  "disputed": [
+    "Responsibility: Sony implicated Anonymous; Anonymous denied it; no one was ever charged.",
+    "Whether credit card data was actually stolen was never confirmed; Sony said card data was encrypted.",
+    "Total economic cost beyond Sony's ¥14bn forecast is uncertain."
+  ],
+  "sources": [
+    {
+      "title": "Update on PlayStation Network and Qriocity",
+      "publisher": "Sony / PlayStation.Blog",
+      "url": "https://blog.playstation.com/2011/04/26/update-on-playstation-network-and-qriocity/",
+      "type": "company-disclosure",
+      "date": "2011-04-26",
+      "supports": [
+        "dates",
+        "impact.effects",
+        "kill_chain.payload_effect"
+      ]
+    },
+    {
+      "title": "PlayStation Network Hack Will Cost Sony $170M",
+      "publisher": "CSO Online (IDG News Service)",
+      "url": "https://www.csoonline.com/article/2128549/playstation-network-hack-will-cost-sony--170m.html",
+      "type": "journalism",
+      "date": "2011-05-23",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "2011 PlayStation Network outage",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2011_PlayStation_Network_outage",
+      "type": "other",
+      "supports": [
+        "impact.records_exposed",
+        "attribution.notes",
+        "response.policy_changes",
+        "timeline"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Technical intrusion details never published",
+      "No attribution",
+      "ICO notice could not be retrieved directly; fine figure from secondary sources"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

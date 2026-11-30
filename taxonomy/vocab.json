@@ -1,0 +1,191 @@
+{
+  "$comment": "Controlled vocabularies. Every enum-like field in data/attacks/*.json must use these ids. Add new ids here (not ad hoc in attack files) so views stay groupable.",
+  "categories": {
+    "espionage": "Covert collection of information (state or commercial).",
+    "pre-positioning": "Persistent access staged for future disruption, no immediate effect.",
+    "sabotage": "Deliberate manipulation of a process to cause malfunction or physical effect.",
+    "destruction-wiper": "Irreversible destruction of data / boot records / firmware.",
+    "ransomware": "Encryption for ransom (incl. pseudo-ransomware).",
+    "extortion-data-theft": "Theft of data with extortion, no encryption required.",
+    "data-breach": "Large-scale exposure or theft of records without extortion as primary goal.",
+    "financial-theft": "Direct theft of money or crypto-assets.",
+    "ddos": "Availability attacks by traffic flooding.",
+    "worm": "Self-propagating code as a defining characteristic.",
+    "supply-chain": "Compromise of a trusted vendor, update channel, library or service provider.",
+    "influence-operation": "Hack-and-leak or operations aimed at public opinion / elections.",
+    "hacktivism": "Politically motivated defacement/disruption by non-state or faketivist personas.",
+    "mass-exploitation": "Opportunistic exploitation wave of one vulnerability by many actors."
+  },
+  "layers": {
+    "$comment": "Which layer of the target system stack the attack hit or abused. Order is roughly bottom (physical) to top (human). Use for 'shared attack surface' views.",
+    "physical-process": "Real-world equipment and processes: centrifuges, breakers, turbines, furnaces, valves.",
+    "ics-field": "PLCs, RTUs, safety instrumented systems, protection relays, serial-to-ethernet gateways.",
+    "ics-supervisory": "SCADA servers, HMIs, historians, engineering workstations.",
+    "firmware-hardware": "Device firmware, BIOS/UEFI, modem/router firmware, hardware implants.",
+    "boot": "MBR / VBR / bootloaders / disk-level structures.",
+    "os-kernel": "Kernel, drivers, rootkits.",
+    "endpoint-os": "Windows/Linux/macOS userland on workstations and servers.",
+    "identity-auth": "Active Directory, Kerberos, SSO/SAML, MFA, credentials, tokens.",
+    "pki-trust": "Certificate authorities, code-signing, trust anchors.",
+    "network-edge": "VPNs, firewalls, routers, load balancers, file-transfer appliances on the perimeter.",
+    "telecom-core": "Carrier core networks, lawful-intercept systems, mobile infrastructure, satellite ground segment.",
+    "space-satellite": "Satellite networks, ground segment, user terminals, GNSS.",
+    "internet-infrastructure": "DNS, BGP, CDN, root/TLD services, major internet exchange paths.",
+    "web-application": "Public-facing web apps and APIs.",
+    "enterprise-application": "Internal business apps: ERP, mail servers, SharePoint, Exchange, HR systems.",
+    "database-data-store": "Databases, data warehouses, file shares, backups.",
+    "cloud-saas": "IaaS/PaaS/SaaS tenants and their control planes.",
+    "software-supply-chain": "Build pipelines, update servers, packages, open-source libraries.",
+    "managed-service-provider": "MSPs, RMM tools, outsourced IT trust relationships.",
+    "financial-messaging": "SWIFT, payment systems, crypto bridges, exchanges, wallets.",
+    "email-collaboration": "Email, phishing delivery, collaboration suites.",
+    "iot-embedded": "Cameras, DVRs, routers-as-bots, consumer embedded devices.",
+    "removable-media": "USB and air-gap jumping.",
+    "human": "Social engineering, insiders, help-desk manipulation."
+  },
+  "sectors": [
+    "government",
+    "military-defense",
+    "intelligence",
+    "elections-political",
+    "energy-electric",
+    "energy-oil-gas",
+    "nuclear",
+    "water",
+    "healthcare",
+    "pharma-biotech",
+    "finance-banking",
+    "crypto",
+    "insurance",
+    "telecom",
+    "technology",
+    "cybersecurity-vendor",
+    "internet-services",
+    "manufacturing",
+    "automotive",
+    "metals-mining",
+    "chemicals",
+    "logistics-shipping",
+    "transportation-aviation",
+    "transportation-rail",
+    "retail",
+    "hospitality-gaming",
+    "food-agriculture",
+    "media-entertainment",
+    "education-research",
+    "legal-professional",
+    "consumer",
+    "civil-society",
+    "it-services-msp",
+    "cultural-heritage",
+    "contractors-services"
+  ],
+  "relation_types": {
+    "same-actor": "Both attributed to the same actor/cluster.",
+    "shared-tool": "Reuse of the same malware family or tool.",
+    "shared-exploit": "Same vulnerability / exploit used.",
+    "code-lineage": "Malware code directly descends from or reuses code of the other.",
+    "enabled-by": "This attack was made possible by the other (e.g. leaked exploit).",
+    "successor": "Later operation in the same campaign line / escalation of the other.",
+    "precursor": "Earlier operation that set up or foreshadowed the other.",
+    "retaliation": "Widely assessed as a response to the other.",
+    "inspired": "Technique or playbook copied, without shared code/actor.",
+    "same-campaign": "Part of the same named campaign or conflict.",
+    "same-target": "Hit the same organization or national system.",
+    "false-flag": "One deliberately imitated the other to mislead attribution."
+  },
+  "attribution_confidence": {
+    "confirmed": "Official government attribution with indictment/sanctions or admission, or overwhelming public evidence.",
+    "high": "Multiple independent governments or vendors concur.",
+    "medium": "Single credible vendor or government, or strong circumstantial evidence.",
+    "low": "Speculative / disputed.",
+    "unknown": "No meaningful attribution."
+  },
+  "source_types": [
+    "government",
+    "court-indictment",
+    "vendor-report",
+    "academic",
+    "journalism",
+    "company-disclosure",
+    "book",
+    "standards-body",
+    "other"
+  ],
+  "severity_dimensions": {
+    "$comment": "Each scored 0-5 by the researcher. Composite + tier are computed by scripts/build.mjs, not hand-set.",
+    "economic": {
+      "weight": 0.2,
+      "0": "negligible",
+      "1": "<$10M",
+      "2": "$10M-$100M",
+      "3": "$100M-$1B",
+      "4": "$1B-$5B",
+      "5": ">$5B"
+    },
+    "physical": {
+      "weight": 0.2,
+      "0": "none",
+      "1": "physical processes briefly disrupted",
+      "2": "physical process manipulated / safety risk",
+      "3": "equipment damaged or outage hitting civilians",
+      "4": "major physical destruction or national-scale outage",
+      "5": "loss of life plausibly attributable"
+    },
+    "scale": {
+      "weight": 0.15,
+      "0": "single small target",
+      "1": "single large org",
+      "2": "dozens of orgs / one sector",
+      "3": "hundreds-thousands of orgs or national scale",
+      "4": "multi-national, >10 countries",
+      "5": "global, >100 countries / >100k systems"
+    },
+    "societal": {
+      "weight": 0.15,
+      "0": "no public effect",
+      "1": "limited customer impact",
+      "2": "regional essential service disruption",
+      "3": "national essential service disruption",
+      "4": "severe multi-week disruption of health/energy/food/government",
+      "5": "state of emergency / life-safety at scale"
+    },
+    "strategic": {
+      "weight": 0.15,
+      "0": "none",
+      "1": "minor",
+      "2": "notable policy response",
+      "3": "sanctions/indictments, doctrine shifts",
+      "4": "reshaped national cyber policy / international norms",
+      "5": "landmark: changed how states think about cyber conflict"
+    },
+    "novelty": {
+      "weight": 0.15,
+      "0": "commodity",
+      "1": "competent",
+      "2": "notable technique",
+      "3": "first of a kind in a sector",
+      "4": "first of a kind globally",
+      "5": "historic technical leap (e.g. first cyber-physical weapon)"
+    }
+  },
+  "tiers": {
+    "$comment": "Calibrated on the 85-attack v0.1 distribution: S ~top 5%, A ~next 30%, B ~next 30%, C rest.",
+    "S": {
+      "label": "CATASTROPHIC",
+      "min": 62
+    },
+    "A": {
+      "label": "CRITICAL",
+      "min": 52
+    },
+    "B": {
+      "label": "SEVERE",
+      "min": 41
+    },
+    "C": {
+      "label": "MAJOR",
+      "min": 0
+    }
+  }
+}

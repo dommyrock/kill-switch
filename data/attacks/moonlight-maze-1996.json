@@ -1,0 +1,122 @@
+{
+  "id": "moonlight-maze-1996",
+  "name": "Moonlight Maze",
+  "aliases": ["Operation Moonlight Maze"],
+  "summary": "A multi-year intrusion campaign, beginning around 1996 and discovered by US officials in 1998, against Solaris and IRIX systems at the Pentagon, NASA, the Department of Energy, national labs, defense contractors and US universities. Operators logged in manually, used sniffers and the LOKI2-derived covert backdoor, and relayed stolen data through compromised hosts such as a UK server ('HRTest'). The FBI-led investigation traced activity to Russian IP space; Russia denied involvement and no one was charged.",
+  "why_it_matters": "Widely regarded as the first publicly known state-level cyber-espionage campaign against the United States; it drove early US cyber-defense organisation and, per 2017 Kaspersky/King's College research, may be the ancestor of the long-running Turla toolset.",
+  "dates": {
+    "start": "1996",
+    "end": "1999",
+    "discovered": "1998-03",
+    "disclosed": "1999-03",
+    "precision": "approx"
+  },
+  "categories": ["espionage"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "moonlight-maze-actor",
+        "name": "Moonlight Maze operators",
+        "type": "nation-state",
+        "sponsor_country": "RU"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": ["US DoD / FBI (traced to Russian infrastructure)", "Kaspersky Lab & King's College London (2017, tentative Turla link)"],
+    "motive": ["espionage", "military"],
+    "notes": "US investigators traced the intrusions to a mainframe/IP space in the former Soviet Union; Russia denied involvement. Kaspersky (Raiu, Guerrero-Saade, Moore) and Thomas Rid linked Moonlight Maze tooling to Penquin Turla (LOKI2-based backdoor) but explicitly call the Moonlight Maze–Turla connection a working hypothesis, not a conclusion."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Pentagon, NASA, DOE, national labs, universities, contractors."},
+      {"country": "GB", "role": "collateral", "note": "Compromised UK Solaris host 'HRTest' used as a relay; its administrator's logs later enabled the 2017 research."}
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["military-defense", "government", "education-research", "nuclear"],
+    "organizations": [
+      {"name": "US Department of Defense (Pentagon)", "country": "US", "sector": "military-defense", "impact": "Unclassified networks penetrated; maps of installations, troop configurations and hardware designs reportedly taken."},
+      {"name": "NASA", "country": "US", "sector": "government"},
+      {"name": "US Department of Energy and national laboratories", "country": "US", "sector": "nuclear"},
+      {"name": "US universities and research labs", "country": "US", "sector": "education-research"}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["endpoint-os", "identity-auth", "os-kernel"],
+  "kill_chain": {
+    "initial_access": ["Compromise of internet-facing Unix (Solaris, IRIX) hosts; exact initial vector unknown"],
+    "propagation": ["Manual logins with stolen credentials", "Sniffers on compromised hosts harvesting further credentials"],
+    "persistence": ["LOKI2-derived covert backdoor tunneling over ICMP/UDP", "Custom tasking scripts and binaries compiled for SPARC and MIPS"],
+    "payload_effect": ["Bulk exfiltration of unclassified data via relay hosts"],
+    "mitre_techniques": ["T1078", "T1040", "T1095", "T1090", "T1005", "T1041", "T1059"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "loki2", "name": "LOKI2 (modified)", "kind": "rat-backdoor", "role": "Covert-channel backdoor; open-source Phrack tool later evolved into Penquin Turla"},
+      {"id": "penquin-turla", "name": "Penquin Turla (ancestor)", "kind": "rat-backdoor", "role": "Kaspersky's hypothesised descendant of Moonlight Maze tooling"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Operators relayed through compromised university/commercial hosts, including the UK system HRTest whose admin, with the Metropolitan Police and FBI, logged roughly six months of operator activity (later supplied to researchers by retired admin David Hedges)."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate."
+    },
+    "records_exposed": null,
+    "systems_affected": null,
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Tens of thousands of unclassified files reportedly exfiltrated (investigators claimed a printout would stand three times the height of the Washington Monument)",
+      "Prompted an FBI-led multi-agency investigation and an approach to Russian authorities in 1999",
+      "Accelerated creation of DoD's Joint Task Force–Computer Network Defense"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 1, "physical": 0, "scale": 2, "societal": 0, "strategic": 3, "novelty": 4},
+    "rationale": "No measurable economic or physical effect. Dozens of US government, lab and university networks hit. Strategically significant as the first recognised foreign state espionage campaign against US networks, shaping US cyber-defense organisation and US–Russia counterintelligence relations, though without sanctions or indictments. Novelty 4 as the first publicly known state cyber-espionage campaign of its kind globally."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["FBI/DoD joint investigation; FBI memos to its Moscow legal attaché in 1999 show attempts to seek Russian cooperation", "Contributed to stand-up of DoD Joint Task Force–Computer Network Defense (JTF-CND)"],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "1996", "event": "Earliest activity and samples dated by later Kaspersky analysis."},
+    {"date": "1998-03", "event": "US officials detect probing of Pentagon and other networks."},
+    {"date": "1998-09-19", "event": "FBI memo to National Security Division titled 'Moonlight Maze' (one of the declassified FBI files)."},
+    {"date": "1999-03", "event": "Campaign becomes public."},
+    {"date": "1999-04-15", "event": "FBI memo 'RE: (U) Moonlight Maze' (Secret), later released via FOIA."},
+    {"date": "2017-04-03", "event": "Kaspersky and King's College London publish 'Penquin's Moonlit Maze', tying the tooling tentatively to Turla."}
+  ],
+  "relations": [
+    {"target": "solar-sunrise-1998", "type": "same-target", "note": "Both hit DoD unclassified networks in 1998 and together drove creation of JTF-CND."},
+    {"target": "buckshot-yankee-2008", "type": "successor", "note": "If the Kaspersky hypothesis holds, the same Russian lineage (Turla) later produced agent.btz, behind the 2008 DoD compromise."}
+  ],
+  "notable_facts": [
+    "The 2017 research was made possible because a UK system administrator had kept the HRTest relay machine and its logs for nearly 20 years.",
+    "The operators ran sniffers on compromised hosts, which inadvertently captured logs of their own activity."
+  ],
+  "disputed": [
+    "Attribution to the Russian state rests on IP tracing and timing; Russia denied involvement and US officials publicly called the sponsor unknown.",
+    "The Moonlight Maze → Turla lineage is circumstantial (shared LOKI2 base); Kaspersky called a firm conclusion 'premature'.",
+    "The 'three times the height of the Washington Monument' volume claim is anecdotal."
+  ],
+  "sources": [
+    {"title": "Penquin's Moonlit Maze", "publisher": "Kaspersky Securelist (Raiu, Moore, Guerrero-Saade, Rid)", "url": "https://securelist.com/penquins-moonlit-maze/77883/", "type": "vendor-report", "date": "2017-04-03", "supports": ["attribution", "tooling", "kill_chain", "dates"]},
+    {"title": "Cyber War! — The Warnings (Moonlight Maze, Eligible Receiver)", "publisher": "PBS Frontline", "url": "https://www.pbs.org/wgbh/pages/frontline/shows/cyberwar/warnings/", "type": "journalism", "date": "2003", "supports": ["targets", "dates.discovered", "attribution.notes"]},
+    {"title": "RE: (U) 'Moonlight Maze' — FBI memo, 15 April 1999 (Cyber Vault Library)", "publisher": "National Security Archive / FBI (FOIA)", "url": "https://nsarchive.gwu.edu/document/19289-national-security-archive-federal-bureau", "type": "government", "date": "1999-04-15", "supports": ["timeline", "response"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": ["Full declassified FBI memo contents not reviewed.", "No public victim count or data-volume measurement.", "Exact end date unclear; related 'Storm Cloud' activity continued into the 2000s."],
+    "last_reviewed": "2026-11-30"
+  }
+}

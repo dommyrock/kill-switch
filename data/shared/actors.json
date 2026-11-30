@@ -1,0 +1,659 @@
+{
+ "$comment": "Canonical actor registry. Attack files reference these ids.",
+ "actors": {
+  "sandworm": {
+   "id": "sandworm",
+   "name": "Sandworm",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "GRU Unit 74455",
+   "mitre_group": "G0034",
+   "aliases": [
+    "Voodoo Bear",
+    "Seashell Blizzard",
+    "ELECTRUM",
+    "Telebots",
+    "IRIDIUM",
+    "APT44"
+   ]
+  },
+  "apt28": {
+   "id": "apt28",
+   "name": "APT28",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "GRU Unit 26165",
+   "mitre_group": "G0007",
+   "aliases": [
+    "Fancy Bear",
+    "Forest Blizzard",
+    "Sofacy",
+    "STRONTIUM"
+   ]
+  },
+  "apt29": {
+   "id": "apt29",
+   "name": "APT29",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "SVR",
+   "mitre_group": "G0016",
+   "aliases": [
+    "Cozy Bear",
+    "Midnight Blizzard",
+    "Nobelium",
+    "UNC2452"
+   ]
+  },
+  "turla": {
+   "id": "turla",
+   "name": "Turla",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "FSB Center 16",
+   "mitre_group": "G0010",
+   "aliases": [
+    "Snake",
+    "Venomous Bear",
+    "Secret Blizzard"
+   ]
+  },
+  "gamaredon": {
+   "id": "gamaredon",
+   "name": "Gamaredon",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "FSB",
+   "mitre_group": "G0047",
+   "aliases": [
+    "Primitive Bear",
+    "Aqua Blizzard"
+   ]
+  },
+  "dragonfly": {
+   "id": "dragonfly",
+   "name": "Dragonfly",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "FSB Center 16",
+   "mitre_group": "G0035",
+   "aliases": [
+    "Energetic Bear",
+    "Berserk Bear",
+    "TEMP.Isotope"
+   ]
+  },
+  "xenotime": {
+   "id": "xenotime",
+   "name": "XENOTIME",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "CNIIHM (assessed)",
+   "mitre_group": "G0088",
+   "aliases": [
+    "TEMP.Veles"
+   ]
+  },
+  "moonlight-maze-actor": {
+   "id": "moonlight-maze-actor",
+   "name": "Moonlight Maze actor",
+   "type": "nation-state",
+   "sponsor_country": "RU"
+  },
+  "lazarus": {
+   "id": "lazarus",
+   "name": "Lazarus Group",
+   "type": "nation-state",
+   "sponsor_country": "KP",
+   "unit": "RGB",
+   "mitre_group": "G0032",
+   "aliases": [
+    "Hidden Cobra",
+    "Diamond Sleet",
+    "APT38",
+    "BlueNoroff",
+    "TraderTraitor",
+    "Andariel"
+   ]
+  },
+  "apt1": {
+   "id": "apt1",
+   "name": "APT1",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "PLA Unit 61398",
+   "mitre_group": "G0006",
+   "aliases": [
+    "Comment Crew"
+   ]
+  },
+  "apt3": {
+   "id": "apt3",
+   "name": "APT3",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "MSS (Boyusec)",
+   "mitre_group": "G0022",
+   "aliases": [
+    "Gothic Panda"
+   ]
+  },
+  "apt10": {
+   "id": "apt10",
+   "name": "APT10",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "MSS Tianjin",
+   "mitre_group": "G0045",
+   "aliases": [
+    "Stone Panda",
+    "menuPass"
+   ]
+  },
+  "apt41": {
+   "id": "apt41",
+   "name": "APT41",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "Chengdu 404",
+   "mitre_group": "G0096",
+   "aliases": [
+    "Double Dragon",
+    "Winnti",
+    "Brass Typhoon"
+   ]
+  },
+  "apt40": {
+   "id": "apt40",
+   "name": "APT40",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "MSS Hainan",
+   "mitre_group": "G0065",
+   "aliases": [
+    "Gingham Typhoon",
+    "Leviathan"
+   ]
+  },
+  "hafnium": {
+   "id": "hafnium",
+   "name": "HAFNIUM",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "mitre_group": "G0125",
+   "aliases": [
+    "Silk Typhoon"
+   ]
+  },
+  "volt-typhoon": {
+   "id": "volt-typhoon",
+   "name": "Volt Typhoon",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "mitre_group": "G1017",
+   "aliases": [
+    "Bronze Silhouette",
+    "Vanguard Panda"
+   ]
+  },
+  "salt-typhoon": {
+   "id": "salt-typhoon",
+   "name": "Salt Typhoon",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "MSS-linked contractors",
+   "aliases": [
+    "GhostEmperor",
+    "FamousSparrow",
+    "Earth Estries"
+   ]
+  },
+  "elderwood": {
+   "id": "elderwood",
+   "name": "Elderwood",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "aliases": [
+    "Aurora Panda",
+    "APT17 (overlap)"
+   ]
+  },
+  "china-state-unknown": {
+   "id": "china-state-unknown",
+   "name": "PRC state actor (unspecified)",
+   "type": "nation-state",
+   "sponsor_country": "CN"
+  },
+  "equation-group": {
+   "id": "equation-group",
+   "name": "Equation Group",
+   "type": "nation-state",
+   "sponsor_country": "US",
+   "unit": "NSA TAO (assessed)",
+   "mitre_group": "G0020"
+  },
+  "olympic-games": {
+   "id": "olympic-games",
+   "name": "Operation Olympic Games",
+   "type": "nation-state",
+   "sponsor_country": "US",
+   "unit": "NSA + Unit 8200 (reported)",
+   "aliases": [
+    "US-Israel"
+   ]
+  },
+  "unit-8200": {
+   "id": "unit-8200",
+   "name": "Unit 8200",
+   "type": "nation-state",
+   "sponsor_country": "IL",
+   "unit": "IDF Unit 8200"
+  },
+  "shadow-brokers": {
+   "id": "shadow-brokers",
+   "name": "The Shadow Brokers",
+   "type": "unknown"
+  },
+  "apt33": {
+   "id": "apt33",
+   "name": "APT33",
+   "type": "nation-state",
+   "sponsor_country": "IR",
+   "mitre_group": "G0064",
+   "aliases": [
+    "Elfin",
+    "Peach Sandstorm"
+   ]
+  },
+  "apt34": {
+   "id": "apt34",
+   "name": "APT34",
+   "type": "nation-state",
+   "sponsor_country": "IR",
+   "mitre_group": "G0049",
+   "aliases": [
+    "OilRig",
+    "Hazel Sandstorm"
+   ]
+  },
+  "apt35": {
+   "id": "apt35",
+   "name": "APT35",
+   "type": "nation-state",
+   "sponsor_country": "IR",
+   "unit": "IRGC",
+   "mitre_group": "G0059",
+   "aliases": [
+    "Charming Kitten",
+    "Mint Sandstorm"
+   ]
+  },
+  "cutting-sword-of-justice": {
+   "id": "cutting-sword-of-justice",
+   "name": "Cutting Sword of Justice",
+   "type": "state-affiliated",
+   "sponsor_country": "IR"
+  },
+  "izz-ad-din-al-qassam-cyber-fighters": {
+   "id": "izz-ad-din-al-qassam-cyber-fighters",
+   "name": "Izz ad-Din al-Qassam Cyber Fighters",
+   "type": "state-affiliated",
+   "sponsor_country": "IR"
+  },
+  "homeland-justice": {
+   "id": "homeland-justice",
+   "name": "HomeLand Justice",
+   "type": "state-affiliated",
+   "sponsor_country": "IR",
+   "unit": "MOIS",
+   "aliases": [
+    "Void Manticore"
+   ]
+  },
+  "cyberav3ngers": {
+   "id": "cyberav3ngers",
+   "name": "CyberAv3ngers",
+   "type": "state-affiliated",
+   "sponsor_country": "IR",
+   "unit": "IRGC-CEC"
+  },
+  "predatory-sparrow": {
+   "id": "predatory-sparrow",
+   "name": "Predatory Sparrow",
+   "type": "state-affiliated",
+   "sponsor_country": "IL",
+   "unit": "(assessed)",
+   "aliases": [
+    "Gonjeshke Darande"
+   ]
+  },
+  "conti": {
+   "id": "conti",
+   "name": "Conti",
+   "type": "criminal",
+   "sponsor_country": "RU",
+   "mitre_group": "G0102",
+   "aliases": [
+    "Wizard Spider"
+   ]
+  },
+  "darkside": {
+   "id": "darkside",
+   "name": "DarkSide",
+   "type": "criminal",
+   "sponsor_country": "RU",
+   "aliases": [
+    "Carbon Spider (overlap)"
+   ]
+  },
+  "revil": {
+   "id": "revil",
+   "name": "REvil",
+   "type": "criminal",
+   "sponsor_country": "RU",
+   "mitre_group": "G0115",
+   "aliases": [
+    "Sodinokibi",
+    "Gold Southfield"
+   ]
+  },
+  "clop": {
+   "id": "clop",
+   "name": "Cl0p",
+   "type": "criminal",
+   "mitre_group": "G0092",
+   "aliases": [
+    "FIN11",
+    "TA505"
+   ]
+  },
+  "lockbit": {
+   "id": "lockbit",
+   "name": "LockBit",
+   "type": "criminal"
+  },
+  "alphv": {
+   "id": "alphv",
+   "name": "ALPHV",
+   "type": "criminal",
+   "aliases": [
+    "BlackCat"
+   ]
+  },
+  "scattered-spider": {
+   "id": "scattered-spider",
+   "name": "Scattered Spider",
+   "type": "criminal",
+   "mitre_group": "G1015",
+   "aliases": [
+    "UNC3944",
+    "Octo Tempest",
+    "0ktapus"
+   ]
+  },
+  "shinyhunters": {
+   "id": "shinyhunters",
+   "name": "ShinyHunters",
+   "type": "criminal",
+   "aliases": [
+    "UNC5537 (overlap)"
+   ]
+  },
+  "lapsus": {
+   "id": "lapsus",
+   "name": "LAPSUS$",
+   "type": "criminal",
+   "mitre_group": "G1004",
+   "aliases": [
+    "DEV-0537",
+    "Strawberry Tempest"
+   ]
+  },
+  "qilin": {
+   "id": "qilin",
+   "name": "Qilin",
+   "type": "criminal",
+   "aliases": [
+    "Agenda"
+   ]
+  },
+  "evil-corp": {
+   "id": "evil-corp",
+   "name": "Evil Corp",
+   "type": "criminal",
+   "sponsor_country": "RU",
+   "mitre_group": "G0119",
+   "aliases": [
+    "Indrik Spider"
+   ]
+  },
+  "killnet": {
+   "id": "killnet",
+   "name": "KillNet",
+   "type": "hacktivist",
+   "sponsor_country": "RU"
+  },
+  "rhysida": {
+   "id": "rhysida",
+   "name": "Rhysida",
+   "type": "criminal",
+   "mitre_group": "G1047"
+  },
+  "blacksuit": {
+   "id": "blacksuit",
+   "name": "BlackSuit",
+   "type": "criminal",
+   "aliases": [
+    "Royal (successor)"
+   ]
+  },
+  "ransomhub": {
+   "id": "ransomhub",
+   "name": "RansomHub",
+   "type": "criminal"
+  },
+  "brain-cipher": {
+   "id": "brain-cipher",
+   "name": "Brain Cipher",
+   "type": "criminal"
+  },
+  "jia-tan": {
+   "id": "jia-tan",
+   "name": "Jia Tan",
+   "type": "unknown",
+   "aliases": [
+    "JiaT75"
+   ]
+  },
+  "dragonforce": {
+   "id": "dragonforce",
+   "name": "DragonForce",
+   "type": "criminal"
+  },
+  "linen-typhoon": {
+   "id": "linen-typhoon",
+   "name": "Linen Typhoon",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "mitre_group": "G0027",
+   "aliases": [
+    "APT27",
+    "Emissary Panda"
+   ]
+  },
+  "violet-typhoon": {
+   "id": "violet-typhoon",
+   "name": "Violet Typhoon",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "mitre_group": "G0128",
+   "aliases": [
+    "APT31",
+    "Zirconium"
+   ]
+  },
+  "storm-2603": {
+   "id": "storm-2603",
+   "name": "Storm-2603",
+   "type": "criminal",
+   "sponsor_country": "CN"
+  },
+  "handala": {
+   "id": "handala",
+   "name": "Handala",
+   "type": "state-affiliated",
+   "sponsor_country": "IR",
+   "unit": "MOIS (assessed)"
+  },
+  "comodohacker": {
+   "id": "comodohacker",
+   "name": "ComodoHacker",
+   "type": "individual",
+   "sponsor_country": "IR",
+   "aliases": [
+    "Ich Sun"
+   ]
+  },
+  "fsb-center-18": {
+   "id": "fsb-center-18",
+   "name": "FSB Center 18",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "FSB Center for Information Security"
+  },
+  "cadet-blizzard": {
+   "id": "cadet-blizzard",
+   "name": "Cadet Blizzard",
+   "type": "nation-state",
+   "sponsor_country": "RU",
+   "unit": "GRU Unit 29155",
+   "mitre_group": "G1003",
+   "aliases": [
+    "DEV-0586",
+    "Ember Bear"
+   ]
+  },
+  "aquatic-panda": {
+   "id": "aquatic-panda",
+   "name": "Aquatic Panda",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "mitre_group": "G0143"
+  },
+  "hellokitty": {
+   "id": "hellokitty",
+   "name": "HelloKitty",
+   "type": "criminal",
+   "aliases": [
+    "Death Kitty"
+   ]
+  },
+  "hive": {
+   "id": "hive",
+   "name": "Hive",
+   "type": "criminal"
+  },
+  "aleksandr-ermakov": {
+   "id": "aleksandr-ermakov",
+   "name": "Aleksandr Ermakov",
+   "type": "individual",
+   "sponsor_country": "RU"
+  },
+  "mirai-authors": {
+   "id": "mirai-authors",
+   "name": "Mirai authors",
+   "type": "individual",
+   "sponsor_country": "US",
+   "aliases": [
+    "Paras Jha",
+    "Josiah White",
+    "Dalton Norman"
+   ]
+  },
+  "pla-54th-research-institute": {
+   "id": "pla-54th-research-institute",
+   "name": "PLA 54th Research Institute",
+   "type": "nation-state",
+   "sponsor_country": "CN",
+   "unit": "PLA 54th Research Institute"
+  },
+  "lockergoga-megacortex-group": {
+   "id": "lockergoga-megacortex-group",
+   "name": "LockerGoga/MegaCortex group",
+   "type": "criminal"
+  },
+  "doppel-spider": {
+   "id": "doppel-spider",
+   "name": "Doppel Spider",
+   "type": "criminal",
+   "sponsor_country": "RU",
+   "aliases": [
+    "DoppelPaymer operators"
+   ]
+  },
+  "robert-morris": {
+   "id": "robert-morris",
+   "name": "Robert Tappan Morris",
+   "type": "individual",
+   "sponsor_country": "US"
+  },
+  "ehud-tenenbaum": {
+   "id": "ehud-tenenbaum",
+   "name": "Ehud Tenenbaum",
+   "type": "individual",
+   "sponsor_country": "IL",
+   "aliases": [
+    "The Analyzer"
+   ]
+  },
+  "cloverdale-teens": {
+   "id": "cloverdale-teens",
+   "name": "Cloverdale teens",
+   "type": "individual",
+   "sponsor_country": "US",
+   "aliases": [
+    "Makaveli",
+    "TooShort"
+   ]
+  },
+  "onel-de-guzman": {
+   "id": "onel-de-guzman",
+   "name": "Onel de Guzman",
+   "type": "individual",
+   "sponsor_country": "PH"
+  },
+  "jeffrey-lee-parson": {
+   "id": "jeffrey-lee-parson",
+   "name": "Jeffrey Lee Parson",
+   "type": "individual",
+   "sponsor_country": "US",
+   "aliases": [
+    "teekid"
+   ]
+  },
+  "russian-patriotic-hackers": {
+   "id": "russian-patriotic-hackers",
+   "name": "Russian 'patriotic hackers'",
+   "type": "hacktivist",
+   "sponsor_country": "RU",
+   "aliases": [
+    "Nashi",
+    "StopGeorgia.ru"
+   ]
+  },
+  "russian-business-network": {
+   "id": "russian-business-network",
+   "name": "Russian Business Network",
+   "type": "criminal",
+   "sponsor_country": "RU",
+   "aliases": [
+    "RBN"
+   ]
+  },
+  "unknown": {
+   "id": "unknown",
+   "name": "Unattributed",
+   "type": "unknown"
+  }
+ }
+}

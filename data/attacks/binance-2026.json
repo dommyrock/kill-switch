@@ -1,0 +1,161 @@
+{
+  "id": "binance-2026",
+  "name": "Binance hot-wallet heist",
+  "aliases": ["2026 Binance hack", "Binance $6.3 billion theft"],
+  "summary": "On 29 October 2026 attackers drained Binance hot wallets on ten blockchains of roughly US$6.3-6.4 billion in crypto-assets, most of it in about 20 minutes. Binance traced access to compromised engineer workstations (including a fake job interview lure) that yielded a deployment permission token, and on Ethereum the attacker abused pre-signed EIP-7702 authorizations to turn the hot wallet into an attacker-controlled sweeper. The FBI attributed the theft to North Korea's TraderTraitor cluster on 31 October; stablecoin issuers froze roughly US$2.7-3 billion and Binance covered user losses from its own reserves.",
+  "why_it_matters": "The largest theft of any kind on record - about four times the Bybit heist eight months earlier - and proof that the DPRK's social-engineering-to-signing-infrastructure playbook scales from a single exchange wallet to an exchange's entire multi-chain hot-wallet estate. It also showed that issuer freezes (Tether, Circle, Ripple, WLF) and chain-governance intervention (Arbitrum Security Council) are now a material part of incident response for crypto theft.",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-10-30",
+    "discovered": "2026-10-29",
+    "disclosed": "2026-10-30",
+    "precision": "approx"
+  },
+  "categories": ["financial-theft"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group (TraderTraitor)",
+        "aliases": ["TraderTraitor", "Jade Sleet", "APT38"],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "TraderTraitor (RGB-linked crypto-theft cluster)",
+        "mitre_group": "G0032"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": ["US FBI", "TRM Labs", "Elliptic", "Chainalysis"],
+    "motive": ["financial"],
+    "notes": "FBI public alert (31 Oct 2026) named North Korea / TraderTraitor and published 628 laundering addresses. TRM Labs and Elliptic had independently assessed TraderTraitor on staging patterns shared with Bybit (2025), KelpDAO and Bitget (2026). North Korea, via a Kim Yo Jong statement on KCNA (3 Nov 2026), denied involvement. No indictment or sanctions as of 2026-11-30."
+  },
+  "geography": {
+    "origin_countries": ["KP"],
+    "target_countries": [
+      {"country": "AE", "role": "primary", "note": "Binance has no single declared HQ; its ADGM (Abu Dhabi) entities are its principal regulated group entities. Customers worldwide."},
+      {"country": "GB", "role": "collateral", "note": "UK FCA said it is investigating potential impact on UK users."}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["crypto", "finance-banking"],
+    "organizations": [
+      {"name": "Binance", "sector": "crypto", "impact": "~US$6.3-6.4B drained from hot wallets on 10 chains; withdrawals suspended ~29 Oct-1 Nov; losses absorbed from SAFU, insurance fund, BTC reserve and treasury"},
+      {"name": "Tether", "sector": "crypto", "impact": "Froze ~US$1.77B USDT in attacker wallets"},
+      {"name": "Circle", "sector": "crypto", "impact": "Froze ~US$825M USDC"}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["human", "endpoint-os", "identity-auth", "software-supply-chain", "financial-messaging"],
+  "kill_chain": {
+    "initial_access": [
+      "June 2026: an engineer downloaded trojanised software; Binance detected and removed it but the actor learned roles and colleagues (per Binance post-mortem as reported)",
+      "September 2026: a second engineer approached via a fake job interview on an external job platform; malware went undetected"
+    ],
+    "propagation": [
+      "Actor took control of a further engineer's computer (reportedly via an internal AI tool) and recovered a deployment permission token",
+      "Token used from a third engineer's machine to reach a service container that submits withdrawal transactions"
+    ],
+    "persistence": ["Pre-signed EIP-7702 authorizations for ~50 consecutive nonces delegated the Ethereum hot wallet to an attacker sweeper contract, so halting Binance's own systems did not stop repeated sweeps"],
+    "payload_effect": [
+      "Ordinary signed transfers drained hot wallets on Bitcoin, Tron, XRPL, Solana, Avalanche, Polygon, Arbitrum, Optimism, Base",
+      "Rapid laundering: discounted stablecoin-to-ETH swaps via UniswapX market makers, Aave borrowing against stolen USDT, BTC peel chains"
+    ],
+    "mitre_techniques": ["T1566.003", "T1204.002", "T1528", "T1078", "T1657"]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Operator wallet funded by small Tornado Cash withdrawals ~36h before the theft; code tested on three wallets before deployment. Malware families used on engineer endpoints have not been publicly named. FBI released 628 addresses (608 ETH, 19 BTC, 1 SOL)."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 3250000000,
+      "high": 6430000000,
+      "best_estimate": 6360000000,
+      "basis": "Gross theft: TRM Labs US$6.36B (at time-of-theft prices), Elliptic US$6.43B, Binance ~US$6.3B, FBI 'more than $6 billion'. Low bound = Elliptic's ~US$3.25B held in unfreezable assets after ~US$2.85B frozen (Nov 2026). Nominal USD, 2026."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": 6360000000,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Withdrawals suspended on several networks 29 Oct; phased resumption from 1 Nov 2026 (06:00 UTC)",
+    "physical_damage": false,
+    "casualties": "None",
+    "effects": [
+      "Largest theft on record, ~4x Bybit (Feb 2025)",
+      "~US$2.7-3.0B in stablecoins frozen by issuers within hours; Arbitrum Security Council force-moved ~US$30M",
+      "Binance covered ~95-98% of affected balances within days from own reserves; users reportedly bore no losses",
+      "Bitcoin fell ~5% to below US$80,000; DefiLlama recorded ~US$4.9B net outflows from Binance by 2 Nov",
+      "UK FCA opened inquiry into impact on UK users"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 4,
+      "physical": 0,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 3
+    },
+    "rationale": "Economic 4 rather than 5: gross theft exceeds US$6B, but ~US$2.85B was frozen and Binance absorbed the remainder, so unrecovered loss sits around US$3.3B (the $1-5B band). Scale 2: one organization, but with market-wide price and outflow effects. Societal 1: users were reimbursed. Strategic 2: FBI attribution and FCA inquiry; no sanctions or indictments yet, though it materially funds a sanctioned weapons programme. Novelty 3: first multi-chain compromise of an exchange's hot-wallet signing infrastructure at this scale and first major abuse of pre-signed EIP-7702 delegations for persistence."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "FBI, US Secret Service and IRS-CI asked VASPs to block 628 laundering addresses (31 Oct 2026)",
+      "UK FCA investigation into impact on UK users"
+    ],
+    "takedowns": [
+      "Tether, Circle, Ripple and World Liberty Financial froze attacker-held stablecoins; Aave froze affected markets; Arbitrum Security Council forced transfers out of attacker wallet"
+    ]
+  },
+  "timeline": [
+    {"date": "2026-06", "event": "Engineer A downloads infected software; detected and removed, but actor learns team structure (per Binance post-mortem)"},
+    {"date": "2026-09", "event": "Engineer B lured with fake job interview; malware undetected"},
+    {"date": "2026-10-28", "event": "Operator wallet funded via small Tornado Cash withdrawals"},
+    {"date": "2026-10-29", "event": "20:05-20:24 UTC: XRP, Solana, Optimism, Bitcoin, Ethereum and Tron hot wallets drained; further sweeps until ~23:56"},
+    {"date": "2026-10-29", "event": "21:01-22:10 UTC: Tether, Circle, Ripple and WLF freeze attacker stablecoins"},
+    {"date": "2026-10-30", "event": "Binance announces incident and suspends withdrawals on several networks"},
+    {"date": "2026-10-31", "event": "FBI attributes theft to North Korea's TraderTraitor; Binance reports 90% of losses replenished"},
+    {"date": "2026-11-01", "event": "Phased resumption of withdrawals"},
+    {"date": "2026-11-03", "event": "Binance post-mortem; Kim Yo Jong denies DPRK involvement"}
+  ],
+  "relations": [
+    {"target": "bybit-2025", "type": "successor", "note": "Same TraderTraitor cluster per FBI/TRM; same pre-staging and burst-signing pattern, ~4x the size of Bybit"},
+    {"target": "ronin-bridge-2022", "type": "same-actor", "note": "Earlier Lazarus/TraderTraitor-style crypto heist built on social engineering via fake job offers"}
+  ],
+  "notable_facts": [
+    "Most of the US$6.3B left Binance in roughly 20 minutes",
+    "Laundering was largely automated: Elliptic counted 1,113 TRX transfers with a median 90-second gap",
+    "The attacker sold USDT at 10-26% discounts to convert quickly before issuer freezes",
+    "Binance said the operation 'was not carried out by one person' after first blaming a single DevOps engineer's laptop"
+  ],
+  "disputed": [
+    "Total stolen: Binance ~US$6.3B, TRM US$6.36B, Elliptic US$6.43B; a TechRadar headline cited US$6.7B",
+    "Frozen total: TRM ~US$2.7B, Chainalysis ~US$2.8B, Elliptic US$2.85B verified; Binance co-CEO claimed Ripple helped stop ~US$200M but TRM confirmed only US$40.5M on-chain",
+    "Initial-access narrative changed from a single compromised DevOps laptop to a months-long multi-engineer compromise; the full post-mortem was not directly reviewed here",
+    "North Korea denies responsibility; US President reportedly said 'We don't know if it's North Korea' on 31 Oct"
+  ],
+  "sources": [
+    {"title": "North Korea steals USD 6.36 billion from Binance in the largest hack in history", "publisher": "TRM Labs", "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history", "type": "vendor-report", "date": "2026-10-30", "supports": ["kill_chain", "impact.stolen_usd", "timeline", "attribution", "response.takedowns"]},
+    {"title": "The largest theft in history: North Korea likely behind the $6.4 billion Binance hack", "publisher": "Elliptic", "url": "https://www.elliptic.co/insights/binance-largest-hack-in-history/", "type": "vendor-report", "date": "2026-11", "supports": ["impact.economic_loss_usd", "attribution", "notable_facts", "disputed"]},
+    {"title": "FBI links $6.3 billion Binance crypto heist to North Korean hackers", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/", "type": "journalism", "date": "2026-11-01", "supports": ["attribution", "response.policy_changes", "impact.downtime"]},
+    {"title": "2026 Binance hack", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_Binance_hack", "type": "other", "supports": ["kill_chain.initial_access", "timeline", "impact.effects", "disputed"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "FBI alert and Binance post-mortem (X post) could not be fetched directly; their content is taken from BleepingComputer and Wikipedia summaries",
+      "Malware used on engineer endpoints not publicly named; MITRE technique mapping is inferred from the described chain",
+      "Final net loss depends on eventual release of frozen stablecoins and recovery of laundered ETH/BTC",
+      "Event is one month old at review; figures may still move"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

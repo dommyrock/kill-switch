@@ -1,0 +1,269 @@
+{
+  "id": "indonesia-pdn-2024",
+  "name": "Indonesia Temporary National Data Centre (PDNS 2) ransomware",
+  "aliases": [
+    "PDNS 2 Surabaya ransomware",
+    "Pusat Data Nasional Sementara attack",
+    "Brain Cipher attack on Indonesia"
+  ],
+  "summary": "On 20 June 2024 ransomware identified by Indonesia's cyber agency BSSN as Brain Cipher, a LockBit 3.0-builder variant, encrypted the government's Temporary National Data Centre 2 (PDNS 2) in Surabaya, run by Telkom subsidiary Telkomsigma. Hundreds of central and regional government services went down, including immigration and passport checks at airports and school enrolment. The government refused an $8 million ransom; most affected agencies had no backups, and the attackers later released a decryptor for free with an apology.",
+  "why_it_matters": "A single criminal ransomware intrusion took down a consolidated national government data centre in the world's fourth-most-populous country, exposing that roughly 98% of the data at the hit site was not backed up. It became a case study in the risk of centralising state digital services without resilience, and forced mandatory backup rules and an audit of all government data centres.",
+  "dates": {
+    "start": "2024-06",
+    "end": "2024-08-08",
+    "discovered": "2024-06-20",
+    "disclosed": "2024-06-24",
+    "precision": "approx"
+  },
+  "categories": [
+    "ransomware"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "brain-cipher",
+        "name": "Brain Cipher",
+        "aliases": [],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "BSSN (Indonesia)",
+      "Ministry of Communication and Informatics (Kominfo)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "BSSN identified the encryptor as Brain Cipher, a variant built with the leaked LockBit 3.0 builder; the Brain Cipher group then publicly claimed the attack and released a decryptor. Because many groups use the leaked LockBit builder, the operators are not LockBit itself. Operator nationality is unknown. Initial access was officially suspected to be password negligence; BSSN said Windows Defender was disabled before encryption."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "ID",
+        "role": "primary",
+        "note": "Central and regional government services hosted at PDNS 2 Surabaya"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "technology",
+      "education-research"
+    ],
+    "organizations": [
+      {
+        "name": "Temporary National Data Centre 2 (PDNS 2), Surabaya",
+        "country": "ID",
+        "sector": "government",
+        "impact": "Encrypted; hosted services of ~280 central and regional agencies offline for days to weeks"
+      },
+      {
+        "name": "Directorate General of Immigration",
+        "country": "ID",
+        "sector": "government",
+        "impact": "Airport immigration checks, visa, residence permit and passport services disrupted; long queues at airports"
+      },
+      {
+        "name": "Ministry of Communication and Informatics (Kominfo)",
+        "country": "ID",
+        "sector": "government",
+        "impact": "Operator ministry; Director-General of Informatics Applications resigned 1 July 2024"
+      },
+      {
+        "name": "Telkomsigma (Telkom Indonesia)",
+        "country": "ID",
+        "sector": "technology",
+        "impact": "Data centre operator"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "endpoint-os",
+    "database-data-store",
+    "identity-auth"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Suspected compromised/weak credentials ('password negligence' per Coordinating Minister Hadi Tjahjanto)"
+    ],
+    "propagation": [
+      "Lateral movement within data-centre virtualised environment (details not published)"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "Windows Defender disabled, then encryption of hosted systems including ESXi (the released decryptor was an ESXi build)",
+      "Ransom demand of ~US$8 million (IDR 131 billion)"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1562.001",
+      "T1486"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "brain-cipher",
+        "name": "Brain Cipher ransomware",
+        "kind": "ransomware",
+        "role": "Encryptor; LockBit 3.0-builder derivative"
+      },
+      {
+        "id": "lockbit-3",
+        "name": "LockBit 3.0 (leaked builder)",
+        "kind": "ransomware",
+        "role": "Code base from which Brain Cipher was built"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Few technical indicators published; BSSN said encryption left limited forensic artefacts."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No official or credible estimate of recovery or economic cost published."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 282,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Immigration services largely restored within ~4 days; Kominfo/Coordinating Ministry said PDNS 2 services fully recovered by 8 August 2024 (~7 weeks).",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "Hundreds of central and regional government services disrupted (at least 210 per initial reporting; 282 agency tenants per Kominfo figures)",
+      "Airport immigration checks and passport/visa processing disrupted",
+      "Online school and university enrolment disrupted",
+      "About 98% of data at the affected site reported as not backed up; Kominfo said 239 tenants lacked backups vs 43 that recovered quickly",
+      "Government refused to pay $8 million ransom; Brain Cipher released decryptor free on 3 July 2024"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 3,
+      "societal": 3,
+      "strategic": 2,
+      "novelty": 1
+    },
+    "rationale": "Economic 1: no cost estimate exists and no ransom was paid; scored conservatively. Scale 3: national-scale, ~280 government agencies on one platform. Societal 3: national essential government services (border immigration, permits, education enrolment) disrupted, mostly for days, some for weeks. Strategic 2: senior official resigned, presidential audit of all government data centres, mandatory backup rule, review of BSSN regulations, but no indictments or international response. Novelty 1: commodity LockBit-derived ransomware; notable only for the target's lack of backups."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "President Joko Widodo ordered an audit of government data centres",
+      "Backups for every tenant ministry/agency made mandatory (Coordinating Minister Hadi Tjahjanto, 1 July 2024); PDNS 2 backups moved to Batam disaster recovery site",
+      "Presidential review of regulations on cyber operations including BSSN"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2024-06-20",
+      "event": "PDNS 2 Surabaya encrypted; government services go down"
+    },
+    {
+      "date": "2024-06-24",
+      "event": "Kominfo and BSSN confirm Brain Cipher ransomware and $8M demand"
+    },
+    {
+      "date": "2024-07-01",
+      "event": "DG of Informatics Applications Semuel Pangerapan resigns; mandatory backup rule announced"
+    },
+    {
+      "date": "2024-07-03",
+      "event": "Brain Cipher releases decryptor for free with apology"
+    },
+    {
+      "date": "2024-07-04",
+      "event": "Kominfo says key works on sample data"
+    },
+    {
+      "date": "2024-08-08",
+      "event": "Government says PDNS 2 services 100% recovered"
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "The attackers apologised to 'citizens of Indonesia' and claimed a penetration-test motive when releasing the key",
+    "Disaster-recovery backup at PDNS 2 had been optional for tenant agencies",
+    "A public petition calling for the communications minister's resignation drew more than 18,000 signatures"
+  ],
+  "disputed": [
+    "Count of affected agencies: reporting ranges from 'at least 210 services' to 282 tenants (239 without backup + 43 with); 282 is used here",
+    "Ransom figure sometimes reported as $13 million; $8 million (IDR 131 billion) is the government-stated figure",
+    "Whether the free decryptor was genuine goodwill, a response to pressure, or reflected exfiltration and other leverage is unclear"
+  ],
+  "sources": [
+    {
+      "title": "Indonesia's national data center hacked, ransom demanded",
+      "publisher": "The Record",
+      "url": "https://therecord.media/indonesia-national-data-centre-hacked",
+      "type": "journalism",
+      "date": "2024-06-24",
+      "supports": [
+        "summary",
+        "attribution",
+        "impact.effects",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Hackers of Indonesian government apologize, release decryptor",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2024/07/04/hackers_of_indonesian_government_apologize",
+      "type": "journalism",
+      "date": "2024-07-04",
+      "supports": [
+        "timeline",
+        "response.policy_changes",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Hacker group gives decryption key to Indonesian Government to restore national data centre",
+      "publisher": "GovInsider",
+      "url": "https://govinsider.asia/intl-en/article/hacker-group-gives-decryption-key-to-indonesian-government-to-restore-national-data-centre",
+      "type": "journalism",
+      "date": "2024-07",
+      "supports": [
+        "timeline",
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Gov't Ensures Normal Operations at Temporary National Data Center",
+      "publisher": "Cabinet Secretariat of the Republic of Indonesia",
+      "url": "https://setkab.go.id/en/govt-ensures-normal-operations-at-temporary-national-data-center/",
+      "type": "government",
+      "date": "2024-07-01",
+      "supports": [
+        "response.policy_changes"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No technical incident report published by BSSN",
+      "Initial access vector only described as suspected password negligence",
+      "No economic cost estimate",
+      "Affected-agency figures (282/239/43) come from Kominfo statements relayed by Indonesian press (Bisnis.com) that could not be opened directly",
+      "Whether data was exfiltrated is not established",
+      "Start of intrusion (pre-encryption dwell time) not published"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

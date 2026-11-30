@@ -1,0 +1,173 @@
+{
+  "id": "marks-spencer-2025",
+  "name": "Marks & Spencer / Co-op retail cyber attacks",
+  "aliases": [
+    "M&S cyber attack",
+    "UK retail attacks 2025",
+    "M&S, Co-op and Harrods attacks"
+  ],
+  "summary": "Over Easter 2025 attackers linked to Scattered Spider social-engineered their way into Marks & Spencer by impersonating an employee to a third-party help desk, then deployed DragonForce ransomware that encrypted VMware ESXi servers; M&S suspended online clothing orders for about seven weeks. In the same weeks the Co-op shut down its own network to stop encryption but lost the member records of all 6.5 million members, and Harrods reported an attempted intrusion. The UK Cyber Monitoring Centre treated M&S and Co-op as a single Category 2 systemic event costing £270m–£440m.",
+  "why_it_matters": "Showed that an English-speaking teen-dominated crew using help-desk impersonation, not exploits, could take a FTSE 100 retailer's online business offline for months and empty shelves at a national grocer. It made outsourced IT help desks (TCS) a recognised third-party risk, triggered UK parliamentary hearings and arrests, and became the first incident the CMC formally rated as a systemic event.",
+  "dates": {
+    "start": "2025-04-17",
+    "end": "2025-08",
+    "discovered": "2025-04",
+    "disclosed": "2025-04-22",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "extortion-data-theft", "data-breach"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "scattered-spider",
+        "name": "Scattered Spider",
+        "aliases": ["UNC3944", "Octo Tempest", "0ktapus"],
+        "type": "criminal",
+        "mitre_group": "G1015"
+      },
+      {
+        "id": "dragonforce",
+        "name": "DragonForce (ransomware operation)",
+        "aliases": ["DragonForce ransomware cartel"],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": ["Marks & Spencer chairman Archie Norman (DragonForce, to UK Parliament, July 2025)", "Cyber Monitoring Centre (common threat actor across M&S and Co-op)", "BleepingComputer / industry reporting (Scattered Spider)"],
+    "motive": ["financial"],
+    "notes": "M&S named DragonForce, a ransomware-as-a-service operation, working with 'loosely aligned' actors; Scattered Spider-style affiliates are widely reported as the intruders who supplied access. The NCA arrested four people (aged 17–20) in July 2025 over the M&S, Co-op and Harrods attacks but has not formally named a group. DragonForce ransomware is distinct from the 'DragonForce Malaysia' hacktivist group, which some media conflated."
+  },
+  "geography": {
+    "origin_countries": ["GB"],
+    "target_countries": [
+      {"country": "GB", "role": "primary", "note": "M&S, Co-op and Harrods are UK retailers; arrests were in the West Midlands and London."}
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["retail", "food-agriculture"],
+    "organizations": [
+      {"name": "Marks & Spencer", "country": "GB", "sector": "retail", "impact": "ESXi servers encrypted; online orders paused 25 April to June, click-and-collect restored early August; customer personal data (names, addresses, DOB, order history) stolen; H1 adjusted PBT down 55% to £184.1m."},
+      {"name": "Co-operative Group (Co-op)", "country": "GB", "sector": "retail", "impact": "Network proactively shut down before encryption; data of all 6.5 million members (names, addresses, contact details) copied; empty shelves in some stores."},
+      {"name": "Harrods", "country": "GB", "sector": "retail", "impact": "Attempted intrusion; included in NCA investigation; excluded from CMC assessment for lack of data."},
+      {"name": "Tata Consultancy Services", "country": "IN", "sector": "technology", "impact": "M&S help-desk provider reportedly tricked into resetting a password; TCS denies its network was compromised. M&S later ended the help-desk contract."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["human", "identity-auth", "managed-service-provider", "endpoint-os", "database-data-store"],
+  "kill_chain": {
+    "initial_access": ["Impersonation of an M&S employee to a third-party IT help desk to obtain a password reset (M&S chair: 'sophisticated impersonation attack', initial entry 17 April 2025)"],
+    "propagation": ["Use of reset credentials to access the corporate network and move to virtualisation infrastructure"],
+    "persistence": ["Valid accounts"],
+    "payload_effect": ["DragonForce ransomware encrypting VMware ESXi hosts at M&S", "Theft of customer data (~150 GB reported at M&S; 6.5m member records at Co-op)", "Extortion messaging; Co-op encryption pre-empted by network shutdown"],
+    "mitre_techniques": ["T1656", "T1078", "T1098", "T1486", "T1567", "T1657"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "dragonforce-ransomware", "name": "DragonForce ransomware", "kind": "ransomware", "role": "Encryptor deployed against M&S VMware ESXi servers"}
+    ],
+    "vulnerabilities": [
+      {"id": "help-desk-social-engineering", "name": "Help-desk password reset social engineering (no CVE)", "zero_day": false}
+    ],
+    "infrastructure_notes": "No software vulnerability is publicly known to have been used; access came from social engineering of an outsourced help desk. DragonForce operates as a ransomware-as-a-service 'cartel' supplying encryptors to affiliates; M&S said it was 'believed' to operate from Asia, while other reporting places the operation in Russia."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 360000000,
+      "high": 590000000,
+      "best_estimate": null,
+      "basis": "Cyber Monitoring Centre (20 June 2025) estimate of £270m–£440m combined for M&S and Co-op, converted at ~1.34 USD/GBP. Company data: M&S guided ~£300m hit to 2025/26 operating profit before mitigation (21 May 2025); booked £101.6m incident costs in H1 and £131.3m across FY2025/26, offset by £100m insurance proceeds. Co-op loss not reliably disclosed."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 3,
+    "records_exposed": 6500000,
+    "people_affected": null,
+    "downtime": "M&S online clothing orders suspended ~7 weeks (25 April to June 2025); click-and-collect suspended until early August; full online offer restored August 2025.",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "M&S H1 2025/26 adjusted profit before tax fell 55.4% to £184.1m; Fashion, Home & Beauty online sales down 42.9%.",
+      "Food availability problems, markdown and waste at M&S from manual stock allocation.",
+      "Co-op member list of 6.5 million people copied; store shortages particularly felt in rural areas reliant on Co-op.",
+      "M&S ended its long-running TCS service-desk contract later in 2025.",
+      "Four arrests by the NCA on 10 July 2025."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 2,
+      "novelty": 1
+    },
+    "rationale": "Economic 3: CMC put combined loss at £270m–£440m (~$360m–$590m). Physical 0: no physical process manipulated (supply disruption was logistical). Scale 2: three large retailers in one sector, one country. Societal 2: weeks of disrupted online retail and some regional food-availability problems, but no essential-service collapse. Strategic 2: parliamentary inquiry, NCA arrests and fuel for UK mandatory-reporting/ransom-payment debate, but no state-level sanctions. Novelty 1: help-desk impersonation plus RaaS encryption was the established Scattered Spider playbook (cf. MGM 2023)."
+  },
+  "response": {
+    "indictments": [
+      "NCA arrested four people (two males aged 19, a male aged 17, a female aged 20) in the West Midlands and London on 10 July 2025 on suspicion of Computer Misuse Act offences, blackmail, money laundering and participating in an organised crime group."
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "UK Parliament Business and Trade sub-committee took evidence from M&S and Co-op (July 2025); M&S chair called for mandatory reporting of material cyber attacks.",
+      "Cyber Monitoring Centre issued its first Category 2 systemic-event classification for a cyber incident."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2025-04-17", "event": "Initial entry into M&S network via impersonation attack on third-party help desk (per M&S chair)."},
+    {"date": "2025-04-22", "event": "M&S publicly discloses a cyber incident affecting contactless payments and click-and-collect."},
+    {"date": "2025-04-25", "event": "M&S pauses all online orders."},
+    {"date": "2025-04", "event": "Co-op shuts down parts of its network; Harrods reports attempted unauthorised access."},
+    {"date": "2025-05-13", "event": "M&S confirms customer personal data was taken; forces password resets."},
+    {"date": "2025-05-21", "event": "M&S full-year results estimate ~£300m operating-profit impact for 2025/26 before mitigation."},
+    {"date": "2025-06", "event": "M&S resumes home delivery of clothing."},
+    {"date": "2025-06-20", "event": "Cyber Monitoring Centre rates M&S/Co-op as single Category 2 systemic event, £270m–£440m."},
+    {"date": "2025-07-08", "event": "M&S chair Archie Norman tells Parliament DragonForce carried out the attack; declines to say whether a ransom was paid."},
+    {"date": "2025-07-10", "event": "NCA arrests four suspects."},
+    {"date": "2025-07-16", "event": "Co-op CEO confirms data of all 6.5 million members stolen."},
+    {"date": "2025-08", "event": "M&S click-and-collect restored and full online offer back."},
+    {"date": "2025-11-05", "event": "M&S H1 results: £101.6m incident costs, £100m insurance income; adjusted PBT down 55.4%."},
+    {"date": "2026-05-20", "event": "M&S full-year results: £131.3m incident-related costs in adjusting items for FY2025/26."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "M&S said the intruders entered on 17 April 2025 but the visible disruption began on Easter Monday, after which M&S took systems offline.",
+    "Co-op avoided encryption by pulling its own network down, but still lost its whole membership list — illustrating that shutdown limits encryption, not exfiltration.",
+    "M&S claimed the maximum £100m on its cyber insurance; Co-op reportedly had no ransomware cover.",
+    "The CMC said impact was 'narrow and deep': severe for two firms with knock-on effects to suppliers and franchisees, driven mostly by business interruption."
+  ],
+  "disputed": [
+    "Whether M&S paid a ransom: the chair repeatedly declined to say; DragonForce never listed M&S on its leak site, which some reporters read as a possible payment.",
+    "TCS's role: press reports say the TCS-run help desk was tricked; TCS says it found no indicators of compromise in its own network and does not provide cybersecurity services to M&S.",
+    "Attribution split between Scattered Spider (intruders) and DragonForce (RaaS) is based on company testimony and press reporting; NCA has not formally attributed the attack to a named group.",
+    "Total cost: M&S's ~£300m figure is a pre-mitigation operating-profit impact, distinct from £131.3m of booked incident costs and the CMC's £270m–£440m economy-wide estimate; they should not be summed.",
+    "DragonForce told the BBC it held data on ~20 million Co-op members; Co-op confirmed 6.5 million."
+  ],
+  "sources": [
+    {"title": "Full Year Results for the 52 Weeks Ended 29 March 2025 ('Reshaping for Growth')", "publisher": "Marks & Spencer Group plc", "url": "https://corporate.marksandspencer.com/media/press-releases/full-year-results-52-weeks-ended-29-march-2025", "type": "company-disclosure", "date": "2025-05-21", "supports": ["impact.economic_loss_usd", "impact.downtime"]},
+    {"title": "Half Year Results for the 26 Weeks Ended 27 September 2025", "publisher": "Marks & Spencer Group plc", "url": "https://corporate.marksandspencer.com/media/press-releases/half-year-results-26-weeks-ended-27-september-2025", "type": "company-disclosure", "date": "2025-11-05", "supports": ["impact.effects", "impact.downtime", "timeline"]},
+    {"title": "Retail cyber attacks: NCA arrest four for attacks on M&S, Co-op and Harrods", "publisher": "National Crime Agency", "url": "https://nationalcrimeagency.gov.uk/news/retail-cyber-attacks-nca-arrest-four-for-attacks-on-m-s-co-op-and-harrods", "type": "government", "date": "2025-07-10", "supports": ["response.indictments", "targets.organizations"]},
+    {"title": "M&S confirms social engineering led to massive ransomware attack", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/mands-confirms-social-engineering-led-to-massive-ransomware-attack/", "type": "journalism", "date": "2025-07-08", "supports": ["kill_chain", "attribution", "tooling.malware", "disputed"]},
+    {"title": "The financial impact of Marks & Spencer and Co-op cyberattacks could reach £440M", "publisher": "Security Affairs", "url": "https://securityaffairs.com/179225/cyber-crime/the-financial-impact-of-marks-spencer-and-co-op-cyberattacks-could-reach-440m.html", "type": "journalism", "date": "2025-06-23", "supports": ["impact.economic_loss_usd", "severity"]},
+    {"title": "UK retail giant Co-op confirms hackers stole all 6.5 million customer records", "publisher": "TechCrunch", "url": "https://techcrunch.com/2025/07/16/uk-retail-giant-co-op-confirms-hackers-stole-all-6-5-million-customer-records", "type": "journalism", "date": "2025-07-16", "supports": ["impact.records_exposed", "targets.organizations"]},
+    {"title": "Marks & Spencer admits customer data was stolen in ransomware attack", "publisher": "Computing", "url": "https://www.computing.co.uk/news/2025/security/marks-spencer-admits-customer-data-was-stolen-in-ransomware-attack", "type": "journalism", "date": "2025-05-13", "supports": ["timeline", "impact.effects"]},
+    {"title": "Marks & Spencer expects return to profit growth after cyber attack hits full-year results", "publisher": "Retail Gazette", "url": "https://www.retailgazette.co.uk/blog/2026/05/marks-spencer-expects-return-to-profit-growth-after-cyber-attack-hits-full-year-results/", "type": "journalism", "date": "2026-05-20", "supports": ["impact.economic_loss_usd", "timeline"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No government technical report or formal attribution; attacker identity rests on M&S testimony, the CMC and press reporting.",
+      "Ransom payment status unknown.",
+      "Co-op's own financial loss not reliably sourced (a ~£206m revenue-impact figure circulates in secondary sources only).",
+      "Exact quantity of M&S customer records stolen never disclosed; ~150 GB figure is from anonymous sources to BleepingComputer.",
+      "Earlier-access claims (e.g. NTDS.dit theft as early as February 2025) were not verified from a primary source and are not used for dates.start.",
+      "Outcome of the NCA prosecutions not established as of review."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

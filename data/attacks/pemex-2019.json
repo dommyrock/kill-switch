@@ -1,0 +1,217 @@
+{
+  "id": "pemex-2019",
+  "name": "Pemex DoppelPaymer ransomware attack",
+  "aliases": [
+    "Petróleos Mexicanos ransomware attack",
+    "Pemex cyberattack 2019"
+  ],
+  "summary": "On 10 November 2019, DoppelPaymer ransomware hit the administrative IT network of Petróleos Mexicanos (Pemex), Mexico's state-owned oil company. The attackers demanded 565 bitcoin (about US$4.9 million) via a payment portal addressed to Pemex and threatened to leak stolen data. Pemex said fewer than 5% of its computers were affected and that fuel production, supply and inventories continued normally; the government refused to pay, though billing and administrative systems were disrupted for days.",
+  "why_it_matters": "An early case of big-game ransomware with data-leak threats against a national oil company in a developing economy, showing that state-owned critical infrastructure in Latin America was squarely in criminal crosshairs. It foreshadowed the wave of 'double extortion' attacks on energy and government targets (Colonial Pipeline, Costa Rica).",
+  "dates": {
+    "start": "2019-11-10",
+    "end": "2019-11",
+    "discovered": "2019-11-10",
+    "disclosed": "2019-11-11",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware",
+    "extortion-data-theft"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "doppel-spider",
+        "name": "DoppelPaymer operators (DOPPEL SPIDER)",
+        "aliases": [
+          "DOPPEL SPIDER",
+          "BitPaymer offshoot"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "CrowdStrike (DoppelPaymer sample with Pemex-specific payment portal)",
+      "BleepingComputer/SecurityWeek reporting"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "CrowdStrike assesses DoppelPaymer is operated by DOPPEL SPIDER, a group that split from INDRIK SPIDER (Evil Corp, BitPaymer) in 2019 and shares most of its code with BitPaymer. An internal Pemex memo initially referred to Ryuk; analysis of the ransom portal pointed to DoppelPaymer."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "MX",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "energy-oil-gas",
+      "government"
+    ],
+    "organizations": [
+      {
+        "name": "Petróleos Mexicanos (Pemex)",
+        "country": "MX",
+        "sector": "energy-oil-gas",
+        "impact": "<5% of computers encrypted per Pemex; administrative and billing systems disrupted; staff told to disconnect; production unaffected."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "endpoint-os",
+    "identity-auth",
+    "database-data-store"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Unknown for Pemex; DoppelPaymer intrusions typically began via Dridex infections or exposed RDP"
+    ],
+    "propagation": [
+      "Domain-level lateral movement with stolen credentials (typical DoppelPaymer TTPs)"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "File encryption (DoppelPaymer)",
+      "Threat to publish exfiltrated data unless 565 BTC was paid"
+    ],
+    "mitre_techniques": [
+      "T1486",
+      "T1078",
+      "T1490",
+      "T1489"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "doppelpaymer",
+        "name": "DoppelPaymer",
+        "kind": "ransomware",
+        "role": "Encryption payload"
+      },
+      {
+        "id": "dridex",
+        "name": "Dridex",
+        "kind": "loader-dropper",
+        "role": "Commonly used initial loader for DoppelPaymer intrusions (not confirmed for Pemex)",
+        "mitre_software": "S0384"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Tor payment portal customised for Pemex requesting 565 BTC with a 48-hour deadline."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate; ransom demand was ~US$4.9M (565 BTC)."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Administrative systems disrupted for several days; production and fuel supply unaffected per Pemex.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Billing and payment processes disrupted; some operations reverted to manual.",
+      "Energy Minister Rocío Nahle said Pemex would not pay."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 1,
+      "novelty": 1
+    },
+    "rationale": "Economic 1: limited disclosed impact, unknown recovery costs. Physical 0. Scale 1: single large state company. Societal 1: no fuel supply effect. Strategic 1: minor policy reaction. Novelty 1: standard big-game ransomware with leak threat."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2019-11-10",
+      "event": "DoppelPaymer deployed against Pemex administrative network."
+    },
+    {
+      "date": "2019-11-11",
+      "event": "Pemex internal memo instructs staff to disconnect; incident reported."
+    },
+    {
+      "date": "2019-11-12",
+      "event": "Pemex says attack neutralised, <5% of computers affected; researchers identify DoppelPaymer and 565 BTC demand."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "The ransom portal was customised with Pemex's name, indicating a targeted 'big-game' operation."
+  ],
+  "disputed": [
+    "Ryuk vs DoppelPaymer: initial internal reports cited Ryuk; researchers identified DoppelPaymer.",
+    "Scale: Pemex said <5% of computers; employees described broader disruption."
+  ],
+  "sources": [
+    {
+      "title": "Mexican Oil Company Pemex Hit by Ransomware",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/mexican-oil-company-pemex-hit-ransomware",
+      "type": "journalism",
+      "date": "2019-11-12",
+      "supports": [
+        "dates",
+        "impact",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Ransomware Hackers Demand $5M from Mexico State Oil Firm Pemex",
+      "publisher": "Insurance Journal (Bloomberg)",
+      "url": "https://insurancejournal.com/news/international/2019/11/13/548252.htm",
+      "type": "journalism",
+      "date": "2019-11-13",
+      "supports": [
+        "impact",
+        "disputed"
+      ]
+    },
+    {
+      "title": "CrowdStrike Discovers New DoppelPaymer Ransomware & Dridex Variant",
+      "publisher": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/blog/doppelpaymer-ransomware-and-dridex-2/",
+      "type": "vendor-report",
+      "date": "2019-07-12",
+      "supports": [
+        "attribution",
+        "tooling"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official Pemex technical report; initial access unknown.",
+      "Actor id 'doppel-spider' is new.",
+      "Later DoppelPaymer law-enforcement action (Germany/Ukraine, 2023) not verified for this record."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

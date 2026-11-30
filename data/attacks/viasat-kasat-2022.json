@@ -1,0 +1,315 @@
+{
+  "id": "viasat-kasat-2022",
+  "name": "Viasat KA-SAT satellite modem wiping attack",
+  "aliases": [
+    "Viasat hack",
+    "KA-SAT attack",
+    "AcidRain"
+  ],
+  "summary": "About an hour before Russian forces invaded Ukraine on 24 February 2022, attackers exploited a misconfigured VPN appliance to enter the management network of Viasat's KA-SAT satellite broadband service, then pushed legitimate management commands that overwrote the flash memory of tens of thousands of SurfBeam2 consumer modems in Ukraine and across Europe. The modem wiper AcidRain was identified by SentinelLabs and later confirmed by Viasat. The operation degraded Ukrainian military and government communications and knocked offline remote monitoring of ~5,800 Enercon wind turbines in Germany.",
+  "why_it_matters": "The opening cyber shot of the 2022 war and the most consequential known attack on a commercial satellite network. It showed that civilian space-ground infrastructure is a military target and that spillover can cross dozens of NATO countries, prompting the first joint EU/UK/US attribution of a Russian cyber operation linked to the invasion.",
+  "dates": {
+    "start": "2022-02-24",
+    "end": "2022-03",
+    "discovered": "2022-02-24",
+    "disclosed": "2022-03-30",
+    "precision": "day"
+  },
+  "categories": [
+    "destruction-wiper",
+    "sabotage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "sandworm",
+        "name": "Russian military intelligence (GRU); AcidRain overlaps with Sandworm/VPNFilter tooling",
+        "aliases": [
+          "GRU"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU (unit not officially specified)",
+        "mitre_group": "G0034"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "UK NCSC / Foreign Office",
+      "European Union",
+      "US State Department",
+      "Canada",
+      "Australia",
+      "SentinelLabs (technical overlap, reported via BleepingComputer)"
+    ],
+    "motive": [
+      "military"
+    ],
+    "notes": "On 10 May 2022 the UK said Russian military intelligence was 'almost certainly' responsible and the EU and US attributed it to Russia. Governments did not name the GRU unit publicly. SentinelLabs reported AcidRain shares wiping IOCTLs and code similarities with the VPNFilter 'dstr' wiper module, which the US tied to Sandworm/APT28-linked GRU operators; the actor id here reflects that technical link and should be read as GRU-level attribution."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "UA",
+        "role": "primary",
+        "note": "Ukrainian military and government users of KA-SAT; several thousand consumer customers."
+      },
+      {
+        "country": "DE",
+        "role": "collateral",
+        "note": "Remote monitoring of ~5,800 Enercon wind turbines lost; consumer users offline."
+      },
+      {
+        "country": "FR",
+        "role": "collateral",
+        "note": "Nordnet/Bigblu customers affected."
+      },
+      {
+        "country": "IT",
+        "role": "collateral"
+      },
+      {
+        "country": "PL",
+        "role": "collateral"
+      },
+      {
+        "country": "HU",
+        "role": "collateral"
+      },
+      {
+        "country": "GR",
+        "role": "collateral"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "telecom",
+      "military-defense",
+      "government",
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "Viasat (KA-SAT network, operated by Skylogic/Eutelsat subsidiary)",
+        "country": "US",
+        "sector": "telecom",
+        "impact": "Management segment breached; tens of thousands of modems knocked offline; ~30,000 replacement modems shipped."
+      },
+      {
+        "name": "Enercon",
+        "country": "DE",
+        "sector": "energy-electric",
+        "impact": "Lost remote monitoring and control for ~5,800 wind turbines (~11 GW); turbines kept generating in automatic mode."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "network-edge",
+    "telecom-core",
+    "firmware-hardware",
+    "iot-embedded"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Exploitation of a misconfigured VPN appliance to gain remote access to the KA-SAT trusted management segment (Viasat)"
+    ],
+    "propagation": [
+      "Lateral movement to the network operations management segment",
+      "Concurrent DDoS-like flood of malicious traffic from compromised modems in Ukraine from ~03:02 UTC"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "Legitimate management commands pushed to many modems simultaneously, overwriting key data in flash memory (AcidRain wiper per SentinelLabs/Viasat)",
+      "Modems rendered unable to reconnect; required factory reset or replacement"
+    ],
+    "mitre_techniques": [
+      "T1133",
+      "T1072",
+      "T1561",
+      "T1485",
+      "T1495",
+      "T1498"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "acidrain",
+        "name": "AcidRain",
+        "kind": "wiper",
+        "role": "MIPS ELF wiper for modems/routers",
+        "mitre_software": "S1125"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "viasat-vpn-misconfiguration",
+        "name": "Misconfigured VPN appliance (no CVE disclosed)",
+        "vendor": "Viasat / Skylogic",
+        "product": "VPN appliance (KA-SAT management)",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Viasat said satellites and ground infrastructure were not directly affected and modems were not permanently bricked, but many were replaced. A 2024 MITRE/Virus Bulletin analysis described a distinct parallel DDoS wave against KA-SAT."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public figure; costs include ~30,000 replacement modems and service restoration."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": 30000,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Network stabilised within days; affected customers offline for weeks pending replacement modems.",
+    "physical_damage": true,
+    "casualties": "None reported.",
+    "effects": [
+      "Several thousand customers in Ukraine and tens of thousands across Europe lost broadband (Viasat)",
+      "~5,800 Enercon wind turbines in Germany lost remote monitoring",
+      "Ukrainian military communications relying on KA-SAT degraded at the start of the invasion (per Ukrainian officials)",
+      "Nearly 30,000 replacement modems shipped to distributors"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 3,
+      "scale": 3,
+      "societal": 2,
+      "strategic": 4,
+      "novelty": 4
+    },
+    "rationale": "Economic 2: replacement of ~30,000 modems and service restoration in the tens of millions at most. Physical 3: customer equipment rendered unusable and wind-farm control lost across countries. Scale 3: tens of thousands of terminals in roughly ten European countries. Societal 2: regional communications disruption; turbines continued generating. Strategic 4: opening move of the war; joint EU/UK/US attribution; spurred space-sector cybersecurity policy. Novelty 4: first publicly known destructive attack on a commercial satellite broadband network at war onset."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "10 May 2022: coordinated attribution by UK, EU, US and allies",
+      "Increased focus on space-segment cybersecurity (CISA/FBI advisory on SATCOM networks, March 2022)"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2022-02-24",
+      "event": "~03:02 UTC: malicious traffic from Ukrainian modems; ~04:15 UTC large-scale modem drop-off across Europe."
+    },
+    {
+      "date": "2022-03-17",
+      "event": "CISA/FBI alert on threats to SATCOM networks."
+    },
+    {
+      "date": "2022-03-30",
+      "event": "Viasat publishes incident overview; SentinelLabs publishes AcidRain analysis on 31 March."
+    },
+    {
+      "date": "2022-05-10",
+      "event": "UK, EU, US attribute the attack to Russia."
+    }
+  ],
+  "relations": [
+    {
+      "target": "ukraine-wipers-2022",
+      "type": "same-campaign",
+      "note": "Part of Russian cyber operations accompanying the 24 Feb 2022 invasion."
+    }
+  ],
+  "notable_facts": [
+    "The attack began roughly one hour before the ground invasion.",
+    "Viasat stated no supply-chain compromise and no firmware vulnerability; the attackers used legitimate management functions.",
+    "German wind turbines kept producing power but could not be monitored or controlled remotely for weeks."
+  ],
+  "disputed": [
+    "Viasat denied AcidRain was delivered via a supply-chain update; some researchers argue the mechanism was more consistent with a malicious firmware/update push.",
+    "Extent of impact on Ukrainian military command communications is contested; officials gave differing accounts.",
+    "Specific GRU unit responsible has not been officially named."
+  ],
+  "sources": [
+    {
+      "title": "KA-SAT Network cyber attack overview",
+      "publisher": "Viasat",
+      "url": "https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/",
+      "type": "company-disclosure",
+      "date": "2022-03-30",
+      "supports": [
+        "kill_chain",
+        "impact",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Viasat confirms satellite modems were wiped with AcidRain malware",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/viasat-confirms-satellite-modems-were-wiped-with-acidrain-malware/",
+      "type": "journalism",
+      "date": "2022-03-31",
+      "supports": [
+        "tooling",
+        "attribution.notes",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Russia behind cyber-attack with Europe-wide impact an hour before Ukraine invasion",
+      "publisher": "UK Foreign, Commonwealth & Development Office",
+      "url": "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion",
+      "type": "government",
+      "date": "2022-05-10",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Russia behind cyber attack with Europe-wide impact an hour before Ukraine invasion",
+      "publisher": "UK NCSC",
+      "url": "https://www.ncsc.gov.uk/news/russia-behind-cyber-attack-with-europe-wide-impact-hour-before-ukraine-invasion",
+      "type": "government",
+      "date": "2022-05-10",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Reviewing the 2022 KA-SAT incident and implications for distributed communication environments",
+      "publisher": "Virus Bulletin 2024 (MITRE authors)",
+      "url": "https://www.virusbulletin.com/uploads/pdf/conference/vb2024/papers/Reviewing-the-2022-KA-SAT-incident-and-implications-for-distributed-communication-environments.pdf",
+      "type": "academic",
+      "date": "2024-10",
+      "supports": [
+        "disputed",
+        "kill_chain.propagation"
+      ]
+    },
+    {
+      "title": "Viasat KA-SAT attack (2022)",
+      "publisher": "NATO CCDCOE Cyber Law Toolkit",
+      "url": "https://cyberlaw.ccdcoe.org/wiki/Viasat_KA-SAT_attack_(2022)",
+      "type": "academic",
+      "supports": [
+        "impact.effects"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Unit-level attribution not public",
+      "Full country list of affected users not public",
+      "Military impact unclear"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "id": "ukraine-grid-2015",
+  "name": "Ukraine power grid attack (December 2015)",
+  "aliases": [
+    "2015 Ukraine Electric Power Attack (MITRE C0028)",
+    "BlackEnergy grid attack",
+    "Prykarpattyaoblenergo blackout"
+  ],
+  "summary": "On December 23, 2015, Russian military intelligence hackers remotely opened breakers at substations of three Ukrainian regional distribution companies (Prykarpattyaoblenergo, Kyivoblenergo, Chernivtsioblenergo), cutting power to about 225,000 customers for one to six hours. The intruders had entered via spear-phishing with macro-laden Office documents delivering BlackEnergy 3 in spring 2015, harvested credentials, and used VPN access and the utilities' own distribution management systems to operate the grid. They simultaneously bricked serial-to-Ethernet gateways with malicious firmware, disabled control-center UPS units, flooded call centers with a telephone DoS and wiped workstations with KillDisk.",
+  "why_it_matters": "The first confirmed cyberattack to cause a power outage for civilians. It showed that a state could use ordinary IT intrusion tradecraft plus deep operational reconnaissance to hijack the operator's own control tools, and that destroying field-device firmware could prolong recovery for months. It became the reference case for grid security planning worldwide and the opening move in Sandworm's escalating campaign against Ukraine (Industroyer 2016, NotPetya 2017, Industroyer2 2022).",
+  "dates": {
+    "start": "2015-03",
+    "end": "2015-12-23",
+    "discovered": "2015-12-23",
+    "disclosed": "2015-12-23",
+    "precision": "month"
+  },
+  "categories": [
+    "sabotage",
+    "destruction-wiper"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "sandworm",
+        "name": "Sandworm Team",
+        "aliases": [
+          "ELECTRUM",
+          "Voodoo Bear",
+          "Telebots",
+          "BlackEnergy group",
+          "Quedagh",
+          "IRIDIUM",
+          "Seashell Blizzard",
+          "APT44"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Main Center for Special Technologies (GTsST), Military Unit 74455",
+        "mitre_group": "G0034"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US DOJ (October 2020 indictment of six GRU Unit 74455 officers)",
+      "US DHS/CISA (ICS alert revised July 2021 to attribute to Russian nation-state actors)",
+      "Ukrainian SBU and government",
+      "iSIGHT/FireEye, ESET, Dragos (ELECTRUM)"
+    ],
+    "motive": [
+      "geopolitical",
+      "military"
+    ],
+    "notes": "Ukraine blamed Russia immediately. The DOJ indictment (W.D. Pa., unsealed Oct 19, 2020) states the conspirators attacked three Ukrainian energy distribution companies on or about Dec 23, 2015. The attack followed Russia's 2014 annexation of Crimea and came weeks after pro-Ukrainian activists blew up pylons feeding Crimea (Nov 2015), but intrusion started months earlier."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "UA",
+        "role": "primary",
+        "note": "Ivano-Frankivsk, Kyiv and Chernivtsi oblasts; three distribution companies plus three other intruded organizations in other CI sectors"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "Prykarpattyaoblenergo",
+        "country": "UA",
+        "sector": "energy-electric",
+        "impact": "~30 substations opened (Wired); operator mouse hijacked; UPS disabled; ~80,000+ customers per company statements"
+      },
+      {
+        "name": "Kyivoblenergo",
+        "country": "UA",
+        "sector": "energy-electric",
+        "impact": "Seven 110 kV and 23 35 kV substations disconnected for about three hours; ~80,000 customers (E-ISAC/SANS)"
+      },
+      {
+        "name": "Chernivtsioblenergo",
+        "country": "UA",
+        "sector": "energy-electric",
+        "impact": "Substations remotely opened; part of the ~225,000 customer total"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "physical-process",
+    "ics-field",
+    "ics-supervisory",
+    "firmware-hardware",
+    "boot",
+    "endpoint-os",
+    "identity-auth",
+    "network-edge",
+    "email-collaboration",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Spear-phishing emails to IT staff and system administrators with malicious Microsoft Office (Excel/Word) attachments requiring macro enablement, delivering BlackEnergy 3 (spring 2015)"
+    ],
+    "propagation": [
+      "Credential harvesting with BlackEnergy plugins and keylogging; Windows domain compromise",
+      "Reconnaissance of three different distribution management systems (DMS)",
+      "Use of the utilities' VPNs (no two-factor authentication) to reach the SCADA networks",
+      "Backdoored Dropbear SSH server for redundant access (ESET)"
+    ],
+    "persistence": [
+      "BlackEnergy 3 implants on business network",
+      "Legitimate VPN accounts and remote administration tools"
+    ],
+    "payload_effect": [
+      "Remote opening of breakers via hijacked HMI/DMS client software and remote admin tools around 15:30 local time; attacks at the three companies within ~30 minutes of one another",
+      "Malicious firmware uploaded to serial-to-Ethernet converters at substations (16 substations per Wired), rendering them inoperable so breakers could not be re-closed remotely",
+      "Reconfiguration and scheduled shutdown of control-center uninterruptible power supplies",
+      "Telephone denial-of-service against customer call centers",
+      "KillDisk wiper erased files and the MBR of operator workstations and servers, including a logic-bomb trigger in some cases; overwrote Windows-based HMIs embedded in RTUs"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1204.002",
+      "T1078",
+      "T1133",
+      "T1021",
+      "T1056.001",
+      "T1561.002",
+      "T1485",
+      "T1529",
+      "T0822",
+      "T0859",
+      "T0886",
+      "T0823",
+      "T0855",
+      "T0857",
+      "T0816",
+      "T0813",
+      "T0815",
+      "T0826",
+      "T0827",
+      "T0828"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "blackenergy-3",
+        "name": "BlackEnergy 3",
+        "kind": "rat-backdoor",
+        "role": "Initial foothold, credential theft and reconnaissance via macro-enabled documents",
+        "mitre_software": "S0089"
+      },
+      {
+        "id": "killdisk",
+        "name": "KillDisk",
+        "kind": "wiper",
+        "role": "Wiped workstations, servers and HMIs at the end of the operation; deleted MBR and logs",
+        "mitre_software": "S0607"
+      },
+      {
+        "id": "dropbear-ssh-backdoor",
+        "name": "Backdoored Dropbear SSH server",
+        "kind": "rat-backdoor",
+        "role": "Secondary remote access channel (ESET 'SSHBearDoor')"
+      },
+      {
+        "id": "malicious-serial-to-ethernet-firmware",
+        "name": "Malicious serial-to-Ethernet gateway firmware",
+        "kind": "ics-malware",
+        "role": "Bricked substation communication gateways to block remote recovery"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "office-macro-abuse",
+        "name": "Abuse of Microsoft Office macros (feature, not a CVE)",
+        "vendor": "Microsoft",
+        "product": "Office",
+        "zero_day": false
+      },
+      {
+        "id": "gateway-unauthenticated-firmware-update",
+        "name": "Unauthenticated firmware update on serial-to-Ethernet converters",
+        "product": "Substation serial-to-Ethernet gateways",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Intruders used legitimate utility VPNs and native DMS/HMI software rather than custom ICS malware for the switching itself. The TDoS calls reportedly appeared to originate from Moscow. BlackEnergy had been used in 2014 against Ukrainian and Polish targets and KillDisk against Ukrainian media during the October 2015 local elections (CERT-UA, ESET)."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No published monetary estimate. Costs included replacement of bricked gateways, rebuilding wiped systems and months of manual operation."
+    },
+    "systems_affected": null,
+    "organizations_affected": 3,
+    "records_exposed": null,
+    "people_affected": 225000,
+    "downtime": "Power out 1-6 hours depending on area (about three hours for Kyivoblenergo); utilities operated substations manually for months because remote control was destroyed.",
+    "physical_damage": false,
+    "casualties": "None reported, though the outage occurred in winter.",
+    "effects": [
+      "Approximately 225,000 customers lost electricity in three oblasts (DHS/CISA, DOJ indictment)",
+      "Roughly 50+ substations disconnected; Kyivoblenergo alone lost seven 110 kV and 23 35 kV substations (E-ISAC/SANS)",
+      "Serial-to-Ethernet converters at 16 substations rendered unrecoverable by malicious firmware",
+      "Control-center operators blinded by UPS shutdown and wiped workstations",
+      "Customer call centers flooded by telephone DoS",
+      "Remote control capability still impaired more than two months later"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 3,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 4,
+      "novelty": 4
+    },
+    "rationale": "Physical 3: an outage hitting ~225,000 civilian customers plus destruction of field-device firmware, but only for hours and with no lasting grid damage. Economic 1: no published figure; direct costs likely small. Scale 2: three utilities in one country/sector. Societal 2: regional essential-service disruption. Strategic 4: first grid blackout by cyberattack reshaped grid security policy worldwide (NERC/E-ISAC, EU) and is a core count in the 2020 US indictment of GRU Unit 74455. Novelty 4: first-ever cyber-induced power outage and first operation-specific malicious ICS firmware update."
+  },
+  "response": {
+    "indictments": [
+      "US v. Andrienko et al. (W.D. Pa., Oct 2020): six GRU Unit 74455 officers (Yuriy Andrienko, Sergey Detistov, Pavel Frolov, Anatoliy Kovalev, Artem Ochichenko, Petr Pliskin) charged for attacks including the 2015 and 2016 Ukraine grid attacks"
+    ],
+    "sanctions": [
+      "EU cyber sanctions regime listed GRU GTsST (Unit 74455) in July 2020, principally for NotPetya"
+    ],
+    "policy_changes": [
+      "DHS ICS-CERT alert IR-ALERT-H-16-056-01 (Feb 25, 2016) with mitigations; revised July 2021 to attribute to Russia",
+      "E-ISAC/SANS Defense Use Case (March 2016) became a standard grid-defense reference",
+      "Ukraine accelerated its national cybersecurity strategy (2016) and law on cybersecurity (2017)",
+      "US government interagency team deployed to Ukraine; influenced US grid exercises (GridEx) and NERC CIP discussions"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2014",
+      "event": "BlackEnergy campaigns against Ukrainian government and energy targets observed (ESET, F-Secure)."
+    },
+    {
+      "date": "2015-03",
+      "event": "Spear-phishing campaign with macro-enabled Office documents begins against IT staff of distribution companies (late spring 2015 per DOJ)."
+    },
+    {
+      "date": "2015-10",
+      "event": "KillDisk used against Ukrainian media companies during local elections (CERT-UA)."
+    },
+    {
+      "date": "2015-11-22",
+      "event": "Activists blow up pylons supplying Crimea, blacking out the peninsula; speculated trigger for timing."
+    },
+    {
+      "date": "2015-12-23",
+      "event": "~15:30 local time: breakers opened at three oblenergos within 30 minutes; UPS shutdown, gateway firmware overwritten, TDoS against call centers, KillDisk wipe."
+    },
+    {
+      "date": "2015-12-23",
+      "event": "Prykarpattyaoblenergo posts notice blaming hackers for the outage."
+    },
+    {
+      "date": "2016-01-03",
+      "event": "ESET publishes analysis linking BlackEnergy and KillDisk to the energy attacks."
+    },
+    {
+      "date": "2016-02-25",
+      "event": "DHS ICS-CERT publishes IR-ALERT-H-16-056-01 after US interagency site visits."
+    },
+    {
+      "date": "2016-03-18",
+      "event": "E-ISAC and SANS ICS publish the Defense Use Case analysis."
+    },
+    {
+      "date": "2016-12-17",
+      "event": "Follow-on attack on Kyiv transmission substation using Industroyer."
+    },
+    {
+      "date": "2020-10-19",
+      "event": "US DOJ unseals indictment of six GRU Unit 74455 officers."
+    }
+  ],
+  "relations": [
+    {
+      "target": "industroyer-2016",
+      "type": "successor",
+      "note": "One year later the same GRU unit returned with purpose-built ICS malware (Industroyer/CrashOverride) against a Kyiv transmission substation; DOJ indictment charges both attacks."
+    },
+    {
+      "target": "industroyer2-2022",
+      "type": "successor",
+      "note": "Sandworm's third grid-attack attempt against Ukraine, during the 2022 invasion."
+    },
+    {
+      "target": "notpetya-2017",
+      "type": "same-campaign",
+      "note": "Part of the same GRU Unit 74455 campaign against Ukraine charged in the October 2020 DOJ indictment."
+    },
+    {
+      "target": "stuxnet-2010",
+      "type": "inspired",
+      "note": "Second landmark cyber-physical attack after Stuxnet; no shared code or actor."
+    }
+  ],
+  "notable_facts": [
+    "An operator at Prykarpattyaoblenergo watched his cursor move by itself and click open breakers; he was then logged out and his password changed (Wired).",
+    "The Ukrainian control networks were in some respects better segmented than many US utilities, but remote VPN access lacked two-factor authentication.",
+    "Neither BlackEnergy nor KillDisk contained ICS switching logic; the outage was caused by direct human interaction using the victims' own DMS/HMI tools (E-ISAC/SANS).",
+    "Each utility used a different DMS; the attackers studied and operated all three.",
+    "In two cases a logic bomb launched KillDisk roughly 90 minutes into the attack.",
+    "Robert M. Lee described operation-specific malicious firmware updates in an ICS setting as never seen before."
+  ],
+  "disputed": [
+    "Customer numbers vary: Kyivoblenergo initially reported ~80,000; the consolidated figure of ~225,000 comes from DHS and the DOJ indictment; Wired cites more than 230,000 residents.",
+    "Number of substations: Wired reports ~30 at Prykarpattyaoblenergo and nearly double overall; E-ISAC lists 30 for Kyivoblenergo; no official total.",
+    "Whether the timing was a response to the November 2015 Crimea pylon sabotage is speculative; intrusion began at least six months earlier.",
+    "Whether BlackEnergy was the definitive initial vector was initially uncertain per DHS, though later DOJ and vendor reporting confirmed spear-phishing with BlackEnergy."
+  ],
+  "sources": [
+    {
+      "title": "Cyber-Attack Against Ukrainian Critical Infrastructure (IR-ALERT-H-16-056-01)",
+      "publisher": "US DHS ICS-CERT / CISA",
+      "url": "https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "type": "government",
+      "date": "2016-02-25",
+      "supports": [
+        "impact.people_affected",
+        "kill_chain",
+        "attribution"
+      ]
+    },
+    {
+      "title": "Analysis of the Cyber Attack on the Ukrainian Power Grid: Defense Use Case",
+      "publisher": "E-ISAC and SANS ICS (Lee, Assante, Conway)",
+      "url": "https://nsarchive.gwu.edu/sites/default/files/documents/3891751/SANS-and-Electricity-Information-Sharing-and.pdf",
+      "type": "vendor-report",
+      "date": "2016-03-18",
+      "supports": [
+        "kill_chain",
+        "targets.organizations",
+        "impact",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Indictment: United States v. Yuriy Sergeyevich Andrienko et al.",
+      "publisher": "US DOJ, W.D. Pennsylvania",
+      "url": "https://www.justice.gov/opa/press-release/file/1328521/download",
+      "type": "court-indictment",
+      "date": "2020-10-15",
+      "supports": [
+        "attribution",
+        "response.indictments",
+        "impact.people_affected",
+        "kill_chain.initial_access"
+      ]
+    },
+    {
+      "title": "Inside the Cunning, Unprecedented Hack of Ukraine's Power Grid",
+      "publisher": "WIRED (Kim Zetter)",
+      "url": "https://www.wired.com/2016/03/inside-cunning-unprecedented-hack-ukraines-power-grid/",
+      "type": "journalism",
+      "date": "2016-03-03",
+      "supports": [
+        "kill_chain.payload_effect",
+        "impact.downtime",
+        "notable_facts",
+        "disputed"
+      ]
+    },
+    {
+      "title": "BlackEnergy by the SSHBearDoor: attacks against Ukrainian news media and electric industry",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2016/01/03/blackenergy-sshbeardoor-details-2015-attacks-ukrainian-news-media-electric-industry/",
+      "type": "vendor-report",
+      "date": "2016-01-03",
+      "supports": [
+        "tooling.malware",
+        "timeline"
+      ]
+    },
+    {
+      "title": "2015 Ukraine Electric Power Attack, Campaign C0028",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/campaigns/C0028/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques",
+        "attribution"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No official economic loss estimate",
+      "Exact substation count and per-company customer counts not officially consolidated",
+      "Identity of the serial-to-Ethernet gateway vendor(s) not officially disclosed"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

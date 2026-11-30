@@ -1,0 +1,259 @@
+{
+  "id": "predatory-sparrow-steel-2022",
+  "name": "Predatory Sparrow attack on Iranian steel plants",
+  "aliases": [
+    "Gonjeshke Darande steel attack",
+    "Khouzestan Steel cyberattack",
+    "Chaplin malware attack"
+  ],
+  "summary": "On 27 June 2022 the hacker persona Predatory Sparrow (Gonjeshke Darande) attacked three state-owned Iranian steelmakers — Khouzestan Steel, Mobarakeh Steel and Hormozgan Steel — accusing them of IRGC ties and sanctions evasion. At Khouzestan Steel a machine malfunctioned and spewed molten steel, starting a fire shown in CCTV footage the group published, and production halted for days. The group said it had warned emergency services in advance and acted carefully to avoid harming people; Check Point linked the 'Chaplin' malware to the Meteor wiper used against Iran's railways in 2021.",
+  "why_it_matters": "One of very few publicly documented cyberattacks causing physical destruction in heavy industry, and the clearest case of a self-styled hacktivist persona — widely suspected to front for a state (Israel) — openly claiming cyber-physical damage while stressing restraint.",
+  "dates": {
+    "start": "2022-06-27",
+    "end": "2022-06-27",
+    "discovered": "2022-06-27",
+    "disclosed": "2022-06-27",
+    "precision": "day"
+  },
+  "categories": [
+    "sabotage",
+    "hacktivism",
+    "influence-operation"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "predatory-sparrow",
+        "name": "Predatory Sparrow (Gonjeshke Darande)",
+        "aliases": [
+          "Gonjeshke Darande",
+          "Indra (suspected)",
+          "MeteorExpress"
+        ],
+        "type": "state-affiliated",
+        "sponsor_country": "IL"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [
+      "Self-claimed (Telegram/Twitter)",
+      "Check Point (tool linkage to Indra/Meteor)",
+      "Israeli media reports citing defence officials"
+    ],
+    "motive": [
+      "geopolitical",
+      "retaliation"
+    ],
+    "notes": "The group claimed the attack. Sponsorship is unconfirmed: Israeli media reported involvement of Israeli defence officials, and Israel's Defence Ministry reportedly opened an inquiry into leaks about it, but Israel has never confirmed. Check Point suggested Indra and Predatory Sparrow are likely the same actor and noted other possible sponsors (US, Saudi Arabia, UAE)."
+  },
+  "geography": {
+    "origin_countries": [
+      "IL"
+    ],
+    "target_countries": [
+      {
+        "country": "IR",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "metals-mining",
+      "manufacturing"
+    ],
+    "organizations": [
+      {
+        "name": "Khouzestan Steel Company (KSC)",
+        "country": "IR",
+        "sector": "metals-mining",
+        "impact": "Machine malfunction caused molten-steel spill and fire; production halted for several days; website offline."
+      },
+      {
+        "name": "Mobarakeh Steel Company (MSC)",
+        "country": "IR",
+        "sector": "metals-mining",
+        "impact": "Claimed hit; company reported no significant disruption; website offline."
+      },
+      {
+        "name": "Hormozgan Steel Company (HOSCO)",
+        "country": "IR",
+        "sector": "metals-mining",
+        "impact": "Claimed hit; no significant disruption reported."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "ics-supervisory",
+    "physical-process",
+    "endpoint-os",
+    "software-supply-chain"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Unknown; Certfa Lab suggested access via a control panel of Irisa, a shared industrial-IT provider for Iranian steelmakers (unconfirmed)"
+    ],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": [
+      "'Chaplin' malware disconnected machines from the network, logged off users and locked screens with a message pointing to the Supreme Leader's office phone number (64411)",
+      "Manipulation of plant equipment at KSC leading to molten steel spill and fire",
+      "Exfiltration and publication of ~20 GB of internal documents and emails alleging IRGC links and sanctions evasion"
+    ],
+    "mitre_techniques": [
+      "T1199",
+      "T1529",
+      "T1491.001",
+      "T1565",
+      "T0831",
+      "T0879"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "chaplin",
+        "name": "Chaplin",
+        "kind": "other",
+        "role": "Screen-locking/disruption malware; newer non-wiping version of Meteor (Check Point)"
+      },
+      {
+        "id": "meteor",
+        "name": "Meteor",
+        "kind": "wiper",
+        "role": "Ancestor wiper used against Iranian railways (2021) that Chaplin derives from",
+        "mitre_software": "S0688"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "The lock-screen message and claims echoed Predatory Sparrow's 2021 attacks on Iranian railways and fuel-payment systems, including the '64411' Supreme Leader's office number."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate; KSC production halted for several days."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 3,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "KSC production line halted for several days.",
+    "physical_damage": true,
+    "casualties": "None reported.",
+    "effects": [
+      "Fire and molten-steel spill at Khouzestan Steel captured on CCTV and published by the attackers",
+      "KSC production halted for days",
+      "Internal documents leaked to support claims of IRGC links and sanctions evasion"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 3,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 3
+    },
+    "rationale": "Economic 1: damage and lost production likely modest, undisclosed. Physical 3: equipment damage and fire at an industrial plant. Scale 2: three companies in one sector. Societal 1: no public-service disruption. Strategic 3: rare open claim of cyber-physical sabotage in the Israel-Iran shadow war; raised questions under international law about use of force. Novelty 3: one of very few confirmed cyber-induced physical destruction events in heavy industry, executed with publicised restraint."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Israeli Defence Ministry reportedly investigated media leaks suggesting Israeli involvement"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2021-07",
+      "event": "Predatory Sparrow/Indra attack Iran's railways with Meteor wiper."
+    },
+    {
+      "date": "2021-10-26",
+      "event": "Predatory Sparrow disrupts Iran's fuel-payment system."
+    },
+    {
+      "date": "2022-06-27",
+      "event": "Attacks on KSC, MSC and HOSCO; video of fire published."
+    },
+    {
+      "date": "2022-06-28",
+      "event": "Check Point publishes analysis linking 'Chaplin' to Meteor."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "The group claimed it timed the attack and warned emergency services to avoid harming people, an unusual public display of restraint.",
+    "Its lock screens directed victims to call 64411, the number of Supreme Leader Khamenei's office."
+  ],
+  "disputed": [
+    "Whether the fire was caused by the cyberattack or exaggerated/staged for the video has not been independently verified.",
+    "Attack date reported variously as 26, 27 or 28 June 2022.",
+    "State sponsorship (Israel) is widely suspected but officially unconfirmed."
+  ],
+  "sources": [
+    {
+      "title": "Predatory Sparrow operation against Iranian steel maker (2022)",
+      "publisher": "NATO CCDCOE Cyber Law Toolkit",
+      "url": "https://cyberlaw.ccdcoe.org/wiki/Predatory_Sparrow_operation_against_Iranian_steel_maker_(2022)",
+      "type": "academic",
+      "supports": [
+        "targets",
+        "impact",
+        "attribution",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Risky Biz News: Hackers hit Iranian steel industry",
+      "publisher": "Risky Business News",
+      "url": "https://news.risky.biz/risky-biz-news-hackers-hit-iranian-65c0ecb2a0e6da001a37e246/",
+      "type": "journalism",
+      "date": "2022-06-28",
+      "supports": [
+        "tooling",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Predatory Sparrow massively disrupts steel factories while keeping workers safe",
+      "publisher": "ThreatDown (Malwarebytes)",
+      "url": "https://www.threatdown.com/blog/predatory-sparrow-massively-disrupts-steel-factories-while-keeping-workers-safe/",
+      "type": "vendor-report",
+      "date": "2022-06",
+      "supports": [
+        "impact",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Indra — Hackers Behind Recent Attacks on Iran",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2021/indra-hackers-behind-recent-attacks-on-iran/",
+      "type": "vendor-report",
+      "date": "2021-08-14",
+      "supports": [
+        "tooling.malware",
+        "timeline"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Check Point's 2022 Chaplin analysis available only via secondary reporting",
+      "Physical cause of fire not independently verified",
+      "Initial access unknown"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

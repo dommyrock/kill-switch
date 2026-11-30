@@ -1,0 +1,150 @@
+{
+  "id": "stryker-2026",
+  "name": "Stryker Intune mass-wipe attack",
+  "aliases": ["Handala Stryker attack", "Stryker wiper attack"],
+  "summary": "On 11 March 2026 attackers who had obtained a privileged account at US medical-device maker Stryker created a new Global Administrator and used Microsoft Intune's built-in remote-wipe command to erase tens of thousands of corporate and BYOD devices in hours, causing a 'global disruption to the Company's Microsoft environment'. Order processing, manufacturing and shipping were disrupted for about three weeks and some health systems delayed surgeries that needed patient-specific Stryker products. The Iranian MOIS-linked faketivist persona Handala claimed the attack as retaliation amid US-Iran hostilities; Stryker later reported a material impact on Q1 2026 operations.",
+  "why_it_matters": "A destructive state-linked attack on a major US healthcare supplier carried out with no malware at all - the victim's own endpoint management plane was the weapon. It made MDM/Intune admin rights a recognised wiper-class risk (CISA alert, Microsoft guidance) and showed Iranian wartime retaliation reaching the Western medical supply chain.",
+  "dates": {
+    "start": "2026-03-11",
+    "end": "2026-04-03",
+    "discovered": "2026-03-11",
+    "disclosed": "2026-03-11",
+    "precision": "day"
+  },
+  "categories": ["destruction-wiper", "hacktivism"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "handala",
+        "name": "Handala Hack",
+        "aliases": ["Handala", "Hatef", "Hamsa"],
+        "type": "state-affiliated",
+        "sponsor_country": "IR",
+        "unit": "Ministry of Intelligence and Security (MOIS) front persona"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": ["Handala (self-claim)", "US DOJ / FBI (Handala is an MOIS front; DOJ did not name Stryker)", "Palo Alto Networks"],
+    "motive": ["geopolitical", "retaliation"],
+    "notes": "Handala claimed the attack on 11 Mar 2026 as retaliation for the Minab school strike and on behalf of the 'Axis of Resistance', calling Stryker 'Zionist-rooted' (it owns Israeli firm OrthoSpace). On 19 Mar DOJ seized Handala's sites as MOIS infrastructure and cited its claim against an unnamed US medtech firm on 11 Mar. Stryker's filings name no perpetrator. Confidence medium: strong circumstantial match but no explicit government attribution naming Stryker."
+  },
+  "geography": {
+    "origin_countries": ["IR"],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Stryker HQ, Portage, Michigan"},
+      {"country": "IL", "role": "secondary", "note": "Handala justified targeting by Stryker's Israeli operations"}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["healthcare", "manufacturing"],
+    "organizations": [
+      {"name": "Stryker Corporation", "country": "US", "sector": "healthcare", "impact": "Tens of thousands of devices wiped; global Microsoft environment disrupted; ordering, manufacturing and shipping disrupted ~3 weeks; material Q1 2026 impact"}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["identity-auth", "cloud-saas", "managed-service-provider", "endpoint-os"],
+  "kill_chain": {
+    "initial_access": ["Compromise of a privileged (Intune/domain admin) account; how it was obtained is not public"],
+    "propagation": ["New Global Administrator account created in Entra ID"],
+    "persistence": ["Global Administrator account"],
+    "payload_effect": [
+      "Intune remote-wipe issued to corporate and enrolled BYOD devices; ~80,000 devices erased within hours (per source to BleepingComputer)",
+      "Login pages defaced with Handala logo (per WSJ as reported)",
+      "Electronic ordering offline; customers forced to order via sales reps; surgeries delayed at some hospitals"
+    ],
+    "mitre_techniques": ["T1078.004", "T1136.003", "T1098.003", "T1072", "T1485"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "microsoft-intune", "name": "Microsoft Intune", "kind": "legit-tool-abused", "role": "Endpoint management platform used to issue mass device wipes"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Stryker: 'no indication of ransomware or malware'. Palo Alto Networks reported a malicious non-malware file used to abuse Intune. Handala leak sites (handala-hack.to, handala-redwanted.to) seized by DOJ 19 Mar 2026 along with MOIS-linked justicehomeland.org."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "Stryker 8-K/A (Apr 2026): material impact on Q1 2026 results, not material to full-year guidance; no dollar figure disclosed. An unverified secondary claim of a ~US$310M Q1 revenue shortfall exists."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": 80000,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "~3 weeks: incident 11 Mar 2026, contained 15 Mar, fully operational across manufacturing network 3 Apr 2026",
+    "physical_damage": false,
+    "casualties": "None reported; some health systems delayed surgical procedures needing patient-specific products",
+    "effects": [
+      "Global disruption of Stryker's Microsoft environment",
+      "Order processing, manufacturing and shipping disrupted",
+      "Surgical procedures delayed at some health systems",
+      "At least six employee lawsuits over personal data (incl. BYOD wipes)",
+      "CISA alert on hardening endpoint management systems (18 Mar 2026)"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 1,
+      "scale": 1,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 3
+    },
+    "rationale": "Economic 3: no figure disclosed, but a 'material' Q1 impact for a ~US$25B-revenue company and three weeks of disrupted manufacturing/shipping implies >US$100M - inferred, not reported. Physical 1: manufacturing halted, no equipment damage. Scale 1: single large multinational. Societal 2: knock-on surgical delays at hospitals, not a national service outage. Strategic 3: DOJ seizure of MOIS persona infrastructure, CISA alert, part of Iran's wartime retaliation against US firms. Novelty 3: first mass wipe of this scale via a cloud MDM with no malware."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "CISA alert urging endpoint management (Intune) hardening: least-privilege RBAC, phishing-resistant MFA, Multi Admin Approval (18 Mar 2026)",
+      "Microsoft guidance on securing Intune and Windows domains"
+    ],
+    "takedowns": ["DOJ court-authorised seizure of four MOIS/Handala domains (19 Mar 2026)"]
+  },
+  "timeline": [
+    {"date": "2026-03-11", "event": "Mass Intune wipe shortly after midnight; Handala claims; Stryker files 8-K"},
+    {"date": "2026-03-15", "event": "Stryker says incident contained"},
+    {"date": "2026-03-18", "event": "CISA alert on endpoint management hardening"},
+    {"date": "2026-03-19", "event": "DOJ seizes Handala and Homeland Justice domains as MOIS infrastructure"},
+    {"date": "2026-04-03", "event": "Stryker fully operational across manufacturing network"},
+    {"date": "2026-04-09", "event": "8-K/A: material impact on Q1 2026 operations"}
+  ],
+  "relations": [
+    {"target": "albania-2022", "type": "same-actor", "note": "DOJ seized Handala's leak sites together with justicehomeland.org (Homeland Justice persona used against Albania in 2022) as one MOIS persona network"}
+  ],
+  "notable_facts": [
+    "No malware: the wipe used Intune's own remote-wipe function",
+    "Employees' personal BYOD phones enrolled in Intune were reportedly wiped too",
+    "Handala claimed 200,000+ devices and 50 TB stolen; investigators reportedly found no evidence of exfiltration"
+  ],
+  "disputed": [
+    "Devices wiped: ~80,000 (anonymous source to BleepingComputer) vs 200,000+ (Handala claim)",
+    "Data theft: Handala claimed 50 TB; investigators reportedly found no exfiltration",
+    "Attribution: no government statement explicitly names Stryker as the MOIS/Handala victim",
+    "Financial impact: undisclosed; ~US$310M Q1 shortfall circulates only in secondary commentary"
+  ],
+  "sources": [
+    {"title": "Stryker Corporation Form 8-K (cybersecurity incident)", "publisher": "Stryker / US SEC", "url": "https://www.sec.gov/Archives/edgar/data/310764/000119312526102460/d76279d8k.htm", "type": "company-disclosure", "date": "2026-03-11", "supports": ["dates", "impact.effects"]},
+    {"title": "Stryker Corporation Form 8-K/A", "publisher": "Stryker / US SEC", "url": "https://www.sec.gov/Archives/edgar/data/310764/000119312526149607/d112875d8ka.htm", "type": "company-disclosure", "date": "2026-04-09", "supports": ["impact.economic_loss_usd", "impact.downtime"]},
+    {"title": "Justice Department Disrupts Iranian Cyber-Enabled Psychological Operations", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations", "type": "government", "date": "2026-03-19", "supports": ["attribution", "response.takedowns", "relations"]},
+    {"title": "CISA Urges Endpoint Management System Hardening After Cyberattack Against US Organization", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/alerts/2026/03/18/cisa-urges-endpoint-management-system-hardening-after-cyberattack-against-us-organization", "type": "government", "date": "2026-03-18", "supports": ["response.policy_changes"]},
+    {"title": "Stryker Cyberattack Has Impacted First Quarter Earnings", "publisher": "HIPAA Journal", "url": "https://www.hipaajournal.com/stryker-cyberattack-iran/", "type": "journalism", "supports": ["kill_chain", "impact.effects", "attribution.notes"]},
+    {"title": "Stryker hackers allegedly wiped tens of thousands of devices without using any malware", "publisher": "TechRadar", "url": "https://www.techradar.com/pro/security/stryker-hackers-allegedly-wiped-tens-of-thousands-of-devices-without-using-any-malware", "type": "journalism", "date": "2026-03-17", "supports": ["impact.systems_affected", "disputed"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Initial access vector to the admin account unknown",
+      "Device count rests on one anonymous source; Stryker has not published a number",
+      "No disclosed cost; Q1 earnings release not reviewed",
+      "Extent of hospital/surgical disruption not quantified"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

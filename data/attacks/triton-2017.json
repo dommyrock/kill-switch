@@ -1,0 +1,350 @@
+{
+  "id": "triton-2017",
+  "name": "TRITON / TRISIS attack on a Saudi petrochemical plant's safety systems",
+  "aliases": [
+    "TRITON",
+    "TRISIS",
+    "HatMan",
+    "Petro Rabigh SIS attack"
+  ],
+  "summary": "In 2017 attackers inside a Saudi Arabian petrochemical facility - widely reported as Petro Rabigh - deployed TRITON, malware built to reprogram Schneider Electric Triconex safety instrumented system (SIS) controllers, the last automated layer that shuts a plant down before an explosion or toxic release. A coding error caused controllers to fail safe and trip the plant in June and again on 4 August 2017, which led to the discovery. Mandiant disclosed the malware in December 2017, later linked its development to Russia's state-owned Central Scientific Research Institute of Chemistry and Mechanics (CNIIHM), and the US sanctioned the institute and indicted one of its employees.",
+  "why_it_matters": "The first known malware designed to disable a safety instrumented system - i.e. intended to enable a physical incident that could kill people - crossing a line no previous ICS attack had. It showed a state actor willing to target human safety in critical infrastructure and prompted global reassessment of SIS security, which had been considered immune because of independence from control systems.",
+  "dates": {
+    "start": "2014",
+    "end": "2017-08-04",
+    "discovered": "2017-08",
+    "disclosed": "2017-12-14",
+    "precision": "approx"
+  },
+  "categories": [
+    "sabotage",
+    "pre-positioning"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "xenotime",
+        "name": "XENOTIME / TEMP.Veles",
+        "aliases": [
+          "TEMP.Veles"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "Central Scientific Research Institute of Chemistry and Mechanics (CNIIHM / TsNIIKhM), Russian Ministry of Defense",
+        "mitre_group": "G0088"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "Mandiant/FireEye (Oct 2018: CNIIHM most likely built tools)",
+      "US Treasury OFAC (Oct 2020 sanctions on CNIIHM)",
+      "US DOJ (Mar 2022 indictment of Evgeny Gladkikh)",
+      "Dragos (XENOTIME)"
+    ],
+    "motive": [
+      "military",
+      "geopolitical",
+      "testing"
+    ],
+    "notes": "Mandiant tied TEMP.Veles activity to a CNIIHM IP address, an individual linked to the institute and working patterns consistent with Moscow time; it assessed with high confidence CNIIHM supported the intrusion but could not rule out other organisations. DOJ alleged Gladkikh and co-conspirators also attempted in 2018 to access a US refinery. Dragos later observed XENOTIME probing US and APAC electric utilities (2019)."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "SA",
+        "role": "primary",
+        "note": "Petrochemical facility (reported as Petro Rabigh, Rabigh)."
+      },
+      {
+        "country": "US",
+        "role": "secondary",
+        "note": "Attempted intrusion into a US refinery in 2018 per DOJ; XENOTIME scanning of US utilities in 2019."
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "energy-oil-gas",
+      "chemicals",
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "Petro Rabigh (Saudi Aramco / Sumitomo Chemical JV) - as reported",
+        "country": "SA",
+        "sector": "chemicals",
+        "impact": "SIS-triggered plant shutdowns in June and on 4 Aug 2017."
+      },
+      {
+        "name": "Schneider Electric Triconex",
+        "country": "FR",
+        "sector": "technology",
+        "impact": "Tricon 3008 firmware vulnerability exploited; vendor issued tools and advisories."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "physical-process",
+    "ics-field",
+    "ics-supervisory",
+    "firmware-hardware",
+    "endpoint-os",
+    "identity-auth"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Compromise of the corporate IT network (reported from ~2014), then pivot through the IT/OT DMZ"
+    ],
+    "propagation": [
+      "Use of standard and custom tools (Mimikatz, SecHack, Cryptcat, PLINK, RDP) to reach the SIS engineering workstation; hid tools with names mimicking legitimate files"
+    ],
+    "persistence": [
+      "Long-term presence in IT and OT; in-memory RAT implant (PresetStatus/inject.bin, imain.bin) on Triconex controllers via a firmware privilege-escalation zero-day"
+    ],
+    "payload_effect": [
+      "trilog.exe (py2exe-compiled Python, disguised as Triconex log viewer) used the TriStation protocol to read/write controller memory and inject a backdoor",
+      "Intended to reprogram SIS logic so that unsafe conditions would not trigger a shutdown, potentially enabling an explosion or toxic release in concert with a control-system attack",
+      "Coding errors caused controllers to enter failed-safe state, tripping the plant"
+    ],
+    "mitre_techniques": [
+      "T0843",
+      "T0857",
+      "T0839",
+      "T0821",
+      "T0845",
+      "T0880",
+      "T0871",
+      "T0849",
+      "T0890",
+      "T0858",
+      "T1003.001",
+      "T1021.001",
+      "T1036"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "triton",
+        "name": "TRITON / TRISIS / HatMan",
+        "kind": "ics-malware",
+        "role": "SIS reprogramming framework and controller implant",
+        "mitre_software": "S0609"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential theft in IT network",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "cryptcat",
+        "name": "Cryptcat",
+        "kind": "legit-tool-abused",
+        "role": "Encrypted tunnelling"
+      },
+      {
+        "id": "plink",
+        "name": "PLINK",
+        "kind": "legit-tool-abused",
+        "role": "SSH tunnelling"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "triconex-tricon-3008-firmware-zero-day",
+        "name": "Tricon MP 3008 firmware privilege escalation (v10.0-10.4)",
+        "vendor": "Schneider Electric",
+        "product": "Triconex Tricon 3008",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "Engineering workstation on the SIS network was reachable from IT; controllers were left in 'PROGRAM' key-switch mode, allowing remote writes."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate; plant downtime from two trips not disclosed."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Two unplanned plant shutdowns (June and Aug 2017), duration not disclosed.",
+    "physical_damage": false,
+    "casualties": "None; the intended effect (disabling safety systems) could plausibly have caused loss of life had it succeeded.",
+    "effects": [
+      "Safety controllers tripped, shutting down plant operations twice.",
+      "Industry-wide SIS security reviews; Schneider and ICS-CERT advisories."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 2,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 4,
+      "novelty": 5
+    },
+    "rationale": "Economic 1: undisclosed shutdown costs. Physical 2: safety process manipulated and plant tripped; designed to enable lethal outcomes but did not cause them. Scale 1: single plant (with later probing elsewhere). Societal 1: no public service impact. Strategic 4: US sanctions on a Russian state institute and indictment; changed industry assumptions about safety-system independence. Novelty 5: first malware built to defeat safety instrumented systems - a historic escalation."
+  },
+  "response": {
+    "indictments": [
+      "US v. Evgeny Viktorovich Gladkikh (D.D.C., Jun 2021, unsealed 24 Mar 2022): conspiracy to cause damage to an energy facility and attempted damage, incl. 2018 attempt against a US refinery."
+    ],
+    "sanctions": [
+      "US Treasury OFAC designated the State Research Center of the Russian Federation FGUP Central Scientific Research Institute of Chemistry and Mechanics (TsNIIKhM) on 23 Oct 2020."
+    ],
+    "policy_changes": [
+      "ICS-CERT/CISA MAR-17-352-01 HatMan advisory; Schneider Electric guidance and firmware updates.",
+      "SIS security added to IEC 61511 / ISA practice discussions."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2014",
+      "event": "Earliest reported attacker presence in the facility's IT network."
+    },
+    {
+      "date": "2017-06",
+      "event": "First unexplained SIS trip at the plant."
+    },
+    {
+      "date": "2017-08-04",
+      "event": "Second SIS trip; investigation finds malware."
+    },
+    {
+      "date": "2017-12-14",
+      "event": "FireEye/Mandiant and Dragos publish TRITON/TRISIS; ICS-CERT issues HatMan advisory."
+    },
+    {
+      "date": "2018-10-23",
+      "event": "Mandiant attributes TRITON tool development to CNIIHM."
+    },
+    {
+      "date": "2019-06",
+      "event": "Dragos reports XENOTIME probing US electric utilities."
+    },
+    {
+      "date": "2020-10-23",
+      "event": "US Treasury sanctions CNIIHM."
+    },
+    {
+      "date": "2022-03-24",
+      "event": "DOJ unseals indictment of CNIIHM employee Evgeny Gladkikh."
+    }
+  ],
+  "relations": [
+    {
+      "target": "stuxnet-2010",
+      "type": "inspired",
+      "note": "Both are cyber-physical attacks on industrial controllers; TRITON extended the threat to safety systems."
+    }
+  ],
+  "notable_facts": [
+    "The attack failed because of a bug: controllers detected a mismatch and entered a safe state, shutting the plant down instead of disabling protection.",
+    "Mandiant found a CNIIHM-registered IP address used in the operation and a PDB path tied to a CNIIHM-linked individual.",
+    "Dubbed 'the world's most murderous malware' by MIT Technology Review."
+  ],
+  "disputed": [
+    "Victim identity: Petro Rabigh is named in press reports, not in Mandiant or US government documents.",
+    "Ultimate operator: CNIIHM built tools per Mandiant/US Treasury; whether another organisation ran operations is not fully public.",
+    "Start date of the intrusion is uncertain (reports range from 2014 to 2017)."
+  ],
+  "sources": [
+    {
+      "title": "Attackers Deploy New ICS Attack Framework 'TRITON' and Cause Operational Disruption to Critical Infrastructure",
+      "publisher": "Mandiant (Google Cloud)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton",
+      "type": "vendor-report",
+      "date": "2017-12-14",
+      "supports": [
+        "kill_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "TRITON Attribution: Russian Government-Owned Lab Most Likely Built Custom Intrusion Tools for TRITON Attackers",
+      "publisher": "Mandiant (Google Cloud)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/triton-attribution-russian-government-owned-lab-most-likely-built-tools/",
+      "type": "vendor-report",
+      "date": "2018-10-23",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Treasury Sanctions Russian Government Research Institution Connected to the Triton Malware",
+      "publisher": "US Department of the Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/sm1162",
+      "type": "government",
+      "date": "2020-10-23",
+      "supports": [
+        "response.sanctions",
+        "attribution"
+      ]
+    },
+    {
+      "title": "MAR-17-352-01 HatMan - Safety System Targeted Malware (Update B)",
+      "publisher": "CISA / NCCIC",
+      "url": "https://www.cisa.gov/sites/default/files/documents/MAR-17-352-01%20HatMan%20-%20Safety%20System%20Targeted%20Malware%20%28Update%20B%29.pdf",
+      "type": "government",
+      "date": "2019-02-25",
+      "supports": [
+        "tooling",
+        "kill_chain.payload_effect"
+      ]
+    },
+    {
+      "title": "Triton (2017)",
+      "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit",
+      "url": "https://cyberlaw.ccdcoe.org/wiki/Triton_(2017)",
+      "type": "academic",
+      "supports": [
+        "targets.organizations",
+        "attribution"
+      ]
+    },
+    {
+      "title": "TRITON, Software S0609",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0609/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques"
+      ]
+    },
+    {
+      "title": "TEMP.Veles, Group G0088",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0088/",
+      "type": "standards-body",
+      "supports": [
+        "attribution.actors"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "DOJ indictment press release blocked automated fetch; indictment details from memory.",
+      "Victim name only from press.",
+      "Vulnerability CVE mapping not confirmed (CVE-2018-7522 is sometimes cited); recorded with a slug instead.",
+      "MIT Technology Review quote not re-verified."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

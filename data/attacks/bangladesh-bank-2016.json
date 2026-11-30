@@ -1,0 +1,130 @@
+{
+  "id": "bangladesh-bank-2016",
+  "name": "Bangladesh Bank SWIFT heist",
+  "aliases": ["Bangladesh Bank cyber heist", "Bangladesh Bank robbery", "SWIFT heist", "Lazarus heist"],
+  "summary": "Over the weekend of 4-5 February 2016, North Korean hackers who had been inside Bangladesh Bank's network for about a year used the central bank's own SWIFT credentials to send 35 fraudulent payment orders worth about US$951 million against its account at the Federal Reserve Bank of New York. Thirty were blocked, but five went through: US$20 million to Sri Lanka (later recovered after a typo raised suspicion) and US$81 million to four accounts at Rizal Commercial Banking Corporation in Manila, which was laundered through Philippine casinos and largely never recovered. Custom malware tampered with SWIFT Alliance Access software and the bank's confirmation printer to hide the transactions.",
+  "why_it_matters": "The largest successful cyber theft from a central bank and the event that revealed a nation-state using cyber operations to steal money at scale. It exposed the weakness of the SWIFT end-user perimeter, prompted SWIFT's mandatory Customer Security Programme, and marked the start of North Korea's sustained financial cyber campaign (APT38/BlueNoroff) that later moved to crypto exchanges.",
+  "dates": {"start": "2015-01-29", "end": "2016-02-09", "discovered": "2016-02-06", "disclosed": "2016-03", "precision": "day"},
+  "categories": ["financial-theft"],
+  "attribution": {
+    "actors": [
+      {"id": "lazarus", "name": "Lazarus Group (APT38 / BlueNoroff)", "aliases": ["APT38", "BlueNoroff", "Stardust Chollima", "BeagleBoyz"], "type": "nation-state", "sponsor_country": "KP", "unit": "BlueNoroff / APT38 (RGB); DOJ names Chosun Expo / Lab 110", "mitre_group": "G0082"}
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["US DOJ (Park Jin Hyok complaint, Sept 2018)", "US Treasury OFAC (2018, 2019)", "BAE Systems", "Kaspersky (Lazarus Under the Hood, 2017)", "Symantec", "Mandiant (APT38, 2018)", "Council of the EU (2020 sanctions)"],
+    "motive": ["financial"],
+    "notes": "BAE Systems found code overlaps with Lazarus malware used against Sony Pictures. The DOJ complaint shows spearphishing emails sent to Bangladesh Bank employees on 29 January 2015 from yardgen@gmail.com with fake resume links. Kaspersky traced a BlueNoroff server connection to a North Korean IP address."
+  },
+  "geography": {
+    "origin_countries": ["KP"],
+    "target_countries": [
+      {"country": "BD", "role": "primary", "note": "Bangladesh Bank (central bank) network and SWIFT terminal."},
+      {"country": "US", "role": "secondary", "note": "Funds drawn from Bangladesh Bank's nostro account at the Federal Reserve Bank of New York."},
+      {"country": "PH", "role": "secondary", "note": "US$81M routed via RCBC Jupiter Street branch, Makati, and laundered through casinos."},
+      {"country": "LK", "role": "secondary", "note": "US$20M sent to a fake 'Shalika Foundation' account at Pan Asia Banking; reversed."}
+    ],
+    "countries_affected_count": 4,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["finance-banking", "government", "hospitality-gaming"],
+    "organizations": [
+      {"name": "Bangladesh Bank", "country": "BD", "sector": "finance-banking", "impact": "US$101M transferred, US$81M lost; governor Atiur Rahman resigned."},
+      {"name": "Federal Reserve Bank of New York", "country": "US", "sector": "finance-banking", "impact": "Processed 5 of 35 fraudulent instructions; blocked 30 after a manual review."},
+      {"name": "Rizal Commercial Banking Corporation (RCBC)", "country": "PH", "sector": "finance-banking", "impact": "Received US$81M; fined PHP 1 billion by the Philippine central bank; branch manager later convicted of money laundering."},
+      {"name": "Solaire Resort & Casino / City of Dreams Manila", "country": "PH", "sector": "hospitality-gaming", "impact": "Used to launder stolen funds; Philippine casinos were then outside anti-money-laundering law."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["financial-messaging", "human", "email-collaboration", "endpoint-os", "database-data-store"],
+  "kill_chain": {
+    "initial_access": ["Spearphishing emails with fake resumes to Bangladesh Bank employees (29 Jan 2015 onward) - DOJ complaint"],
+    "propagation": ["Year-long reconnaissance and lateral movement to the SWIFT Alliance Access server; credential theft of SWIFT operators"],
+    "persistence": ["Backdoors and a custom toolset installed on bank servers (e.g. Nestegg, 'sysmon' trojan variants per BAE/Kaspersky)"],
+    "payload_effect": [
+      "35 fraudulent MT103 payment orders worth ~US$951M sent via SWIFT on 4 Feb 2016 (Thursday night, before the Bangladeshi weekend and a Lunar New Year holiday in the Philippines)",
+      "Malware (evtdiag.exe) patched SWIFT Alliance Access to bypass transaction checks and delete outgoing records from the database",
+      "Tampering with the confirmation printer output so staff did not see the transfers",
+      "Laundering via Philippine bank accounts, a remittance company and casinos"
+    ],
+    "mitre_techniques": ["T1566.002", "T1204.002", "T1078", "T1565.001", "T1070.004", "T1005", "T1036", "T1057"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "evtdiag-swift-malware", "name": "evtdiag.exe SWIFT Alliance Access tamperer", "kind": "other", "role": "Modified SWIFT software checks and hid fraudulent messages"},
+      {"id": "nestegg", "name": "Nestegg", "kind": "rat-backdoor", "role": "BlueNoroff backdoor used in SWIFT-related intrusions"}
+    ],
+    "vulnerabilities": [
+      {"id": "bangladesh-bank-swift-hygiene", "name": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)", "vendor": "Bangladesh Bank", "product": "SWIFT Alliance Access deployment", "zero_day": false}
+    ],
+    "infrastructure_notes": "Funds sent to four RCBC accounts opened in May 2015 with fake identities; one transfer flagged in Sri Lanka because 'Foundation' was misspelled 'Fandation'. NY Fed review of the remaining instructions was reportedly triggered because 'Jupiter' (the RCBC branch street) matched a sanctioned entity name."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": 63000000, "high": 81000000, "best_estimate": 66000000, "basis": "US$81M reached the Philippines; ~US$15-18M recovered (incl. ~US$15M returned by casino junket operator Kim Wong) per press and Bangladesh Bank statements; net loss ~US$63-66M. US$20M to Sri Lanka was recovered."},
+    "ransom_paid_usd": null,
+    "stolen_usd": 101000000,
+    "systems_affected": null,
+    "organizations_affected": 4,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": null,
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "US$101M moved, US$81M lost to laundering; attempted total ~US$951M.",
+      "Governor of Bangladesh Bank resigned (March 2016).",
+      "Philippine Anti-Money Laundering Act amended to cover casinos (2017).",
+      "SWIFT launched its Customer Security Programme (2016) with mandatory controls from 2018.",
+      "Litigation: Bangladesh Bank sued RCBC and others in New York (2019)."
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 2, "physical": 0, "scale": 1, "societal": 1, "strategic": 4, "novelty": 4},
+    "rationale": "Economic 2: US$81M lost (US$951M attempted). Physical 0. Scale 1: a single central bank with intermediaries in three countries. Societal 1: limited public effect but national political fallout in Bangladesh. Strategic 4: reshaped global financial-messaging security (SWIFT CSP), criminal charges and sanctions on North Korea, and revealed state cyber theft as a sanctions-evasion strategy. Novelty 4: first known nation-state theft from a central bank via the SWIFT system with custom SWIFT-tampering malware."
+  },
+  "response": {
+    "indictments": ["US v. Park Jin Hyok (C.D. Cal., complaint unsealed 6 Sept 2018).", "Feb 2021 indictment of Jon Chang Hyok, Kim Il and Park Jin Hyok.", "Philippines: RCBC branch manager Maia Santos-Deguito convicted of money laundering (2019)."],
+    "sanctions": ["US Treasury OFAC: Park Jin Hyok and Chosun Expo (Sept 2018); Lazarus, Bluenoroff, Andariel (Sept 2019).", "EU cyber sanctions on Chosun Expo (Jul 2020).", "Philippine central bank fined RCBC PHP 1 billion (~US$21M)."],
+    "policy_changes": ["SWIFT Customer Security Programme and Customer Security Controls Framework (2016-2018).", "Philippines extended AML law to casinos (2017)."],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2015-01-29", "event": "Spearphishing emails sent to Bangladesh Bank employees (DOJ)."},
+    {"date": "2015-05", "event": "Four RCBC accounts opened with fake identities."},
+    {"date": "2016-02-04", "event": "35 fraudulent SWIFT payment orders sent to the NY Fed (~US$951M)."},
+    {"date": "2016-02-05", "event": "Five transfers (US$101M) executed; 30 blocked."},
+    {"date": "2016-02-08", "event": "Bangladesh Bank discovers the fraud and attempts to stop payments; RCBC funds withdrawn on 9 Feb."},
+    {"date": "2016-03-15", "event": "Governor Atiur Rahman resigns."},
+    {"date": "2016-04-25", "event": "BAE Systems publishes 'Two bytes to $951m' malware analysis."},
+    {"date": "2017-04-03", "event": "Kaspersky publishes 'Lazarus Under the Hood' linking BlueNoroff to North Korea."},
+    {"date": "2018-09-06", "event": "DOJ charges Park Jin Hyok."},
+    {"date": "2018-10-03", "event": "Mandiant names APT38."}
+  ],
+  "relations": [
+    {"target": "sony-pictures-2014", "type": "same-actor", "note": "Code overlaps (BAE) and DOJ complaint tie both to the same North Korean operators."},
+    {"target": "wannacry-2017", "type": "same-actor", "note": "Same DOJ complaint and Lazarus tooling links."},
+    {"target": "ronin-bridge-2022", "type": "successor", "note": "North Korea's financial cyber theft moved from SWIFT banks to crypto platforms."},
+    {"target": "bybit-2025", "type": "successor", "note": "Later record-breaking North Korean theft by the same RGB financial cyber apparatus."}
+  ],
+  "notable_facts": [
+    "A misspelling ('Fandation') in the Sri Lanka transfer stopped US$20M.",
+    "Attackers timed transfers for the Bangladeshi weekend (Fri-Sat), the US weekend and the Philippine Lunar New Year holiday to slow responses.",
+    "BAE's title 'Two bytes to $951m' refers to the two-byte patch that disabled a SWIFT software check."
+  ],
+  "disputed": [
+    "Exact amount recovered varies by source (US$15-18M).",
+    "Liability disputes between Bangladesh Bank, the NY Fed, SWIFT and RCBC; RCBC denies responsibility.",
+    "North Korea denies involvement."
+  ],
+  "sources": [
+    {"title": "United States v. Park Jin Hyok - Criminal Complaint", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/press-release/file/1092091/download", "type": "court-indictment", "date": "2018-06-08", "supports": ["attribution", "kill_chain.initial_access", "timeline"]},
+    {"title": "Two bytes to $951m", "publisher": "BAE Systems Threat Research", "url": "https://baesystemsai.blogspot.com/2016/04/two-bytes-to-951m.html", "type": "vendor-report", "date": "2016-04-25", "supports": ["tooling", "kill_chain.payload_effect"]},
+    {"title": "Lazarus Under The Hood", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/lazarus-under-the-hood/77908/", "type": "vendor-report", "date": "2017-04-03", "supports": ["attribution"]},
+    {"title": "APT38: Details on New North Korean Regime-Backed Threat Group", "publisher": "Mandiant (Google Cloud)", "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt38-details-on-new-north-korean-regime-backed-threat-group/", "type": "vendor-report", "date": "2018-10-03", "supports": ["attribution.actors"]},
+    {"title": "The Lazarus heist: How North Korea almost pulled off a billion-dollar hack", "publisher": "BBC News", "url": "https://www.bbc.com/news/stories-57520169", "type": "journalism", "date": "2021-06-21", "supports": ["impact", "notable_facts", "targets.organizations"]},
+    {"title": "Bangladesh Police Blame SWIFT for Errors That Allowed $81M Bank Heist", "publisher": "Fortune", "url": "https://fortune.com/2016/05/09/bangladesh-swift-bank-heist/", "type": "journalism", "date": "2016-05-09", "supports": ["tooling.vulnerabilities", "disputed"]},
+    {"title": "Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups", "publisher": "US Department of the Treasury", "url": "https://home.treasury.gov/news/press-releases/sm774", "type": "government", "date": "2019-09-13", "supports": ["response.sanctions"]},
+    {"title": "APT38, Group G0082", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0082/", "type": "standards-body", "supports": ["attribution.actors"]}
+  ],
+  "data_quality": {"confidence": "high", "gaps": ["Recovery figures vary.", "Bangladesh government investigation report not public."], "last_reviewed": "2026-11-30"}
+}

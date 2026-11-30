@@ -1,0 +1,352 @@
+{
+  "id": "mgm-caesars-2023",
+  "name": "MGM Resorts and Caesars Entertainment intrusions",
+  "aliases": [
+    "Las Vegas casino hacks",
+    "MGM ransomware attack",
+    "Caesars loyalty database breach"
+  ],
+  "summary": "In August-September 2023 Scattered Spider, a largely English-speaking young cybercrime crew acting as an ALPHV/BlackCat ransomware affiliate, used help-desk social engineering to break into the two largest Las Vegas casino operators. Caesars Entertainment had its loyalty-program database (incl. SSNs and driver's licence numbers) copied after a vendor help desk was tricked, and reportedly paid about $15 million. MGM Resorts refused to pay; attackers encrypted over a hundred ESXi hypervisors, and MGM shut systems down, disrupting room keys, slot machines, bookings and payments across its properties for roughly ten days at a cost of ~$100 million to Adjusted Property EBITDAR.",
+  "why_it_matters": "Showed that a phone call to an IT help desk could take down a Fortune 500 company's physical operations, made 'Scattered Spider' a household name, and marked a rare alliance of Western teenage social engineers with a Russian-speaking RaaS brand. It set the template replayed against UK retailers and others in 2025.",
+  "dates": {
+    "start": "2023-08",
+    "end": "2023-10",
+    "discovered": "2023-09-07",
+    "disclosed": "2023-09-12",
+    "precision": "month"
+  },
+  "categories": [
+    "ransomware",
+    "extortion-data-theft"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "scattered-spider",
+        "name": "Scattered Spider",
+        "aliases": [
+          "UNC3944",
+          "Octo Tempest",
+          "0ktapus",
+          "Muddled Libra"
+        ],
+        "type": "criminal",
+        "mitre_group": "G1015"
+      },
+      {
+        "id": "alphv",
+        "name": "ALPHV / BlackCat",
+        "aliases": [
+          "BlackCat",
+          "Noberus"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "ALPHV (self-claim)",
+      "CISA/FBI (AA23-320A)",
+      "Clark County (NV) District Attorney",
+      "US DOJ (C.D. California indictments, Nov 2024; Scattered Spider generally)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Scattered Spider operated as an ALPHV/BlackCat affiliate, using ALPHV's ESXi encryptor at MGM. In September 2025 a juvenile (15 at the time of the attacks) surrendered to Las Vegas police and was charged with extortion and computer crimes tied to the casino attacks; a Walsall (UK) 17-year-old had been arrested in July 2024 over the MGM intrusion. The November 2024 federal indictment of five Scattered Spider members did not name MGM or Caesars."
+  },
+  "geography": {
+    "origin_countries": [
+      "US",
+      "GB"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "MGM and Caesars properties in Las Vegas and regional US markets."
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "hospitality-gaming"
+    ],
+    "organizations": [
+      {
+        "name": "MGM Resorts International",
+        "country": "US",
+        "sector": "hospitality-gaming",
+        "impact": "Systems shut down ~10 days; room keys, slots, ATMs, reservations, websites/apps disrupted; ~$100M negative impact on Sept Adjusted Property EBITDAR plus <$10M one-time costs; pre-March-2019 customer PII (incl. some SSNs, passport numbers) stolen."
+      },
+      {
+        "name": "Caesars Entertainment",
+        "country": "US",
+        "sector": "hospitality-gaming",
+        "impact": "Loyalty database copied (SSNs/driver's licence numbers of a 'significant number' of members); operations not disrupted; reportedly paid ~$15M ransom."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "human",
+    "identity-auth",
+    "cloud-saas",
+    "endpoint-os",
+    "database-data-store",
+    "managed-service-provider"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Vishing of IT help desk (MGM: impersonating an employee identified via LinkedIn) to reset credentials/MFA",
+      "Caesars: social engineering of an outsourced IT support vendor"
+    ],
+    "propagation": [
+      "Abuse of identity provider (Okta) super-admin and Azure tenant access",
+      "Legitimate remote-access tools for lateral movement"
+    ],
+    "persistence": [
+      "Registration of attacker-controlled MFA factors and identities",
+      "Remote monitoring and management tools"
+    ],
+    "payload_effect": [
+      "Exfiltration of customer PII",
+      "ALPHV/BlackCat encryption of >100 ESXi hypervisors at MGM",
+      "Double extortion; Caesars reportedly paid, MGM refused"
+    ],
+    "mitre_techniques": [
+      "T1598",
+      "T1656",
+      "T1566.004",
+      "T1621",
+      "T1556.006",
+      "T1078",
+      "T1136",
+      "T1219",
+      "T1567",
+      "T1486",
+      "T1657"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "alphv-blackcat",
+        "name": "ALPHV/BlackCat ransomware (ESXi variant)",
+        "kind": "ransomware",
+        "role": "Encrypted MGM ESXi hypervisors",
+        "mitre_software": "S1068"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "help-desk-social-engineering",
+        "name": "Help-desk identity verification bypass (non-technical)",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Okta reported in late August-early September 2023 a campaign of help-desk social engineering against its customers to obtain super-administrator access; the MGM intrusion followed this pattern."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 125000000,
+      "high": 200000000,
+      "best_estimate": 125000000,
+      "basis": "MGM 8-K (5 Oct 2023): ~$100M negative impact on Adjusted Property EBITDAR plus <$10M one-time expenses; plus Caesars' reported ~$15M ransom (CNBC/Bloomberg; confirmed in court by Clark County prosecutor in 2025). High end reflects the prosecutor's claim of a $200M MGM loss, which MGM disputed. Excludes Caesars remediation and later class-action settlements."
+    },
+    "ransom_paid_usd": 15000000,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 2,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "MGM: ~10 days of major guest-facing disruption (12-~21 Sept 2023), with some systems restored later; Caesars: no operational downtime reported.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "MGM digital room keys, slot machines, ATMs, restaurant payments and online booking went down; guests queued for hours and staff reverted to paper.",
+      "MGM September occupancy 88% vs 93% a year earlier.",
+      "Caesars loyalty-program database copied, including SSNs/driver's licence numbers.",
+      "Clark County prosecutor stated >65,000 SSNs were stolen from MGM.",
+      "Multiple class actions against both operators."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 1,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "Economic 3: ~$125M documented (MGM ~$110M + Caesars ~$15M ransom), within $100M-$1B. Physical 1: casino floor systems, room locks and payment terminals briefly unavailable, no safety effect. Scale 2: two very large organizations in one sector (plus related Okta-tenant targeting). Societal 1: customer-facing disruption confined to guests of one company. Strategic 3: drove CISA/FBI advisory AA23-320A, US and UK arrests/charges of Scattered Spider members, and a broad shift toward phishing-resistant MFA and help-desk verification. Novelty 2: no exploit, but the vishing-to-IdP-super-admin-to-ESXi chain by native-English teens partnering with a Russian RaaS was notable."
+  },
+  "response": {
+    "indictments": [
+      "Nov 2024: US DOJ (C.D. California) charged five alleged Scattered Spider members with conspiracy, wire fraud and identity theft (casinos not named in the release).",
+      "Sept 2025: Las Vegas Metropolitan Police / Clark County DA charged a juvenile (15 at the time) with extortion, conspiracy to commit extortion, identity and computer offences tied to the casino attacks.",
+      "Sept 2025: US prosecutors (D.N.J.) charged UK national Thalha Jubair over 120+ Scattered Spider intrusions with ≥$115M in ransoms; not officially linked to the casino attacks per reporting."
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "CISA/FBI advisory AA23-320A on Scattered Spider (Nov 2023, updated July 2025).",
+      "UK police arrested a 17-year-old in Walsall (July 2024) in connection with the MGM intrusion."
+    ],
+    "takedowns": [
+      "FBI disrupted ALPHV/BlackCat infrastructure in Dec 2023 (group later exit-scammed in March 2024)."
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2023-08",
+      "event": "Caesars intrusion via social engineering of an outsourced IT support vendor (mid/late August per state breach notices)."
+    },
+    {
+      "date": "2023-09-07",
+      "event": "Caesars determines loyalty database was copied."
+    },
+    {
+      "date": "2023-09-10",
+      "event": "MGM intrusion becomes disruptive; MGM shuts down systems."
+    },
+    {
+      "date": "2023-09-12",
+      "event": "MGM publicly reports a 'cybersecurity issue'."
+    },
+    {
+      "date": "2023-09-14",
+      "event": "Caesars discloses breach in SEC 8-K."
+    },
+    {
+      "date": "2023-10-05",
+      "event": "MGM 8-K estimates ~$100M EBITDAR impact; says insurance should cover."
+    },
+    {
+      "date": "2023-11-16",
+      "event": "CISA/FBI publish AA23-320A on Scattered Spider."
+    },
+    {
+      "date": "2024-07",
+      "event": "UK 17-year-old from Walsall arrested over MGM attack."
+    },
+    {
+      "date": "2024-11",
+      "event": "DOJ charges five Scattered Spider members."
+    },
+    {
+      "date": "2025-09-17",
+      "event": "Juvenile suspect surrenders in Las Vegas; prosecutor says Caesars paid $15M and MGM lost $200M (MGM disputes)."
+    }
+  ],
+  "relations": [
+    {
+      "target": "marks-spencer-2025",
+      "type": "precursor",
+      "note": "Same Scattered Spider help-desk-impersonation playbook later used against M&S and UK retail (with DragonForce instead of ALPHV)."
+    }
+  ],
+  "notable_facts": [
+    "ALPHV published a statement mocking MGM and claiming it had super-admin access to MGM's Okta and Azure environments.",
+    "MGM had been breached before (2019 data leak of ~10.6M guests), complicating litigation.",
+    "MGM's refusal to pay contrasted with Caesars' quiet payment of reportedly half the initial $30M demand."
+  ],
+  "disputed": [
+    "MGM loss: company 8-K ~$100M EBITDAR (+<$10M expenses); Clark County prosecutor claimed $200M; MGM disputed citing ~$110M.",
+    "Caesars' ~$15M ransom was never confirmed by Caesars in filings; reported by media and stated by a prosecutor in 2025.",
+    "Whether the 'ten-minute phone call' account of MGM's initial access (attacker claim relayed in press) is accurate in detail.",
+    "Individual identities of the specific operators of each casino attack remain only partly established in public court records."
+  ],
+  "sources": [
+    {
+      "title": "MGM Resorts International Form 8-K (5 October 2023)",
+      "publisher": "US SEC / MGM Resorts",
+      "url": "https://www.sec.gov/Archives/edgar/data/789570/000119312523251667/d461062d8k.htm",
+      "type": "company-disclosure",
+      "date": "2023-10-05",
+      "supports": [
+        "impact.economic_loss_usd",
+        "impact.effects",
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Scattered Spider (AA23-320A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+      "type": "government",
+      "supports": [
+        "kill_chain",
+        "attribution"
+      ]
+    },
+    {
+      "title": "MGM Resorts ransomware attack led to $100 million loss, data theft",
+      "publisher": "BleepingComputer",
+      "url": "https://bleepingcomputer.com/news/security/mgm-resorts-ransomware-attack-led-to-100-million-loss-data-theft/",
+      "type": "journalism",
+      "supports": [
+        "attribution",
+        "tooling",
+        "impact"
+      ]
+    },
+    {
+      "title": "Data breach at Caesars Entertainment exposed SSNs and driver's licenses of loyalty program members",
+      "publisher": "Bitdefender",
+      "url": "https://www.bitdefender.com/blog/hotforsecurity/data-breach-at-caesars-entertainment-exposed-ssns-and-drivers-licenses-of-loyalty-program-members/",
+      "type": "vendor-report",
+      "date": "2023-09-15",
+      "supports": [
+        "targets.organizations",
+        "impact.ransom_paid_usd",
+        "kill_chain.initial_access"
+      ]
+    },
+    {
+      "title": "15-year-old accused in major casino cyberattacks; Caesars paid $15M after extortion, Las Vegas prosecutor says",
+      "publisher": "KLAS 8 News Now (via Yahoo News)",
+      "url": "https://www.yahoo.com/news/articles/15-old-accused-major-casino-194925969.html",
+      "type": "journalism",
+      "date": "2025-09-24",
+      "supports": [
+        "response.indictments",
+        "impact.ransom_paid_usd",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Cops cuff another teen over alleged Scattered Spider attack that broke Vegas casinos",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2025/09/22/teen_cuffed_scattered_spider_casino/",
+      "type": "journalism",
+      "date": "2025-09-22",
+      "supports": [
+        "response.indictments",
+        "attribution.notes"
+      ]
+    },
+    {
+      "title": "Five defendants charged in connection with 2023 MGM, Caesars cyberattacks",
+      "publisher": "Scripps News",
+      "url": "https://www.scrippsnews.com/news/five-defendants-charged-in-connection-with-2023-mgm-caesars-cyberattacks",
+      "type": "journalism",
+      "supports": [
+        "response.indictments",
+        "kill_chain.initial_access"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Number of individuals affected at MGM and Caesars not reliably public (state AG filings vary).",
+      "Caesars' own remediation costs undisclosed.",
+      "Okta-tenant detail and LinkedIn-impersonation detail come from vendor/press reporting, not court records.",
+      "Exact intrusion start dates for MGM are not public."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

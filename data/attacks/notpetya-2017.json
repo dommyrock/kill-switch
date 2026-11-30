@@ -1,0 +1,308 @@
+{
+  "id": "notpetya-2017",
+  "name": "NotPetya",
+  "aliases": [
+    "Petya.A / Petya variant (early misidentification)",
+    "ExPetr (Kaspersky)",
+    "Nyetya (Cisco Talos)",
+    "Diskcoder.C (ESET)",
+    "GoldenEye (early misidentification)",
+    "PetrWrap (early misidentification)",
+    "Petna"
+  ],
+  "summary": "On 27 June 2017, the eve of Ukraine's Constitution Day, GRU Unit 74455 (Sandworm) pushed a destructive worm through the hijacked update channel of M.E.Doc, Ukraine's most widely used tax-reporting software. Disguised as Petya ransomware but built so that files could never be recovered, it spread laterally with the leaked NSA exploits EternalBlue and EternalRomance plus Mimikatz-style credential theft, PsExec and WMIC, then overwrote the MBR and encrypted the MFT. Within hours it had crippled a large share of Ukraine's government, banks, energy and transport, and through multinationals' VPN links to Ukrainian offices it wrecked global firms such as Maersk, Merck, FedEx/TNT Express, Mondelez, Saint-Gobain, Reckitt Benckiser and Rosneft. The White House put total damage above US$10 billion, making it the costliest cyberattack on record.",
+  "why_it_matters": "NotPetya is the reference case for cyber collateral damage: a state wiper aimed at one country that became the most expensive cyber event in history because modern multinationals share flat, trusted networks. It fused three things that had never been combined at this scale: a software supply-chain compromise as the launch vector, a leaked state-grade wormable exploit (Shadow Brokers' EternalBlue) and credential-reuse propagation that defeated patched machines. Its aftermath set precedents across domains: the first coordinated Five Eyes-plus attribution of a destructive attack (Feb 2018), US Treasury and later EU cyber sanctions against the GRU, a 2020 DOJ indictment naming the operators, and the Mondelez v. Zurich and Merck v. Ace cases that forced the insurance industry to rewrite 'war exclusion' clauses for state-backed cyber operations.",
+  "dates": {
+    "start": "2017-04-14",
+    "end": "2017-06-28",
+    "discovered": "2017-06-27",
+    "disclosed": "2017-06-27",
+    "precision": "day"
+  },
+  "categories": ["destruction-wiper", "supply-chain", "worm", "ransomware"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "sandworm",
+        "name": "Sandworm Team",
+        "aliases": ["Voodoo Bear", "Telebots", "ELECTRUM", "IRIDIUM", "Seashell Blizzard", "Iron Viking", "APT44"],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 74455 (Main Centre for Special Technologies, GTsST)",
+        "mitre_group": "G0034"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "UK Foreign Office / NCSC (15 Feb 2018)",
+      "US White House (15 Feb 2018)",
+      "Australia, Canada, New Zealand, Denmark, Lithuania, Estonia and other allies (Feb 2018)",
+      "US Treasury OFAC (Mar 2018 sanctions)",
+      "US DOJ, W.D. Pennsylvania indictment (Oct 2020)",
+      "Council of the EU (Jul 2020 sanctions)",
+      "ESET (TeleBots link, 2017-2018)",
+      "Cisco Talos",
+      "Kaspersky (wiper finding)"
+    ],
+    "motive": ["geopolitical", "military"],
+    "notes": "ESET tracked the operators as TeleBots (the successor to the BlackEnergy group behind the 2015 Ukraine grid attack) and in Oct 2018 published a backdoor (Exaramel) linking Industroyer to NotPetya. The 2020 indictment states that ANDRIENKO, PLISKIN and FROLOV familiarised themselves with Ukraine's EDRPOU company register and M.E.Doc from April 2017, and that the conspirators modified M.E.Doc update files on 14 April, 15 May and 21 June 2017. The White House called it 'part of the Kremlin's ongoing effort to destabilize Ukraine'. Russia denied involvement."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [
+      {"country": "UA", "role": "primary", "note": "Intended target; ~300+ companies per ISSP, government ministries, 22+ banks, power companies, airports, Chernobyl monitoring; one official estimated ~10% of all computers wiped. Microsoft telemetry: >12,500 infected machines in Ukraine."},
+      {"country": "US", "role": "collateral", "note": "Merck, FedEx (via TNT), Mondelez, Nuance, Heritage Valley Health System (2 hospitals, 60 physician offices, 18 satellite facilities)."},
+      {"country": "DK", "role": "collateral", "note": "A.P. Moller-Maersk global outage."},
+      {"country": "NL", "role": "collateral", "note": "TNT Express (FedEx subsidiary) HQ; APM Terminals Rotterdam Maasvlakte."},
+      {"country": "FR", "role": "collateral", "note": "Saint-Gobain; staging server for the M.E.Doc redirect was France-based per DOJ."},
+      {"country": "GB", "role": "collateral", "note": "Reckitt Benckiser, WPP, DLA Piper offices."},
+      {"country": "RU", "role": "collateral", "note": "Rosneft and Bashneft, Evraz; malware spread back into Russia."},
+      {"country": "DE", "role": "collateral", "note": "Beiersdorf and others; listed by Microsoft among infected countries."},
+      {"country": "BE", "role": "collateral", "note": "Listed by Microsoft among infected countries."},
+      {"country": "BR", "role": "collateral", "note": "Listed by Microsoft among infected countries."},
+      {"country": "IN", "role": "collateral", "note": "Maersk-operated Gateway Terminals India at JNPT (Mumbai) halted."},
+      {"country": "AU", "role": "collateral", "note": "Mondelez Cadbury chocolate factory in Hobart, Tasmania halted."},
+      {"country": "PL", "role": "collateral"},
+      {"country": "IT", "role": "collateral"},
+      {"country": "ES", "role": "collateral"}
+    ],
+    "countries_affected_count": 65,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "government", "finance-banking", "energy-electric", "energy-oil-gas", "nuclear",
+      "logistics-shipping", "transportation-aviation", "transportation-rail", "pharma-biotech",
+      "healthcare", "food-agriculture", "manufacturing", "telecom", "media-entertainment",
+      "legal-professional", "retail", "technology"
+    ],
+    "organizations": [
+      {"name": "Linkos Group / Intellect Service (M.E.Doc developer)", "country": "UA", "sector": "technology", "impact": "Update server hijacked; malicious updates published 14 Apr, 15 May and 21 Jun 2017; traffic redirected to an attacker server on 27 Jun 12:14-15:31 Moscow time."},
+      {"name": "A.P. Moller-Maersk", "country": "DK", "sector": "logistics-shipping", "impact": "Global IT outage across Maersk Line, APM Terminals and Damco; ~4,000 servers and ~45,000 PCs rebuilt in ~10 days; recovery hinged on a single surviving domain controller in Ghana; cost US$200-300M."},
+      {"name": "Merck & Co. (MSD)", "country": "US", "sector": "pharma-biotech", "impact": "Manufacturing, research and sales disrupted; >US$310M hit in Q3 2017 alone (US$135M lost sales + US$175M costs); ~US$870M reported total; Gardasil supply disruption required borrowing from CDC stockpile; ~US$1.4B insurance claim."},
+      {"name": "TNT Express (FedEx)", "country": "NL", "sector": "logistics-shipping", "impact": "Operations and communications heavily disrupted for weeks; ~US$400M cost to FedEx."},
+      {"name": "Mondelez International", "country": "US", "sector": "food-agriculture", "impact": "~1,700 servers and ~24,000 laptops destroyed (per court filings); ~US$188M cost; >US$100M insurance claim led to Mondelez v. Zurich."},
+      {"name": "Saint-Gobain", "country": "FR", "sector": "manufacturing", "impact": "~US$384M (EUR ~250M sales / ~EUR 80M operating income) impact."},
+      {"name": "Reckitt Benckiser", "country": "GB", "sector": "manufacturing", "impact": "Production and delivery disrupted; ~US$129M (GBP ~100M) revenue impact."},
+      {"name": "Nuance Communications", "country": "US", "sector": "technology", "impact": "Medical transcription services to hospitals disrupted; ~US$92M+ cost."},
+      {"name": "Heritage Valley Health System", "country": "US", "sector": "healthcare", "impact": "Two hospitals, 60 physician offices, 18 community satellite facilities hit; unable to create electronic records for over a week."},
+      {"name": "Rosneft", "country": "RU", "sector": "energy-oil-gas", "impact": "Servers hit; company said oil production unaffected."},
+      {"name": "Chernobyl Exclusion Zone radiation monitoring", "country": "UA", "sector": "nuclear", "impact": "Windows systems down; radiation monitoring switched to manual."},
+      {"name": "Boryspil International Airport", "country": "UA", "sector": "transportation-aviation", "impact": "Flight information and IT disrupted."},
+      {"name": "National Bank of Ukraine, Oschadbank and 20+ Ukrainian banks", "country": "UA", "sector": "finance-banking", "impact": "Branches, ATMs and card payments disrupted."},
+      {"name": "Ukrenergo, Kyivenergo and other power companies", "country": "UA", "sector": "energy-electric", "impact": "IT networks wiped; no reported outage."},
+      {"name": "Ukrposhta, Ukrzaliznytsia, Kyiv metro payments, Ukrainian ministries and Cabinet", "country": "UA", "sector": "government", "impact": "Government IT and public services widely disrupted ('the government was dead' - Ukrainian infrastructure minister)."},
+      {"name": "DLA Piper", "country": "GB", "sector": "legal-professional", "impact": "Global email and document systems offline for days."},
+      {"name": "WPP", "country": "GB", "sector": "media-entertainment", "impact": "Multiple agencies disrupted."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "software-supply-chain",
+    "endpoint-os",
+    "identity-auth",
+    "boot",
+    "database-data-store",
+    "enterprise-application"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Compromise of M.E.Doc developer Intellect Service/Linkos Group; backdoored M.E.Doc updates (versions 10.01.175-10.01.180) published 14 Apr, 15 May and 21 Jun 2017 collected EDRPOU company IDs and enabled remote command execution",
+      "27 Jun 2017: update-server traffic rerouted to an attacker-controlled France-based server, which delivered the worm via the M.E.Doc updater (EzVit.exe) to every client polling for updates",
+      "Watering hole on a Bakhmut city website was reported as a secondary vector by some researchers"
+    ],
+    "propagation": [
+      "Credential harvesting with a custom Mimikatz-derived LSASS dumper plus CredEnumerateW for stored credentials",
+      "Lateral movement with a renamed PsExec (dllhost.dat) and WMIC using harvested/current-token credentials, which infected fully patched Windows machines",
+      "EternalBlue (CVE-2017-0144) and EternalRomance (CVE-2017-0145) SMBv1 exploits against unpatched hosts",
+      "Enumeration of local subnets, DHCP scopes and ARP tables; domain controllers used as super-spreaders",
+      "Cross-border spread via VPN/MPLS links from multinationals' Ukrainian subsidiaries (each of which ran M.E.Doc for tax filing) into global corporate networks"
+    ],
+    "persistence": [
+      "No real persistence required: scheduled task (schtasks / shutdown.exe /r /f) forced a reboot 10-60 minutes after infection to trigger the bootloader payload"
+    ],
+    "payload_effect": [
+      "Overwrote the MBR with a custom bootloader that, on reboot, displayed a fake CHKDSK screen while encrypting the NTFS Master File Table with Salsa20",
+      "Encrypted files with dozens of extensions using AES-128 with RSA-2048 key wrapping",
+      "Displayed a Petya-style ransom note demanding US$300 in bitcoin to a single Posteo address (wowsmith123456@posteo.net), which Posteo blocked within hours",
+      "The 'personal installation key' was random data unrelated to the encryption key, so recovery was impossible even for the operators: a wiper masquerading as ransomware",
+      "If SeDebugPrivilege was unavailable or certain AV processes were present, wiped the first sectors of PhysicalDrive0 outright",
+      "Cleared Windows event logs (wevtutil) and the NTFS USN journal"
+    ],
+    "mitre_techniques": [
+      "T1195.002", "T1072", "T1003.001", "T1078", "T1021.002", "T1570", "T1569.002", "T1047",
+      "T1210", "T1053.005", "T1529", "T1561.002", "T1486", "T1070.001", "T1218.011", "T1036",
+      "T1083", "T1018", "T1134"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "notpetya", "name": "NotPetya (ExPetr / Nyetya / Diskcoder.C)", "kind": "wiper", "role": "Primary destructive worm masquerading as ransomware", "mitre_software": "S0368"},
+      {"id": "eternalblue", "name": "EternalBlue", "kind": "exploit", "role": "SMBv1 remote code execution for propagation to unpatched hosts (NSA tool leaked by Shadow Brokers)"},
+      {"id": "eternalromance", "name": "EternalRomance", "kind": "exploit", "role": "SMBv1 exploit for propagation (NSA tool leaked by Shadow Brokers)"},
+      {"id": "mimikatz", "name": "Mimikatz (custom derivative)", "kind": "credential-stealer", "role": "LSASS credential dumping feeding PsExec/WMIC lateral movement", "mitre_software": "S0002"},
+      {"id": "psexec", "name": "PsExec", "kind": "legit-tool-abused", "role": "Remote execution (dropped as dllhost.dat)", "mitre_software": "S0029"},
+      {"id": "wmic", "name": "WMIC", "kind": "legit-tool-abused", "role": "Remote execution of perfc.dat via rundll32"},
+      {"id": "medoc-backdoor", "name": "M.E.Doc backdoor (TeleBots)", "kind": "rat-backdoor", "role": "Backdoor injected into M.E.Doc ZvitPublishedObjects.dll updates; collected EDRPOU codes, proxy settings and email credentials; enabled command execution"},
+      {"id": "petya", "name": "Petya (bootloader code reused)", "kind": "ransomware", "role": "2016 criminal ransomware whose MBR/MFT bootloader was copied and modified so decryption was impossible"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2017-0144", "name": "EternalBlue (MS17-010)", "vendor": "Microsoft", "product": "Windows SMBv1", "zero_day": false},
+      {"id": "CVE-2017-0145", "name": "EternalRomance (MS17-010)", "vendor": "Microsoft", "product": "Windows SMBv1", "zero_day": false},
+      {"id": "medoc-update-server-compromise", "name": "Compromised M.E.Doc update infrastructure (unpatched, outdated server software reported)", "vendor": "Intellect Service / Linkos Group", "product": "M.E.Doc", "zero_day": false}
+    ],
+    "infrastructure_notes": "M.E.Doc update server (upd.me-doc.com.ua) traffic redirected 27 Jun 2017 12:14-15:31 Moscow time to a France-based server (DOJ indictment); Talos found the server had been accessed via a compromised account and ran badly outdated software. Single ransom email at Posteo, shut down by the provider the same day, so no victim could even pay. Kill-switch-style 'vaccine': creating a read-only C:\\Windows\\perfc file prevented local execution."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 3000000000,
+      "high": 10000000000,
+      "best_estimate": 10000000000,
+      "basis": "White House assessment of 'more than $10 billion' total damage, confirmed to WIRED by former Homeland Security Adviser Tom Bossert (nominal USD, 2018). Low bound is the sum of disclosed corporate losses alone (Merck ~$870M, FedEx/TNT ~$400M, Saint-Gobain ~$384M, Maersk $200-300M, Mondelez ~$188M, Reckitt ~$129M, Nuance ~$92M and others ~ $2.5-3B), excluding Ukrainian losses. Insured losses were later estimated by industry at ~$3B, much of it under 'silent cyber' property policies."
+    },
+    "ransom_paid_usd": 10000,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Hours to weeks; Maersk ~10 days to rebuild core network and ~2 months to full recovery; TNT weeks of degraded operations; Merck months of manufacturing disruption.",
+    "physical_damage": false,
+    "casualties": "No deaths attributed. Patient care was disrupted (Heritage Valley could not create electronic records for over a week; Nuance transcription outages; Kyiv hospitals hit) and Merck's Gardasil supply was impacted, but no casualty has been plausibly linked.",
+    "effects": [
+      "Ukraine: ministries, the Cabinet, 22+ banks, ATMs and card payments, six power companies, two airports, at least four Kyiv hospitals and the postal and rail operators disrupted; one official estimated 10% of all Ukrainian computers wiped.",
+      "Chernobyl Exclusion Zone radiation monitoring switched to manual after Windows systems failed.",
+      "Maersk, carrier of roughly a fifth of world container capacity, lost its IT for days; terminal gate systems across its network of 76 ports halted and trucks queued at ports from Elizabeth NJ to Mumbai JNPT.",
+      "Merck: production of medicines and vaccines disrupted; borrowed Gardasil from the CDC pediatric stockpile.",
+      "Mondelez: ~1,700 servers and ~24,000 laptops rendered permanently inoperable; Cadbury factory in Hobart halted.",
+      "Heritage Valley Health System (US): 2 hospitals, 60 physician offices and 18 satellite facilities affected.",
+      "Ransom payments of only ~US$10,000 reached the bitcoin wallet before the Posteo mailbox was shut down, underscoring that the ransom was a façade.",
+      "Insurance shock: war-exclusion disputes (Mondelez v. Zurich, Merck v. Ace) and Lloyd's Market Association state-backed cyber exclusions (2022-2023)."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 5,
+      "physical": 2,
+      "scale": 5,
+      "societal": 4,
+      "strategic": 5,
+      "novelty": 4
+    },
+    "rationale": "Economic 5: the costliest cyberattack on record (>US$10B per White House; >US$2.5B in disclosed corporate losses alone). Physical 2: no equipment destroyed, but radiation monitoring at Chernobyl went manual, ports and pharmaceutical/vaccine manufacturing halted and hospitals lost records, creating safety risk. Scale 5: infections in 65 countries, hundreds of thousands of machines across thousands of organisations; global logistics measurably disrupted. Societal 4: severe multi-week disruption of Ukrainian government, banking and energy IT and multi-week degradation of global shipping and medicine supply, though no state of emergency. Strategic 5: landmark - first joint Five Eyes-plus attribution of a destructive attack, US and EU sanctions, the 2020 GRU indictment, and it redefined cyber 'war exclusion' in insurance and the debate about indiscriminate state cyber weapons. Novelty 4: first destructive worm launched through a software supply chain combining a leaked state exploit with credential-reuse propagation that defeated patching; much of the code reused Petya and public tools, so not a 5."
+  },
+  "response": {
+    "indictments": [
+      "US v. Andrienko et al. (W.D. Pa., returned 15 Oct 2020, unsealed 19 Oct 2020): six GRU Unit 74455 officers - Yuriy Andrienko, Sergey Detistov, Pavel Frolov, Anatoliy Kovalev, Artem Ochichenko, Petr Pliskin - charged with conspiracy, wire fraud and computer damage for Ukraine grid attacks (2015-2016), NotPetya, the 2017 French election, Olympic Destroyer, OPCW/Skripal targeting and Georgia (2019)."
+    ],
+    "sanctions": [
+      "US Treasury OFAC, 15 Mar 2018: sanctions on the FSB, GRU and GRU officers citing NotPetya ('the most destructive and costly cyber-attack in history') alongside 2016 election interference.",
+      "Council of the EU, 30 Jul 2020: first-ever EU cyber sanctions, including the GRU Main Centre for Special Technologies (GTsST, Unit 74455) for NotPetya and the Ukraine power grid attacks."
+    ],
+    "policy_changes": [
+      "15 Feb 2018 coordinated public attribution to the Russian military by the UK and US, followed by Australia, Canada, New Zealand, Denmark, Lithuania, Estonia and others - a model for later joint attributions.",
+      "Ukrainian police (Cyberpolice) seized M.E.Doc developer servers on 4 Jul 2017; Ukraine accelerated national cybersecurity strategy and CERT-UA capacity.",
+      "Insurance: Mondelez v. Zurich (filed Oct 2018, Cook County IL) over Zurich's 'hostile or warlike action' exclusion settled on undisclosed terms in late Oct 2022 mid-trial; Merck v. Ace American (NJ) - Superior Court (Jan 2022) and Appellate Division (1 May 2023) held the war exclusion did not cover NotPetya, upholding Merck's ~US$1.4B claim; Lloyd's Market Association model clauses excluding state-backed cyber attacks took effect for policies from 31 Mar 2023.",
+      "Maersk, Merck and others became case studies for backup, domain-controller resilience and network segmentation; drove board-level cyber risk reporting."
+    ],
+    "takedowns": [
+      "Posteo blocked the ransom email account on 27 Jun 2017.",
+      "Ukrainian police seized M.E.Doc servers (Jul 2017)."
+    ]
+  },
+  "timeline": [
+    {"date": "2016-12", "event": "TeleBots (Sandworm) attacks Ukrainian finance sector and Treasury with KillDisk; ESET later links this group to NotPetya."},
+    {"date": "2017-03-14", "event": "Microsoft releases MS17-010, patching EternalBlue/EternalRomance vulnerabilities."},
+    {"date": "2017-04-14", "event": "Conspirators publish the first malicious M.E.Doc update file, adding code to collect EDRPOU identifiers from client machines."},
+    {"date": "2017-04-14", "event": "Shadow Brokers 'Lost in Translation' dump publicly releases EternalBlue and EternalRomance."},
+    {"date": "2017-05-12", "event": "WannaCry demonstrates the destructive potential of EternalBlue worldwide."},
+    {"date": "2017-05-15", "event": "Second malicious M.E.Doc update published."},
+    {"date": "2017-05-18", "event": "XData ransomware spreads in Ukraine via M.E.Doc - ESET later assesses this as a TeleBots precursor using the same channel."},
+    {"date": "2017-06-21", "event": "Third malicious M.E.Doc update published; it would ultimately deliver NotPetya."},
+    {"date": "2017-06-27", "event": "12:14-15:31 Moscow time: M.E.Doc update traffic rerouted to an attacker server in France; NotPetya deployed across Ukraine on the eve of Constitution Day (28 Jun)."},
+    {"date": "2017-06-27", "event": "Within hours, Maersk, Merck, Mondelez, TNT, Rosneft, Saint-Gobain, DLA Piper and others are paralysed; Heritage Valley in Pennsylvania infected at 7:23 a.m. EDT via a connected network."},
+    {"date": "2017-06-27", "event": "Posteo blocks the attackers' email account; Cisco Talos, Microsoft and others publish analyses identifying M.E.Doc as the vector."},
+    {"date": "2017-06-28", "event": "Kaspersky and Comae researchers conclude ExPetr/NotPetya is a wiper - the installation key is random and recovery is impossible."},
+    {"date": "2017-06-30", "event": "ESET publishes 'TeleBots are back: supply-chain attacks against Ukraine' linking NotPetya to the TeleBots/BlackEnergy actor."},
+    {"date": "2017-07-04", "event": "Ukrainian Cyberpolice seize M.E.Doc servers; ESET details the backdoor inserted into M.E.Doc updates."},
+    {"date": "2017-08-16", "event": "Maersk reports expected impact of US$200-300M in its Q2 interim report."},
+    {"date": "2017-10-24", "event": "Bad Rabbit, sharing NotPetya code, hits Russia and Ukraine."},
+    {"date": "2017-10-27", "event": "Merck reports >US$310M Q3 impact from NotPetya."},
+    {"date": "2018-02-15", "event": "UK (Lord Ahmad/NCSC) and the US White House publicly attribute NotPetya to the Russian military; Australia, Canada, New Zealand, Denmark and others follow."},
+    {"date": "2018-03-15", "event": "US Treasury sanctions GRU, FSB and individuals citing NotPetya."},
+    {"date": "2018-10", "event": "Mondelez sues Zurich American in Illinois after Zurich invokes the war exclusion; ESET publishes Exaramel backdoor linking Industroyer to NotPetya."},
+    {"date": "2020-07-30", "event": "EU imposes its first cyber sanctions, including on GRU GTsST (Unit 74455) for NotPetya."},
+    {"date": "2020-10-19", "event": "US DOJ unseals indictment of six GRU Unit 74455 officers for NotPetya and other attacks; UK NCSC concurrently exposes Olympics targeting."},
+    {"date": "2022-01-13", "event": "NJ Superior Court rules for Merck: war exclusion does not apply to NotPetya."},
+    {"date": "2022-10-28", "event": "Mondelez and Zurich settle mid-trial on undisclosed terms."},
+    {"date": "2023-05-01", "event": "NJ Appellate Division affirms Merck ruling (Merck v. Ace American)."}
+  ],
+  "relations": [
+    {"target": "shadow-brokers-2016", "type": "enabled-by", "note": "Propagation relied on EternalBlue and EternalRomance, NSA exploits leaked by the Shadow Brokers on 14 Apr 2017."},
+    {"target": "wannacry-2017", "type": "shared-exploit", "note": "Both used EternalBlue (CVE-2017-0144) six weeks apart; WannaCry's damage meant many orgs had patched, which is why NotPetya's credential-based propagation mattered more."},
+    {"target": "bad-rabbit-2017", "type": "successor", "note": "Bad Rabbit (Oct 2017) shares substantial code with NotPetya (ESET, Kaspersky), reuses EternalRomance and Mimikatz-style credential theft, and was attributed by the UK to the GRU."},
+    {"target": "industroyer-2016", "type": "same-actor", "note": "Both by GRU Unit 74455 per the 2020 DOJ indictment; ESET's 2018 Exaramel discovery provided code-level evidence linking the Industroyer and NotPetya operators (TeleBots)."},
+    {"target": "ukraine-grid-2015", "type": "precursor", "note": "Same actor (Sandworm/BlackEnergy group) escalating destructive attacks on Ukraine: 2015 grid attack, 2016 Industroyer, 2017 NotPetya."},
+    {"target": "olympic-destroyer-2018", "type": "same-actor", "note": "Olympic Destroyer was charged in the same 2020 indictment against Unit 74455 officers and reused NotPetya-style credential-stealing and PsExec/WMI propagation."},
+    {"target": "industroyer2-2022", "type": "successor", "note": "Same actor continued destructive operations against Ukraine during the 2022 invasion."},
+    {"target": "ukraine-wipers-2022", "type": "successor", "note": "Sandworm's 2022 wiper campaign against Ukraine (WhisperGate/HermeticWiper era) continued the NotPetya pattern of disguised destructive malware."},
+    {"target": "solarwinds-2020", "type": "inspired", "note": "Both are landmark software supply-chain compromises of update channels; NotPetya was the first to weaponise one destructively at scale."}
+  ],
+  "notable_facts": [
+    "The attack launched on the eve of Ukraine's Constitution Day (28 June), as the DOJ indictment emphasises.",
+    "Maersk's global recovery hinged on one surviving domain controller in Ghana that had been offline due to a local power outage; it was flown to the UK for the rebuild in Maidenhead.",
+    "ISSP observed it taking down a large Ukrainian bank's network in 45 seconds and part of a transit hub in 16 seconds.",
+    "Unlike WannaCry it did not scan the internet: it spread only within networks, yet still went global through multinationals' internal links to Ukrainian offices running M.E.Doc.",
+    "Because it propagated with stolen credentials via PsExec/WMIC, fully patched machines were infected - patching MS17-010 alone was not protection.",
+    "Pre-attack updates harvested every client's EDRPOU company ID, letting operators know exactly which Ukrainian businesses they had reached.",
+    "The ransom 'installation key' was random garbage; Kaspersky concluded no decryption was possible even in principle.",
+    "Total ransom received was only ~US$10,000, and the single mailbox was closed within hours.",
+    "Name 'NotPetya' came from Kaspersky researchers noting it was 'not Petya' despite reusing Petya's bootloader.",
+    "Tom Bossert: 'It was the equivalent of using a nuclear bomb to achieve a small tactical victory.'",
+    "Mondelez said it lost ~1,700 servers and ~24,000 laptops; Zurich argued the attack was 'hostile or warlike action' by a sovereign power - the case never produced a ruling, leaving Merck v. Ace as the leading precedent."
+  ],
+  "disputed": [
+    "Total cost: the US$10B White House figure is a government estimate, not an audited sum; disclosed corporate losses total roughly US$2.5-3B and Ukrainian domestic losses are largely unquantified.",
+    "Intent: the DOJ and White House say it was deliberately designed to spread to connected networks; some analysts argue the global spread exceeded what planners intended, while Bossert called it 'reckless and indiscriminate'.",
+    "Company-reported costs vary by source and time: Maersk US$200-300M (Q2 2017 guidance), Merck >US$310M in Q3 2017 vs ~US$870M cumulative per WIRED; FedEx ~US$300-400M.",
+    "Russia denied responsibility; Russian firms (Rosneft, Evraz) were also victims, which Russian officials cited in denial.",
+    "Whether NotPetya constitutes an 'act of war' remains legally unresolved: Merck won on contract interpretation (exclusion limited to traditional military action), while Mondelez v. Zurich settled without a ruling.",
+    "Some early reports attributed initial infections to phishing or a Bakhmut city website watering hole; the M.E.Doc update channel is the established primary vector."
+  ],
+  "sources": [
+    {"title": "United States v. Yuriy Sergeyevich Andrienko et al. - Indictment (Criminal No. 20-316)", "publisher": "US Department of Justice, W.D. Pennsylvania", "url": "https://www.justice.gov/opa/press-release/file/1328521/download", "type": "court-indictment", "date": "2020-10-15", "supports": ["attribution", "kill_chain.initial_access", "timeline", "targets.organizations", "response.indictments", "impact.effects"]},
+    {"title": "Foreign Office Minister condemns Russia for NotPetya attacks", "publisher": "UK Foreign & Commonwealth Office / NCSC", "url": "https://www.gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks", "type": "government", "date": "2018-02-15", "supports": ["attribution", "response.policy_changes"]},
+    {"title": "Statement from the Press Secretary (NotPetya attribution)", "publisher": "The White House", "url": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/", "type": "government", "date": "2018-02-15", "supports": ["attribution", "attribution.motive"]},
+    {"title": "Treasury Sanctions Russian Cyber Actors for Interference with the 2016 U.S. Elections and Malicious Cyber-Attacks", "publisher": "US Department of the Treasury", "url": "https://home.treasury.gov/news/press-releases/sm0312", "type": "government", "date": "2018-03-15", "supports": ["response.sanctions", "impact.effects"]},
+    {"title": "TeleBots are back: Supply-chain attacks against Ukraine", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2017/06/30/telebots-back-supply-chain-attacks-against-ukraine/", "type": "vendor-report", "date": "2017-06-30", "supports": ["attribution", "kill_chain", "timeline"]},
+    {"title": "Analysis of TeleBots' cunning backdoor", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2017/07/04/analysis-of-telebots-cunning-backdoor/", "type": "vendor-report", "date": "2017-07-04", "supports": ["kill_chain.initial_access", "tooling.malware"]},
+    {"title": "New TeleBots backdoor: First evidence linking Industroyer to NotPetya", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2018/10/11/new-telebots-backdoor-linking-industroyer-notpetya/", "type": "vendor-report", "date": "2018-10-11", "supports": ["relations", "attribution"]},
+    {"title": "New Ransomware Variant \"Nyetya\" Compromises Systems Worldwide", "publisher": "Cisco Talos", "url": "https://blog.talosintelligence.com/2017/06/worldwide-ransomware-variant.html", "type": "vendor-report", "date": "2017-06-27", "supports": ["kill_chain", "tooling"]},
+    {"title": "The MeDoc Connection", "publisher": "Cisco Talos", "url": "https://blog.talosintelligence.com/2017/07/the-medoc-connection.html", "type": "vendor-report", "date": "2017-07-05", "supports": ["kill_chain.initial_access", "tooling.infrastructure_notes"]},
+    {"title": "New ransomware, old techniques: Petya adds worm capabilities", "publisher": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/", "type": "vendor-report", "date": "2017-06-27", "supports": ["kill_chain", "geography", "tooling.vulnerabilities"]},
+    {"title": "ExPetr/Petya/NotPetya is a Wiper, Not Ransomware", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/expetrpetyanotpetya-is-a-wiper-not-ransomware/78902/", "type": "vendor-report", "date": "2017-06-28", "supports": ["kill_chain.payload_effect", "categories"]},
+    {"title": "Schroedinger's Pet(ya)", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/schroedingers-petya/78870/", "type": "vendor-report", "date": "2017-06-27", "supports": ["aliases", "geography"]},
+    {"title": "Petya Ransomware (Alert TA17-181A)", "publisher": "US-CERT / CISA", "url": "https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware", "type": "government", "date": "2017-07-01", "supports": ["kill_chain", "tooling"]},
+    {"title": "The Untold Story of NotPetya, the Most Devastating Cyberattack in History", "publisher": "WIRED (Andy Greenberg)", "url": "https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/", "type": "journalism", "date": "2018-08-22", "supports": ["impact.economic_loss_usd", "targets.organizations", "impact.effects", "notable_facts"]},
+    {"title": "NotPetya ransomware cost Merck more than $310 million", "publisher": "CyberScoop", "url": "https://www.cyberscoop.com/notpetya-ransomware-cost-merck-310-million/", "type": "journalism", "date": "2017-10-27", "supports": ["targets.organizations", "disputed"]},
+    {"title": "Merck Announces Fourth-Quarter and Full-Year 2017 Financial Results", "publisher": "Merck & Co.", "url": "https://www.merck.com/news/merck-announces-fourth-quarter-and-full-year-2017-financial-results/", "type": "company-disclosure", "date": "2018-02-02", "supports": ["targets.organizations"]},
+    {"title": "Mondelez and Zurich reach settlement in NotPetya cyberattack insurance suit", "publisher": "The Record by Recorded Future", "url": "https://therecord.media/mondelez-and-zurich-reach-settlement-in-notpetya-cyberattack-insurance-suit", "type": "journalism", "date": "2022-10-31", "supports": ["response.policy_changes", "targets.organizations"]},
+    {"title": "Mondelez, Zurich settle $100m+ NotPetya insurance lawsuit", "publisher": "The Register", "url": "https://www.theregister.com/2022/11/02/mondelez_zurich_notpetya_settlement/", "type": "journalism", "date": "2022-11-02", "supports": ["response.policy_changes"]},
+    {"title": "New Jersey Appeals Court Affirms War Exclusion Does Not Apply to Cyber Attack", "publisher": "Insurance Journal", "url": "https://www.insurancejournal.com/news/east/2023/05/02/718771.htm", "type": "journalism", "date": "2023-05-02", "supports": ["response.policy_changes", "disputed"]},
+    {"title": "Merck's $1.4B NotPetya insurance payout upheld by court", "publisher": "The Register", "url": "https://www.theregister.com/2023/05/03/merck_14bn_insurance_payout_upheld/", "type": "journalism", "date": "2023-05-03", "supports": ["response.policy_changes"]},
+    {"title": "Tax software blamed for cyber-attack spread", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-40428967", "type": "journalism", "date": "2017-06-28", "supports": ["kill_chain.initial_access"]},
+    {"title": "NotPetya (2017)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/NotPetya_(2017)", "type": "academic", "supports": ["attribution", "response"]},
+    {"title": "NotPetya, Software S0368", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0368/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques", "tooling.malware"]},
+    {"title": "Sandworm Team, Group G0034", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0034/", "type": "standards-body", "supports": ["attribution.actors"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No authoritative global count of infected machines or organisations; Microsoft reported >12,500 machines in Ukraine and 64 other countries on day one.",
+      "Ukrainian domestic economic losses not systematically quantified.",
+      "Exact EU sanctions text and the 2018 joint-attribution statements of Australia/Canada/NZ/Denmark not re-opened for this record (gov sites blocked automated fetch); Merck v. Ace final settlement (reported early 2024) not verified.",
+      "Saint-Gobain, Reckitt and Nuance figures taken from WIRED/CyberScoop rather than company filings."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

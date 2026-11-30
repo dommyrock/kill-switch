@@ -1,0 +1,294 @@
+{
+  "id": "shamoon-2012",
+  "name": "Shamoon attack on Saudi Aramco",
+  "aliases": [
+    "Shamoon",
+    "W32.Disttrack",
+    "Saudi Aramco hack",
+    "Cutting Sword of Justice attack"
+  ],
+  "summary": "On August 15, 2012, during Ramadan, the Shamoon (Disttrack) wiper overwrote the master boot records and files of about 30,000-35,000 Saudi Aramco workstations, replacing data with a fragment of an image of a burning US flag. A group calling itself the 'Cutting Sword of Justice' claimed the attack, and Qatar's RasGas was hit by a similar attack days later. Oil production was not affected, but Aramco's business systems were crippled for weeks.",
+  "why_it_matters": "The most destructive cyberattack on a private company up to that point and the first major destructive state-linked attack on the Gulf energy sector. It was widely seen as Iran's answer to Stuxnet and the Wiper attack on its oil ministry, marking Iran's arrival as a destructive cyber power. US Defense Secretary Leon Panetta used it to warn of a 'cyber Pearl Harbor', and Shamoon variants returned in 2016-2018.",
+  "dates": {
+    "start": "2012-08-15",
+    "end": "2012-08-31",
+    "discovered": "2012-08-15",
+    "disclosed": "2012-08-16",
+    "precision": "day"
+  },
+  "categories": [
+    "destruction-wiper",
+    "hacktivism"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "cutting-sword-of-justice",
+        "name": "Cutting Sword of Justice (persona)",
+        "type": "state-affiliated",
+        "sponsor_country": "IR"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "US officials (anonymous, to New York Times and others, Oct 2012)",
+      "Hacktivist self-claim on Pastebin"
+    ],
+    "motive": [
+      "retaliation",
+      "geopolitical"
+    ],
+    "notes": "The persona's Pastebin claim cited Saudi policy in the region. US intelligence officials privately attributed the attack to Iran; Panetta described it publicly without naming a country. No formal government attribution or indictment exists for the 2012 attack, though later Shamoon waves (2016-2018) were linked by vendors to Iranian groups (APT33/APT34-related clusters)."
+  },
+  "geography": {
+    "origin_countries": [
+      "IR"
+    ],
+    "target_countries": [
+      {
+        "country": "SA",
+        "role": "primary",
+        "note": "Saudi Aramco"
+      },
+      {
+        "country": "QA",
+        "role": "secondary",
+        "note": "RasGas hit by similar attack days later"
+      }
+    ],
+    "countries_affected_count": 2,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "energy-oil-gas"
+    ],
+    "organizations": [
+      {
+        "name": "Saudi Arabian Oil Company (Saudi Aramco)",
+        "country": "SA",
+        "sector": "energy-oil-gas",
+        "impact": "~30,000-35,000 computers wiped; business network offline for weeks; production unaffected"
+      },
+      {
+        "name": "RasGas",
+        "country": "QA",
+        "sector": "energy-oil-gas",
+        "impact": "Website and email systems knocked offline by a similar attack (late August 2012)"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "boot",
+    "endpoint-os",
+    "os-kernel",
+    "identity-auth"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Not publicly confirmed; reporting suggests insider assistance or spear-phishing into Aramco's IT network"
+    ],
+    "propagation": [
+      "Spread over network shares using hard-coded/stolen domain credentials; created services on remote hosts"
+    ],
+    "persistence": [
+      "Installed as a Windows service (TrkSvr) masquerading as Distributed Link Tracking Server"
+    ],
+    "payload_effect": [
+      "Overwrote files and MBR using a signed EldoS RawDisk driver, with a fragment of a burning US flag JPEG",
+      "Time-bomb set for 11:08 on August 15, 2012 matching the hackers' announced time",
+      "Reporter module sent infection status to an internal C2"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1021.002",
+      "T1543.003",
+      "T1569.002",
+      "T1036",
+      "T1561.002",
+      "T1485",
+      "T1529",
+      "T1053"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "shamoon",
+        "name": "Shamoon (Disttrack)",
+        "kind": "wiper",
+        "role": "Dropper, wiper and reporter modules",
+        "mitre_software": "S0140"
+      },
+      {
+        "id": "rawdisk",
+        "name": "EldoS RawDisk driver",
+        "kind": "legit-tool-abused",
+        "role": "Signed driver giving raw disk access to overwrite MBR and files",
+        "mitre_software": "S0364"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Wiper PDB path 'C:\\Shamoon\\ArabianGulf\\wiper\\release\\wiper.pdb' (Kaspersky). No internet C2; reporting to an internal Aramco host. Kaspersky noted coding errors and judged it less sophisticated than the 'Wiper' used against Iran."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "Aramco never published a cost. Replacing ~30,000+ workstations and weeks of manual business operations plausibly cost tens to hundreds of millions of dollars; no authoritative figure."
+    },
+    "systems_affected": 30000,
+    "organizations_affected": 2,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Aramco's corporate network disconnected from the internet for weeks; business processes (supply, payments, trucking contracts) handled manually.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "More than 30,000 Aramco computers rendered useless and replaced (Panetta, Oct 11, 2012)",
+      "Aramco took its network offline; email and business systems unavailable for weeks",
+      "Oil and gas production systems reportedly unaffected (separate networks)",
+      "RasGas systems disrupted days later"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 4,
+      "novelty": 3
+    },
+    "rationale": "Economic 3: tens of thousands of machines replaced plus weeks of disrupted business at the world's largest oil company (no official number). Physical 0: production not affected. Scale 2: two energy companies. Societal 1: no consumer service impact. Strategic 4: established Iran as a destructive cyber actor, triggered the 'cyber Pearl Harbor' framing in US policy and a Gulf cyber arms race. Novelty 3: first large-scale destructive wiper against an energy major."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Panetta's October 11, 2012 speech announcing DoD's willingness to act preemptively in cyberspace",
+      "Saudi Arabia and Gulf states expanded national cyber security bodies (e.g., Saudi NCA, 2017)",
+      "Aramco rebuilt and segmented its IT environment"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2012-04",
+      "event": "'Wiper' attack on Iran's oil ministry and export terminals."
+    },
+    {
+      "date": "2012-08-15",
+      "event": "Shamoon triggers at 11:08 local time at Saudi Aramco on the eve of Lailat al-Qadr; ~30,000+ machines wiped."
+    },
+    {
+      "date": "2012-08-15",
+      "event": "'Cutting Sword of Justice' claims attack on Pastebin."
+    },
+    {
+      "date": "2012-08-16",
+      "event": "Symantec and Kaspersky publish analyses of Shamoon/Disttrack."
+    },
+    {
+      "date": "2012-08-27",
+      "event": "RasGas (Qatar) reports a virus attack on its office systems."
+    },
+    {
+      "date": "2012-10-11",
+      "event": "Panetta describes Shamoon as 'probably the most destructive attack that the private sector has seen to date'."
+    },
+    {
+      "date": "2016-11",
+      "event": "Shamoon 2 resurfaces against Saudi targets."
+    }
+  ],
+  "relations": [
+    {
+      "target": "flame-2012",
+      "type": "retaliation",
+      "note": "Widely assessed as Iranian retaliation for the Olympic Games-era operations including the April 2012 'Wiper' attack on Iran's oil ministry that led to Flame's discovery."
+    },
+    {
+      "target": "stuxnet-2010",
+      "type": "retaliation",
+      "note": "Seen by US officials as part of Iran's response to Stuxnet and Western cyber operations."
+    },
+    {
+      "target": "operation-ababil-2012",
+      "type": "same-campaign",
+      "note": "Contemporaneous 2012 Iranian cyber retaliation wave (Aramco wiper and US bank DDoS) attributed by US officials to Iran."
+    },
+    {
+      "target": "sony-pictures-2014",
+      "type": "inspired",
+      "note": "The Sony wiper also abused the commercial EldoS RawDisk driver and displayed an image on wiped machines; analysts noted the Shamoon-style playbook (no shared code)."
+    }
+  ],
+  "notable_facts": [
+    "The wiper image was a deliberately truncated fragment of a photo of a burning US flag.",
+    "Aramco reportedly bought tens of thousands of hard drives directly from factories to rebuild, briefly affecting global drive prices (journalistic reporting).",
+    "The attack was timed for Lailat al-Qadr, when most Aramco staff were on holiday."
+  ],
+  "disputed": [
+    "Number of machines: Panetta cited more than 30,000; Aramco and later reporting cite about 35,000.",
+    "Attribution to Iran is based on anonymous US officials; no formal attribution for the 2012 wave.",
+    "Initial access vector (insider vs phishing) not publicly confirmed."
+  ],
+  "sources": [
+    {
+      "title": "Remarks by Secretary Panetta on Cybersecurity to the Business Executives for National Security, New York City (Defending the Nation from Cyber Attack)",
+      "publisher": "US Department of Defense (via National Security Archive)",
+      "url": "https://nsarchive.gwu.edu/sites/default/files/documents/2700165/Document-78.pdf",
+      "type": "government",
+      "date": "2012-10-11",
+      "supports": [
+        "impact.systems_affected",
+        "targets.organizations",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Shamoon the Wiper - Copycats at Work",
+      "publisher": "Kaspersky / Securelist",
+      "url": "https://securelist.com/shamoon-the-wiper-copycats-at-work/57854/",
+      "type": "vendor-report",
+      "date": "2012-08-16",
+      "supports": [
+        "tooling",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Shamoon The Wiper: Further Details (Part II)",
+      "publisher": "Kaspersky / Securelist",
+      "url": "https://securelist.com/shamoon-the-wiper-further-details-part-ii/57784/",
+      "type": "vendor-report",
+      "date": "2012-09",
+      "supports": [
+        "kill_chain.payload_effect",
+        "dates.start"
+      ]
+    },
+    {
+      "title": "Shamoon, Software S0140",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0140/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques",
+        "tooling.malware"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official cost figure",
+      "No formal attribution",
+      "Primary New York Times and CNN reporting could not be retrieved for this review"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

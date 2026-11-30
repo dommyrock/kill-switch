@@ -1,0 +1,298 @@
+{
+  "id": "rsa-securid-2011",
+  "name": "RSA SecurID breach",
+  "aliases": [
+    "RSA hack",
+    "EMC/RSA APT breach",
+    "Project Apollo 13 (RSA internal recovery name)"
+  ],
+  "summary": "In March 2011 state-sponsored hackers breached RSA, the security division of EMC, after an employee in Australia opened an Excel attachment titled '2011 Recruitment plan' that exploited an Adobe Flash zero-day and installed Poison Ivy. The intruders moved laterally by harvesting credentials from memory and exfiltrated the 'seed' values underpinning RSA's SecurID two-factor tokens to a compromised Rackspace server. The stolen seeds were then used in follow-on attacks against US defense contractors including Lockheed Martin, forcing RSA to offer replacement of tokens for its customers.",
+  "why_it_matters": "Widely regarded as the first great supply-chain attack on a security vendor: rather than attack well-defended targets directly, the attackers stole the trust anchor that protected them. It broke the assumption that a hardware second factor was independent of the vendor, pushed the industry toward vendor-independent MFA and seed-less designs, and became a template for later attacks on identity and security suppliers.",
+  "dates": {
+    "start": "2011-03",
+    "discovered": "2011-03",
+    "disclosed": "2011-03-17",
+    "precision": "month"
+  },
+  "categories": [
+    "espionage",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "china-state-unknown",
+        "name": "PRC state-sponsored actor (PLA-linked)",
+        "aliases": [
+          "APT1 (suspected by some researchers)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "CN"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "RSA/EMC (unnamed 'nation-state' APT)",
+      "WIRED reporting citing former RSA executives (2021: PLA-linked)"
+    ],
+    "motive": [
+      "espionage",
+      "military"
+    ],
+    "notes": "RSA initially described an APT without naming a country. Former RSA executives told WIRED in 2021, after ten-year NDAs expired, that the intruders were later revealed to work for China's People's Liberation Army, and that at least two groups may have been in the network simultaneously. No government has formally attributed the breach."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "RSA (Bedford, MA) and follow-on targeting of US defense contractors"
+      },
+      {
+        "country": "AU",
+        "role": "collateral",
+        "note": "Initial phishing victim was an RSA employee in Australia"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "cybersecurity-vendor",
+      "technology",
+      "military-defense",
+      "finance-banking",
+      "government"
+    ],
+    "organizations": [
+      {
+        "name": "RSA Security (EMC Corporation)",
+        "country": "US",
+        "sector": "cybersecurity-vendor",
+        "impact": "SecurID seed database exfiltrated; business networks deliberately cut off; manufacturing disrupted"
+      },
+      {
+        "name": "Lockheed Martin",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Targeted in May 2011 with cloned SecurID credentials; company says it repelled theft of sensitive data"
+      },
+      {
+        "name": "Northrop Grumman",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Named in news reports as targeted with stolen seed values"
+      },
+      {
+        "name": "L-3 Communications",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Named in news reports as targeted"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "identity-auth",
+    "software-supply-chain",
+    "email-collaboration",
+    "endpoint-os",
+    "database-data-store",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Spear-phishing email '2011 Recruitment plan' with Excel attachment embedding a Flash exploit (CVE-2011-0609) sent to RSA staff; one employee in Australia opened it"
+    ],
+    "propagation": [
+      "Credential dumping from memory and pass-the-hash style reuse to reach privileged administrators",
+      "Lateral movement to servers holding hundreds of user credentials and to three servers relaying to the seed warehouse"
+    ],
+    "persistence": [
+      "Poison Ivy RAT"
+    ],
+    "payload_effect": [
+      "Seed values staged in three parts, compressed (RAR) and exfiltrated by FTP to a compromised Rackspace-hosted server over ~9 hours",
+      "Stolen seeds later used to clone tokens in attacks on defense contractors"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1204.002",
+      "T1203",
+      "T1003",
+      "T1078",
+      "T1021",
+      "T1560.001",
+      "T1048.003",
+      "T1195"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "poison-ivy",
+        "name": "Poison Ivy",
+        "kind": "rat-backdoor",
+        "role": "Remote access implant planted by the Flash exploit",
+        "mitre_software": "S0012"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2011-0609",
+        "name": "Adobe Flash Player authplay.dll zero-day (APSA11-01)",
+        "vendor": "Adobe",
+        "product": "Flash Player",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "Exfiltration server hosted at Rackspace; RSA's Leetham found the seed archive there and attempted to delete it seconds after the attackers had pulled it. Mandiant, NSA and FBI joined the investigation."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 66300000,
+      "high": 150000000,
+      "best_estimate": 66300000,
+      "basis": "EMC disclosed a $66.3M Q2 2011 charge for investigation, hardening, token replacement and transaction monitoring (July 2011 earnings call, reported by Threatpost); a later 10-Q reportedly reserved $81.3M for customer remediation. High end combines both and is a rough upper bound; costs to customers (e.g. Lockheed) not included."
+    },
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": 40000000,
+    "downtime": "RSA physically cut network connections to manufacturing, order-processing and website systems; token production ran at diminished capacity for weeks.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Seed database for 40 million-plus SecurID tokens potentially compromised",
+      "RSA offered token replacement / monitoring to customers; ~90 staff phoned every customer",
+      "Follow-on intrusions attempted at Lockheed Martin and other defense contractors (May-June 2011)",
+      "Lasting reputational damage to SecurID and acceleration of alternative MFA"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 3
+    },
+    "rationale": "Economic 2: disclosed direct costs ~$66M (possibly up to ~$150M with reserves). Scale 3: weakened authentication for thousands of customers holding 40M+ tokens, though actual exploitation was concentrated on a few defense firms. Societal 1: no public service disruption. Strategic 3: forced industry-wide reassessment of vendor trust and MFA design and showed security vendors as strategic targets. Novelty 3: first well-documented theft of a security vendor's cryptographic trust material to compromise its customers."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "RSA open letter to customers (March 17, 2011) and token replacement program",
+      "Industry move toward MFA designs where seeds are generated on-device or not held by the vendor",
+      "Raised US government and defense-industrial-base attention to supply-chain risk in security products"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2011-03",
+      "event": "Phishing email '2011 Recruitment plan' opened by RSA employee in Australia; Poison Ivy installed via Flash zero-day."
+    },
+    {
+      "date": "2011-03",
+      "event": "RSA admins notice anomalous logins; incident team tracks intruders in real time and observes seed exfiltration."
+    },
+    {
+      "date": "2011-03-14",
+      "event": "Adobe issues security advisory APSA11-01 for the Flash zero-day (CVE-2011-0609)."
+    },
+    {
+      "date": "2011-03-17",
+      "event": "Art Coviello publishes open letter disclosing an 'extremely sophisticated' APT attack affecting SecurID information; EMC files 8-K."
+    },
+    {
+      "date": "2011-05",
+      "event": "Lockheed Martin reports an attempted intrusion using SecurID-related data."
+    },
+    {
+      "date": "2011-06",
+      "event": "RSA offers to replace SecurID tokens for concerned customers."
+    },
+    {
+      "date": "2011-07-26",
+      "event": "EMC discloses a $66.3M charge for breach remediation."
+    },
+    {
+      "date": "2021-05-20",
+      "event": "WIRED publishes full account after RSA executives' NDAs expire."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "RSA's seed warehouse was described internally as air-gapped, but one internet-connected server pulled seeds every 15 minutes through a firewall; the attackers relayed thousands of requests per second through it.",
+    "CEO Art Coviello reportedly slammed his fist on the table to insist on disclosure after legal staff suggested customers need not be told.",
+    "Investigators found the stolen seed archive on the attackers' Rackspace drop server and tried to delete it, seconds too late.",
+    "The initial exploit would have failed against a more recent Windows/Office version or a user without install rights (F-Secure's Timo Hirvonen)."
+  ],
+  "disputed": [
+    "Attribution: no formal government attribution; PLA linkage rests on WIRED's sources and some researchers' association with APT1-like tradecraft.",
+    "RSA's initial statement that the stolen information 'does not enable a successful direct attack' was later contradicted by the Lockheed follow-on attacks.",
+    "Total cost to EMC and customers is not fully disclosed."
+  ],
+  "sources": [
+    {
+      "title": "The Full Story of the Stunning RSA Hack Can Finally Be Told",
+      "publisher": "WIRED (Andy Greenberg)",
+      "url": "https://www.wired.com/story/the-full-story-of-the-stunning-rsa-hack-can-finally-be-told/",
+      "type": "journalism",
+      "date": "2021-05-20",
+      "supports": [
+        "kill_chain",
+        "attribution",
+        "targets.organizations",
+        "notable_facts",
+        "impact.people_affected"
+      ]
+    },
+    {
+      "title": "Open Letter to RSA Customers (archived)",
+      "publisher": "RSA Security (Art Coviello)",
+      "url": "https://web.archive.org/web/20110318021048/http://www.rsa.com/node.aspx?id=3872",
+      "type": "company-disclosure",
+      "date": "2011-03-17",
+      "supports": [
+        "dates.disclosed",
+        "summary"
+      ]
+    },
+    {
+      "title": "EMC Foots $66 Million Bill For RSA Attack",
+      "publisher": "Threatpost",
+      "url": "https://threatpost.com/emc-foots-66-million-bill-rsa-attack-072711",
+      "type": "journalism",
+      "date": "2011-07-27",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "PoisonIvy, Software S0012",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0012/",
+      "type": "standards-body",
+      "supports": [
+        "tooling.malware"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official attribution or technical report published by RSA",
+      "Full remediation cost and number of customers whose tokens were replaced not disclosed",
+      "Extent of success of follow-on intrusions at defense contractors unknown"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

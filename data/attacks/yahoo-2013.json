@@ -1,0 +1,283 @@
+{
+  "id": "yahoo-2013",
+  "name": "Yahoo data breaches (2013 and 2014)",
+  "aliases": [
+    "Yahoo 3 billion account breach",
+    "Yahoo 2014 FSB-directed breach",
+    "Yahoo cookie forging"
+  ],
+  "summary": "In August 2013 an unidentified actor stole data associated with all of Yahoo's roughly 3 billion user accounts (names, emails, phone numbers, birth dates, MD5-hashed passwords and security questions); Yahoo first disclosed it as 1 billion accounts in December 2016 and revised it to all 3 billion in October 2017. Separately, from late 2014 Russian FSB officers working with criminal hackers Alexsey Belan and Karim Baratov stole Yahoo's User Database for at least 500 million accounts and its Account Management Tool, then forged authentication cookies to read the email of targeted journalists, officials and executives. The breaches, disclosed during Verizon's acquisition, cut the purchase price by $350 million.",
+  "why_it_matters": "The largest known data breach in history by account count, and the first US criminal case charging serving Russian intelligence (FSB) officers for a cyber intrusion, exposing the FSB's practice of co-opting cybercriminals. It also produced the first SEC enforcement penalty against a public company for failing to disclose a cyber breach to investors.",
+  "dates": {
+    "start": "2013-08",
+    "end": "2016-12",
+    "discovered": "2014-12",
+    "disclosed": "2016-09-22",
+    "precision": "month"
+  },
+  "categories": [
+    "data-breach",
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "fsb-center-18",
+        "name": "FSB Center for Information Security (Center 18) officers with contracted criminal hackers",
+        "aliases": [
+          "Dmitry Dokuchaev",
+          "Igor Sushchin",
+          "Alexsey Belan ('Magg')",
+          "Karim Baratov"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "FSB Center 18 (Center for Information Security)"
+      },
+      {
+        "id": "unknown",
+        "name": "Unknown actor (August 2013 breach of 3 billion accounts)",
+        "type": "unknown"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US DOJ (N.D. Cal. indictment, March 2017)",
+      "FBI",
+      "Yahoo (initially 'state-sponsored actor')"
+    ],
+    "motive": [
+      "espionage",
+      "financial"
+    ],
+    "notes": "Attribution is confirmed only for the 2014 breach (500M+ accounts). The August 2013 theft of all 3 billion accounts remains officially unattributed; Yahoo said it was likely a different actor. Baratov pleaded guilty and was sentenced to five years in 2018; the Russian defendants remain at large. Dokuchaev was arrested in Russia in December 2016 on treason charges."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Yahoo, US officials and companies"
+      },
+      {
+        "country": "RU",
+        "role": "secondary",
+        "note": "Russian journalists and officials were among cookie-forging targets"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "internet-services",
+      "government",
+      "media-entertainment"
+    ],
+    "organizations": [
+      {
+        "name": "Yahoo! Inc. (now Altaba / Yahoo under Verizon/Apollo)",
+        "country": "US",
+        "sector": "internet-services",
+        "impact": "3B accounts (2013) and 500M+ (2014) compromised; $350M acquisition price cut; $35M SEC penalty; $117.5M class settlement"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "database-data-store",
+    "identity-auth",
+    "web-application",
+    "email-collaboration",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "2014: Spear-phishing of a semi-privileged Yahoo employee (per DOJ); Belan gained access to Yahoo's network"
+    ],
+    "propagation": [
+      "Access to the User Database (UDB) and Account Management Tool (AMT)"
+    ],
+    "persistence": [
+      "Long-term access maintained from 2014 into 2016"
+    ],
+    "payload_effect": [
+      "Copy of UDB for at least 500M accounts exfiltrated (late 2014)",
+      "Minting of forged authentication cookies via AMT to access ~6,500 targeted accounts without passwords",
+      "Belan monetized access (e.g., spam campaigns, gift card fraud)",
+      "Baratov hacked third-party webmail (Google etc.) accounts for the FSB"
+    ],
+    "mitre_techniques": [
+      "T1566",
+      "T1078",
+      "T1005",
+      "T1606.001",
+      "T1114.002",
+      "T1530"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [
+      {
+        "id": "yahoo-cookie-forging",
+        "name": "Forged authentication cookies via stolen proprietary code / AMT",
+        "vendor": "Yahoo",
+        "product": "Yahoo Mail authentication",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "Yahoo's information security team learned of the 2014 intrusion within days and that the 'crown jewels' (UDB/AMT) were taken, but senior management did not disclose it to investors for nearly two years (SEC). The 2013 breach was identified from data provided to law enforcement by an outside party in November 2016."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 350000000,
+      "high": 550000000,
+      "best_estimate": 500000000,
+      "basis": "$350M reduction in Verizon purchase price (2017), $35M SEC penalty (April 2018), $117.5M consumer class-action settlement (2019), plus ~$80M securities class-action settlement; costs of remediation not disclosed. Sum approximates best estimate."
+    },
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": 3000000000,
+    "people_affected": null,
+    "downtime": "None.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "All ~3 billion Yahoo accounts' data stolen in 2013 (disclosed 2016, revised 2017)",
+      "At least 500 million accounts stolen in 2014 by FSB-directed hackers",
+      "Targeted email reading of Russian journalists, US and Russian officials, and company executives",
+      "Verizon cut its acquisition price by $350M; Yahoo general counsel resigned; CEO Marissa Mayer's bonus withheld",
+      "SEC $35M penalty for misleading investors"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 5,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "Economic 3: ~$500M in price cuts, penalties and settlements. Scale 5: all ~3 billion accounts worldwide, the largest breach by account count. Societal 1: personal data exposure with targeted surveillance, no service disruption. Strategic 3: first indictment of serving FSB officers and first SEC breach-disclosure penalty. Novelty 2: cookie forging from stolen authentication code was notable but techniques were otherwise conventional."
+  },
+  "response": {
+    "indictments": [
+      "US v. Dokuchaev, Sushchin, Belan and Baratov (N.D. Cal., unsealed March 15, 2017); Baratov pleaded guilty and was sentenced to 5 years (May 2018)"
+    ],
+    "sanctions": [
+      "Alexsey Belan designated by US Treasury on December 29, 2016 (alongside election-interference sanctions)"
+    ],
+    "policy_changes": [
+      "SEC $35M penalty against Altaba (formerly Yahoo), April 24, 2018 - first for failure to disclose a cyber breach",
+      "SEC 2018 interpretive guidance on cybersecurity disclosure for public companies"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2013-08",
+      "event": "Unknown actor steals data for all ~3 billion Yahoo accounts."
+    },
+    {
+      "date": "2014-01",
+      "event": "FSB-directed operation against Yahoo begins (indictment: from at least 2014)."
+    },
+    {
+      "date": "2014-12",
+      "event": "UDB copied for 500M+ accounts; Yahoo security team aware within days."
+    },
+    {
+      "date": "2016-07-25",
+      "event": "Verizon agrees to buy Yahoo's operating business for $4.83B."
+    },
+    {
+      "date": "2016-09-22",
+      "event": "Yahoo discloses 2014 breach of 500M accounts, blaming a state-sponsored actor."
+    },
+    {
+      "date": "2016-12-14",
+      "event": "Yahoo discloses separate August 2013 breach of over 1 billion accounts."
+    },
+    {
+      "date": "2017-02-21",
+      "event": "Verizon cuts purchase price by $350M."
+    },
+    {
+      "date": "2017-03-15",
+      "event": "DOJ indicts two FSB officers and two hackers."
+    },
+    {
+      "date": "2017-10-03",
+      "event": "Yahoo/Oath says all 3 billion accounts were affected in 2013."
+    },
+    {
+      "date": "2018-04-24",
+      "event": "SEC announces $35M penalty."
+    },
+    {
+      "date": "2018-05-29",
+      "event": "Karim Baratov sentenced to five years."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "The FSB's Dokuchaev was himself a former hacker recruited by the FSB, and was arrested in Moscow for treason weeks before the US indictment.",
+    "Belan was on the FBI's Most Wanted list and subject to an Interpol Red Notice while living openly in Russia.",
+    "Stolen 2013 passwords were hashed with MD5, already considered weak at the time."
+  ],
+  "disputed": [
+    "Who carried out the 2013 breach of 3 billion accounts is unknown; some researchers suggested a link to the 2014 actors or to data sold by criminals in 2016.",
+    "Total cost figures combine different settlements and are approximate."
+  ],
+  "sources": [
+    {
+      "title": "Indictment: United States v. Dmitry Dokuchaev, Igor Sushchin, Alexsey Belan and Karim Baratov",
+      "publisher": "US DOJ, Northern District of California",
+      "url": "https://www.justice.gov/opa/press-release/file/948201/download",
+      "type": "court-indictment",
+      "date": "2017-02-28",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "response.indictments"
+      ]
+    },
+    {
+      "title": "Altaba, Formerly Known as Yahoo!, Charged With Failing to Disclose Massive Cybersecurity Breach; Agrees To Pay $35 Million",
+      "publisher": "US Securities and Exchange Commission",
+      "url": "https://www.sec.gov/news/press-release/2018-71",
+      "type": "government",
+      "date": "2018-04-24",
+      "supports": [
+        "impact.economic_loss_usd",
+        "response.policy_changes",
+        "tooling.infrastructure_notes"
+      ]
+    },
+    {
+      "title": "Yahoo now thinks all 3B accounts were impacted by 2013 breach, not 1B as thought",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2017/10/03/yahoo-says-all-3b-accounts-were-impacted-by-2013-breach-not-1b-as-thought/",
+      "type": "journalism",
+      "date": "2017-10-03",
+      "supports": [
+        "impact.records_exposed",
+        "timeline"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "The 2013 breach actor is unknown",
+      "Class-action and price-cut figures from general reporting rather than primary filings in this review",
+      "Exact number of cookie-forged accounts (~6,500 per reporting) not verified against primary source"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

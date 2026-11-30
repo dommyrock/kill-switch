@@ -1,0 +1,380 @@
+{
+  "id": "moveit-2023",
+  "name": "MOVEit Transfer mass exploitation (Cl0p)",
+  "aliases": [
+    "MOVEit hack",
+    "CVE-2023-34362 campaign",
+    "Cl0p MOVEit data-theft campaign"
+  ],
+  "summary": "Beginning 27 May 2023 (US Memorial Day weekend), the Cl0p extortion gang exploited a SQL-injection zero-day (CVE-2023-34362) in Progress Software's MOVEit Transfer managed file transfer product, planting the LEMURLOOT web shell and bulk-stealing files from thousands of internet-facing servers within days. No ransomware was deployed; Cl0p instead named victims on its leak site and demanded payment to suppress publication. Because many victims were payroll, pension, benefits and government service providers, the breach cascaded downstream to their customers, eventually reaching roughly 2,700+ organizations and ~95 million individuals by mid-2024 counts.",
+  "why_it_matters": "The largest single data-theft campaign by victim-organization count, and the clearest proof that a criminal group could industrialize zero-day mass exploitation of one edge file-transfer product (after Accellion FTA 2020-21 and GoAnywhere 2023) into pure extortion without encryption. Its fourth-party cascade (e.g. payroll provider Zellis exposing BA, BBC and Boots staff) made supplier-of-supplier risk concrete.",
+  "dates": {
+    "start": "2023-05-27",
+    "end": "2023-06",
+    "discovered": "2023-05-31",
+    "disclosed": "2023-05-31",
+    "precision": "day"
+  },
+  "categories": [
+    "extortion-data-theft",
+    "data-breach",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "clop",
+        "name": "Cl0p",
+        "aliases": [
+          "CL0P",
+          "TA505",
+          "FIN11",
+          "UNC4857 (merged into FIN11)",
+          "Lace Tempest"
+        ],
+        "type": "criminal",
+        "mitre_group": "G0092"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "CISA/FBI (AA23-158A)",
+      "Mandiant",
+      "Microsoft",
+      "Cl0p (self-claim on leak site, 6 June 2023)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Cl0p claimed responsibility on its CL0P^_-LEAKS site on 6 June 2023. Mandiant first tracked the activity as UNC4857 then merged it into FIN11 on 6 June 2023 based on infrastructure and leak-site overlaps. The group is generally assessed to be Russian-speaking and Russia/CIS-based, but no government has formally tied it to a state; the US State Department's Rewards for Justice offer of up to $10M (16 June 2023) explicitly solicited information linking Cl0p to a foreign government."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "~79% of affected organizations per Emsisoft tally (June 2024); federal agencies, state DMVs, universities, health systems."
+      },
+      {
+        "country": "GB",
+        "role": "secondary",
+        "note": "Zellis payroll compromise exposed staff of British Airways, BBC, Boots and others."
+      },
+      {
+        "country": "CA",
+        "role": "secondary",
+        "note": "Named by Mandiant among early victim countries."
+      },
+      {
+        "country": "DE",
+        "role": "secondary",
+        "note": "Mandiant observed sample uploads; multiple German firms disclosed."
+      },
+      {
+        "country": "IN",
+        "role": "secondary",
+        "note": "Named by Mandiant among early victim countries."
+      },
+      {
+        "country": "IT",
+        "role": "collateral",
+        "note": "Mandiant saw related samples uploaded from Italy."
+      },
+      {
+        "country": "PK",
+        "role": "collateral",
+        "note": "Mandiant saw related samples uploaded from Pakistan."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "education-research",
+      "healthcare",
+      "finance-banking",
+      "government",
+      "insurance",
+      "legal-professional",
+      "energy-oil-gas",
+      "media-entertainment",
+      "transportation-aviation",
+      "technology"
+    ],
+    "organizations": [
+      {
+        "name": "Progress Software",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Vendor of the vulnerable MOVEit Transfer product; patched 31 May 2023, faced SEC inquiry and consolidated class actions."
+      },
+      {
+        "name": "Zellis",
+        "country": "GB",
+        "sector": "technology",
+        "impact": "Payroll provider whose MOVEit instance exposed employee data of British Airways, BBC, Boots and others."
+      },
+      {
+        "name": "Maximus",
+        "country": "US",
+        "sector": "government",
+        "impact": "US government-services contractor; among the largest single victims by individuals notified (reported ~8-11 million)."
+      },
+      {
+        "name": "Louisiana Office of Motor Vehicles / Oregon DMV",
+        "country": "US",
+        "sector": "government",
+        "impact": "State driver and ID records of millions of residents exposed."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "network-edge",
+    "web-application",
+    "database-data-store",
+    "cloud-saas",
+    "software-supply-chain"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "SQL injection in MOVEit Transfer web front end (guestaccess.aspx) via CVE-2023-34362 against internet-exposed servers"
+    ],
+    "propagation": [
+      "Automated mass scanning and exploitation from 5.252.188.0/22 and other infrastructure; no lateral movement into victim networks was typically needed"
+    ],
+    "persistence": [
+      "LEMURLOOT ASP.NET web shell masquerading as human2.aspx, gated by an X-siLock-Comment header GUID",
+      "Creation of rogue 'Health Check Service' MOVEit admin accounts"
+    ],
+    "payload_effect": [
+      "Bulk exfiltration of files stored in MOVEit and, where configured, Azure Blob storage credentials",
+      "Leak-site naming and extortion of victims (no encryption)"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1505.003",
+      "T1059.001",
+      "T1059.003",
+      "T1136",
+      "T1552",
+      "T1530",
+      "T1041",
+      "T1071",
+      "T1105",
+      "T1657"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "lemurloot",
+        "name": "LEMURLOOT",
+        "kind": "rat-backdoor",
+        "role": "C# web shell deployed post-exploitation to enumerate and download files and steal Azure storage keys"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2023-34362",
+        "name": "MOVEit Transfer SQL injection",
+        "vendor": "Progress Software",
+        "product": "MOVEit Transfer",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2023-35036",
+        "name": "MOVEit Transfer SQL injection (follow-on, found in code review)",
+        "vendor": "Progress Software",
+        "product": "MOVEit Transfer",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2023-35708",
+        "name": "MOVEit Transfer SQL injection (follow-on)",
+        "vendor": "Progress Software",
+        "product": "MOVEit Transfer",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Mandiant: scanning/exploitation mostly from 5.252.188.0/22; data theft from separate second-stage hosts with RDP certificates generated 19-22 May 2023; one exploitation IP had been used by FIN11 in January 2023. Kroll found MOVEit exploitation testing in client IIS logs as early as July 2021 and April 2022."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": 15800000000,
+      "best_estimate": null,
+      "basis": "Emsisoft (June 2024) gives an illustrative ~$15.8B by multiplying ~95.8M individuals by IBM's ~$165 per-record breach cost; this is a model, not a measured loss, so it is recorded only as an upper bound. No audited aggregate cost exists."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 2773,
+    "records_exposed": null,
+    "people_affected": 95788491,
+    "downtime": "Minimal operational downtime; the impact was data exposure and months of breach notification and litigation.",
+    "physical_damage": false,
+    "casualties": "None known.",
+    "effects": [
+      "Emsisoft counted 2,773 organizations and 95.8M individuals affected (data as of 28 June 2024; individuals may be double-counted across organizations).",
+      "Education (39%), health (20%) and finance/professional services (13%) were the most-affected sectors in Emsisoft's tally.",
+      "Cascading fourth-party exposure: one payroll provider's breach exposed employees of many UK household-name firms.",
+      "CISA/FBI estimated TA505 had previously compromised >3,000 US and >8,000 global organizations across its campaigns.",
+      "Hundreds of class actions consolidated into a US multidistrict litigation against Progress and victim organizations."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 4,
+      "physical": 0,
+      "scale": 4,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "Economic 4: aggregate breach-response, notification, credit-monitoring and litigation costs across ~2,700 organizations very plausibly exceed $1B even though the oft-quoted $15.8B is a per-record model, not a measurement. Physical 0. Scale 4: thousands of organizations in well over 10 countries, ~96M people. Societal 2: no essential service was disrupted, but tens of millions of identity records (incl. state DMV and pension data) were exposed. Strategic 3: US Rewards for Justice offer, joint CISA/FBI advisory, SEC inquiry into the vendor, massive MDL, and a step-change in MFT/edge-product scrutiny. Novelty 2: technically a single SQLi zero-day plus web shell, and Cl0p had run the same playbook against Accellion and GoAnywhere; the novelty is operational scale, not technique."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "CISA/FBI joint advisory AA23-158A (7 June 2023); CVE-2023-34362 added to CISA KEV on 2 June 2023.",
+      "US State Department Rewards for Justice offered up to $10M (16 June 2023) for information linking Cl0p to a foreign government.",
+      "SEC opened an inquiry into Progress Software (Progress later reported it closed without enforcement)."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2021-07",
+      "event": "Kroll finds earliest MOVEit exploitation-consistent testing in client logs (assessed, not confirmed)."
+    },
+    {
+      "date": "2022-04-27",
+      "event": "Further Cl0p-consistent MOVEit testing observed by Kroll."
+    },
+    {
+      "date": "2023-01",
+      "event": "Cl0p runs GoAnywhere MFT zero-day campaign (CVE-2023-0669), ~130 victims in 10 days."
+    },
+    {
+      "date": "2023-05-15",
+      "event": "Automated testing ramps up ahead of mass exploitation."
+    },
+    {
+      "date": "2023-05-27",
+      "event": "Mass exploitation of CVE-2023-34362 begins; LEMURLOOT web shells deployed and data stolen within minutes."
+    },
+    {
+      "date": "2023-05-31",
+      "event": "Progress discloses the vulnerability and releases patches."
+    },
+    {
+      "date": "2023-06-02",
+      "event": "CVE added to CISA KEV catalog."
+    },
+    {
+      "date": "2023-06-06",
+      "event": "Cl0p claims the campaign on its leak site; Mandiant merges UNC4857 into FIN11."
+    },
+    {
+      "date": "2023-06-07",
+      "event": "CISA/FBI publish AA23-158A."
+    },
+    {
+      "date": "2023-06-16",
+      "event": "Rewards for Justice announces up-to-$10M offer."
+    },
+    {
+      "date": "2024-06-28",
+      "event": "Emsisoft's final tracker update: 2,773 organizations, ~95.8M individuals."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Launched over the US Memorial Day holiday weekend, a timing pattern Cl0p also used for GoAnywhere and Accellion.",
+    "Cl0p initially did not contact victims at all; it posted an ultimatum telling them to make contact or be named.",
+    "LEMURLOOT could pull Azure Blob storage credentials, extending theft beyond the MOVEit server itself.",
+    "Kroll's log analysis suggests Cl0p may have held the exploit for up to two years before using it, and chose to run GoAnywhere first."
+  ],
+  "disputed": [
+    "Economic loss: the widely quoted $15.8B (Emsisoft) and larger figures are per-record extrapolations, not observed costs.",
+    "Ransom revenue: industry estimates of Cl0p's take (tens of millions to ~$100M) are unverified; most victims reportedly did not pay.",
+    "Individual counts double-count people notified by multiple organizations; true unique-person count is lower than ~95.8M.",
+    "Kroll's 2021 testing date is an assessment from log patterns, not a confirmed exploitation."
+  ],
+  "sources": [
+    {
+      "title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability (AA23-158A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "type": "government",
+      "date": "2023-06-07",
+      "supports": [
+        "dates",
+        "attribution",
+        "kill_chain",
+        "tooling",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Zero-Day Vulnerability in MOVEit Transfer Exploited for Data Theft",
+      "publisher": "Mandiant / Google Cloud",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft",
+      "type": "vendor-report",
+      "date": "2023-06-02",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "tooling",
+        "geography",
+        "tooling.infrastructure_notes"
+      ]
+    },
+    {
+      "title": "Unpacking the MOVEit Breach: Statistics and Analysis",
+      "publisher": "Emsisoft",
+      "url": "https://www.emsisoft.com/en/blog/44123/unpacking-the-moveit-breach-statistics-and-analysis/",
+      "type": "vendor-report",
+      "date": "2024-06-28",
+      "supports": [
+        "impact.organizations_affected",
+        "impact.people_affected",
+        "impact.economic_loss_usd",
+        "targets.sectors"
+      ]
+    },
+    {
+      "title": "Clop ransomware likely testing MOVEit zero-day since 2021",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/clop-ransomware-likely-exploiting-moveit-zero-day-since-2021/",
+      "type": "journalism",
+      "supports": [
+        "timeline",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Interested in $10,000,000? Ready to turn in the Clop ransomware crew?",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/interested-in-10000000-ready-to-turn-in-the-clop-ransomware-crew",
+      "type": "vendor-report",
+      "supports": [
+        "response.policy_changes"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No authoritative aggregate economic loss; only per-record models.",
+      "Cl0p ransom revenue and number of paying victims unknown.",
+      "Named-victim details (Maximus, state DMVs, Zellis clients) are from victim disclosures widely reported in the press, not from the cited sources.",
+      "Countries-affected count not reliably tallied; target list is illustrative."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

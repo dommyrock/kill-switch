@@ -1,0 +1,285 @@
+{
+  "id": "kyivstar-2023",
+  "name": "Kyivstar telecom destruction",
+  "aliases": [
+    "Kyivstar cyberattack",
+    "Solntsepek Kyivstar attack"
+  ],
+  "summary": "On 12 December 2023 Russia's GRU unit Sandworm, after months of undetected access, destroyed core-network and IT systems at Kyivstar, Ukraine's largest mobile operator, knocking out mobile voice and data and home internet for most of its roughly 24 million subscribers for about two days, with full restoration by 20 December. Ukraine's SBU said thousands of virtual servers and PCs were wiped; knock-on effects hit some air-raid alert systems, banks, ATMs and point-of-sale terminals. A Sandworm-linked persona, Solntsepek, claimed the attack.",
+  "why_it_matters": "Described by Kyivstar's CEO as the largest cyberattack on telecom infrastructure in the world and by UK Defence Intelligence as one of the highest-impact disruptive cyberattacks of the war: a destructive wipe of a national mobile operator's core, executed during wartime against a civilian carrier serving over half the population.",
+  "dates": {
+    "start": "2023-05",
+    "end": "2023-12-20",
+    "discovered": "2023-12-12",
+    "disclosed": "2023-12-12",
+    "precision": "month"
+  },
+  "categories": [
+    "destruction-wiper",
+    "sabotage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "sandworm",
+        "name": "Sandworm",
+        "aliases": [
+          "Solntsepek (persona)",
+          "Seashell Blizzard",
+          "Voodoo Bear",
+          "APT44"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 74455",
+        "mitre_group": "G0034"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "Security Service of Ukraine (SBU)",
+      "CrowdStrike",
+      "UK Defence Intelligence (impact assessment)"
+    ],
+    "motive": [
+      "military",
+      "geopolitical"
+    ],
+    "notes": "SBU cyber chief Illia Vitiuk named Sandworm. The Solntsepek persona, which claimed the attack as retaliation for Kyivstar's support to Ukraine's military and law enforcement, has been linked by Ukrainian agencies to Sandworm. Vitiuk said attackers were in the network since at least May 2023 (possibly March or earlier) and had full access by November; Kyivstar did not confirm the access timeline."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "UA",
+        "role": "primary",
+        "note": "Kyivstar's ~24 million mobile and home internet subscribers."
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "telecom",
+      "finance-banking",
+      "government"
+    ],
+    "organizations": [
+      {
+        "name": "Kyivstar (VEON subsidiary)",
+        "country": "UA",
+        "sector": "telecom",
+        "impact": "Core network and IT systems wiped; mobile and data services down ~2 days, full restoration by 20 Dec 2023; ~UAH 3.6B (~$95M) revenue impact from compensation."
+      },
+      {
+        "name": "Ukrainian banks (PrivatBank, Oschadbank and others reported)",
+        "country": "UA",
+        "sector": "finance-banking",
+        "impact": "Some ATMs and POS terminals relying on Kyivstar SIM connectivity disrupted."
+      },
+      {
+        "name": "Air-raid alert systems in some regions",
+        "country": "UA",
+        "sector": "government",
+        "impact": "Some sirens/alert channels affected."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "telecom-core",
+    "identity-auth",
+    "endpoint-os",
+    "database-data-store"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Compromised employee account (per Kyivstar)"
+    ],
+    "propagation": [
+      "Months of hands-on lateral movement to full network access by November 2023 (per SBU)"
+    ],
+    "persistence": [
+      "Long-term undetected access from at least May 2023"
+    ],
+    "payload_effect": [
+      "Mass wiping of virtual servers, PCs and core network systems; Solntsepek also claimed destruction of cloud storage and backups"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1485",
+      "T1561",
+      "T1490",
+      "T1529"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [],
+    "infrastructure_notes": "No public technical report naming the wiper used against Kyivstar. CERT-UA reported that Sandworm had breached 11 Ukrainian telecom providers between May and September 2023, in some cases wiping Mikrotik equipment and backups."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 95000000,
+      "high": null,
+      "best_estimate": 95000000,
+      "basis": "VEON (18 Jan 2024): estimated ~UAH 3.6B (~$95M) 2024 revenue impact from customer compensation offers; restoration, equipment and consultancy costs judged immaterial; further costs not estimable. Broader economic losses to Ukraine (banking, business connectivity) unquantified."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": 24000000,
+    "downtime": "Mobile voice/data down ~2 days (most services restored 14 Dec), full restoration announced 20 Dec 2023.",
+    "physical_damage": false,
+    "casualties": "None reported; degraded air-raid alerting in wartime created a life-safety risk, but no linked casualties are documented.",
+    "effects": [
+      "Most of ~24M subscribers lost mobile signal and internet for about two days.",
+      "Some air-raid siren/alert systems disrupted.",
+      "Some bank ATMs and POS terminals disrupted.",
+      "SBU: thousands of virtual servers and PCs wiped; core 'completely destroyed'. Solntsepek claimed 10,000 computers and 4,000+ servers (unverified).",
+      "Military communications reported not significantly affected.",
+      "Kyivstar waived one month of fees for subscribers."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 3,
+      "scale": 3,
+      "societal": 3,
+      "strategic": 2,
+      "novelty": 3
+    },
+    "rationale": "Economic 2: ~$95M documented revenue impact plus undisclosed broader losses. Physical 3: national-scale civilian telecom outage (no equipment physically damaged, but the rubric's 'outage hitting civilians' fits). Scale 3: one organization, but national-scale effect on ~24M people. Societal 3: national essential-service disruption in wartime incl. alerts and payments, but recovered within days rather than weeks. Strategic 2: reinforced Western concern about Russian destructive capability against telecoms; no specific sanctions or indictments. Novelty 3: first wipe of a national mobile operator's core network at this scale."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "SBU criminal investigation; Ukrainian push to harden telecom operators and enable national roaming between operators during outages."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2023-05",
+      "event": "Attackers in Kyivstar network 'at least since May' per SBU (possibly March or earlier)."
+    },
+    {
+      "date": "2023-11",
+      "event": "Attackers obtain full access per SBU."
+    },
+    {
+      "date": "2023-12-12",
+      "event": "Destructive attack; mobile and internet services fail nationwide. Solntsepek claims responsibility."
+    },
+    {
+      "date": "2023-12-14",
+      "event": "Most services restored."
+    },
+    {
+      "date": "2023-12-20",
+      "event": "Kyivstar CEO announces full restoration of services."
+    },
+    {
+      "date": "2024-01-04",
+      "event": "SBU's Vitiuk publicly attributes to Sandworm and describes extent of wiping."
+    },
+    {
+      "date": "2024-01-18",
+      "event": "VEON estimates ~$95M revenue impact."
+    }
+  ],
+  "relations": [
+    {
+      "target": "viasat-kasat-2022",
+      "type": "same-campaign",
+      "note": "Russian GRU destructive operations against Ukrainian communications infrastructure during the full-scale invasion."
+    },
+    {
+      "target": "ukraine-wipers-2022",
+      "type": "same-campaign",
+      "note": "Continuation of Russian wartime destructive wiping against Ukrainian organizations."
+    },
+    {
+      "target": "industroyer2-2022",
+      "type": "same-actor",
+      "note": "Sandworm's other headline destructive operation against Ukrainian critical infrastructure in the war."
+    }
+  ],
+  "notable_facts": [
+    "Kyivstar CEO Oleksandr Komarov called it 'the largest cyberattack on telecom infrastructure in the world'.",
+    "Vitiuk: 'This attack is a big message, a big warning, not only to Ukraine, but for the whole Western world.'",
+    "SBU said it prevented several attempts to cause further damage.",
+    "Kyivstar disputed reports of destroyed computers and servers as 'fake' and said it saw no personal-data leakage, while the SBU warned subscriber data and SMS could have been accessed."
+  ],
+  "disputed": [
+    "Extent of destruction: SBU says thousands of servers/PCs wiped; Solntsepek claims 10,000 PCs and 4,000+ servers; Kyivstar called some such reports 'fake'.",
+    "Access timeline: SBU says since at least May 2023 (possibly March); Kyivstar does not confirm.",
+    "Possible data theft (subscriber data, SMS, Telegram account takeover) alleged by SBU as possible but not confirmed.",
+    "The $95M figure is a revenue-impact estimate from compensation, not total economic loss."
+  ],
+  "sources": [
+    {
+      "title": "Russian hackers wiped thousands of systems in KyivStar attack",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/russian-hackers-wiped-thousands-of-systems-in-kyivstar-attack/",
+      "type": "journalism",
+      "date": "2024-01-04",
+      "supports": [
+        "attribution",
+        "impact.effects",
+        "timeline",
+        "tooling.infrastructure_notes"
+      ]
+    },
+    {
+      "title": "Ukraine telecom cyberattack one of 'highest-impact' hacks of the war",
+      "publisher": "The Record",
+      "url": "https://therecord.media/ukraine-kyivstar-hack-high-impact",
+      "type": "journalism",
+      "supports": [
+        "impact.effects",
+        "kill_chain.initial_access",
+        "why_it_matters"
+      ]
+    },
+    {
+      "title": "Kyivstar cyberattack to cost Veon ~$95 million in waived fees (The Record report)",
+      "publisher": "The Record",
+      "url": "https://therecord.media/kyivstar-cyberattack-costs-100-million-waived-fees",
+      "type": "journalism",
+      "date": "2024-01-18",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "Kyivstar attack: SBU cyber chief Vitiuk on months-long Russian access (CyberScoop report)",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/russia-ukraine-kyivstar-vitiuk/",
+      "type": "journalism",
+      "date": "2024-01-04",
+      "supports": [
+        "attribution",
+        "disputed",
+        "notable_facts"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No public technical malware analysis of the wiper(s) used.",
+      "SBU/primary Ukrainian government statements cited via journalism rather than original documents.",
+      "Bank names affected are from contemporaneous press, not cited sources.",
+      "No quantification of wider economic losses to Ukrainian businesses."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

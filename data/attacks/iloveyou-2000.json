@@ -1,0 +1,123 @@
+{
+  "id": "iloveyou-2000",
+  "name": "ILOVEYOU (Love Bug)",
+  "aliases": ["Love Letter worm", "LoveLetter", "VBS/Loveletter", "Love Bug"],
+  "summary": "A VBScript mass-mailing worm released from Manila on 4 May 2000 that arrived as 'LOVE-LETTER-FOR-YOU.TXT.vbs' with the subject 'ILOVEYOU'. When opened it mailed itself to every entry in the victim's Outlook address book, spread over mIRC and network shares, overwrote JPEG, script and other files with copies of itself, and tried to download a password-stealing trojan (WIN-BUGSFIX.exe). Within a day it had swept through governments and corporations in Asia, Europe and North America, forcing many to shut down email systems.",
+  "why_it_matters": "The first social-engineering worm to achieve truly global, near-instant reach, it showed that exploiting human curiosity scaled as well as exploiting code; the author's escape from prosecution exposed the absence of cybercrime law in many countries and prompted the Philippines' E-Commerce Act and wider legal harmonisation (Budapest Convention).",
+  "dates": {
+    "start": "2000-05-04",
+    "end": "2000-05",
+    "discovered": "2000-05-04",
+    "disclosed": "2000-05-04",
+    "precision": "day"
+  },
+  "categories": ["worm", "destruction-wiper"],
+  "attribution": {
+    "actors": [
+      {"id": "onel-de-guzman", "name": "Onel de Guzman", "type": "individual", "sponsor_country": "PH"}
+    ],
+    "confidence": "high",
+    "attributed_by": ["Philippine National Bureau of Investigation", "FBI", "Self-admission (2020 interview with journalist Geoff White)"],
+    "motive": ["financial"],
+    "notes": "De Guzman, a 24-year-old AMA Computer College student whose thesis proposal for a password-stealing program had been rejected, admitted in 2020 that he wrote the worm to steal internet-access passwords because he could not afford dial-up access, and said he had not intended its global spread. Charges were dropped in August 2000 because the Philippines had no applicable cybercrime law."
+  },
+  "geography": {
+    "origin_countries": ["PH"],
+    "target_countries": [
+      {"country": "PH", "role": "primary", "note": "Initially seeded to Philippine mailing lists."},
+      {"country": "US", "role": "collateral", "note": "Federal agencies, Congress and Pentagon email affected."},
+      {"country": "GB", "role": "collateral", "note": "Parliament and corporations shut email."},
+      {"country": "HK", "role": "collateral"},
+      {"country": "DE", "role": "collateral"},
+      {"country": "BE", "role": "collateral"},
+      {"country": "DK", "role": "collateral"},
+      {"country": "AU", "role": "collateral"}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["government", "military-defense", "finance-banking", "media-entertainment", "technology", "consumer"],
+    "organizations": [
+      {"name": "US federal agencies (DoD, State, others)", "country": "US", "sector": "government", "impact": "Email systems shut or degraded; subject of GAO testimony to Congress."},
+      {"name": "UK Parliament", "country": "GB", "sector": "government", "impact": "Email shut down."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["email-collaboration", "human", "endpoint-os", "identity-auth"],
+  "kill_chain": {
+    "initial_access": ["Email with attachment LOVE-LETTER-FOR-YOU.TXT.vbs (double extension hidden by Windows defaults), subject 'ILOVEYOU'"],
+    "propagation": ["Mass-mailing via Outlook MAPI to all address-book entries", "mIRC script.ini DCC send to channel members", "Overwriting files on local and mapped network drives"],
+    "persistence": ["Registry Run keys MSKernel32 and Win32DLL (RunServices)", "WIN-BUGSFIX Run key for downloaded trojan"],
+    "payload_effect": ["Overwrote .vbs/.vbe/.js/.jse/.css/.wsh/.sct/.hta/.jpg/.jpeg files with worm copies; hid .mp3/.mp2", "Changed IE start page to download WIN-BUGSFIX.exe password stealer which mailed cached passwords to a Philippine address"],
+    "mitre_techniques": ["T1566.001", "T1204.002", "T1059.005", "T1547.001", "T1534", "T1485", "T1105", "T1555"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "iloveyou", "name": "VBS/LoveLetter (ILOVEYOU)", "kind": "worm", "role": "Mass-mailer and file overwriter"},
+      {"id": "win-bugsfix", "name": "WIN-BUGSFIX.exe (Barok password stealer)", "kind": "credential-stealer", "role": "Downloaded trojan stealing cached dial-up passwords"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Download URLs for WIN-BUGSFIX hosted on Philippine ISP Sky Internet web space, taken down within hours. No software vulnerability exploited; relied on Windows Script Host and hidden file extensions."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 1000000000,
+      "high": 10000000000,
+      "best_estimate": null,
+      "basis": "Early-May 2000 industry estimates of ~$1B rose to widely repeated figures of ~$7–10B worldwide (e.g., Kaspersky retrospective cites ~$10B including variants). Mostly labour cost of cleanup; GAO testified that productivity losses cannot be reliably estimated. Nominal 2000 USD."
+    },
+    "systems_affected": null,
+    "people_affected": null,
+    "downtime": "Email systems at many organisations offline for hours to days (4–6 May 2000).",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "CERT/CC had reports from more than 250 sites and over 300,000 affected systems by 2pm EDT on 4 May; GAO later cited 400+ reports covering 420,000+ hosts",
+      "Reports on 9 May cited ~2.5 million infected computers",
+      "Dozens of variants (e.g., NewLove, which wiped drives) followed within weeks",
+      "US Senate and House hearings; GAO testimony on federal response failures"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 4, "physical": 0, "scale": 5, "societal": 2, "strategic": 3, "novelty": 2},
+    "rationale": "Damage estimates are soft but plausibly in the billions; scored 4 rather than 5 because the $10B figure lacks methodology. Global reach within 24 hours across governments and enterprises warrants scale 5. Societal 2: widespread email outages but no essential-service failure. Strategic 3: drove new cybercrime law (Philippines RA 8792) and became the reference case for international legal harmonisation. Novelty 2: Melissa (1999) pioneered the Outlook mass-mailer; ILOVEYOU's innovation was mostly social-engineering reach and destructive file overwriting."
+  },
+  "response": {
+    "indictments": ["Philippine NBI arrested Reonel Ramones (8 May 2000) and investigated Onel de Guzman; charges under the Access Devices Regulation Act were dismissed in August 2000 for lack of an applicable law"],
+    "sanctions": [],
+    "policy_changes": ["Philippines enacted the Electronic Commerce Act (Republic Act 8792) in June 2000, criminalising hacking and virus release (not retroactive)", "GAO testimony (AIMD-00-181T) criticised US federal incident-warning coordination", "Microsoft released Outlook E-mail Security Update blocking executable attachments by default"],
+    "takedowns": ["Sky Internet removed the web pages hosting WIN-BUGSFIX.exe"]
+  },
+  "timeline": [
+    {"date": "2000-05-04", "event": "Worm released from Manila; reaches Hong Kong, Europe and then the US within hours. CERT/CC issues Advisory CA-2000-04."},
+    {"date": "2000-05-08", "event": "Philippine NBI raids Manila apartment and arrests Reonel Ramones."},
+    {"date": "2000-05-10", "event": "US congressional hearings begin on the Love Bug."},
+    {"date": "2000-06-14", "event": "Philippines E-Commerce Act (RA 8792) signed."},
+    {"date": "2000-08-21", "event": "Charges against de Guzman dropped."},
+    {"date": "2020-05", "event": "Journalist Geoff White locates de Guzman in Manila; he admits authorship."}
+  ],
+  "relations": [
+    {"target": "mydoom-2004", "type": "inspired", "note": "MyDoom followed the ILOVEYOU mass-mailing playbook of socially engineered attachments plus address-book harvesting, at larger scale."}
+  ],
+  "notable_facts": [
+    "Windows hid known file extensions by default, so the .vbs attachment appeared as a harmless .TXT file.",
+    "The overwriting of image files made it one of the first mass-market worms with a destructive payload against user data."
+  ],
+  "disputed": [
+    "Infection counts range from ~0.3 million (CERT, day 1) to claims of 45–50 million; the larger figures have no clear primary source.",
+    "Damage estimates of $5.5–$10B are industry extrapolations with no published methodology.",
+    "De Guzman claims accidental release; others note the WIN-BUGSFIX download and mass-mailing were deliberate design choices."
+  ],
+  "sources": [
+    {"title": "CERT Advisory CA-2000-04 Love Letter Worm (archived copy)", "publisher": "CERT/CC (mirrored by attrition.org)", "url": "https://attrition.org/security/advisory/cert/cert-advisory/CA-00.04.windows", "type": "government", "date": "2000-05-04", "supports": ["kill_chain", "tooling", "impact.effects"]},
+    {"title": "ILOVEYOU: the virus that loved everyone", "publisher": "Kaspersky Daily", "url": "https://www.kaspersky.com/blog/cybersecurity-history-iloveyou/45001/", "type": "vendor-report", "date": "2022-08", "supports": ["impact.economic_loss_usd", "attribution", "impact.effects"]},
+    {"title": "Love Bug's creator tracked down to repair shop in Manila", "publisher": "BBC News (Geoff White)", "url": "https://www.bbc.com/news/technology-52458765", "type": "journalism", "date": "2020-05-03", "supports": ["attribution", "timeline"]},
+    {"title": "Information Security: 'ILOVEYOU' Computer Virus Emphasizes Critical Need for Agency and Governmentwide Improvements (GAO/T-AIMD-00-181)", "publisher": "US General Accounting Office (UNT web archive)", "url": "https://webarchive.library.unt.edu/web/20081127050325/http://www.gao.gov/archive/2000/ai00181t.pdf", "type": "government", "date": "2000-05-10", "supports": ["impact.effects", "response.policy_changes", "impact.economic_loss_usd"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": ["No rigorous infection count or loss estimate.", "GAO PDF retrieved via archive but text not machine-extracted; figures cited via secondary search snippets.", "BBC article accessible by HTTP but not parsed by fetch tool."],
+    "last_reviewed": "2026-11-30"
+  }
+}

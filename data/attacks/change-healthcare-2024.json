@@ -1,0 +1,159 @@
+{
+  "id": "change-healthcare-2024",
+  "name": "Change Healthcare ransomware attack",
+  "aliases": ["UnitedHealth / Optum Change Healthcare cyberattack", "ALPHV/BlackCat Change Healthcare attack"],
+  "summary": "On 12 February 2024, an ALPHV/BlackCat affiliate logged into a Change Healthcare Citrix remote-access portal with stolen credentials. The portal had no MFA. Nine days later, after moving laterally and exfiltrating data, the affiliate deployed ransomware. Change Healthcare is a UnitedHealth Group (Optum) subsidiary and the largest US healthcare claims and payments clearinghouse. Its outage froze claims processing, pharmacy benefit checks and provider payments across the US for weeks. UnitedHealth paid a ransom, reported at $22M. ALPHV then exit-scammed its affiliate, and the data was extorted again via RansomHub. The final count was 192.7 million people affected, the largest healthcare data breach in US history.",
+  "why_it_matters": "This is the clearest example so far of single-point-of-failure concentration risk in a national health system: one MFA-less portal at one clearinghouse stopped cash flow for much of US healthcare. UnitedHealth booked more than $3B in costs and lent providers more than $9B interest-free. The attack led to Congressional hearings and an HHS proposal to overhaul the HIPAA Security Rule. It also showed that paying a ransom does not guarantee the data is deleted.",
+  "dates": {
+    "start": "2024-02-12",
+    "discovered": "2024-02-21",
+    "disclosed": "2024-02-21",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "extortion-data-theft", "data-breach", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "alphv",
+        "name": "ALPHV / BlackCat",
+        "aliases": ["BlackCat", "Noberus"],
+        "type": "criminal",
+        "unit": "Affiliate reportedly using the handle 'Notchy'"
+      },
+      {
+        "id": "ransomhub",
+        "name": "RansomHub",
+        "type": "criminal"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": ["UnitedHealth Group (CEO Andrew Witty testimony to Congress, May 2024)", "ALPHV (self-claim)", "US State Department (Rewards for Justice offer on ALPHV, March 2024)"],
+    "motive": ["financial"],
+    "notes": "UnitedHealth publicly named ALPHV/BlackCat. After the ransom was paid, ALPHV's operators staged a fake law-enforcement seizure and kept the affiliate's share (an exit scam). In April 2024, RansomHub posted samples of the stolen data and demanded a second payment. Reporting links this to the scammed affiliate, but how RansomHub and that affiliate are connected is unconfirmed. 'ransomhub' is a new actor id proposed here."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Nationwide US healthcare payments and claims infrastructure."}
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["healthcare", "insurance", "technology"],
+    "organizations": [
+      {"name": "Change Healthcare (Optum / UnitedHealth Group)", "country": "US", "sector": "healthcare", "impact": "Network encrypted. Claims, eligibility, pharmacy and payment services taken offline for weeks and rebuilt. Data on an estimated 192.7M people exfiltrated."},
+      {"name": "US hospitals, physician practices and pharmacies (tens of thousands)", "country": "US", "sector": "healthcare", "impact": "Claims and payments disrupted for weeks. Pharmacies could not verify coverage. Many providers faced cash-flow crises."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["network-edge", "identity-auth", "endpoint-os", "database-data-store", "enterprise-application", "managed-service-provider"],
+  "kill_chain": {
+    "initial_access": ["Compromised credentials used on a Citrix remote-access portal that lacked MFA (12 Feb 2024)."],
+    "propagation": ["Lateral movement within the Change Healthcare environment over about nine days."],
+    "persistence": [],
+    "payload_effect": [
+      "Exfiltration of large volumes of PHI/PII (RansomHub later claimed about 4TB).",
+      "ALPHV/BlackCat ransomware deployed on 21 Feb 2024. Change disconnected its systems, and UnitedHealth rebuilt the environment.",
+      "Double extortion, then a second extortion by RansomHub."
+    ],
+    "mitre_techniques": ["T1078", "T1133", "T1021", "T1486", "T1657", "T1041"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "blackcat", "name": "ALPHV / BlackCat ransomware", "kind": "ransomware", "role": "Encryption of Change Healthcare systems", "mitre_software": "S1068"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Citrix remote-access portal without MFA. No software vulnerability exploitation confirmed. Wired traced a payment of about $22M in bitcoin to an ALPHV-linked wallet in early March 2024."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 3090000000,
+      "high": null,
+      "best_estimate": 3090000000,
+      "basis": "UnitedHealth Group FY2024 10-K: $2.2B direct response costs plus $867M estimated Optum Insight business disruption, about $3.09B total for UHG alone. Excludes losses borne by providers and pharmacies and any later legal or regulatory costs. Upper bound unknown."
+    },
+    "ransom_paid_usd": 22000000,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": 192700000,
+    "people_affected": 192700000,
+    "downtime": "Core claims and payment services were offline from 21 Feb 2024 and restored in phases over March–April 2024. Some services took months to come back fully.",
+    "physical_damage": false,
+    "casualties": "No deaths have been officially attributed. Delays to prescriptions and care were widely reported.",
+    "effects": [
+      "Largest US healthcare data breach on record: 192.7M individuals, per the final estimate submitted to HHS OCR on 31 Jul 2025.",
+      "More than $9B in interest-free loans and advances from UHG to providers through 31 Dec 2024.",
+      "Pharmacies nationwide could not process insurance claims, so patients paid out of pocket or went without prescriptions.",
+      "Providers faced severe cash-flow problems, and some small practices said they were at risk of closing.",
+      "A second extortion by RansomHub in April 2024 leaked samples of patient data."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 4,
+      "physical": 2,
+      "scale": 3,
+      "societal": 4,
+      "strategic": 3,
+      "novelty": 1
+    },
+    "rationale": "Economic: about $3.09B booked by UHG alone ($1–5B band). Provider-side losses push the true total higher, but no reliable figure exists, so it is not scored 5. Physical: no physical processes were hit, but patient care (prescriptions, procedures) was delayed nationally with safety risk. No attributable deaths are documented, so 2. Scale: national, with records of about 190M people and tens of thousands of providers in one country. Societal: severe multi-week disruption of national healthcare payments and pharmacy access. Strategic: Congressional hearings, an HHS HIPAA Security Rule overhaul proposal, state lawsuits and a State Department reward, but no state-level escalation. Novelty: a commodity credential plus no-MFA intrusion. The significance comes from concentration risk, not technique."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Senate Finance Committee and House Energy & Commerce hearings with the UHG CEO (1 May 2024).",
+      "HHS proposed a major update to the HIPAA Security Rule (NPRM Dec 2024 / Jan 2025), including mandatory MFA. The Change attack was a key impetus.",
+      "HHS OCR opened a HIPAA compliance investigation of Change Healthcare and UHG.",
+      "Nebraska Attorney General sued Change Healthcare (Dec 2024).",
+      "US State Department Rewards for Justice offered up to $10M for information on ALPHV/BlackCat (March 2024)."
+    ],
+    "takedowns": ["ALPHV staged a fake law-enforcement seizure banner as part of its exit scam (March 2024). The FBI had disrupted ALPHV earlier, in Dec 2023."]
+  },
+  "timeline": [
+    {"date": "2024-02-12", "event": "Attackers access a Change Healthcare Citrix portal with stolen credentials and no MFA."},
+    {"date": "2024-02-21", "event": "Ransomware deployed. Change Healthcare disconnects its systems. UHG brings in Google, Microsoft, Cisco and Amazon."},
+    {"date": "2024-02-22", "event": "UnitedHealth files an 8-K disclosing the incident."},
+    {"date": "2024-03", "event": "About $22M in BTC paid to an ALPHV-linked wallet (reported by Wired). ALPHV exit-scams its affiliate with a fake seizure notice."},
+    {"date": "2024-03-27", "event": "State Department offers up to $10M reward for information on ALPHV."},
+    {"date": "2024-04-15", "event": "RansomHub publishes samples of the Change Healthcare data and demands payment."},
+    {"date": "2024-04-22", "event": "UHG confirms it paid a ransom and that data covering a 'substantial proportion' of Americans may be affected."},
+    {"date": "2024-05-01", "event": "CEO Andrew Witty testifies before Congress and confirms the lack of MFA on the portal."},
+    {"date": "2024-10", "event": "HHS breach portal lists 100M individuals."},
+    {"date": "2025-01", "event": "Estimate raised to about 190M. UHG reports $3.09B total 2024 impact."},
+    {"date": "2025-07-31", "event": "Final estimate of 192.7M individuals submitted to HHS OCR."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "UnitedHealth acquired Change Healthcare in 2022. Witty told Congress the breached server had not been brought up to UHG's MFA standard.",
+    "UHG said the encryption was contained to the Change Healthcare environment, and other UHG entities were not encrypted.",
+    "The ransom payment did not prevent a second extortion: an ALPHV insider exit scam meant the affiliate still held the data.",
+    "The UHG 10-K counts the more than $9B in interest-free provider loans as part of the response."
+  ],
+  "disputed": [
+    "Ransom amount: $22M comes from blockchain analysis reported by Wired. UHG confirmed it paid but has not confirmed the amount.",
+    "Early media reports suggested exploitation of ConnectWise ScreenConnect (CVE-2024-1709) or a Citrix flaw. UHG's testimony said the cause was stolen credentials on a portal without MFA, not a software vulnerability.",
+    "Whether RansomHub's second extortion came from the original affiliate ('Notchy') or was opportunistic is unconfirmed.",
+    "Total societal cost, including provider losses, is not reliably quantified."
+  ],
+  "sources": [
+    {"title": "UnitedHealth Group Form 10-K for FY2024", "publisher": "UnitedHealth Group / SEC", "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176625000063/unh-20241231.htm", "type": "company-disclosure", "date": "2025-02", "supports": ["impact.economic_loss_usd", "impact.effects", "impact.people_affected"]},
+    {"title": "Change Healthcare breached via Citrix portal with no MFA", "publisher": "TechTarget", "url": "https://www.techtarget.com/searchsecurity/news/366582824/Change-Healthcare-breached-via-Citrix-portal-with-no-MFA", "type": "journalism", "date": "2024-04-30", "supports": ["kill_chain.initial_access", "attribution", "impact.ransom_paid_usd", "timeline"]},
+    {"title": "RansomHub publishes Change Healthcare stolen patient data", "publisher": "TechCrunch", "url": "https://techcrunch.com/2024/04/15/ransomhub-change-healthcare-stolen-patient-data", "type": "journalism", "date": "2024-04-15", "supports": ["attribution.notes", "disputed", "timeline"]},
+    {"title": "Change Healthcare revises breach impact to 192.7 million individuals", "publisher": "CyberInsider", "url": "https://cyberinsider.com/change-healthcare-revises-breach-impact-to-192-7-million-individuals/", "type": "journalism", "date": "2025-08", "supports": ["impact.records_exposed", "impact.people_affected"]},
+    {"title": "UnitedHealth Q3 2024 earnings: Change cyberattack costs", "publisher": "Healthcare Dive", "url": "https://www.healthcaredive.com/news/unitedhealth-q3-2024-earnings-change-cyberattack/729874/", "type": "journalism", "date": "2024-10", "supports": ["impact.economic_loss_usd"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Provider-side and patient-side economic losses are not quantified.",
+      "Number of affected provider organisations is not officially counted.",
+      "Affiliate identity is not publicly established. No indictments.",
+      "HHS OCR investigation outcome not reviewed."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

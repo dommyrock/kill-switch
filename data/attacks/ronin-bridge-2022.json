@@ -1,0 +1,286 @@
+{
+  "id": "ronin-bridge-2022",
+  "name": "Ronin Network bridge heist (Axie Infinity)",
+  "aliases": [
+    "Axie Infinity hack",
+    "Ronin bridge hack",
+    "Ronin hack"
+  ],
+  "summary": "On 23 March 2022 North Korea's Lazarus Group drained 173,600 ETH and 25.5 million USDC (about $620 million at the time) from the Ronin bridge, the Ethereum sidechain bridge behind the Axie Infinity play-to-earn game. The attackers obtained five of the nine validator signing keys — four belonging to Sky Mavis and one Axie DAO validator via a stale allow-list permission — reportedly after a Sky Mavis senior engineer opened a spyware-laden PDF 'job offer'. The theft went unnoticed for six days.",
+  "why_it_matters": "At the time the largest crypto theft ever and the event that made DPRK crypto theft a front-page national-security issue: it led to the first OFAC sanctioning of a Lazarus-held wallet, contributed to the August 2022 sanctioning of the Tornado Cash mixer, and showed how social engineering of a single engineer could defeat a multisig bridge.",
+  "dates": {
+    "start": "2022-03-23",
+    "end": "2022-03-23",
+    "discovered": "2022-03-29",
+    "disclosed": "2022-03-29",
+    "precision": "day"
+  },
+  "categories": [
+    "financial-theft",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group / APT38 (TraderTraitor)",
+        "aliases": [
+          "APT38",
+          "TraderTraitor",
+          "BlueNoroff",
+          "Jade Sleet"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "RGB — APT38 / TraderTraitor",
+        "mitre_group": "G0032"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "FBI",
+      "US Treasury (OFAC)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "On 14 April 2022 the FBI attributed the theft to Lazarus Group and APT38; OFAC added the receiving Ethereum address to Lazarus's SDN entry the same day. CISA/FBI/Treasury advisory AA22-108A (18 Apr 2022) described the TraderTraitor campaign of fake job lures targeting blockchain firms."
+  },
+  "geography": {
+    "origin_countries": [
+      "KP"
+    ],
+    "target_countries": [
+      {
+        "country": "VN",
+        "role": "primary",
+        "note": "Sky Mavis is headquartered in Vietnam (Singapore-registered)."
+      },
+      {
+        "country": "SG",
+        "role": "primary"
+      },
+      {
+        "country": "PH",
+        "role": "collateral",
+        "note": "Large share of Axie Infinity players."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "crypto",
+      "media-entertainment"
+    ],
+    "organizations": [
+      {
+        "name": "Sky Mavis / Ronin Network",
+        "country": "VN",
+        "sector": "crypto",
+        "impact": "Bridge drained of ~$620M; bridge halted until June 2022; users reimbursed using a $150M raise led by Binance and Sky Mavis balance sheet."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "human",
+    "identity-auth",
+    "financial-messaging",
+    "endpoint-os"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Fake job offer via LinkedIn to a senior Sky Mavis engineer; PDF 'offer letter' delivered spyware (The Block, July 2022)"
+    ],
+    "propagation": [
+      "Compromise of Sky Mavis infrastructure; access to four Sky Mavis validator keys",
+      "Abuse of a gas-free RPC node allow-list permission granted to Sky Mavis by Axie DAO in Nov 2021 and never revoked, yielding a fifth validator signature"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "Two forged withdrawal transactions approved by 5-of-9 validator signatures, draining the bridge",
+      "Funds laundered via Tornado Cash, centralized exchanges and Bitcoin mixers"
+    ],
+    "mitre_techniques": [
+      "T1566.003",
+      "T1204.002",
+      "T1552.004",
+      "T1657"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [
+      {
+        "id": "ronin-validator-key-compromise",
+        "name": "Ronin 5-of-9 validator threshold with stale Axie DAO allow-list (design weakness, no CVE)",
+        "vendor": "Sky Mavis",
+        "product": "Ronin Bridge",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "OFAC added the exploiter's Ethereum address to Lazarus Group's SDN entry on 14 April 2022. By September 2022 more than $30M of the stolen funds had been seized with law-enforcement and industry help (Chainalysis)."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 540000000,
+      "high": 625000000,
+      "best_estimate": 620000000,
+      "basis": "173,600 ETH + 25.5M USDC; FBI cited $620M; varies with ETH price (The Block later cited ~$540M)."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": 620000000,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Ronin bridge halted 29 March to late June 2022.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Largest crypto theft on record at the time",
+      "Sky Mavis raised $150M (led by Binance) to reimburse users",
+      "~$30M later seized by law enforcement with Chainalysis",
+      "Proceeds assessed by US officials to fund DPRK weapons programmes"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "Economic 3: ~$620M stolen. Physical 0. Scale 1: one platform. Societal 1: losses fell on a gaming/crypto user base; livelihoods of some play-to-earn players affected. Strategic 3: OFAC wallet sanction, Tornado Cash sanction, FBI public attribution and international focus on DPRK crypto revenue for WMD. Novelty 2: social engineering plus multisig design flaw; notable but not technically novel."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [
+      "14 April 2022: OFAC adds the Ronin exploiter address to Lazarus Group's SDN entry",
+      "8 August 2022: OFAC sanctions the Tornado Cash mixer, citing laundering of over $455M stolen by the Lazarus Group (widely understood to be Ronin proceeds)"
+    ],
+    "policy_changes": [
+      "CISA/FBI/Treasury advisory AA22-108A on TraderTraitor targeting of blockchain companies"
+    ],
+    "takedowns": [
+      "Sept 2022: ~$30M of stolen funds seized (Chainalysis with law enforcement)"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2021-11",
+      "event": "Axie DAO allow-lists Sky Mavis to sign on its behalf during load; permission not revoked when arrangement ends in Dec 2021."
+    },
+    {
+      "date": "2022-03-23",
+      "event": "Attacker drains 173,600 ETH and 25.5M USDC in two transactions."
+    },
+    {
+      "date": "2022-03-29",
+      "event": "Theft discovered when a user could not withdraw 5,000 ETH; Ronin publishes community alert."
+    },
+    {
+      "date": "2022-04-06",
+      "event": "Sky Mavis announces $150M round to reimburse users."
+    },
+    {
+      "date": "2022-04-14",
+      "event": "FBI attributes to Lazarus/APT38; OFAC sanctions address."
+    },
+    {
+      "date": "2022-04-18",
+      "event": "CISA/FBI/Treasury TraderTraitor advisory."
+    },
+    {
+      "date": "2022-06-28",
+      "event": "Ronin bridge relaunched."
+    },
+    {
+      "date": "2022-08-08",
+      "event": "Treasury sanctions Tornado Cash."
+    }
+  ],
+  "relations": [
+    {
+      "target": "bangladesh-bank-2016",
+      "type": "same-actor",
+      "note": "Both APT38/Lazarus financial heists; shift from SWIFT banking to crypto infrastructure."
+    }
+  ],
+  "notable_facts": [
+    "The breach was only discovered six days later when a user reported being unable to withdraw.",
+    "Only nine validators secured a bridge holding over half a billion dollars, and Sky Mavis controlled four of them."
+  ],
+  "disputed": [
+    "USD value varies widely ($540M-$625M) depending on ETH price used.",
+    "The fake-job-offer PDF vector comes from The Block's sourced reporting (July 2022); Sky Mavis acknowledged spear-phishing of an employee but did not publish details. It matches the TraderTraitor job-lure pattern described in AA22-108A."
+  ],
+  "sources": [
+    {
+      "title": "TraderTraitor: North Korean State-Sponsored APT Targets Blockchain Companies (AA22-108A)",
+      "publisher": "CISA / FBI / US Treasury",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a",
+      "type": "government",
+      "date": "2022-04-18",
+      "supports": [
+        "attribution",
+        "kill_chain.initial_access"
+      ]
+    },
+    {
+      "title": "Ronin hack: North Korea linked to $615 million crypto heist, U.S. says",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2022/04/15/ronin-hack-north-korea-linked-to-615-million-crypto-heist-us-says.html",
+      "type": "journalism",
+      "date": "2022-04-15",
+      "supports": [
+        "attribution",
+        "response.sanctions"
+      ]
+    },
+    {
+      "title": "2022 Biggest Year Ever For Crypto Hacking",
+      "publisher": "Chainalysis",
+      "url": "https://www.chainalysis.com/blog/2022-biggest-year-ever-for-crypto-hacking/",
+      "type": "vendor-report",
+      "date": "2023-02-01",
+      "supports": [
+        "impact",
+        "response.takedowns"
+      ]
+    },
+    {
+      "title": "Over $30 Million Worth of Crypto Stolen by North Korean Hackers Seized",
+      "publisher": "Chainalysis",
+      "url": "https://www.chainalysis.com/blog/axie-infinity-ronin-bridge-dprk-hack-seizure/",
+      "type": "vendor-report",
+      "date": "2022-09-08",
+      "supports": [
+        "response.takedowns",
+        "impact"
+      ]
+    },
+    {
+      "title": "U.S. Treasury Sanctions Notorious Virtual Currency Mixer Tornado Cash",
+      "publisher": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy0916",
+      "type": "government",
+      "date": "2022-08-08",
+      "supports": [
+        "response.sanctions"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Malware family used in the PDF lure not publicly named",
+      "No US indictment specific to Ronin"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

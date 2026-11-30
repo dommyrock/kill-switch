@@ -1,0 +1,198 @@
+{
+  "id": "wannacry-2017",
+  "name": "WannaCry",
+  "aliases": ["WannaCry 2.0", "WanaCrypt0r 2.0", "WCry", "WanaDecryptor", "Wana Decrypt0r"],
+  "summary": "On 12 May 2017 a ransomware worm built by North Korea's Lazarus Group began scanning the internet for Windows machines exposed on SMB port 445 and infecting them with the NSA-derived EternalBlue exploit and DoublePulsar backdoor leaked by the Shadow Brokers a month earlier. It encrypted files and demanded US$300-600 in bitcoin, infecting roughly 200,000-300,000 computers in about 150 countries within days, including a third of NHS England hospital trusts, Telefonica, Renault, Deutsche Bahn, FedEx and Russia's Interior Ministry. Spread largely stopped the same afternoon when researcher Marcus Hutchins registered a hard-coded kill-switch domain.",
+  "why_it_matters": "The first global ransomware worm and the first time a leaked government cyber weapon caused mass civilian disruption, forcing a public debate over the NSA's vulnerability-retention practices (Microsoft's 'digital Geneva Convention' call). It disrupted national health care in the UK, prompted the first joint Five Eyes attribution to North Korea, and showed that a poorly engineered, financially-motivated state operation could still have strategic-scale consequences.",
+  "dates": {
+    "start": "2017-02",
+    "end": "2017-05-15",
+    "discovered": "2017-05-12",
+    "disclosed": "2017-05-12",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "worm"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group",
+        "aliases": ["Hidden Cobra", "Guardians of Peace", "ZINC", "Diamond Sleet", "Labyrinth Chollima"],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "Reconnaissance General Bureau; DOJ names Chosun Expo front company / 'Lab 110'",
+        "mitre_group": "G0032"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US White House (Tom Bossert, 19 Dec 2017)",
+      "UK Foreign Office / NCSC (19 Dec 2017)",
+      "Australia, Canada, New Zealand, Japan, Denmark (Dec 2017)",
+      "US DOJ criminal complaint against Park Jin Hyok (Sept 2018)",
+      "US Treasury OFAC (Sept 2018, Sept 2019)",
+      "Symantec, Kaspersky, Google researchers (code overlap, May 2017)"
+    ],
+    "motive": ["financial", "notoriety"],
+    "notes": "Early code overlap with Lazarus' Contopee backdoor was spotted by Google's Neel Mehta on 15 May 2017. The DOJ complaint ties WannaCry versions 0, 1 and 2 to the same operators as Sony Pictures (2014) and the Bangladesh Bank heist via FakeTLS tables, shared infrastructure and the 'Messi' author metadata. Microsoft's Brad Smith also attributed it to North Korea. Debated whether the worm's release was deliberate or premature; the ransom collection was minimal."
+  },
+  "geography": {
+    "origin_countries": ["KP"],
+    "target_countries": [
+      {"country": "GB", "role": "collateral", "note": "NHS England: 81 of 236 trusts disrupted, 37 infected, 603 primary care and other organisations including 595 GP practices infected."},
+      {"country": "RU", "role": "collateral", "note": "Among the most-hit countries per Kaspersky; Interior Ministry, MegaFon, Russian Railways reported infections."},
+      {"country": "ES", "role": "collateral", "note": "Telefonica among first reported victims."},
+      {"country": "DE", "role": "collateral", "note": "Deutsche Bahn departure boards."},
+      {"country": "FR", "role": "collateral", "note": "Renault halted production at several plants."},
+      {"country": "CN", "role": "collateral", "note": "Universities, PetroChina petrol stations."},
+      {"country": "US", "role": "collateral", "note": "FedEx and others."},
+      {"country": "IN", "role": "collateral"},
+      {"country": "UA", "role": "collateral"},
+      {"country": "TW", "role": "collateral"},
+      {"country": "JP", "role": "collateral", "note": "Hitachi, Nissan."}
+    ],
+    "countries_affected_count": 150,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["healthcare", "telecom", "automotive", "manufacturing", "transportation-rail", "logistics-shipping", "government", "education-research", "energy-oil-gas"],
+    "organizations": [
+      {"name": "National Health Service (England)", "country": "GB", "sector": "healthcare", "impact": "At least 6,912 appointments confirmed cancelled (NHS England estimated ~19,000); five A&E departments diverted patients; DHSC later estimated cost at ~GBP 92M."},
+      {"name": "Telefonica", "country": "ES", "sector": "telecom", "impact": "Internal PCs infected; staff told to shut down."},
+      {"name": "Renault-Nissan", "country": "FR", "sector": "automotive", "impact": "Production halted at plants in France, Slovenia, Romania and the UK (Sunderland)."},
+      {"name": "Deutsche Bahn", "country": "DE", "sector": "transportation-rail", "impact": "Station information displays infected."},
+      {"name": "FedEx", "country": "US", "sector": "logistics-shipping", "impact": "Some Windows systems affected."},
+      {"name": "Russian Ministry of Internal Affairs", "country": "RU", "sector": "government", "impact": "About 1,000 computers reported infected."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["endpoint-os", "network-edge", "database-data-store"],
+  "kill_chain": {
+    "initial_access": [
+      "Internet-wide scanning of TCP 445 and exploitation of SMBv1 via EternalBlue (CVE-2017-0144); earlier v0/v1 variants (Feb-Apr 2017) spread via credentials and were tied to Lazarus intrusions"
+    ],
+    "propagation": [
+      "Worm module scanned both the local subnet and random public IP ranges, exploiting EternalBlue and installing/using the DoublePulsar kernel backdoor to deliver the payload"
+    ],
+    "persistence": ["Registry Run key and service (mssecsvc2.0) creation"],
+    "payload_effect": [
+      "AES-128 file encryption with RSA-2048 key wrapping across ~176 file types",
+      "Ransom demand of US$300 rising to US$600 in bitcoin, with threat of permanent deletion after 7 days",
+      "Deleted volume shadow copies to block recovery"
+    ],
+    "mitre_techniques": ["T1210", "T1190", "T1486", "T1490", "T1543.003", "T1547.001", "T1046", "T1018", "T1083", "T1222.001", "T1564.001", "T1573.002", "T1090.003"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "wannacry", "name": "WannaCry", "kind": "ransomware", "role": "Ransomware worm payload", "mitre_software": "S0366"},
+      {"id": "eternalblue", "name": "EternalBlue", "kind": "exploit", "role": "SMBv1 RCE used for propagation (leaked NSA tool)"},
+      {"id": "doublepulsar", "name": "DoublePulsar", "kind": "rat-backdoor", "role": "Kernel-mode implant used to inject the payload (leaked NSA tool)"},
+      {"id": "brambul", "name": "Brambul", "kind": "worm", "role": "Lazarus SMB brute-force worm whose infrastructure is linked to early WannaCry versions in the DOJ complaint"},
+      {"id": "tor", "name": "Tor client", "kind": "legit-tool-abused", "role": "C2 communication with .onion servers"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2017-0144", "name": "EternalBlue (MS17-010)", "vendor": "Microsoft", "product": "Windows SMBv1", "zero_day": false}
+    ],
+    "infrastructure_notes": "Hard-coded unregistered kill-switch domain (iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com); if it resolved the worm exited. Hutchins (MalwareTech) registered it on 12 May, stopping most new infections; later variants removed or changed the kill switch. Bitcoin addresses were hard-coded (three wallets), making payment-to-victim matching unreliable."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 112000000,
+      "high": 8000000000,
+      "best_estimate": 4000000000,
+      "basis": "NHS cost alone ~GBP 92M (~US$112M per US Treasury, 2019). Global estimates are model-based and contested: cyber-risk modeller Cyence estimated ~US$4B and other industry estimates ranged up to US$8B (2017 USD). Best estimate uses the widely quoted ~US$4B figure."
+    },
+    "ransom_paid_usd": 140000,
+    "stolen_usd": null,
+    "systems_affected": 300000,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Most spread stopped within hours by the kill switch; NHS disruption lasted about a week (12-19 May 2017).",
+    "physical_damage": false,
+    "casualties": "No deaths attributed; NHS patients had appointments and operations cancelled and A&E diversions.",
+    "effects": [
+      "About 300,000 computers in at least 150 countries affected (US Treasury).",
+      "NHS England: 37 trusts infected and locked out, at least 81 of 236 trusts disrupted, 603 primary care organisations infected, five A&E departments diverting patients; ~19,000 appointments cancelled.",
+      "Car production halted at Renault and Nissan plants; Deutsche Bahn displays; Telefonica internal outage.",
+      "Bitcoin wallets received roughly US$140,000 (about 52 BTC); funds were laundered via Monero in August 2017.",
+      "Microsoft issued emergency patches for unsupported Windows XP, Server 2003 and Windows 8."
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 4, "physical": 1, "scale": 5, "societal": 3, "strategic": 4, "novelty": 3},
+    "rationale": "Economic 4: credible estimates in the US$1-8B band (NHS alone ~US$112M). Physical 1: manufacturing lines halted and hospital processes disrupted, no equipment damage. Scale 5: ~300,000 machines in ~150 countries. Societal 3: national-level disruption to the NHS in England for about a week. Strategic 4: first Five Eyes-wide attribution to North Korea, Park Jin Hyok indictment and sanctions, and it shaped the global debate on vulnerability equities and patching of legacy systems. Novelty 3: first ransomware worm at global scale using a leaked state exploit, but technically crude (kill switch, broken payment tracking)."
+  },
+  "response": {
+    "indictments": [
+      "US v. Park Jin Hyok (C.D. Cal. criminal complaint, filed June 2018, unsealed 6 Sept 2018): conspiracy to commit computer fraud and wire fraud for Sony Pictures, Bangladesh Bank and WannaCry 2.0.",
+      "Feb 2021 superseding indictment added Jon Chang Hyok and Kim Il (RGB) for a wider campaign including WannaCry."
+    ],
+    "sanctions": [
+      "US Treasury OFAC designated Park Jin Hyok and Chosun Expo (6 Sept 2018).",
+      "US Treasury OFAC designated Lazarus Group, Bluenoroff and Andariel (13 Sept 2019), citing WannaCry.",
+      "EU cyber sanctions (30 Jul 2020) on Chosun Expo for WannaCry, Sony and Bangladesh Bank."
+    ],
+    "policy_changes": [
+      "Microsoft's Brad Smith called for a 'Digital Geneva Convention' and criticised government stockpiling of vulnerabilities (14 May 2017).",
+      "US published the Vulnerabilities Equities Process charter (Nov 2017).",
+      "UK NAO investigation (Oct 2017) and DHSC cyber resilience programme for the NHS; NHS mandated MS17-010 patching and moved away from Windows XP."
+    ],
+    "takedowns": ["Kill-switch domain sinkholed by Marcus Hutchins and Kryptos Logic, 12 May 2017."]
+  },
+  "timeline": [
+    {"date": "2017-02-10", "event": "Earliest WannaCry version 0/1 activity observed (no EternalBlue), per DOJ complaint and Symantec."},
+    {"date": "2017-03-14", "event": "Microsoft releases MS17-010."},
+    {"date": "2017-04-14", "event": "Shadow Brokers leak EternalBlue and DoublePulsar."},
+    {"date": "2017-05-12", "event": "WannaCry 2.0 outbreak begins around 07:44 UTC; NHS, Telefonica, Renault and others hit."},
+    {"date": "2017-05-12", "event": "Marcus Hutchins registers kill-switch domain, slowing spread."},
+    {"date": "2017-05-13", "event": "Microsoft releases emergency patches for Windows XP and Server 2003."},
+    {"date": "2017-05-14", "event": "Microsoft's Brad Smith blog criticises NSA vulnerability stockpiling."},
+    {"date": "2017-05-15", "event": "Google's Neel Mehta highlights code overlap with Lazarus malware."},
+    {"date": "2017-10-27", "event": "UK NAO publishes investigation into WannaCry and the NHS."},
+    {"date": "2017-12-19", "event": "US and UK formally attribute WannaCry to North Korea; allies concur."},
+    {"date": "2018-09-06", "event": "DOJ unseals complaint against Park Jin Hyok; Treasury sanctions."},
+    {"date": "2019-09-13", "event": "Treasury sanctions Lazarus Group, Bluenoroff and Andariel."}
+  ],
+  "relations": [
+    {"target": "shadow-brokers-2016", "type": "enabled-by", "note": "Used EternalBlue and DoublePulsar leaked by the Shadow Brokers on 14 April 2017."},
+    {"target": "notpetya-2017", "type": "shared-exploit", "note": "NotPetya reused EternalBlue six weeks later."},
+    {"target": "sony-pictures-2014", "type": "same-actor", "note": "Charged in the same DOJ complaint against Park Jin Hyok; shared code and infrastructure."},
+    {"target": "bangladesh-bank-2016", "type": "same-actor", "note": "Same Lazarus operators per DOJ complaint and Symantec/Kaspersky overlap analysis."}
+  ],
+  "notable_facts": [
+    "A single unregistered domain acted as a kill switch; registering it for about US$10.69 halted most infections.",
+    "Most infections were on Windows 7; Windows XP machines often crashed rather than becoming infected.",
+    "The ransomware had no reliable way to match payments to victims, suggesting money was not the main effective result.",
+    "Marcus Hutchins, credited with stopping it, was arrested in the US in Aug 2017 on unrelated Kronos malware charges.",
+    "NAO found the NHS was not specifically targeted and that all infected trusts had unpatched or unsupported Windows systems."
+  ],
+  "disputed": [
+    "Economic loss estimates range from hundreds of millions to US$8B; no audited global figure exists.",
+    "Whether the release was intentional, premature or accidental is debated given the kill switch and weak payment handling.",
+    "North Korea denied involvement."
+  ],
+  "sources": [
+    {"title": "United States v. Park Jin Hyok - Criminal Complaint", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/press-release/file/1092091/download", "type": "court-indictment", "date": "2018-06-08", "supports": ["attribution", "impact.effects", "timeline"]},
+    {"title": "Investigation: WannaCry cyber attack and the NHS", "publisher": "UK National Audit Office", "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/", "type": "government", "date": "2017-10-27", "supports": ["targets.organizations", "impact.effects", "geography"]},
+    {"title": "Press Briefing on the Attribution of the WannaCry Malware Attack to North Korea", "publisher": "The White House", "url": "https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917/", "type": "government", "date": "2017-12-19", "supports": ["attribution"]},
+    {"title": "Foreign Office Minister condemns North Korean actor for WannaCry attacks", "publisher": "UK Foreign & Commonwealth Office", "url": "https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks", "type": "government", "date": "2017-12-19", "supports": ["attribution"]},
+    {"title": "Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups", "publisher": "US Department of the Treasury", "url": "https://home.treasury.gov/news/press-releases/sm774", "type": "government", "date": "2019-09-13", "supports": ["response.sanctions", "impact.economic_loss_usd", "impact.systems_affected"]},
+    {"title": "Indicators Associated With WannaCry Ransomware", "publisher": "US-CERT / CISA", "url": "https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware", "type": "government", "date": "2017-05-12", "supports": ["kill_chain", "tooling"]},
+    {"title": "WannaCry Malware Profile", "publisher": "Mandiant (Google Cloud)", "url": "https://cloud.google.com/blog/topics/threat-intelligence/wannacry-malware-profile/", "type": "vendor-report", "date": "2017-05-23", "supports": ["kill_chain", "tooling"]},
+    {"title": "WannaCry ransomware used in widespread attacks all over the world", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/wannacry-ransomware-used-in-widespread-attacks-all-over-the-world/78351/", "type": "vendor-report", "date": "2017-05-12", "supports": ["geography", "kill_chain"]},
+    {"title": "The need for urgent collective action to keep people safe online: Lessons from last week's cyberattack", "publisher": "Microsoft On the Issues (Brad Smith)", "url": "https://blogs.microsoft.com/on-the-issues/2017/05/14/need-urgent-collective-action-keep-people-safe-online-lessons-last-weeks-cyberattack/", "type": "company-disclosure", "date": "2017-05-14", "supports": ["response.policy_changes"]},
+    {"title": "Massive ransomware infection hits computers in 99 countries", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-39901382", "type": "journalism", "date": "2017-05-12", "supports": ["targets.organizations"]},
+    {"title": "WannaCry (2017)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/WannaCry_(2017)", "type": "academic", "supports": ["attribution", "response"]},
+    {"title": "WannaCry, Software S0366", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0366/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Global economic loss is model-based only.",
+      "Ransom total (~US$140k) from blockchain monitoring reports, not re-verified here.",
+      "DHSC GBP 92M NHS cost cited via US Treasury's US$112M figure; the DHSC PDF itself was not opened."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

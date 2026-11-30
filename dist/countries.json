@@ -1,0 +1,965 @@
+[
+  {
+    "country": "US",
+    "development": "advanced",
+    "income": "high",
+    "region": "Americas",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "stuxnet-2010",
+      "change-healthcare-2024",
+      "shadow-brokers-2016",
+      "iloveyou-2000",
+      "sql-slammer-2003",
+      "code-red-2001",
+      "conficker-2008",
+      "solarwinds-2020",
+      "moveit-2023",
+      "cloud-hopper-2016",
+      "log4shell-2021",
+      "triton-2017",
+      "yahoo-2013",
+      "colonial-pipeline-2021",
+      "salt-typhoon-2024",
+      "georgia-2008",
+      "exchange-proxylogon-2021",
+      "opm-2015",
+      "dnc-hack-2016",
+      "equifax-2017",
+      "kaseya-2021",
+      "mirai-dyn-2016",
+      "blaster-2003",
+      "mydoom-2004",
+      "stryker-2026",
+      "bangladesh-bank-2016",
+      "operation-aurora-2009",
+      "marriott-starwood-2018",
+      "mgm-caesars-2023",
+      "morris-worm-1988",
+      "sony-psn-2011",
+      "volt-typhoon-2023",
+      "buckshot-yankee-2008",
+      "sharepoint-toolshell-2025",
+      "sony-pictures-2014",
+      "target-2013",
+      "3cx-2023",
+      "rsa-securid-2011",
+      "snowflake-2024",
+      "operation-ababil-2012",
+      "moonlight-maze-1996",
+      "cdk-global-2024",
+      "salesloft-drift-2025",
+      "dark-seoul-2013",
+      "jbs-2021",
+      "norsk-hydro-2019",
+      "titan-rain-2003",
+      "collins-aerospace-2025",
+      "solar-sunrise-1998"
+    ],
+    "as_primary": 38,
+    "max_composite": 85
+  },
+  {
+    "country": "GB",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "iloveyou-2000",
+      "sql-slammer-2003",
+      "synnovis-2024",
+      "conficker-2008",
+      "solarwinds-2020",
+      "moveit-2023",
+      "cloud-hopper-2016",
+      "jaguar-land-rover-2025",
+      "salt-typhoon-2024",
+      "georgia-2008",
+      "exchange-proxylogon-2021",
+      "equifax-2017",
+      "kaseya-2021",
+      "mirai-dyn-2016",
+      "binance-2026",
+      "marriott-starwood-2018",
+      "sony-psn-2011",
+      "volt-typhoon-2023",
+      "sony-pictures-2014",
+      "moonlight-maze-1996",
+      "marks-spencer-2025",
+      "titan-rain-2003",
+      "collins-aerospace-2025",
+      "british-library-2023"
+    ],
+    "as_primary": 5,
+    "max_composite": 85
+  },
+  {
+    "country": "DE",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "viasat-kasat-2022",
+      "iloveyou-2000",
+      "france-refrigeration-2026",
+      "moveit-2023",
+      "cloud-hopper-2016",
+      "exchange-proxylogon-2021",
+      "kaseya-2021",
+      "mirai-dyn-2016",
+      "sony-psn-2011",
+      "sharepoint-toolshell-2025",
+      "german-steel-mill-2014",
+      "ghostnet-2009",
+      "collins-aerospace-2025",
+      "bad-rabbit-2017"
+    ],
+    "as_primary": 1,
+    "max_composite": 85
+  },
+  {
+    "country": "AU",
+    "development": "advanced",
+    "income": "high",
+    "region": "Oceania",
+    "attacks": [
+      "notpetya-2017",
+      "iloveyou-2000",
+      "cloud-hopper-2016",
+      "salt-typhoon-2024",
+      "exchange-proxylogon-2021",
+      "kaseya-2021",
+      "sony-psn-2011",
+      "volt-typhoon-2023",
+      "rsa-securid-2011",
+      "medibank-2022",
+      "jbs-2021"
+    ],
+    "as_primary": 2,
+    "max_composite": 85
+  },
+  {
+    "country": "CA",
+    "development": "advanced",
+    "income": "high",
+    "region": "Americas",
+    "attacks": [
+      "solarwinds-2020",
+      "moveit-2023",
+      "cloud-hopper-2016",
+      "salt-typhoon-2024",
+      "equifax-2017",
+      "kaseya-2021",
+      "sony-psn-2011",
+      "volt-typhoon-2023",
+      "cdk-global-2024",
+      "salesloft-drift-2025",
+      "jbs-2021"
+    ],
+    "as_primary": 1,
+    "max_composite": 55
+  },
+  {
+    "country": "UA",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "viasat-kasat-2022",
+      "industroyer-2016",
+      "ukraine-grid-2015",
+      "kyivstar-2023",
+      "ukraine-wipers-2022",
+      "industroyer2-2022",
+      "bad-rabbit-2017"
+    ],
+    "as_primary": 8,
+    "max_composite": 85
+  },
+  {
+    "country": "FR",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "viasat-kasat-2022",
+      "conficker-2008",
+      "france-refrigeration-2026",
+      "cloud-hopper-2016",
+      "exchange-proxylogon-2021",
+      "sony-psn-2011",
+      "olympic-destroyer-2018"
+    ],
+    "as_primary": 1,
+    "max_composite": 85
+  },
+  {
+    "country": "IN",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "stuxnet-2010",
+      "moveit-2023",
+      "cloud-hopper-2016",
+      "jaguar-land-rover-2025",
+      "ghostnet-2009",
+      "aiims-delhi-2022",
+      "kudankulam-2019"
+    ],
+    "as_primary": 3,
+    "max_composite": 85
+  },
+  {
+    "country": "BE",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "iloveyou-2000",
+      "solarwinds-2020",
+      "france-refrigeration-2026",
+      "log4shell-2021",
+      "collins-aerospace-2025"
+    ],
+    "as_primary": 0,
+    "max_composite": 85
+  },
+  {
+    "country": "IT",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "viasat-kasat-2022",
+      "france-refrigeration-2026",
+      "moveit-2023",
+      "exchange-proxylogon-2021",
+      "sharepoint-toolshell-2025"
+    ],
+    "as_primary": 0,
+    "max_composite": 85
+  },
+  {
+    "country": "KR",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "sql-slammer-2003",
+      "code-red-2001",
+      "olympic-destroyer-2018",
+      "ghostnet-2009",
+      "dark-seoul-2013",
+      "titan-rain-2003"
+    ],
+    "as_primary": 2,
+    "max_composite": 59
+  },
+  {
+    "country": "NL",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "france-refrigeration-2026",
+      "exchange-proxylogon-2021",
+      "kaseya-2021",
+      "diginotar-2011"
+    ],
+    "as_primary": 0,
+    "max_composite": 85
+  },
+  {
+    "country": "RU",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "conficker-2008",
+      "yahoo-2013",
+      "bad-rabbit-2017"
+    ],
+    "as_primary": 1,
+    "max_composite": 85
+  },
+  {
+    "country": "CN",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "wannacry-2017",
+      "shadow-brokers-2016",
+      "code-red-2001",
+      "conficker-2008",
+      "operation-aurora-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 70
+  },
+  {
+    "country": "JP",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "wannacry-2017",
+      "cloud-hopper-2016",
+      "sony-psn-2011",
+      "sony-pictures-2014",
+      "bad-rabbit-2017"
+    ],
+    "as_primary": 1,
+    "max_composite": 70
+  },
+  {
+    "country": "IR",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "stuxnet-2010",
+      "predatory-sparrow-steel-2022",
+      "diginotar-2011",
+      "flame-2012",
+      "ghostnet-2009"
+    ],
+    "as_primary": 4,
+    "max_composite": 68
+  },
+  {
+    "country": "IL",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "solarwinds-2020",
+      "stryker-2026",
+      "flame-2012",
+      "salesloft-drift-2025",
+      "solar-sunrise-1998"
+    ],
+    "as_primary": 0,
+    "max_composite": 55
+  },
+  {
+    "country": "AE",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "solarwinds-2020",
+      "cloud-hopper-2016",
+      "binance-2026",
+      "bybit-2025",
+      "solar-sunrise-1998"
+    ],
+    "as_primary": 2,
+    "max_composite": 55
+  },
+  {
+    "country": "BR",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Americas",
+    "attacks": [
+      "notpetya-2017",
+      "conficker-2008",
+      "cloud-hopper-2016",
+      "jaguar-land-rover-2025"
+    ],
+    "as_primary": 0,
+    "max_composite": 85
+  },
+  {
+    "country": "PL",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "viasat-kasat-2022",
+      "poland-energy-2025",
+      "ukraine-wipers-2022"
+    ],
+    "as_primary": 1,
+    "max_composite": 85
+  },
+  {
+    "country": "TW",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "wannacry-2017",
+      "code-red-2001",
+      "ghostnet-2009",
+      "titan-rain-2003"
+    ],
+    "as_primary": 0,
+    "max_composite": 70
+  },
+  {
+    "country": "PH",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "iloveyou-2000",
+      "bangladesh-bank-2016",
+      "ghostnet-2009",
+      "ronin-bridge-2022"
+    ],
+    "as_primary": 1,
+    "max_composite": 59
+  },
+  {
+    "country": "ES",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "wannacry-2017",
+      "solarwinds-2020"
+    ],
+    "as_primary": 0,
+    "max_composite": 85
+  },
+  {
+    "country": "ID",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "stuxnet-2010",
+      "ghostnet-2009",
+      "indonesia-pdn-2024"
+    ],
+    "as_primary": 1,
+    "max_composite": 68
+  },
+  {
+    "country": "PK",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "stuxnet-2010",
+      "moveit-2023",
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 68
+  },
+  {
+    "country": "PT",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "sql-slammer-2003",
+      "france-refrigeration-2026",
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 59
+  },
+  {
+    "country": "IE",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "france-refrigeration-2026",
+      "hse-ireland-2021",
+      "collins-aerospace-2025"
+    ],
+    "as_primary": 1,
+    "max_composite": 54
+  },
+  {
+    "country": "SE",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "france-refrigeration-2026",
+      "cloud-hopper-2016",
+      "kaseya-2021"
+    ],
+    "as_primary": 0,
+    "max_composite": 54
+  },
+  {
+    "country": "SA",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "triton-2017",
+      "shamoon-2012",
+      "flame-2012"
+    ],
+    "as_primary": 2,
+    "max_composite": 53
+  },
+  {
+    "country": "NZ",
+    "development": "advanced",
+    "income": "high",
+    "region": "Oceania",
+    "attacks": [
+      "salt-typhoon-2024",
+      "kaseya-2021",
+      "3cx-2023"
+    ],
+    "as_primary": 0,
+    "max_composite": 52
+  },
+  {
+    "country": "DK",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "notpetya-2017",
+      "iloveyou-2000"
+    ],
+    "as_primary": 0,
+    "max_composite": 85
+  },
+  {
+    "country": "HU",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "viasat-kasat-2022",
+      "flame-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 62
+  },
+  {
+    "country": "HK",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "iloveyou-2000",
+      "titan-rain-2003"
+    ],
+    "as_primary": 0,
+    "max_composite": 59
+  },
+  {
+    "country": "MX",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Americas",
+    "attacks": [
+      "solarwinds-2020",
+      "pemex-2019"
+    ],
+    "as_primary": 1,
+    "max_composite": 55
+  },
+  {
+    "country": "CH",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "cloud-hopper-2016",
+      "olympic-destroyer-2018"
+    ],
+    "as_primary": 0,
+    "max_composite": 53
+  },
+  {
+    "country": "NO",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "exchange-proxylogon-2021",
+      "norsk-hydro-2019"
+    ],
+    "as_primary": 1,
+    "max_composite": 50
+  },
+  {
+    "country": "LV",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "ukraine-wipers-2022",
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 49
+  },
+  {
+    "country": "BD",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "bangladesh-bank-2016",
+      "ghostnet-2009"
+    ],
+    "as_primary": 1,
+    "max_composite": 44
+  },
+  {
+    "country": "VN",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "sharepoint-toolshell-2025",
+      "ronin-bridge-2022"
+    ],
+    "as_primary": 1,
+    "max_composite": 42
+  },
+  {
+    "country": "CY",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "3cx-2023",
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 41
+  },
+  {
+    "country": "AZ",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "stuxnet-2010"
+    ],
+    "as_primary": 0,
+    "max_composite": 68
+  },
+  {
+    "country": "GR",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "viasat-kasat-2022"
+    ],
+    "as_primary": 0,
+    "max_composite": 62
+  },
+  {
+    "country": "EE",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "estonia-2007"
+    ],
+    "as_primary": 1,
+    "max_composite": 60
+  },
+  {
+    "country": "CR",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Americas",
+    "attacks": [
+      "costa-rica-2022"
+    ],
+    "as_primary": 1,
+    "max_composite": 55
+  },
+  {
+    "country": "LU",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "france-refrigeration-2026"
+    ],
+    "as_primary": 0,
+    "max_composite": 54
+  },
+  {
+    "country": "FI",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "cloud-hopper-2016"
+    ],
+    "as_primary": 0,
+    "max_composite": 53
+  },
+  {
+    "country": "SK",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "jaguar-land-rover-2025"
+    ],
+    "as_primary": 0,
+    "max_composite": 52
+  },
+  {
+    "country": "GE",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "georgia-2008"
+    ],
+    "as_primary": 1,
+    "max_composite": 51
+  },
+  {
+    "country": "LT",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ],
+    "as_primary": 0,
+    "max_composite": 49
+  },
+  {
+    "country": "QA",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "shamoon-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 48
+  },
+  {
+    "country": "AL",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Europe",
+    "attacks": [
+      "albania-2022"
+    ],
+    "as_primary": 1,
+    "max_composite": 46
+  },
+  {
+    "country": "LK",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "bangladesh-bank-2016"
+    ],
+    "as_primary": 0,
+    "max_composite": 44
+  },
+  {
+    "country": "GU",
+    "development": "advanced",
+    "income": "high",
+    "region": "Oceania",
+    "attacks": [
+      "volt-typhoon-2023"
+    ],
+    "as_primary": 1,
+    "max_composite": 43
+  },
+  {
+    "country": "PS",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "flame-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "SD",
+    "development": "emerging-developing",
+    "income": "low",
+    "region": "Africa",
+    "attacks": [
+      "flame-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "SY",
+    "development": "emerging-developing",
+    "income": "low",
+    "region": "Asia",
+    "attacks": [
+      "flame-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "LB",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "flame-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "EG",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Africa",
+    "attacks": [
+      "flame-2012"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "BN",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "BB",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Americas",
+    "attacks": [
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "BT",
+    "development": "emerging-developing",
+    "income": "lower-middle",
+    "region": "Asia",
+    "attacks": [
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "RO",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "MT",
+    "development": "advanced",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "TH",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "ghostnet-2009"
+    ],
+    "as_primary": 0,
+    "max_composite": 38
+  },
+  {
+    "country": "SG",
+    "development": "advanced",
+    "income": "high",
+    "region": "Asia",
+    "attacks": [
+      "ronin-bridge-2022"
+    ],
+    "as_primary": 1,
+    "max_composite": 37
+  },
+  {
+    "country": "ZA",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Africa",
+    "attacks": [
+      "transnet-2021"
+    ],
+    "as_primary": 1,
+    "max_composite": 37
+  },
+  {
+    "country": "BG",
+    "development": "emerging-developing",
+    "income": "high",
+    "region": "Europe",
+    "attacks": [
+      "bad-rabbit-2017"
+    ],
+    "as_primary": 0,
+    "max_composite": 27
+  },
+  {
+    "country": "TR",
+    "development": "emerging-developing",
+    "income": "upper-middle",
+    "region": "Asia",
+    "attacks": [
+      "bad-rabbit-2017"
+    ],
+    "as_primary": 0,
+    "max_composite": 27
+  }
+]

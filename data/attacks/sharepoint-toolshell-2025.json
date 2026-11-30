@@ -1,0 +1,183 @@
+{
+  "id": "sharepoint-toolshell-2025",
+  "name": "ToolShell SharePoint mass exploitation",
+  "aliases": [
+    "ToolShell",
+    "CVE-2025-53770 exploitation",
+    "SharePoint zero-day campaign 2025"
+  ],
+  "summary": "In July 2025 multiple China-based actors mass-exploited an unauthenticated remote-code-execution chain in on-premises Microsoft SharePoint Server (CVE-2025-49706/49704 and their patch bypasses CVE-2025-53771/53770, dubbed 'ToolShell'), dropping the spinstall0.aspx web shell to steal ASP.NET MachineKeys for persistent access. Microsoft attributed exploitation to Linen Typhoon (APT27), Violet Typhoon (APT31) and Storm-2603, the latter deploying Warlock ransomware. Eye Security found at least ~400 compromised servers, including US federal agencies such as the NNSA, and ESET saw attacks across dozens of countries.",
+  "why_it_matters": "A patch-bypass zero-day chain in a ubiquitous on-premises collaboration server was weaponised by state espionage groups and a ransomware crew within days, hitting US nuclear-weapons-agency systems. Exploitation began on 7 July, a day before Patch Tuesday, raising suspicion of a leak from Microsoft's MAPP early-warning programme; Microsoft then cut Chinese firms' access to MAPP proof-of-concept code.",
+  "dates": {
+    "start": "2025-07-07",
+    "end": "2025-08",
+    "discovered": "2025-07-18",
+    "disclosed": "2025-07-19",
+    "precision": "day"
+  },
+  "categories": ["espionage", "ransomware"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "linen-typhoon",
+        "name": "Linen Typhoon",
+        "aliases": ["APT27", "Emissary Panda", "LuckyMouse", "Iron Tiger"],
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "mitre_group": "G0027"
+      },
+      {
+        "id": "violet-typhoon",
+        "name": "Violet Typhoon",
+        "aliases": ["APT31", "Zirconium", "Judgment Panda"],
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "mitre_group": "G0128"
+      },
+      {
+        "id": "storm-2603",
+        "name": "Storm-2603",
+        "type": "criminal",
+        "sponsor_country": "CN"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": ["Microsoft Threat Intelligence", "ESET (LuckyMouse backdoor on a ToolShell-targeted host in Vietnam)"],
+    "motive": ["espionage", "financial"],
+    "notes": "Microsoft named Linen Typhoon and Violet Typhoon as Chinese nation-state actors and assessed with moderate confidence that Storm-2603 is China-based, with no established links to other Chinese actors; Storm-2603 has previously deployed Warlock and LockBit ransomware. After public disclosure many other actors, including opportunistic criminals, joined in. Confidence 'high' applies to China-nexus state involvement; per-actor attribution for any specific victim is mostly not public."
+  },
+  "geography": {
+    "origin_countries": ["CN"],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Most targeted country in ESET telemetry (13.3%); federal victims reportedly include NNSA, DHS, NIH and the Education Department."},
+      {"country": "DE", "role": "secondary", "note": "ESET's first observed exploitation attempt (17 July)."},
+      {"country": "IT", "role": "secondary", "note": "ESET's first observed webshell payload (18 July)."},
+      {"country": "VN", "role": "secondary", "note": "LuckyMouse backdoor found on a targeted machine."}
+    ],
+    "countries_affected_count": 41,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["government", "nuclear", "healthcare", "education-research", "technology", "telecom"],
+    "organizations": [
+      {"name": "US National Nuclear Security Administration", "country": "US", "sector": "nuclear", "impact": "SharePoint systems breached; NNSA said no evidence sensitive or classified information compromised."},
+      {"name": "US Department of Homeland Security", "country": "US", "sector": "government", "impact": "Reported affected (Nextgov via SecurityWeek)."},
+      {"name": "US National Institutes of Health", "country": "US", "sector": "healthcare", "impact": "Reported affected (Washington Post via SecurityWeek)."},
+      {"name": "US Department of Education", "country": "US", "sector": "government", "impact": "Reported affected (Bloomberg via SecurityWeek)."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["enterprise-application", "web-application", "identity-auth", "endpoint-os"],
+  "kill_chain": {
+    "initial_access": ["Unauthenticated POST to /_layouts/15/ToolPane.aspx?DisplayMode=Edit with a spoofed SignOut.aspx Referer (auth bypass CVE-2025-49706/53771) chained with deserialization RCE (CVE-2025-49704/53770)"],
+    "propagation": ["Lateral movement with PsExec and Impacket (WMI); credential dumping from LSASS with Mimikatz (Storm-2603)", "Group Policy Object modification to distribute ransomware"],
+    "persistence": ["spinstall0.aspx (and variants) web shell dumping ASP.NET MachineKey (ValidationKey/DecryptionKey), enabling forged __VIEWSTATE payloads that survive patching until keys are rotated", "IIS backdoor module (IIS_Server_dll.dll) and malicious .NET assemblies in w3wp.exe"],
+    "payload_effect": ["Espionage access to SharePoint content and internal networks", "Warlock ransomware deployment by Storm-2603 from 18 July 2025"],
+    "mitre_techniques": ["T1190", "T1505.003", "T1505.004", "T1552.001", "T1003.001", "T1569.002", "T1047", "T1484.001", "T1486", "T1090"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "spinstall0-webshell", "name": "spinstall0.aspx web shell", "kind": "rat-backdoor", "role": "MachineKey theft web shell dropped after exploitation"},
+      {"id": "warlock-ransomware", "name": "Warlock ransomware", "kind": "ransomware", "role": "Deployed by Storm-2603 via GPO"},
+      {"id": "mimikatz", "name": "Mimikatz", "kind": "credential-stealer", "role": "LSASS credential dumping", "mitre_software": "S0002"},
+      {"id": "psexec", "name": "PsExec", "kind": "legit-tool-abused", "role": "Lateral movement", "mitre_software": "S0029"},
+      {"id": "impacket", "name": "Impacket", "kind": "legit-tool-abused", "role": "WMI lateral movement", "mitre_software": "S0357"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2025-49706", "name": "SharePoint spoofing / authentication bypass (ToolShell)", "vendor": "Microsoft", "product": "SharePoint Server (on-premises)", "zero_day": false},
+      {"id": "CVE-2025-49704", "name": "SharePoint remote code execution (ToolShell)", "vendor": "Microsoft", "product": "SharePoint Server (on-premises)", "zero_day": false},
+      {"id": "CVE-2025-53770", "name": "SharePoint deserialization RCE — patch bypass of CVE-2025-49704", "vendor": "Microsoft", "product": "SharePoint Server (on-premises)", "zero_day": true},
+      {"id": "CVE-2025-53771", "name": "SharePoint path traversal/spoofing — patch bypass of CVE-2025-49706", "vendor": "Microsoft", "product": "SharePoint Server (on-premises)", "zero_day": true}
+    ],
+    "infrastructure_notes": "Affects SharePoint Server Subscription Edition, 2019 and 2016 (on-premises only; SharePoint Online unaffected). CVE-2025-49704/49706 were first demonstrated at Pwn2Own Berlin (May 2025) and patched 8 July 2025; the patches were bypassed. Fixes for 53770/53771 shipped 19–21 July. CISA flagged exploitation IPs 107.191.58[.]76, 104.238.159[.]149 and 96.9.125[.]147 (18–19 July) and published MAR-251132.c1.v1 on 6 August 2025."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate. Costs comprise incident response, key rotation and rebuilds across hundreds of organisations plus Warlock ransomware victims; none quantified."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": 400,
+    "organizations_affected": 145,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Varies by victim; affected servers required patching, MachineKey rotation and IIS restart; ransomware victims faced longer outages.",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "Eye Security scanned >23,000 SharePoint servers and found at least ~400 compromised across four waves (17, 18, 19, 21 July); later counts of 396 systems at ≥145 organisations in 41 countries.",
+      "US federal agencies including NNSA reported affected.",
+      "Storm-2603 deployed Warlock ransomware via Group Policy from 18 July.",
+      "CISA added CVE-2025-53770 to KEV on 20 July and CVE-2025-49704/49706 on 22 July 2025.",
+      "Microsoft restricted Chinese companies' MAPP access to proof-of-concept code (August 2025)."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 4,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 2
+    },
+    "rationale": "Economic 2: hundreds of compromised servers and some ransomware incidents imply aggregate response costs plausibly in the tens of millions, but nothing is quantified (low confidence). Physical 0. Scale 4: ~400 compromised servers at ≥145 organisations in 41 countries. Societal 1: limited direct public-service disruption reported. Strategic 2: breach of NNSA and other US agencies, Microsoft curtailing Chinese MAPP access — a notable response, but no sanctions or indictments tied to ToolShell. Novelty 2: patch-bypass zero-days and MachineKey theft for post-patch persistence are notable but not first-of-kind; espionage and ransomware actors sharing one exploit within days is noteworthy."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "CISA alert and KEV listings (20–22 July 2025); CISA MAR on six ToolShell-related files (6 August 2025).",
+      "Microsoft ceased providing proof-of-concept exploit code via MAPP to companies in countries requiring vulnerability reporting to government, including China (reported 20–21 August 2025)."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2025-05", "event": "CVE-2025-49706/49704 demonstrated at Pwn2Own Berlin."},
+    {"date": "2025-07-07", "event": "Earliest exploitation attempts observed by Microsoft."},
+    {"date": "2025-07-08", "event": "Microsoft Patch Tuesday fixes CVE-2025-49706 and CVE-2025-49704 (later bypassed)."},
+    {"date": "2025-07-17", "event": "ESET detects first exploitation attempt (Germany); first of four attack waves."},
+    {"date": "2025-07-18", "event": "Eye Security identifies mass exploitation; Storm-2603 begins deploying Warlock ransomware."},
+    {"date": "2025-07-19", "event": "MSRC customer guidance for CVE-2025-53770."},
+    {"date": "2025-07-20", "event": "CISA adds CVE-2025-53770 to KEV; Microsoft begins shipping fixes."},
+    {"date": "2025-07-22", "event": "Microsoft attributes exploitation to Linen Typhoon, Violet Typhoon and Storm-2603; CISA adds 49704/49706 to KEV."},
+    {"date": "2025-07-23", "event": "Eye Security reports at least ~400 compromised servers."},
+    {"date": "2025-08-06", "event": "CISA releases Malware Analysis Report on ToolShell files."},
+    {"date": "2025-08-20", "event": "Microsoft confirms curtailing Chinese firms' MAPP early-access PoC sharing."}
+  ],
+  "relations": [
+    {"target": "exchange-proxylogon-2021", "type": "inspired", "note": "Repeat of the ProxyLogon pattern: China-nexus actors mass-exploiting zero-days in on-premises Microsoft collaboration servers, then a free-for-all once disclosed, with suspicion of early access to vulnerability details before patches."}
+  ],
+  "notable_facts": [
+    "Because the web shell stole MachineKeys, patching alone did not evict attackers; CISA and Microsoft required key rotation and IIS restarts.",
+    "Only on-premises SharePoint was affected; SharePoint Online was not.",
+    "NNSA, which maintains the US nuclear stockpile, said no sensitive or classified information was compromised."
+  ],
+  "disputed": [
+    "Whether exploitation stemmed from a MAPP leak: exploitation began around 7 July, hours after MAPP partners were notified; Microsoft investigated but has not confirmed a leak.",
+    "Victim counts vary (85+ early, ~400 servers, 396 systems/145 orgs/41 countries) depending on scan date and method; true totals including non-internet-scannable compromises are unknown.",
+    "Storm-2603's status (criminal vs state-linked) is unresolved; Microsoft gives only moderate confidence it is China-based.",
+    "The exact number of US federal agencies affected ranged in reporting from four to more than a dozen."
+  ],
+  "sources": [
+    {"title": "Disrupting active exploitation of on-premises SharePoint vulnerabilities", "publisher": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/", "type": "vendor-report", "date": "2025-07-22", "supports": ["attribution", "kill_chain", "tooling", "dates.start"]},
+    {"title": "UPDATE: Microsoft Releases Guidance on Exploitation of SharePoint Vulnerabilities", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/alerts/2025/07/20/update-microsoft-releases-guidance-exploitation-sharepoint-vulnerabilities", "type": "government", "date": "2025-07-20", "supports": ["tooling.vulnerabilities", "kill_chain", "response.policy_changes"]},
+    {"title": "ToolShell: An all-you-can-eat buffet for threat actors", "publisher": "ESET Research", "url": "https://www.eset.com/blog/en/research/toolshell-an-all-you-can-eat-buffet-for-threat-actors", "type": "vendor-report", "date": "2025-07", "supports": ["geography.target_countries", "attribution", "tooling.malware"]},
+    {"title": "ToolShell attacks hit 400+ SharePoint servers, US government victims named", "publisher": "SecurityWeek", "url": "https://www.securityweek.com/toolshell-attacks-hit-400-sharepoint-servers-us-government-victims-named/", "type": "journalism", "date": "2025-07-24", "supports": ["impact.systems_affected", "targets.organizations", "timeline"]},
+    {"title": "Microsoft reportedly cuts China's early access to bug disclosures, PoC exploit code", "publisher": "The Register", "url": "https://www.theregister.com/2025/08/21/microsoft_cuts_chinas_early_access/", "type": "journalism", "date": "2025-08-21", "supports": ["response.policy_changes", "disputed"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Eye Security's own report not opened directly; ~400 and 396/145/41 figures come from SecurityWeek and consistent search snippets.",
+      "Per-victim attribution (which actor hit NNSA etc.) not public.",
+      "No economic estimate; number of Warlock ransomware victims unknown.",
+      "End date approximate: exploitation of unpatched servers continued after August 2025.",
+      "Pwn2Own origin of the original CVEs from SecurityWeek; researcher identity not verified here."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "id": "target-2013",
+  "name": "Target point-of-sale data breach",
+  "aliases": [
+    "Target breach",
+    "BlackPOS / Kaptoxa Target attack"
+  ],
+  "summary": "Between November 27 and December 15, 2013, criminals stole payment-card data for about 40 million credit and debit cards, plus personal information (names, addresses, phone numbers, emails) for up to 70 million customers, from Target's US stores. The attackers first stole network credentials from Fazio Mechanical Services, a Pennsylvania HVAC contractor, via a phishing email carrying Citadel malware, used them to access Target's vendor portal, and then moved through the network to install RAM-scraping malware (BlackPOS/Kaptoxa) on point-of-sale terminals. Target's FireEye deployment raised alerts that were not acted on; the breach was revealed by journalist Brian Krebs on December 18, 2013.",
+  "why_it_matters": "A defining third-party-vendor breach that put retail payment security and board-level accountability on the agenda: Target's CEO and CIO left, US EMV chip-card migration accelerated, and the case became the canonical example in the Senate's 'kill chain' analysis of missed alerts and poor network segmentation.",
+  "dates": {
+    "start": "2013-09",
+    "end": "2013-12-15",
+    "discovered": "2013-12-12",
+    "disclosed": "2013-12-19",
+    "precision": "day"
+  },
+  "categories": [
+    "data-breach",
+    "financial-theft",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unidentified Eastern European carding group",
+        "aliases": [
+          "Rescator (card shop that sold the data)"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [
+      "Krebs on Security (Rescator card shop sales)",
+      "iSIGHT Partners (Kaptoxa malware analysis)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Stolen cards were sold on the Rescator carding shop. The BlackPOS variant contained Russian-language artifacts; a Ukrainian/Russian author of BlackPOS was named in vendor reporting, but no one has been charged specifically for the Target intrusion."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Target's ~1,797 US stores"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "retail",
+      "finance-banking"
+    ],
+    "organizations": [
+      {
+        "name": "Target Corporation",
+        "country": "US",
+        "sector": "retail",
+        "impact": "40M payment cards and up to 70M customer records stolen; CEO Gregg Steinhafel resigned May 2014"
+      },
+      {
+        "name": "Fazio Mechanical Services",
+        "country": "US",
+        "sector": "manufacturing",
+        "impact": "HVAC vendor whose network credentials were stolen and used for initial access"
+      },
+      {
+        "name": "US card-issuing banks and credit unions",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Reissued millions of cards; absorbed fraud losses"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "managed-service-provider",
+    "identity-auth",
+    "web-application",
+    "endpoint-os",
+    "financial-messaging",
+    "email-collaboration",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Phishing email to Fazio Mechanical installing Citadel credential stealer (~Sept 2013)",
+      "Stolen vendor credentials used to log into Target's external vendor/billing portal"
+    ],
+    "propagation": [
+      "Escalation and lateral movement from vendor-facing systems into Target's internal network due to weak segmentation",
+      "Deployment of malware to point-of-sale registers across stores"
+    ],
+    "persistence": [
+      "Malware running as a service on POS terminals"
+    ],
+    "payload_effect": [
+      "RAM scraping of card track data on POS terminals",
+      "Staging on internal compromised servers and exfiltration via FTP to external drop servers (US, Brazil, Russia)"
+    ],
+    "mitre_techniques": [
+      "T1199",
+      "T1566.001",
+      "T1078",
+      "T1021",
+      "T1005",
+      "T1074",
+      "T1048.003",
+      "T1555"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "blackpos",
+        "name": "BlackPOS / Kaptoxa (Trojan.POSRAM)",
+        "kind": "infostealer",
+        "role": "RAM scraper on point-of-sale terminals"
+      },
+      {
+        "id": "citadel",
+        "name": "Citadel",
+        "kind": "credential-stealer",
+        "role": "Stole Fazio Mechanical credentials (per Krebs)"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Target's FireEye sensors (monitored from Bangalore) alerted on the malware in late November/early December 2013, and Symantec endpoint tools flagged activity, but alerts were not acted on (Senate Commerce report). The US DOJ notified Target on December 12, 2013."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 162000000,
+      "high": 300000000,
+      "best_estimate": 202000000,
+      "basis": "Target 10-K filings: net breach expenses of $17M (2013), $145M (2014) and $39M (2015) after insurance, i.e. ~$202M net; gross expenses ~$290M before $90M insurance. Low = net through FY2014 ($162M, TechCrunch Feb 2015). Excludes issuing banks' card-reissuance and fraud costs (separately estimated at $200M+ by credit unions/banks) and lost sales."
+    },
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": 110000000,
+    "people_affected": 110000000,
+    "downtime": "No store outage; sales and traffic fell in the 2013 holiday quarter.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "~40 million payment cards and up to 70 million customer records exposed (overlap; up to ~110M people)",
+      "Target Q4 2013 profit fell ~46%; CEO and CIO departed",
+      "$18.5M multistate attorney-general settlement (May 2017), $10M consumer class action, ~$67M Visa and ~$19M MasterCard issuer settlements",
+      "Acceleration of US EMV chip-card adoption"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "Economic 3: ~$200-300M direct cost to Target plus issuer costs. Scale 3: up to ~110 million people in one country. Societal 1: consumer card reissuance and fraud, no essential-service disruption. Strategic 3: CEO/CIO resignations, Senate investigation, accelerated EMV migration and board-level cyber accountability. Novelty 2: notable third-party HVAC-vendor entry and POS RAM scraping at scale, but commodity tooling."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "US Senate Commerce Committee majority staff 'kill chain' analysis (March 26, 2014)",
+      "Multistate AG settlement of $18.5M requiring network segmentation, vendor access controls and a CISO (May 2017)",
+      "Acceleration of the US EMV liability shift (October 2015)",
+      "Target created a CISO role and overhauled vendor access controls"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2013-09",
+      "event": "Fazio Mechanical compromised via phishing email (Citadel)."
+    },
+    {
+      "date": "2013-11-15",
+      "event": "Attackers access Target network using vendor credentials and begin testing malware on POS."
+    },
+    {
+      "date": "2013-11-27",
+      "event": "Mass card theft begins (Black Friday period)."
+    },
+    {
+      "date": "2013-11-30",
+      "event": "FireEye alerts on malware; not escalated."
+    },
+    {
+      "date": "2013-12-12",
+      "event": "US DOJ notifies Target of suspicious activity."
+    },
+    {
+      "date": "2013-12-15",
+      "event": "Target removes malware from most registers."
+    },
+    {
+      "date": "2013-12-18",
+      "event": "Krebs on Security breaks the story."
+    },
+    {
+      "date": "2013-12-19",
+      "event": "Target confirms 40M cards affected."
+    },
+    {
+      "date": "2014-01-10",
+      "event": "Target discloses personal data of up to 70M customers also stolen."
+    },
+    {
+      "date": "2014-02-05",
+      "event": "Krebs reports entry via HVAC vendor Fazio Mechanical."
+    },
+    {
+      "date": "2014-03-26",
+      "event": "Senate Commerce Committee staff report published."
+    },
+    {
+      "date": "2014-05-05",
+      "event": "CEO Gregg Steinhafel resigns."
+    },
+    {
+      "date": "2017-05-23",
+      "event": "$18.5M settlement with 47 states and DC."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Target had installed a $1.6M FireEye system months earlier; its alerts fired but were not acted upon.",
+    "Data from the breach was sold on the Rescator card shop in 'bases' named after historical events and priced by freshness.",
+    "Fazio Mechanical reportedly used free consumer anti-malware software (Krebs)."
+  ],
+  "disputed": [
+    "Total people affected: 40M cards and 70M records overlap; combined figure often cited as 'up to 110 million'.",
+    "Whether Citadel was the exact malware used against Fazio is based on Krebs' sources, not an official finding.",
+    "Total economic cost including banks' losses varies widely across estimates."
+  ],
+  "sources": [
+    {
+      "title": "Target Hackers Broke in Via HVAC Company",
+      "publisher": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/",
+      "type": "journalism",
+      "date": "2014-02-05",
+      "supports": [
+        "kill_chain.initial_access",
+        "targets.organizations",
+        "tooling.malware"
+      ]
+    },
+    {
+      "title": "Sources: Target Investigating Data Breach",
+      "publisher": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2013/12/sources-target-investigating-data-breach/",
+      "type": "journalism",
+      "date": "2013-12-18",
+      "supports": [
+        "dates.disclosed",
+        "timeline"
+      ]
+    },
+    {
+      "title": "A.G. Schneiderman Announces $18.5 Million Multi-State Settlement With Target Corporation Over 2013 Data Breach",
+      "publisher": "New York State Attorney General",
+      "url": "https://ag.ny.gov/press-release/2017/ag-schneiderman-announces-185-million-multi-state-settlement-target-corporation",
+      "type": "government",
+      "date": "2017-05-23",
+      "supports": [
+        "response.policy_changes",
+        "impact.effects",
+        "impact.records_exposed"
+      ]
+    },
+    {
+      "title": "Target Provides Preliminary Update on Second-Quarter Expenses Related to the Data Breach and Debt Retirement",
+      "publisher": "Target Corporation",
+      "url": "https://corporate.target.com/press/release/2014/08/target-provides-preliminary-update-on-second-quarter-expenses-related-to-the-data-breach-and-debt-re",
+      "type": "company-disclosure",
+      "date": "2014-08-05",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "Target Says Credit Card Data Breach Cost It $162M In 2013-14",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2015/02/25/target-says-credit-card-data-breach-cost-it-162m-in-2013-14/",
+      "type": "journalism",
+      "date": "2015-02-25",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Senate Commerce kill-chain report could not be retrieved directly (access denied); its findings cited via secondary reporting",
+      "Perpetrators never identified or charged",
+      "FY2015 net figure ($39M) from 10-K as summarized in search results"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

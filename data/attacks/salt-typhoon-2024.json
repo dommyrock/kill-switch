@@ -1,0 +1,414 @@
+{
+  "id": "salt-typhoon-2024",
+  "name": "Salt Typhoon telecom intrusions",
+  "aliases": [
+    "Salt Typhoon",
+    "US telecom wiretap hack",
+    "Operator Panda / RedMike / UNC5807 / GhostEmperor campaign"
+  ],
+  "summary": "A PRC state-sponsored espionage campaign, publicly exposed in autumn 2024, that compromised core and edge routers of major telecommunications providers in the US and dozens of other countries. Intruders stole bulk call-detail records, intercepted the calls and texts of a limited number of senior government and political figures (including people around the 2024 Trump and Harris campaigns), and accessed systems used for US court-ordered lawful intercept. A 13-country advisory in August 2025 tied the activity to three Chinese contractor firms serving the MSS and PLA, and the FBI said more than 200 US organisations and entities in 80+ countries were hit.",
+  "why_it_matters": "Arguably the most consequential telecom espionage compromise publicly known: a foreign intelligence service sat inside the backbone of US carriers for years and reached the lawful-intercept (CALEA) systems themselves. It led US officials to advise the public to use end-to-end encrypted messaging, triggered sanctions, and became the reference case for edge-device and router security.",
+  "dates": {
+    "start": "2019",
+    "end": "2025",
+    "discovered": "2024",
+    "disclosed": "2024-10-25",
+    "precision": "approx"
+  },
+  "categories": [
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "salt-typhoon",
+        "name": "Salt Typhoon",
+        "aliases": [
+          "OPERATOR PANDA",
+          "RedMike",
+          "UNC5807",
+          "GhostEmperor",
+          "Earth Estries",
+          "FamousSparrow"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "unit": "Contractors to MSS and PLA: Sichuan Juxinhe Network Technology, Beijing Huanyu Tianqiong Information Technology, Sichuan Zhixin Ruijie Network Technology"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US FBI",
+      "US CISA",
+      "US NSA",
+      "US Treasury (OFAC)",
+      "UK NCSC",
+      "Australia ASD's ACSC",
+      "Canadian Centre for Cyber Security",
+      "Germany BSI/BfV/BND",
+      "Japan NCO",
+      "Netherlands AIVD/MIVD",
+      "Cisco Talos",
+      "Trend Micro"
+    ],
+    "motive": [
+      "espionage"
+    ],
+    "notes": "Attributed by a 23-agency, 13-country joint advisory (AA25-239A) and US Treasury sanctions on Sichuan Juxinhe (Jan 2025). The advisory notes commercial cluster names (Salt Typhoon, GhostEmperor, Earth Estries etc.) may not map one-to-one; Trend Micro likewise cautions that overlap between Earth Estries and the US telecom intrusions is partial. China denies involvement."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Multiple major carriers incl. AT&T and Verizon; 200+ US organisations per FBI"
+      },
+      {
+        "country": "CA",
+        "role": "secondary",
+        "note": "Named in joint advisory as affected region"
+      },
+      {
+        "country": "GB",
+        "role": "secondary",
+        "note": "Named in joint advisory as affected region"
+      },
+      {
+        "country": "AU",
+        "role": "secondary",
+        "note": "Named in joint advisory as affected region"
+      },
+      {
+        "country": "NZ",
+        "role": "secondary",
+        "note": "Named in joint advisory as affected region"
+      }
+    ],
+    "countries_affected_count": 80,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "telecom",
+      "government",
+      "military-defense",
+      "transportation-aviation",
+      "hospitality-gaming",
+      "elections-political",
+      "internet-services"
+    ],
+    "organizations": [
+      {
+        "name": "AT&T",
+        "country": "US",
+        "sector": "telecom",
+        "impact": "Network compromised; call records and communications exposed"
+      },
+      {
+        "name": "Verizon",
+        "country": "US",
+        "sector": "telecom",
+        "impact": "Network compromised; call records and communications exposed"
+      },
+      {
+        "name": "US lawful-intercept (CALEA) systems at carriers",
+        "country": "US",
+        "sector": "government",
+        "impact": "Information subject to court-ordered law-enforcement requests copied"
+      },
+      {
+        "name": "Trump and Harris 2024 campaigns",
+        "country": "US",
+        "sector": "elections-political",
+        "impact": "Communications of campaign-linked individuals targeted"
+      },
+      {
+        "name": "A US state Army National Guard",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Network breached per DoD review (reported)"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "telecom-core",
+    "network-edge",
+    "identity-auth",
+    "firmware-hardware"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Exploitation of edge devices: Ivanti Connect Secure (CVE-2023-46805/CVE-2024-21887), Palo Alto PAN-OS (CVE-2024-3400), Cisco IOS XE (CVE-2023-20198/CVE-2023-20273), Cisco Smart Install (CVE-2018-0171)",
+      "Valid stolen credentials (most common vector observed by Cisco Talos)",
+      "Abuse of trusted provider-to-provider/provider-to-customer connections"
+    ],
+    "propagation": [
+      "Pivoting from compromised PE/CE and backbone routers into other carriers and customer networks",
+      "Capture of TACACS+/RADIUS and SNMP traffic to harvest further credentials",
+      "Changing loopback addresses to bypass ACLs"
+    ],
+    "persistence": [
+      "Local accounts and modified AAA server settings on routers",
+      "GRE tunnels and SSH servers on high ports; Guest Shell containers on Cisco devices",
+      "One intrusion observed by Talos lasted over three years"
+    ],
+    "payload_effect": [
+      "Bulk exfiltration of customer call-detail records",
+      "Interception of calls/texts of a limited number of government and political targets",
+      "Copying of information tied to US court-ordered lawful-intercept requests",
+      "Packet capture on routers (JumbledPath, EPC, tcpdump)"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1199",
+      "T1078",
+      "T1136.001",
+      "T1098.004",
+      "T1562.004",
+      "T1599",
+      "T1040",
+      "T1556",
+      "T1602.002",
+      "T1070",
+      "T1572",
+      "T1090.003",
+      "T1048.003",
+      "T1110.002"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "jumbledpath",
+        "name": "JumbledPath",
+        "kind": "other",
+        "role": "Go utility for remote packet capture on Cisco devices via jump hosts, with log clearing"
+      },
+      {
+        "id": "demodex",
+        "name": "Demodex",
+        "kind": "rootkit",
+        "role": "Windows kernel rootkit associated with GhostEmperor/Earth Estries cluster"
+      },
+      {
+        "id": "ghostspider",
+        "name": "GHOSTSPIDER",
+        "kind": "rat-backdoor",
+        "role": "Backdoor attributed by Trend Micro to Earth Estries telecom intrusions"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2024-21887",
+        "vendor": "Ivanti",
+        "product": "Connect Secure / Policy Secure",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2023-46805",
+        "vendor": "Ivanti",
+        "product": "Connect Secure / Policy Secure",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2024-3400",
+        "vendor": "Palo Alto Networks",
+        "product": "PAN-OS GlobalProtect",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2023-20198",
+        "vendor": "Cisco",
+        "product": "IOS XE Web UI",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2023-20273",
+        "vendor": "Cisco",
+        "product": "IOS XE Web UI",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2018-0171",
+        "name": "Cisco Smart Install RCE",
+        "vendor": "Cisco",
+        "product": "IOS / IOS XE Smart Install",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Primarily Cisco IOS/IOS XE/IOS XR/NX-OS backbone, PE and CE routers; suspected targeting of Fortinet, Juniper, Nokia, Sierra Wireless and SonicWall devices and Microsoft Exchange. Leased VPS and compromised routers used as relays."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate of remediation or intelligence-loss cost. Equipment replacement and remediation across carriers is believed costly but unquantified."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 200,
+    "records_exposed": null,
+    "people_affected": 1000000,
+    "downtime": "No service outages; espionage only.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Bulk call records of large numbers of Americans stolen; FBI official said data from 'nearly every American' may have been taken",
+      "Phone data of more than a million people in the Washington, D.C. area obtained (per NBC reporting of US officials)",
+      "More than 100 current and former administration officials targeted, some call content intercepted (per FBI official)",
+      "Lawful-intercept system data copied, potentially revealing US counter-intelligence targets",
+      "FBI notified 200+ US organisations; activity observed in 80+ countries"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 4,
+      "societal": 2,
+      "strategic": 4,
+      "novelty": 3
+    },
+    "rationale": "Economic 2: no public figure; carrier remediation and hardware replacement likely tens of millions at least, but unquantified so scored conservatively. Physical 0. Scale 4: 200+ US organisations and 80+ countries per FBI. Societal 2: no service disruption, but mass metadata compromise of the US population and interception of political leaders. Strategic 4: 13-country attribution, OFAC sanctions, official advice to the public to use end-to-end encryption, and a reshaping of US telecom security policy. Novelty 3: penetration of lawful-intercept infrastructure at multiple carriers at scale (precedents such as the 2004-05 Greek Vodafone wiretap exist, hence not 4)."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [
+      "US Treasury OFAC designated Sichuan Juxinhe Network Technology Co. and Shanghai-based MSS-affiliated actor Yin Kecheng (17 Jan 2025; Yin linked to the Treasury network breach)"
+    ],
+    "policy_changes": [
+      "FBI/CISA joint statements (25 Oct and 13 Nov 2024) confirming the campaign",
+      "US officials advised use of end-to-end encrypted communications (Dec 2024)",
+      "Joint advisory AA25-239A by 23 agencies from 13 countries naming three Chinese contractor companies (27 Aug 2025)"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2019",
+      "event": "Earliest activity per US Treasury and FBI officials"
+    },
+    {
+      "date": "2021",
+      "event": "Kaspersky exposes GhostEmperor (overlapping cluster) using Demodex rootkit"
+    },
+    {
+      "date": "2024-10-25",
+      "event": "FBI and CISA confirm investigation into PRC access to commercial telecom infrastructure"
+    },
+    {
+      "date": "2024-11-13",
+      "event": "FBI/CISA statement: call records stolen, lawful-intercept data copied, political figures' communications compromised"
+    },
+    {
+      "date": "2025-01-17",
+      "event": "OFAC sanctions Sichuan Juxinhe and Yin Kecheng"
+    },
+    {
+      "date": "2025-02-20",
+      "event": "Cisco Talos details techniques incl. JumbledPath and 3+ year persistence"
+    },
+    {
+      "date": "2025-08-27",
+      "event": "13-country joint advisory names three Chinese contractor firms; FBI says 200+ US firms and 80+ countries affected"
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "US officials publicly advised Americans to use end-to-end encrypted messaging because carrier networks could not be assumed clean",
+    "The intruders reached the systems carriers use to fulfil CALEA wiretap orders",
+    "AT&T and Verizon said intruders had been removed, but FBI said in 2025 the campaign was ongoing"
+  ],
+  "disputed": [
+    "Number of US carriers compromised: officials cited at least nine in late 2024; the 200+ figure from 2025 covers organisations of all kinds",
+    "Mapping of 'Salt Typhoon' to GhostEmperor/Earth Estries/FamousSparrow is partial and vendor-dependent",
+    "Whether the actors were fully evicted from US carrier networks is contested",
+    "people_affected=1,000,000 is a floor from the D.C.-area figure; FBI rhetoric ('nearly every American') implies far more but is not a measured count"
+  ],
+  "sources": [
+    {
+      "title": "Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide to Feed Global Espionage System (AA25-239A)",
+      "publisher": "CISA / NSA / FBI and international partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+      "type": "government",
+      "date": "2025-08-27",
+      "supports": [
+        "attribution",
+        "tooling.vulnerabilities",
+        "kill_chain",
+        "targets"
+      ]
+    },
+    {
+      "title": "Treasury Sanctions Company Associated with Salt Typhoon and Hacker Associated with Treasury Compromise",
+      "publisher": "US Department of the Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2792",
+      "type": "government",
+      "date": "2025-01-17",
+      "supports": [
+        "response.sanctions",
+        "dates.start"
+      ]
+    },
+    {
+      "title": "Joint Statement from FBI and CISA on the People's Republic of China (PRC) Activity Targeting Telecommunications",
+      "publisher": "CISA",
+      "url": "https://cisa.gov/news-events/news/joint-statement-fbi-and-cisa-prc-activity-targeting-telecommunications",
+      "type": "government",
+      "date": "2024-10-25",
+      "supports": [
+        "dates.disclosed"
+      ]
+    },
+    {
+      "title": "Weathering the storm: In the midst of a Typhoon",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/salt-typhoon-analysis/",
+      "type": "vendor-report",
+      "date": "2025-02-20",
+      "supports": [
+        "kill_chain",
+        "tooling.malware"
+      ]
+    },
+    {
+      "title": "FBI cyber cop: Salt Typhoon pwned 'nearly every American'",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2025/08/28/fbi_cyber_cop_salt_typhoon/",
+      "type": "journalism",
+      "date": "2025-08-28",
+      "supports": [
+        "impact"
+      ]
+    },
+    {
+      "title": "China used three private companies to hack global telecoms, U.S. says",
+      "publisher": "NBC News",
+      "url": "https://www.nbcnews.com/tech/security/china-used-three-private-companies-hack-global-telecoms-us-says-rcna227543",
+      "type": "journalism",
+      "date": "2025-08-27",
+      "supports": [
+        "targets.organizations",
+        "impact.effects"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Victim carriers largely unnamed officially; AT&T/Verizon confirmations come via press",
+      "No public count of individuals whose call content was intercepted",
+      "Country list beyond Five Eyes not published; 80+ is an FBI statement",
+      "End date unclear; activity reported as ongoing in 2025",
+      "Demodex/GHOSTSPIDER linkage relies on vendor cluster overlap, not the government advisory",
+      "13 Nov 2024 statement content taken from secondary reporting; primary page not opened"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

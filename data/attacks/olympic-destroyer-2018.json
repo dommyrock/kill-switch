@@ -1,0 +1,109 @@
+{
+  "id": "olympic-destroyer-2018",
+  "name": "Olympic Destroyer (PyeongChang 2018 Winter Olympics)",
+  "aliases": ["Olympic Destroyer", "PyeongChang Olympics cyberattack"],
+  "summary": "During the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018, a destructive worm wiped and disabled thousands of computers belonging to the organising committee and its IT provider, knocking out Wi-Fi, the official website, ticket printing, IPTV in the press centre and access-gate systems for about 12 hours. The malware stole credentials and spread via PsExec and WMI, then deleted backups and shut systems down. It was packed with false flags - including a forged Rich header imitating North Korea's Lazarus Group and code fragments resembling Chinese groups - before being attributed by the UK and the US DOJ to Russian GRU Unit 74455.",
+  "why_it_matters": "The most elaborate false-flag operation publicly documented in cyber history: it deliberately planted evidence pointing at North Korea and China, testing how the security industry attributes attacks. It was a revenge operation for Russia's Olympic ban over state doping, and demonstrated that a mega-event's IT backbone is a high-value target for disruption in front of a global audience.",
+  "dates": {"start": "2017-11", "end": "2018-02-10", "discovered": "2018-02-09", "disclosed": "2018-02-12", "precision": "day"},
+  "categories": ["destruction-wiper", "worm"],
+  "attribution": {
+    "actors": [
+      {"id": "sandworm", "name": "Sandworm Team", "aliases": ["Voodoo Bear", "Seashell Blizzard"], "type": "nation-state", "sponsor_country": "RU", "unit": "GRU Unit 74455 (Artem Ochichenko named re: spearphishing)", "mitre_group": "G0034"}
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["UK NCSC / Foreign Office (19 Oct 2020)", "US DOJ indictment (Oct 2020)", "US intelligence officials (reported Feb 2018)", "Kaspersky (exposed false flag)"],
+    "motive": ["retaliation", "geopolitical"],
+    "notes": "Kaspersky showed the Rich header claiming Lazarus provenance was forged. Talos and Intezer found code overlaps with Lazarus, APT3 and APT10 tooling, which turned out to be deliberate misdirection. The UK assessed the GRU also conducted reconnaissance against the 2020 Tokyo Games."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [
+      {"country": "KR", "role": "primary", "note": "PyeongChang Organizing Committee; Korean ski resorts and partners."},
+      {"country": "FR", "role": "secondary", "note": "IT services provider (Atos, 'IT Company 1' in DOJ indictment) networks compromised."},
+      {"country": "CH", "role": "secondary", "note": "Olympic timekeeping partners spearphished (DOJ)."}
+    ],
+    "countries_affected_count": 3,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["media-entertainment", "technology", "government", "hospitality-gaming"],
+    "organizations": [
+      {"name": "PyeongChang Organizing Committee for the 2018 Olympic & Paralympic Winter Games", "country": "KR", "sector": "government", "impact": "Thousands of computers compromised; website, Wi-Fi, ticketing, IPTV and gates disrupted ~12 hours."},
+      {"name": "Atos (Olympic IT provider)", "country": "FR", "sector": "technology", "impact": "Network compromised; credentials used to spread into the Games' systems."},
+      {"name": "Olympic timekeeping partners", "country": "CH", "sector": "technology", "impact": "Targeted with spearphishing (Jan-Feb 2018)."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["managed-service-provider", "identity-auth", "endpoint-os", "email-collaboration", "human"],
+  "kill_chain": {
+    "initial_access": ["Spearphishing of Korean organisations and Olympic partners (Nov 2017-Feb 2018) with macro-laden documents; compromise of the IT provider"],
+    "propagation": ["Credential theft (browser and LSASS stealers) with stolen credentials hard-coded into new binaries; lateral movement via PsExec and WMI"],
+    "persistence": [],
+    "payload_effect": ["Deleted volume shadow copies and backup catalogs", "Overwrote files, cleared event logs, disabled Windows services and boot recovery, then shut down machines"],
+    "mitre_techniques": ["T1566.001", "T1078", "T1003.001", "T1555.003", "T1021.002", "T1569.002", "T1047", "T1490", "T1485", "T1070.001", "T1489", "T1529", "T1036"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "olympic-destroyer", "name": "Olympic Destroyer", "kind": "wiper", "role": "Self-propagating wiper", "mitre_software": "S0365"},
+      {"id": "psexec", "name": "PsExec", "kind": "legit-tool-abused", "role": "Lateral movement", "mitre_software": "S0029"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Embedded dozens of stolen credential sets for the pyeongchang2018.com domain; Rich header copied from Lazarus samples as a false flag."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate."},
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "About 12 hours for core Games IT (overnight recovery by IT teams).",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Official website down, preventing ticket printing; spectators missed the opening ceremony.",
+      "Press-centre IPTV and Wi-Fi failures.",
+      "Organisers rebuilt systems overnight to keep competition running."
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 1, "physical": 0, "scale": 2, "societal": 1, "strategic": 3, "novelty": 4},
+    "rationale": "Economic 1: no public cost, recovered within a day. Physical 0. Scale 2: organising committee, IT provider and partners. Societal 1: limited public effect. Strategic 3: indictment and UK attribution; key case in attribution practice. Novelty 4: first documented multi-layer false-flag cyberattack designed to mislead forensic attribution."
+  },
+  "response": {
+    "indictments": ["US v. Andrienko et al. (W.D. Pa., Oct 2020) includes Olympic Destroyer."],
+    "sanctions": [],
+    "policy_changes": ["UK NCSC exposure of GRU targeting of the 2018 and 2020 Games (19 Oct 2020)."],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2017-11-09", "event": "GRU reconnaissance on South Korea and the Games begins (DOJ)."},
+    {"date": "2017-12-05", "event": "IOC bans Russia from PyeongChang over doping."},
+    {"date": "2018-02-09", "event": "Malware detonates during the opening ceremony (~20:00 KST)."},
+    {"date": "2018-02-12", "event": "Cisco Talos publishes 'Olympic Destroyer'."},
+    {"date": "2018-03-08", "event": "Kaspersky reveals forged Rich header false flag."},
+    {"date": "2020-10-19", "event": "UK attributes to GRU; DOJ unseals indictment."}
+  ],
+  "relations": [
+    {"target": "notpetya-2017", "type": "same-actor", "note": "Same GRU Unit 74455; similar credential-theft plus PsExec/WMI propagation."},
+    {"target": "sony-pictures-2014", "type": "false-flag", "note": "Imitated Lazarus (behind Sony Pictures) via forged Rich header."},
+    {"target": "wannacry-2017", "type": "false-flag", "note": "Imitated Lazarus artefacts (WannaCry's author) to mislead attribution."}
+  ],
+  "notable_facts": [
+    "The forged Rich header was spotted because it referenced a compiler that could not have built the binary.",
+    "Kaspersky's own initial analysis was nearly misled before the forgery was detected.",
+    "Russian athletes competed only as 'Olympic Athletes from Russia'."
+  ],
+  "disputed": ["Initial attribution was split across North Korea, China and Russia; now settled on GRU by governments."],
+  "sources": [
+    {"title": "Olympic Destroyer Takes Aim At Winter Olympics", "publisher": "Cisco Talos", "url": "https://blog.talosintelligence.com/2018/02/olympic-destroyer.html", "type": "vendor-report", "date": "2018-02-12", "supports": ["kill_chain", "tooling"]},
+    {"title": "OlympicDestroyer is here to trick the industry", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295/", "type": "vendor-report", "date": "2018-03-08", "supports": ["attribution", "notable_facts"]},
+    {"title": "UK exposes series of Russian cyber attacks against Olympic and Paralympic Games", "publisher": "UK Foreign, Commonwealth & Development Office", "url": "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games", "type": "government", "date": "2020-10-19", "supports": ["attribution"]},
+    {"title": "United States v. Andrienko et al. - Indictment", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/press-release/file/1328521/download", "type": "court-indictment", "date": "2020-10-15", "supports": ["attribution", "timeline", "targets.organizations"]},
+    {"title": "Inside Olympic Destroyer, the Most Deceptive Hack in History", "publisher": "WIRED", "url": "https://www.wired.com/story/untold-story-2018-olympics-destroyer-cyberattack/", "type": "journalism", "date": "2019-10-17", "supports": ["impact.effects"]},
+    {"title": "Olympic Destroyer (2018)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Olympic_Destroyer_(2018)", "type": "academic", "supports": ["attribution"]},
+    {"title": "Olympic Destroyer, Software S0365", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0365/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
+  ],
+  "data_quality": {"confidence": "high", "gaps": ["No loss estimate.", "Exact number of compromised machines not public (DOJ: thousands)."], "last_reviewed": "2026-11-30"}
+}

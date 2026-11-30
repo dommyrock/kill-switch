@@ -1,0 +1,453 @@
+{
+  "id": "ukraine-wipers-2022",
+  "name": "Russian wiper campaign against Ukraine around the 2022 invasion",
+  "aliases": [
+    "WhisperGate",
+    "HermeticWiper / FoxBlade",
+    "IsaacWiper",
+    "CaddyWiper",
+    "HermeticWizard",
+    "DoubleZero",
+    "2022 Ukraine wiper wave"
+  ],
+  "summary": "Before and during Russia's full-scale invasion of Ukraine, Russian military intelligence units unleashed an unprecedented series of destructive wipers against Ukrainian government, financial, energy, IT and logistics organisations. WhisperGate (13-14 January 2022, fake ransomware with defacements of ~70 government websites) was followed by HermeticWiper on 23 February, IsaacWiper on 24 February, CaddyWiper from 14 March and further families (DoubleZero, AwfulShred, Prestige, RansomBoggs) through 2022. Most families shared no code, suggesting multiple teams and rapid tool turnover.",
+  "why_it_matters": "The first time destructive cyber operations were used at scale in direct support of a conventional invasion. More distinct wiper families were deployed in Ukraine in 2022 than had been seen worldwide in prior years, yet strategic effect was limited by Ukrainian defences and Western private-sector support — reshaping assumptions about 'cyber war'.",
+  "dates": {
+    "start": "2022-01-13",
+    "end": "2022-12",
+    "discovered": "2022-01-15",
+    "disclosed": "2022-01-15",
+    "precision": "day"
+  },
+  "categories": [
+    "destruction-wiper"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "sandworm",
+        "name": "Sandworm (GRU Unit 74455)",
+        "aliases": [
+          "Seashell Blizzard",
+          "IRIDIUM",
+          "Voodoo Bear"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 74455",
+        "mitre_group": "G0034"
+      },
+      {
+        "id": "cadet-blizzard",
+        "name": "Cadet Blizzard / GRU Unit 29155 cyber unit",
+        "aliases": [
+          "DEV-0586",
+          "Ember Bear",
+          "UNC2589",
+          "UAC-0056 (partial overlap)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 29155",
+        "mitre_group": "G1003"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US DOJ",
+      "UK NCSC",
+      "European Union",
+      "Microsoft",
+      "ESET",
+      "CERT-UA"
+    ],
+    "motive": [
+      "military",
+      "geopolitical"
+    ],
+    "notes": "WhisperGate: Microsoft tracked as DEV-0586, later Cadet Blizzard; the US/UK/EU attributed it to the Russian military in May 2022; a 2024 US superseding indictment charged five GRU Unit 29155 officers and civilian Amin Stigal. CaddyWiper and later families: Sandworm per ESET (it was co-deployed with Industroyer2) and Microsoft. HermeticWiper/FoxBlade: Microsoft attributed destructive activity in this period to IRIDIUM (Sandworm); some vendors leave it unattributed."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "UA",
+        "role": "primary"
+      },
+      {
+        "country": "LV",
+        "role": "collateral",
+        "note": "HermeticWiper found on machines in Latvia (Symantec/ESET)."
+      },
+      {
+        "country": "LT",
+        "role": "collateral",
+        "note": "HermeticWiper found on machines in Lithuania."
+      },
+      {
+        "country": "PL",
+        "role": "secondary",
+        "note": "Prestige ransomware-wiper hit transport/logistics firms in Poland and Ukraine (Oct 2022)."
+      }
+    ],
+    "countries_affected_count": 4,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "finance-banking",
+      "energy-electric",
+      "technology",
+      "logistics-shipping",
+      "telecom",
+      "military-defense",
+      "food-agriculture"
+    ],
+    "organizations": [
+      {
+        "name": "Ukrainian government websites (~70)",
+        "country": "UA",
+        "sector": "government",
+        "impact": "Defaced 13-14 January 2022 with WhisperGate deployed on government and IT systems."
+      },
+      {
+        "name": "Hundreds of Ukrainian organisations' systems",
+        "country": "UA",
+        "sector": "government",
+        "impact": "HermeticWiper wiped hundreds of machines on 23 February 2022."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "boot",
+    "endpoint-os",
+    "identity-auth",
+    "enterprise-application",
+    "web-application",
+    "database-data-store"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Varied: compromised supply-chain/IT providers (WhisperGate staged via compromised providers), web servers, valid credentials",
+      "Some intrusions began months earlier (e.g., HermeticWiper victims compromised by Dec 2021)"
+    ],
+    "propagation": [
+      "HermeticWizard worm spread HermeticWiper over SMB/WMI",
+      "Group Policy Objects used to deploy CaddyWiper and others across domains"
+    ],
+    "persistence": [
+      "Domain admin control used to push wipers via GPO/scheduled tasks"
+    ],
+    "payload_effect": [
+      "MBR overwrite and file corruption (WhisperGate fake ransom note)",
+      "Abuse of signed EaseUS Partition Master driver to corrupt disks (HermeticWiper)",
+      "Overwriting of physical drives and partitions (IsaacWiper, CaddyWiper)",
+      "Website defacements with intimidation messages in Ukrainian, Russian and Polish"
+    ],
+    "mitre_techniques": [
+      "T1561.002",
+      "T1485",
+      "T1490",
+      "T1484.001",
+      "T1021.002",
+      "T1047",
+      "T1491.002",
+      "T1053.005",
+      "T1014"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "whispergate",
+        "name": "WhisperGate",
+        "kind": "wiper",
+        "role": "Fake-ransomware MBR wiper and file corrupter (Jan 2022)",
+        "mitre_software": "S0689"
+      },
+      {
+        "id": "hermeticwiper",
+        "name": "HermeticWiper / FoxBlade",
+        "kind": "wiper",
+        "role": "Disk wiper abusing signed EaseUS driver (23 Feb 2022)",
+        "mitre_software": "S0697"
+      },
+      {
+        "id": "hermeticwizard",
+        "name": "HermeticWizard",
+        "kind": "worm",
+        "role": "Spreader for HermeticWiper",
+        "mitre_software": "S0698"
+      },
+      {
+        "id": "hermeticransom",
+        "name": "HermeticRansom / SonicVote",
+        "kind": "ransomware",
+        "role": "Decoy ransomware deployed alongside HermeticWiper"
+      },
+      {
+        "id": "isaacwiper",
+        "name": "IsaacWiper",
+        "kind": "wiper",
+        "role": "Wiper used on 24 Feb 2022",
+        "mitre_software": "S0691"
+      },
+      {
+        "id": "caddywiper",
+        "name": "CaddyWiper",
+        "kind": "wiper",
+        "role": "Wiper deployed via GPO from 14 March 2022; also used with Industroyer2",
+        "mitre_software": "S0693"
+      },
+      {
+        "id": "doublezero",
+        "name": "DoubleZero",
+        "kind": "wiper",
+        "role": ".NET wiper reported by CERT-UA (March 2022)"
+      },
+      {
+        "id": "prestige",
+        "name": "Prestige ransomware",
+        "kind": "ransomware",
+        "role": "Pseudo-ransomware against Polish/Ukrainian logistics (Oct 2022)"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "HermeticWiper was signed with a code-signing certificate issued to Hermetica Digital Ltd (Cyprus) in April 2021, indicating long preparation. ESET found no code overlap among WhisperGate, HermeticWiper, IsaacWiper and CaddyWiper."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No published estimate; losses inseparable from wartime damage."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Varied by victim; most government services restored within days.",
+    "physical_damage": false,
+    "casualties": "None directly attributed.",
+    "effects": [
+      "Defacement of ~70 Ukrainian government websites and wiping of government and IT-provider systems in January 2022",
+      "Hundreds of machines in Ukraine (and a few in Latvia and Lithuania) wiped on the eve of the invasion",
+      "Microsoft reported nearly 40 destructive attacks on hundreds of systems at Ukrainian organisations from 23 Feb to early April 2022",
+      "Wipers paired with kinetic strikes against the same sectors in some cases (Microsoft)"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 3,
+      "societal": 3,
+      "strategic": 4,
+      "novelty": 2
+    },
+    "rationale": "Economic 2: dozens of organisations' systems destroyed; no published total. Physical 0: wipers only (physical effects tracked separately in industroyer2-2022 and viasat-kasat-2022). Scale 3: hundreds of organisations, national scale in Ukraine with small spillover. Societal 3: national government and financial services disrupted, though recovery was swift. Strategic 4: first large-scale cyber destruction in a conventional war; multinational attribution and US indictments; reshaped debate on cyber in war. Novelty 2: many new families but techniques evolutionary."
+  },
+  "response": {
+    "indictments": [
+      "June 2024: US (D. Maryland) indictment of Amin Stigal for WhisperGate infrastructure; $10M Rewards for Justice offer",
+      "Sept 2024: superseding indictment of five GRU Unit 29155 officers (incl. Col. Yuriy Denisov) for WhisperGate"
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "10 May 2022: UK, EU, US and allies attribute WhisperGate and other operations to Russia",
+      "CISA/FBI joint advisory AA22-057A on destructive malware in Ukraine",
+      "Large-scale Western private-sector defensive support to Ukraine (Microsoft, ESET, Google, others)"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2022-01-13",
+      "event": "WhisperGate deployed on Ukrainian systems."
+    },
+    {
+      "date": "2022-01-14",
+      "event": "~70 Ukrainian government websites defaced."
+    },
+    {
+      "date": "2022-01-15",
+      "event": "Microsoft discloses WhisperGate (DEV-0586)."
+    },
+    {
+      "date": "2022-02-23",
+      "event": "HermeticWiper and HermeticWizard deployed hours before invasion."
+    },
+    {
+      "date": "2022-02-24",
+      "event": "IsaacWiper hits Ukrainian government network; invasion begins."
+    },
+    {
+      "date": "2022-03-14",
+      "event": "CaddyWiper detected in Ukrainian organisations."
+    },
+    {
+      "date": "2022-04-08",
+      "event": "CaddyWiper used with Industroyer2 against energy company."
+    },
+    {
+      "date": "2022-05-10",
+      "event": "UK/EU/US public attribution to Russia."
+    },
+    {
+      "date": "2022-10-11",
+      "event": "Prestige ransomware hits logistics firms in Ukraine and Poland."
+    },
+    {
+      "date": "2024-09-05",
+      "event": "US indicts five GRU Unit 29155 officers for WhisperGate."
+    }
+  ],
+  "relations": [
+    {
+      "target": "notpetya-2017",
+      "type": "successor",
+      "note": "WhisperGate reprised NotPetya's fake-ransomware wiper deception against Ukraine."
+    },
+    {
+      "target": "viasat-kasat-2022",
+      "type": "same-campaign",
+      "note": "Both part of Russia's cyber operations accompanying the 24 Feb 2022 invasion."
+    },
+    {
+      "target": "industroyer2-2022",
+      "type": "same-campaign",
+      "note": "CaddyWiper was co-deployed with Industroyer2 against the same energy company."
+    }
+  ],
+  "notable_facts": [
+    "HermeticWiper's code-signing certificate dated from April 2021, showing preparation ten months before the invasion.",
+    "The January defacement message falsely tried to implicate Ukrainian nationalists and included Polish text, a likely false-flag element.",
+    "Cadet Blizzard was elevated by Microsoft in 2023 as a distinct GRU actor separate from Sandworm."
+  ],
+  "disputed": [
+    "Attribution of HermeticWiper and IsaacWiper to a specific GRU unit is less firmly public than for WhisperGate and CaddyWiper.",
+    "The overall effect is debated: some analysts argue wipers achieved little strategic effect; others note significant hidden disruption."
+  ],
+  "sources": [
+    {
+      "title": "Destructive malware targeting Ukrainian organizations",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/01/15/destructive-malware-targeting-ukrainian-organizations/",
+      "type": "vendor-report",
+      "date": "2022-01-15",
+      "supports": [
+        "tooling",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Cadet Blizzard emerges as a novel and distinct Russian threat actor",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/",
+      "type": "vendor-report",
+      "date": "2023-06-14",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "IsaacWiper and HermeticWizard: New wiper and worm targeting Ukraine",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2022/03/01/isaacwiper-hermeticwizard-wiper-worm-targeting-ukraine/",
+      "type": "vendor-report",
+      "date": "2022-03-01",
+      "supports": [
+        "tooling",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "CaddyWiper: New wiper malware discovered in Ukraine",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2022/03/15/caddywiper-new-wiper-malware-discovered-ukraine/",
+      "type": "vendor-report",
+      "date": "2022-03-15",
+      "supports": [
+        "tooling"
+      ]
+    },
+    {
+      "title": "A year of wiper attacks in Ukraine",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2023/02/24/year-wiper-attacks-ukraine/",
+      "type": "vendor-report",
+      "date": "2023-02-24",
+      "supports": [
+        "tooling",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Destructive Malware Targeting Organizations in Ukraine (AA22-057A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-057a",
+      "type": "government",
+      "date": "2022-02-26",
+      "supports": [
+        "tooling",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Defending Ukraine: Early Lessons from the Cyber War",
+      "publisher": "Microsoft",
+      "url": "https://blogs.microsoft.com/on-the-issues/2022/06/22/defending-ukraine-early-lessons-from-the-cyber-war/",
+      "type": "vendor-report",
+      "date": "2022-06-22",
+      "supports": [
+        "impact.effects",
+        "attribution"
+      ]
+    },
+    {
+      "title": "Russia behind cyber-attack with Europe-wide impact an hour before Ukraine invasion",
+      "publisher": "UK NCSC",
+      "url": "https://www.ncsc.gov.uk/news/russia-behind-cyber-attack-with-europe-wide-impact-hour-before-ukraine-invasion",
+      "type": "government",
+      "date": "2022-05-10",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Five Russian GRU Officers and One Civilian Charged for Conspiring to Hack Ukrainian Government",
+      "publisher": "US DOJ (D. Maryland)",
+      "url": "https://www.justice.gov/usao-md/pr/five-russian-gru-officers-and-one-civilian-charged-conspiring-hack-ukrainian-government",
+      "type": "court-indictment",
+      "date": "2024-09-05",
+      "supports": [
+        "attribution",
+        "response.indictments"
+      ]
+    },
+    {
+      "title": "Russian National Charged for Conspiring with Russian Military Intelligence to Destroy Ukrainian Government Computer Systems and Data",
+      "publisher": "US DOJ (D. Maryland)",
+      "url": "https://www.justice.gov/usao-md/pr/russian-national-charged-conspiring-russian-military-intelligence-destroy-ukrainian",
+      "type": "court-indictment",
+      "date": "2024-06-26",
+      "supports": [
+        "response.indictments"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Victim counts per wiper family largely unpublished",
+      "Economic impact unknown"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "blaster-2003",
+  "name": "Blaster",
+  "aliases": ["MSBlast", "Lovsan", "Lovesan", "W32/Blaster", "W32.Blaster.Worm"],
+  "summary": "A Windows worm that from 11 August 2003 exploited the DCOM RPC buffer overflow patched four weeks earlier in MS03-026, scanning TCP/135, pulling its binary (msblast.exe) via TFTP and making infected XP/2000 machines repeatedly crash and reboot. It was programmed to SYN-flood windowsupdate.com from 16 August and carried the message 'billy gates why do you make this possible? Stop making money and fix your software!!'. Microsoft later counted at least 8 million, and possibly over 16 million, infected PCs.",
+  "why_it_matters": "Blaster hit home users at an unprecedented scale and was a key trigger for Microsoft enabling Windows Firewall by default in XP SP2, automatic updates, and its fixed monthly 'Patch Tuesday' cadence; its variants also produced some of the first US prosecutions of worm authors since Morris.",
+  "dates": {
+    "start": "2003-08-11",
+    "end": "2004",
+    "discovered": "2003-08-11",
+    "disclosed": "2003-08-11",
+    "precision": "day"
+  },
+  "categories": ["worm", "ddos"],
+  "attribution": {
+    "actors": [
+      {"id": "unknown", "name": "Unknown author of Blaster.A", "type": "unknown"},
+      {"id": "jeffrey-lee-parson", "name": "Jeffrey Lee Parson ('teekids'; Blaster.B variant only)", "type": "individual", "sponsor_country": "US"}
+    ],
+    "confidence": "low",
+    "attributed_by": ["US DOJ (Blaster.B variant only)"],
+    "motive": ["notoriety", "unknown"],
+    "notes": "The original Blaster.A author was never identified despite a $250,000 Microsoft bounty. Minnesota teenager Jeffrey Lee Parson released the Blaster.B ('teekids') variant, infecting more than 48,000 computers per prosecutors, and was sentenced to 18 months. A Romanian, Dan Dumitru Ciobanu, was charged for the Blaster.F variant."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "collateral", "note": "Largest infected population; windowsupdate.com DDoS target (Microsoft)."}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["consumer", "government", "education-research", "technology"],
+    "organizations": [
+      {"name": "Microsoft (windowsupdate.com)", "country": "US", "sector": "technology", "impact": "Planned SYN flood from 16 Aug blunted because Microsoft took the windowsupdate.com domain offline (real service was at windowsupdate.microsoft.com)."},
+      {"name": "US research universities (survey of 19)", "country": "US", "sector": "education-research", "impact": "Average ~$299,579 each spent over five weeks recovering from Blaster and variants."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["endpoint-os", "internet-infrastructure"],
+  "kill_chain": {
+    "initial_access": ["Exploit of DCOM RPC interface buffer overflow over TCP/135"],
+    "propagation": ["Sequential/random scanning of /24 networks for TCP/135", "Remote shell on TCP/4444 instructs victim to fetch msblast.exe from attacker via TFTP (UDP/69)"],
+    "persistence": ["Registry Run key 'windows auto update' launching msblast.exe"],
+    "payload_effect": ["RPC service crash forcing repeated system shutdown countdowns/reboots", "SYN flood against windowsupdate.com on/after 16 August and months Sept–Dec"],
+    "mitre_techniques": ["T1210", "T1046", "T1105", "T1547.001", "T1498.001", "T1529"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "blaster", "name": "Blaster / MSBlast / Lovsan", "kind": "worm", "role": "Self-propagating RPC worm with DDoS payload"},
+      {"id": "welchia", "name": "Welchia / Nachi", "kind": "worm", "role": "Counter-worm (from 18 Aug 2003) that removed Blaster and patched, but itself flooded networks"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2003-0352", "name": "DCOM RPC interface buffer overflow (MS03-026)", "vendor": "Microsoft", "product": "Windows NT 4.0 / 2000 / XP / Server 2003", "zero_day": false}
+    ],
+    "infrastructure_notes": "Vulnerability reported by Polish group Last Stage of Delirium; MS03-026 released 16 July 2003; public exploit code circulated late July."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No credible global estimate. Bailey et al. cite a survey of 19 US research universities averaging $299,579 each in recovery over five weeks."
+    },
+    "systems_affected": 8000000,
+    "organizations_affected": null,
+    "downtime": "Acute outbreak August–September 2003; infections persisted for years on unpatched machines.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "At least 8 million (possibly >16 million) PCs infected per Microsoft cleanup-tool and Windows Update data, versus ~500,000 estimated from scan probes in August 2003",
+      "Mass reboot loops on home and enterprise Windows XP/2000 machines",
+      "Welchia counter-worm compounded network congestion, e.g. in enterprise and government networks"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 3, "physical": 0, "scale": 5, "societal": 1, "strategic": 2, "novelty": 1},
+    "rationale": "Economic impact likely hundreds of millions (no reliable figure), scored 3 conservatively. Scale 5 with 8–16 million infected PCs worldwide. Limited essential-service disruption; claims it contributed to the 2003 Northeast blackout were not supported by the official task force. Strategic 2: drove Microsoft security engineering changes (XP SP2 firewall-on-default, automatic updates) and prosecutions. Technically ordinary exploit-and-scan worm."
+  },
+  "response": {
+    "indictments": ["Jeffrey Lee Parson (W.D. Wash.) indicted Sept 2003 for Blaster.B; sentenced 28 Jan 2005 to 18 months, 3 years supervised release, 100 hours community service", "Dan Dumitru Ciobanu (Romania) charged in 2003 for Blaster.F variant"],
+    "sanctions": [],
+    "policy_changes": ["Microsoft Anti-Virus Reward Program (Nov 2003) offered $250,000 for the Blaster author", "Windows XP SP2 (Aug 2004) enabled Windows Firewall by default", "Microsoft released free Blaster removal tool via Windows Update (Jan 2004)"],
+    "takedowns": ["Microsoft removed the windowsupdate.com DNS record to neutralise the scheduled flood"]
+  },
+  "timeline": [
+    {"date": "2003-07-16", "event": "Microsoft releases MS03-026."},
+    {"date": "2003-08-11", "event": "Blaster begins spreading; CERT/CC Advisory CA-2003-20."},
+    {"date": "2003-08-16", "event": "Scheduled SYN flood against windowsupdate.com largely fizzles after Microsoft drops the domain."},
+    {"date": "2003-08-18", "event": "Welchia/Nachi counter-worm appears."},
+    {"date": "2003-08-29", "event": "FBI arrests Jeffrey Lee Parson for Blaster.B."},
+    {"date": "2004-01", "event": "Microsoft releases Blaster cleanup tool."},
+    {"date": "2004-04-05", "event": "Microsoft data shows at least 8 million infected PCs."},
+    {"date": "2005-01-28", "event": "Parson sentenced to 18 months."}
+  ],
+  "relations": [
+    {"target": "sql-slammer-2003", "type": "precursor", "note": "Part of the 2003 wave of worms on Microsoft flaws (Slammer, Blaster, Welchia, Sobig) that forced Microsoft's security overhaul."},
+    {"target": "conficker-2008", "type": "inspired", "note": "Conficker reprised the Blaster model (wormable Windows RPC service bug, MS08-067) five years later at similar scale."}
+  ],
+  "notable_facts": [
+    "Embedded strings: 'I just want to say LOVE YOU SAN!!' and 'billy gates why do you make this possible ? Stop making money and fix your software!!'.",
+    "Scan-based estimates undercounted infections by more than an order of magnitude compared with Microsoft's endpoint telemetry."
+  ],
+  "disputed": [
+    "Speculation (including by Bruce Schneier) that Blaster contributed to the 14 August 2003 Northeast blackout by degrading FirstEnergy's systems was not supported by the US–Canada Power System Outage Task Force.",
+    "Infection total: 8 million (cleanup-tool runs) vs 16+ million (Windows Update detections, possible double counting)."
+  ],
+  "sources": [
+    {"title": "Microsoft Security Bulletin MS03-026: Buffer Overrun in RPC Interface Could Allow Code Execution", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2003/ms03-026", "type": "company-disclosure", "date": "2003-07-16", "supports": ["tooling.vulnerabilities"]},
+    {"title": "Minneapolis Man Sentenced to Prison for Releasing Blaster Computer Worm Variant", "publisher": "US Department of Justice", "url": "https://www.justice.gov/archive/criminal/cybercrime/press-releases/2005/parsonSent.htm", "type": "court-indictment", "date": "2005-01-28", "supports": ["attribution", "response.indictments"]},
+    {"title": "Blaster hits 8m PCs (Microsoft data)", "publisher": "The Register", "url": "https://www.theregister.com/2004/04/05/blaster_hits_8m_pcs/", "type": "journalism", "date": "2004-04-05", "supports": ["impact.systems_affected", "disputed"]},
+    {"title": "The Blaster Worm: Then and Now (Bailey, Cooke, Jahanian, Watson, Nazario; IEEE Security & Privacy 2005)", "publisher": "University of Michigan / IEEE", "url": "https://vhosts.eecs.umich.edu/fjgroup/pubs/blaster-ieeesp.pdf", "type": "academic", "date": "2005", "supports": ["impact.economic_loss_usd", "kill_chain"]},
+    {"title": "RPC DCOM WORM (MSBLASTER) — ISC diary", "publisher": "SANS Internet Storm Center", "url": "https://isc.sans.edu/diary/RPC+DCOM+WORM+MSBLASTER/25", "type": "vendor-report", "date": "2003-08-11", "supports": ["kill_chain", "dates"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["No reliable global cost estimate.", "Original author unidentified.", "IEEE S&P paper PDF retrieved but not machine-parsed; figure taken from search excerpt."],
+    "last_reviewed": "2026-11-30"
+  }
+}

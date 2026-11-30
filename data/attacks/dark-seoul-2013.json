@@ -1,0 +1,337 @@
+{
+  "id": "dark-seoul-2013",
+  "name": "Dark Seoul (March 20, 2013 South Korea wiper attack)",
+  "aliases": [
+    "DarkSeoul",
+    "3.20 cyber terror",
+    "Operation Troy",
+    "Jokra wiper",
+    "Whois Team attack"
+  ],
+  "summary": "At 2 p.m. on March 20, 2013, wiper malware simultaneously erased hard drives and master boot records on about 48,000 computers and servers at South Korean broadcasters KBS, MBC and YTN and at banks including Shinhan, Nonghyup and Jeju Bank, disrupting ATMs, mobile and online banking for days. Part of the malware was distributed by abusing patch-management servers of local security vendors (AhnLab and Hauri). South Korea's investigation attributed the attack to North Korea's Reconnaissance General Bureau, and McAfee and Symantec tied it to a multi-year espionage and sabotage campaign dating to 2009.",
+  "why_it_matters": "One of the first large-scale destructive cyberattacks against a nation's media and financial sectors, and an early demonstration of North Korea's willingness to use wipers for coercion. It pioneered the abuse of centralized patch-management/update infrastructure to mass-deploy a wiper and foreshadowed the Lazarus playbook later used against Sony Pictures.",
+  "dates": {
+    "start": "2012-06",
+    "end": "2013-03-20",
+    "discovered": "2013-03-20",
+    "disclosed": "2013-03-20",
+    "precision": "day"
+  },
+  "categories": [
+    "destruction-wiper",
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group / DarkSeoul gang (DPRK RGB)",
+        "aliases": [
+          "DarkSeoul gang",
+          "NewRomanic Cyber Army Team",
+          "Whois Hacking Team",
+          "Operation Troy actors"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "Reconnaissance General Bureau",
+        "mitre_group": "G0032"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "South Korean government joint investigation team / KISA (April 10, 2013)",
+      "Symantec (DarkSeoul gang)",
+      "McAfee (Operation Troy)"
+    ],
+    "motive": [
+      "geopolitical",
+      "military",
+      "espionage"
+    ],
+    "notes": "Seoul's probe traced access to six computers in North Korea using over 1,000 IP addresses in 40 countries (13 traced to North Korea), found reuse of 30 of 76 malware samples from previous DPRK attacks, and said preparation began in June 2012. Personas 'Whois Team' and 'NewRomanic Cyber Army Team' claimed parts of the attack. Early reporting briefly blamed a Chinese IP, which turned out to be an internal NongHyup address."
+  },
+  "geography": {
+    "origin_countries": [
+      "KP"
+    ],
+    "target_countries": [
+      {
+        "country": "KR",
+        "role": "primary",
+        "note": "Broadcasters and banks; espionage component also targeted South Korean military"
+      },
+      {
+        "country": "US",
+        "role": "secondary",
+        "note": "McAfee's Operation Troy found espionage targeting US forces in Korea"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "media-entertainment",
+      "finance-banking",
+      "military-defense"
+    ],
+    "organizations": [
+      {
+        "name": "KBS (Korean Broadcasting System)",
+        "country": "KR",
+        "sector": "media-entertainment",
+        "impact": "Staff unable to use news systems for days; programming continued"
+      },
+      {
+        "name": "MBC (Munhwa Broadcasting Corporation)",
+        "country": "KR",
+        "sector": "media-entertainment",
+        "impact": "Computers wiped"
+      },
+      {
+        "name": "YTN",
+        "country": "KR",
+        "sector": "media-entertainment",
+        "impact": "Computers wiped"
+      },
+      {
+        "name": "Shinhan Bank",
+        "country": "KR",
+        "sector": "finance-banking",
+        "impact": "Banking services and ATMs disrupted"
+      },
+      {
+        "name": "Nonghyup (NH) Bank",
+        "country": "KR",
+        "sector": "finance-banking",
+        "impact": "Banking services and ATMs disrupted"
+      },
+      {
+        "name": "Jeju Bank",
+        "country": "KR",
+        "sector": "finance-banking",
+        "impact": "Banking services disrupted"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "boot",
+    "endpoint-os",
+    "software-supply-chain",
+    "managed-service-provider",
+    "web-application"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Long-running intrusions via compromised Korean websites (watering holes) and spear-phishing since 2009-2012",
+      "Compromise of administrator accounts for AhnLab and Hauri patch-management servers inside victims"
+    ],
+    "propagation": [
+      "Wiper pushed to endpoints through victims' centralized patch-management/update servers",
+      "Remote wiping of Unix/Linux systems via stored SSH credentials (mRemote/SecureCRT config abuse)"
+    ],
+    "persistence": [
+      "Troy-family backdoors used for espionage since 2009"
+    ],
+    "payload_effect": [
+      "Synchronized MBR and file overwrite at 14:00 KST with strings 'PRINCPES'/'HASTATI'",
+      "Termination of AhnLab and Hauri antivirus processes before wiping",
+      "Espionage: keyword search for military terms (e.g., 'Key Resolve', 'secret') and exfiltration over IRC"
+    ],
+    "mitre_techniques": [
+      "T1189",
+      "T1566.001",
+      "T1072",
+      "T1562.001",
+      "T1561.002",
+      "T1485",
+      "T1529",
+      "T1021.004"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "jokra",
+        "name": "Jokra / DarkSeoul wiper (Trojan.Jokra)",
+        "kind": "wiper",
+        "role": "MBR/disk wiper for Windows with remote Unix wiping component"
+      },
+      {
+        "id": "troy-backdoor",
+        "name": "Troy family (NSTar, Tdrop, Concealment Troy)",
+        "kind": "rat-backdoor",
+        "role": "Espionage implants and droppers used 2009-2013"
+      },
+      {
+        "id": "castov",
+        "name": "Trojan.Castov",
+        "kind": "botnet",
+        "role": "DDoS tool used in follow-on June 25, 2013 attacks"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Investigators found access from six PCs in North Korea via >1,000 IPs in 40 countries. McAfee found wiper and espionage tools compiled with the same directory structure, crypto key and compiler. A follow-on DDoS/defacement wave hit South Korean government sites on June 25, 2013 (Korean War anniversary)."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No authoritative figure; Korean press and think-tank estimates of ~KRW 800-900 billion (~$700-800M) circulated but methodology unclear."
+    },
+    "systems_affected": 48000,
+    "organizations_affected": 6,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Banking services hampered for 2-5 days; broadcaster staff unable to log on to news systems for several days.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "About 48,000 computers and servers wiped (South Korean investigation)",
+      "ATMs, branch terminals, internet and mobile banking disrupted at several banks",
+      "Broadcast newsrooms crippled though programming continued",
+      "No bank records or personal data compromised per Financial Services Commission",
+      "South Korea doubled its cyber security budget and planned to train 5,000 cyber warriors"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 2,
+      "novelty": 2
+    },
+    "rationale": "Economic 2: tens of thousands of machines rebuilt; no reliable figure. Physical 0. Scale 2: six major organizations in two sectors of one country, 48,000 machines. Societal 2: multi-day disruption of national banking access and broadcast newsrooms. Strategic 2: prompted South Korean budget and doctrine increases but no sanctions. Novelty 2: notable abuse of patch-management servers for synchronized mass wiping."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "South Korea announced doubled cyber-security budget and training of 5,000 cyber specialists (2013)",
+      "National Cyber Security Master Plan (July 2013) assigning NIS as control tower",
+      "Tightened rules on patch-management server security for financial institutions"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2009-07-04",
+      "event": "First DDoS/wiper attacks later linked to the DarkSeoul gang (Symantec)."
+    },
+    {
+      "date": "2012-06",
+      "event": "Preparation for the March 2013 operation begins (Korean investigation)."
+    },
+    {
+      "date": "2013-03-20",
+      "event": "14:00 KST: wipers hit KBS, MBC, YTN, Shinhan, Nonghyup, Jeju Bank."
+    },
+    {
+      "date": "2013-03-21",
+      "event": "Regulators wrongly cite a Chinese IP; later corrected to an internal Nonghyup address."
+    },
+    {
+      "date": "2013-04-10",
+      "event": "South Korean government attributes attack to North Korea's Reconnaissance General Bureau."
+    },
+    {
+      "date": "2013-06-25",
+      "event": "Follow-on DDoS and defacements on Korean War anniversary attributed to the same gang (Symantec)."
+    },
+    {
+      "date": "2013-07-09",
+      "event": "McAfee publishes 'Dissecting Operation Troy' linking wiper to a 4-year espionage campaign."
+    }
+  ],
+  "relations": [
+    {
+      "target": "sony-pictures-2014",
+      "type": "precursor",
+      "note": "Same DPRK cluster; the Sony wiper repeated Dark Seoul's synchronized MBR wipe, hacktivist persona and messaging playbook (Novetta Operation Blockbuster linked the families)."
+    }
+  ],
+  "notable_facts": [
+    "Wiper strings 'PRINCPES' and 'HASTATI' (Roman army ranks) appeared in the overwritten sectors.",
+    "Infected machines displayed a skull image signed by the 'Whois Team' at some victims.",
+    "The espionage malware specifically searched for terms such as 'Key Resolve' (a US-ROK exercise) and 'Joint Chiefs of Staff'."
+  ],
+  "disputed": [
+    "Machine count: 48,000 (government) vs ~32,000 in early reporting.",
+    "Economic loss figures in Korean media are unverified.",
+    "Palo Alto Unit 42 noted North Korean involvement was not independently proven by public technical evidence beyond the Korean government probe."
+  ],
+  "sources": [
+    {
+      "title": "South Korea Probe Blames North for Cyber Attack",
+      "publisher": "Voice of America",
+      "url": "https://www.voanews.com/a/skorea-probe-blames-north-for-cyber-attack/1638361.html",
+      "type": "journalism",
+      "date": "2013-04-10",
+      "supports": [
+        "attribution",
+        "impact.systems_affected"
+      ]
+    },
+    {
+      "title": "South Korea says North Korea behind computer crash in March",
+      "publisher": "CBS News / AP",
+      "url": "https://www.cbsnews.com/news/south-korea-says-north-korea-behind-computer-crash-in-march",
+      "type": "journalism",
+      "date": "2013-04-10",
+      "supports": [
+        "impact.downtime",
+        "targets.organizations",
+        "attribution.notes"
+      ]
+    },
+    {
+      "title": "Four Years of DarkSeoul Cyberattacks Against South Korea Continue on Anniversary of Korean War",
+      "publisher": "Symantec",
+      "url": "https://www.security.com/threat-intelligence/darkseoul-cyberattacks-south-korea",
+      "type": "vendor-report",
+      "date": "2013-06-26",
+      "supports": [
+        "attribution",
+        "timeline",
+        "tooling.malware"
+      ]
+    },
+    {
+      "title": "Data Wiping Attacks in South Korea Were Culmination of Multi-Year Espionage Campaign",
+      "publisher": "SecurityWeek (on McAfee 'Dissecting Operation Troy')",
+      "url": "https://www.securityweek.com/data-wiping-attacks-south-korea-were-culmination-multi-year-espionage-campaign",
+      "type": "journalism",
+      "date": "2013-07-09",
+      "supports": [
+        "kill_chain",
+        "notable_facts",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "TDrop2 Attacks Suggest Dark Seoul Attackers Return",
+      "publisher": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/tdrop2-attacks-suggest-dark-seoul-attackers-return/",
+      "type": "vendor-report",
+      "date": "2015-09",
+      "supports": [
+        "attribution",
+        "disputed"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "McAfee primary report not retrievable (access denied); summarized via SecurityWeek",
+      "No official economic loss figure",
+      "Patch-management abuse details from vendor reporting, not a government report"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

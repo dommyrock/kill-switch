@@ -1,0 +1,320 @@
+{
+  "id": "sql-slammer-2003",
+  "name": "SQL Slammer",
+  "aliases": [
+    "Sapphire",
+    "SQLSlammer",
+    "W32.SQLExp.Worm",
+    "Helkern"
+  ],
+  "summary": "A 376-byte worm carried in a single UDP packet to port 1434 that exploited a buffer overflow in the Microsoft SQL Server 2000 / MSDE Resolution Service (MS02-039), patched six months earlier. Released shortly before 05:30 UTC on Saturday 25 January 2003, it doubled its infected population every ~8.5 seconds, infected over 90% of vulnerable hosts within ten minutes (at least 75,000), and its scanning traffic saturated links worldwide. Collateral effects included most of Bank of America's 13,000 ATMs going offline, South Korea's internet largely collapsing for half a day, airline check-in failures, a 911 call-centre outage in Bellevue, Washington, and loss of the safety display system at the shut-down Davis-Besse nuclear plant.",
+  "why_it_matters": "The fastest-spreading worm ever measured, it proved that a payload-free worm could degrade national infrastructure (banking, emergency services, a nuclear plant's safety display) purely through traffic, and that IT-network worms could cross into supposedly isolated operational networks.",
+  "dates": {
+    "start": "2003-01-25",
+    "end": "2003-01-26",
+    "discovered": "2003-01-25",
+    "disclosed": "2003-01-25",
+    "precision": "day"
+  },
+  "categories": [
+    "worm"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unknown author",
+        "type": "unknown"
+      }
+    ],
+    "confidence": "unknown",
+    "attributed_by": [],
+    "motive": [
+      "unknown"
+    ],
+    "notes": "Code derived closely from David Litchfield's (NGS Software) public proof-of-concept presented at Black Hat 2002. Author never identified. Early reports suggested outbreak first noticed in South Korea, but origin is unknown."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "KR",
+        "role": "collateral",
+        "note": "KT, Hanaro and Durunet ISPs largely down; most fixed and mobile users offline for ~half a day."
+      },
+      {
+        "country": "US",
+        "role": "collateral",
+        "note": "Bank of America ATMs, Continental Airlines, Bellevue 911, Davis-Besse plant network."
+      },
+      {
+        "country": "PT",
+        "role": "collateral",
+        "note": "Netcabo cable subscribers offline >12 hours (reader report to The Register)."
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "London investment banks affected."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "finance-banking",
+      "telecom",
+      "internet-services",
+      "transportation-aviation",
+      "nuclear",
+      "government",
+      "technology"
+    ],
+    "organizations": [
+      {
+        "name": "Bank of America",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Majority of ~13,000 ATMs unable to process transactions on 25 Jan."
+      },
+      {
+        "name": "KT Corp / Hanaro Telecom",
+        "country": "KR",
+        "sector": "telecom",
+        "impact": "Almost all KT customers lost connectivity; share prices fell."
+      },
+      {
+        "name": "Continental Airlines",
+        "country": "US",
+        "sector": "transportation-aviation",
+        "impact": "Ticketing/check-in disruption led to delays and cancellations."
+      },
+      {
+        "name": "City of Bellevue 911 centre",
+        "country": "US",
+        "sector": "government",
+        "impact": "911 dispatch terminals failed because they shared infected city servers."
+      },
+      {
+        "name": "Davis-Besse Nuclear Power Station (FirstEnergy)",
+        "country": "US",
+        "sector": "nuclear",
+        "impact": "Safety Parameter Display System and plant process computer unavailable for several hours; plant was already shut down. Entry via contractor connection bypassing firewall."
+      },
+      {
+        "name": "Microsoft",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Windows XP activation servers and internal systems affected."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "database-data-store",
+    "internet-infrastructure",
+    "telecom-core",
+    "ics-supervisory",
+    "financial-messaging"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Single 404-byte UDP packet to port 1434 overflowing SQL Server Resolution Service stack"
+    ],
+    "propagation": [
+      "Random-address scanning limited only by bandwidth (peak >55 million scans/s globally within 3 minutes)",
+      "Spoofable UDP; no connection setup"
+    ],
+    "persistence": [
+      "None; memory-resident, removed by restart"
+    ],
+    "payload_effect": [
+      "No malicious payload; collateral denial of service from scan traffic and crashed database servers"
+    ],
+    "mitre_techniques": [
+      "T1210",
+      "T1190",
+      "T1046",
+      "T1498.001"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "sql-slammer",
+        "name": "SQL Slammer / Sapphire",
+        "kind": "worm",
+        "role": "Single-packet UDP worm"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2002-0649",
+        "name": "SQL Server 2000 Resolution Service buffer overflow (MS02-039)",
+        "vendor": "Microsoft",
+        "product": "SQL Server 2000 / MSDE 2000",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "MSDE was embedded in many third-party products, so many owners did not know they ran vulnerable SQL Server code. Patch (MS02-039) released July 2002."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 750000000,
+      "high": 1250000000,
+      "best_estimate": null,
+      "basis": "Computer Economics estimated worldwide damage would exceed $750M; other reported industry estimates ranged up to ~$1.05–1.25B (nominal 2003 USD). No rigorous measurement."
+    },
+    "systems_affected": 75000,
+    "organizations_affected": null,
+    "downtime": "Acute disruption ~12 hours on 25 Jan 2003; most networks recovered by 26 Jan.",
+    "physical_damage": false,
+    "casualties": "None reported; Bellevue 911 outage posed life-safety risk.",
+    "effects": [
+      "At least 75,000 hosts infected; 90% of vulnerable population within 10 minutes; 8.5-second initial doubling time",
+      "South Korea's internet largely offline for ~half a day",
+      "Most Bank of America ATMs offline",
+      "Flight cancellations at Continental Airlines",
+      "Bellevue, WA 911 dispatch disruption",
+      "Davis-Besse SPDS and plant process computer offline ~5 hours; NRC issued Information Notice 2003-14"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 1,
+      "scale": 4,
+      "societal": 3,
+      "strategic": 2,
+      "novelty": 4
+    },
+    "rationale": "Loss estimates straddle $0.75–1.25B, scored 3. Physical 1: brief disruption of a nuclear plant's safety display and 911 dispatch, no physical process manipulated. Scale 4: tens of thousands of hosts across many countries but bounded by vulnerable SQL population. Societal 3: a national-scale internet outage in South Korea and nationwide ATM failure for a top US bank. Strategic 2: NRC notice, patching-practice debate. Novelty 4: fastest worm in history, first to infect nearly its whole vulnerable population in minutes via a single packet."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "NRC Information Notice 2003-14 (29 Aug 2003) warning nuclear licensees of worm risk to plant networks",
+      "Widespread ISP filtering of UDP/1434"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2002-07-24",
+      "event": "Microsoft releases MS02-039."
+    },
+    {
+      "date": "2002-08",
+      "event": "David Litchfield presents exploit proof-of-concept at Black Hat."
+    },
+    {
+      "date": "2003-01-25T05:30Z",
+      "event": "Slammer released; saturates global networks within minutes."
+    },
+    {
+      "date": "2003-01-25",
+      "event": "Bank of America ATMs, Korean ISPs, Continental Airlines, Bellevue 911 and Davis-Besse plant network affected."
+    },
+    {
+      "date": "2003-08-29",
+      "event": "NRC Information Notice 2003-14 on Davis-Besse incident."
+    }
+  ],
+  "relations": [
+    {
+      "target": "code-red-2001",
+      "type": "inspired",
+      "note": "Random-scanning service-exploit worm model, two orders of magnitude faster than Code Red."
+    },
+    {
+      "target": "blaster-2003",
+      "type": "successor",
+      "note": "Second of the 2003 wave of Microsoft-vulnerability worms that drove Microsoft's monthly patch cycle and XP SP2."
+    }
+  ],
+  "notable_facts": [
+    "The entire worm fit in one 376-byte payload; network bandwidth, not CPU, limited its spread.",
+    "Slammer remained detectable on the internet for years afterward from unpatched MSDE instances."
+  ],
+  "disputed": [
+    "Origin unknown; early claims it started in Korea or Asia are unproven.",
+    "Economic loss figures are industry estimates without methodology."
+  ],
+  "sources": [
+    {
+      "title": "The Spread of the Sapphire/Slammer Worm",
+      "publisher": "CAIDA / ICSI / UCSD (Moore, Paxson, Savage, Shannon, Staniford, Weaver)",
+      "url": "https://www.caida.org/catalog/papers/2003_sapphire/",
+      "type": "academic",
+      "date": "2003-02",
+      "supports": [
+        "impact.systems_affected",
+        "kill_chain",
+        "dates"
+      ]
+    },
+    {
+      "title": "Inside the Slammer Worm (IEEE Security & Privacy)",
+      "publisher": "IEEE / UCSD",
+      "url": "https://cseweb.ucsd.edu/~savage/papers/IEEESP03.pdf",
+      "type": "academic",
+      "date": "2003-07",
+      "supports": [
+        "kill_chain",
+        "impact"
+      ]
+    },
+    {
+      "title": "Microsoft Security Bulletin MS02-039",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2002/ms02-039",
+      "type": "company-disclosure",
+      "date": "2002-07-24",
+      "supports": [
+        "tooling.vulnerabilities"
+      ]
+    },
+    {
+      "title": "ATMs, ISPs hit by Slammer",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2003/01/27/atms_isps_hit_by_slammer/",
+      "type": "journalism",
+      "date": "2003-01-27",
+      "supports": [
+        "targets.organizations",
+        "geography"
+      ]
+    },
+    {
+      "title": "NRC Information Notice 2003-14: Potential Vulnerability of Plant Computer Network to Worm Infection",
+      "publisher": "US Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/docs/ML0324/ML032410430.pdf",
+      "type": "government",
+      "date": "2003-08-29",
+      "supports": [
+        "targets.organizations",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Blaster and the Great Blackout",
+      "publisher": "Bruce Schneier (Salon)",
+      "url": "https://www.schneier.com/essays/archives/2003/12/blaster_and_the_grea.html",
+      "type": "journalism",
+      "date": "2003-12",
+      "supports": [
+        "targets.organizations"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Economic loss is industry estimate only.",
+      "Full NRC notice text not machine-read (PDF); Davis-Besse details from NRC press release summaries and press."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

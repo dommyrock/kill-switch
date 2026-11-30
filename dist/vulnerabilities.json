@@ -1,0 +1,666 @@
+[
+  {
+    "id": "CVE-2017-0145",
+    "name": "EternalRomance (MS17-010)",
+    "vendor": "Microsoft",
+    "product": "Windows SMBv1",
+    "attacks": [
+      "bad-rabbit-2017",
+      "notpetya-2017",
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "CVE-2017-0144",
+    "name": "EternalBlue (MS17-010)",
+    "vendor": "Microsoft",
+    "product": "Windows SMBv1",
+    "attacks": [
+      "notpetya-2017",
+      "shadow-brokers-2016",
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "CVE-2008-4250",
+    "name": "Windows Server service RPC vulnerability (MS08-067)",
+    "vendor": "Microsoft",
+    "product": "Windows 2000/XP/Server 2003/Vista/Server 2008",
+    "attacks": [
+      "conficker-2008",
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "CVE-2010-2568",
+    "name": "Windows Shell LNK (MS10-046)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "flame-2012",
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "CVE-2010-2729",
+    "name": "Print Spooler (MS10-061)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "flame-2012",
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "help-desk-social-engineering",
+    "name": "Help-desk password reset social engineering (no CVE)",
+    "attacks": [
+      "marks-spencer-2025",
+      "mgm-caesars-2023"
+    ]
+  },
+  {
+    "id": "x-trader-installer-trojanized",
+    "name": "Trojanized X_TRADER installer signed with valid Trading Technologies certificate",
+    "vendor": "Trading Technologies",
+    "product": "X_TRADER",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "CVE-2019-0604",
+    "name": "SharePoint remote code execution",
+    "vendor": "Microsoft",
+    "product": "SharePoint Server",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "bangladesh-bank-swift-hygiene",
+    "name": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)",
+    "vendor": "Bangladesh Bank",
+    "product": "SWIFT Alliance Access deployment",
+    "attacks": [
+      "bangladesh-bank-2016"
+    ]
+  },
+  {
+    "id": "CVE-2003-0352",
+    "name": "DCOM RPC interface buffer overflow (MS03-026)",
+    "vendor": "Microsoft",
+    "product": "Windows NT 4.0 / 2000 / XP / Server 2003",
+    "attacks": [
+      "blaster-2003"
+    ]
+  },
+  {
+    "id": "windows-autorun-abuse",
+    "name": "Windows AutoRun on removable media (design weakness)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "buckshot-yankee-2008"
+    ]
+  },
+  {
+    "id": "CVE-2001-0500",
+    "name": "IIS Indexing Service idq.dll buffer overflow (MS01-033)",
+    "vendor": "Microsoft",
+    "product": "IIS 4.0/5.0 Index Server",
+    "attacks": [
+      "code-red-2001"
+    ]
+  },
+  {
+    "id": "colonial-legacy-vpn-no-mfa",
+    "name": "Legacy VPN account without MFA (misconfiguration, no CVE)",
+    "vendor": "Colonial Pipeline",
+    "product": "VPN",
+    "attacks": [
+      "colonial-pipeline-2021"
+    ]
+  },
+  {
+    "id": "CVE-2020-1472",
+    "name": "Zerologon",
+    "vendor": "Microsoft",
+    "product": "Windows Netlogon",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "diginotar-unpatched-dmz-web-servers",
+    "name": "Outdated software on DigiNotar public web servers",
+    "vendor": "DigiNotar",
+    "product": "Public web servers",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "CVE-2017-5638",
+    "name": "Apache Struts 2 Jakarta Multipart parser RCE",
+    "vendor": "Apache",
+    "product": "Struts 2",
+    "attacks": [
+      "equifax-2017"
+    ]
+  },
+  {
+    "id": "CVE-2021-26855",
+    "name": "ProxyLogon (SSRF)",
+    "vendor": "Microsoft",
+    "product": "Exchange Server",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-26857",
+    "name": "Exchange Unified Messaging insecure deserialisation",
+    "vendor": "Microsoft",
+    "product": "Exchange Server",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-26858",
+    "name": "Exchange post-auth arbitrary file write",
+    "vendor": "Microsoft",
+    "product": "Exchange Server",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-27065",
+    "name": "Exchange post-auth arbitrary file write",
+    "vendor": "Microsoft",
+    "product": "Exchange Server",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "flame-md5-collision-ms-terminal-server-licensing",
+    "name": "MD5 chosen-prefix collision against Microsoft Terminal Server Licensing Service certificates (Security Advisory 2718704)",
+    "vendor": "Microsoft",
+    "product": "Windows PKI / Terminal Server Licensing",
+    "attacks": [
+      "flame-2012"
+    ]
+  },
+  {
+    "id": "CVE-2025-41450",
+    "name": "Danfoss AK-SM 800A 'code of the day' authentication bypass",
+    "vendor": "Danfoss",
+    "product": "AK-SM 800A",
+    "attacks": [
+      "france-refrigeration-2026"
+    ]
+  },
+  {
+    "id": "CVE-2015-5374",
+    "name": "Siemens SIPROTEC 4 / Compact EN100 DoS",
+    "vendor": "Siemens",
+    "product": "SIPROTEC 4 and SIPROTEC Compact (EN100 module)",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "CVE-2025-31324",
+    "name": "SAP NetWeaver Visual Composer unauthenticated file upload (suspected, unconfirmed)",
+    "vendor": "SAP",
+    "product": "NetWeaver",
+    "attacks": [
+      "jaguar-land-rover-2025"
+    ]
+  },
+  {
+    "id": "CVE-2025-42999",
+    "name": "SAP NetWeaver Visual Composer deserialization (suspected, unconfirmed)",
+    "vendor": "SAP",
+    "product": "NetWeaver",
+    "attacks": [
+      "jaguar-land-rover-2025"
+    ]
+  },
+  {
+    "id": "CVE-2021-30116",
+    "name": "Kaseya VSA credential leak / business-logic flaw",
+    "vendor": "Kaseya",
+    "product": "VSA (on-premises)",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-30119",
+    "name": "Kaseya VSA cross-site scripting",
+    "vendor": "Kaseya",
+    "product": "VSA (on-premises)",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-30120",
+    "name": "Kaseya VSA 2FA bypass",
+    "vendor": "Kaseya",
+    "product": "VSA (on-premises)",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-44228",
+    "name": "Log4Shell",
+    "vendor": "Apache Software Foundation",
+    "product": "Log4j 2",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-45046",
+    "name": "Log4j incomplete fix (Thread Context lookup RCE)",
+    "vendor": "Apache Software Foundation",
+    "product": "Log4j 2",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-45105",
+    "name": "Log4j recursive lookup DoS",
+    "vendor": "Apache Software Foundation",
+    "product": "Log4j 2",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "CVE-2021-44832",
+    "name": "Log4j JDBC Appender RCE",
+    "vendor": "Apache Software Foundation",
+    "product": "Log4j 2",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "medibank-vpn-no-mfa",
+    "name": "VPN without multi-factor authentication (misconfiguration, no CVE)",
+    "vendor": "Medibank",
+    "product": "Palo Alto GlobalProtect VPN deployment",
+    "attacks": [
+      "medibank-2022"
+    ]
+  },
+  {
+    "id": "iot-default-credentials",
+    "name": "Factory-default Telnet credentials on IoT devices",
+    "vendor": "Various (incl. Hangzhou XiongMai)",
+    "product": "IP cameras, DVRs, routers",
+    "attacks": [
+      "mirai-dyn-2016"
+    ]
+  },
+  {
+    "id": "sendmail-debug-1988",
+    "name": "sendmail DEBUG mode remote command execution",
+    "vendor": "BSD / sendmail",
+    "product": "sendmail",
+    "attacks": [
+      "morris-worm-1988"
+    ]
+  },
+  {
+    "id": "fingerd-gets-overflow-1988",
+    "name": "fingerd gets() buffer overflow",
+    "vendor": "BSD",
+    "product": "fingerd (4.3BSD VAX)",
+    "attacks": [
+      "morris-worm-1988"
+    ]
+  },
+  {
+    "id": "CVE-2023-34362",
+    "name": "MOVEit Transfer SQL injection",
+    "vendor": "Progress Software",
+    "product": "MOVEit Transfer",
+    "attacks": [
+      "moveit-2023"
+    ]
+  },
+  {
+    "id": "CVE-2023-35036",
+    "name": "MOVEit Transfer SQL injection (follow-on, found in code review)",
+    "vendor": "Progress Software",
+    "product": "MOVEit Transfer",
+    "attacks": [
+      "moveit-2023"
+    ]
+  },
+  {
+    "id": "CVE-2023-35708",
+    "name": "MOVEit Transfer SQL injection (follow-on)",
+    "vendor": "Progress Software",
+    "product": "MOVEit Transfer",
+    "attacks": [
+      "moveit-2023"
+    ]
+  },
+  {
+    "id": "medoc-update-server-compromise",
+    "name": "Compromised M.E.Doc update infrastructure (unpatched, outdated server software reported)",
+    "vendor": "Intellect Service / Linkos Group",
+    "product": "M.E.Doc",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "CVE-2010-0249",
+    "name": "Internet Explorer HTML Object Memory Corruption / use-after-free (Aurora; Advisory 979352, MS10-002)",
+    "vendor": "Microsoft",
+    "product": "Internet Explorer 6/7/8",
+    "attacks": [
+      "operation-aurora-2009"
+    ]
+  },
+  {
+    "id": "private-apn-flat-network",
+    "name": "Private APN without device isolation",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "ronin-validator-key-compromise",
+    "name": "Ronin 5-of-9 validator threshold with stale Axie DAO allow-list (design weakness, no CVE)",
+    "vendor": "Sky Mavis",
+    "product": "Ronin Bridge",
+    "attacks": [
+      "ronin-bridge-2022"
+    ]
+  },
+  {
+    "id": "CVE-2011-0609",
+    "name": "Adobe Flash Player authplay.dll zero-day (APSA11-01)",
+    "vendor": "Adobe",
+    "product": "Flash Player",
+    "attacks": [
+      "rsa-securid-2011"
+    ]
+  },
+  {
+    "id": "CVE-2024-21887",
+    "vendor": "Ivanti",
+    "product": "Connect Secure / Policy Secure",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "CVE-2023-46805",
+    "vendor": "Ivanti",
+    "product": "Connect Secure / Policy Secure",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "CVE-2024-3400",
+    "vendor": "Palo Alto Networks",
+    "product": "PAN-OS GlobalProtect",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "CVE-2023-20198",
+    "vendor": "Cisco",
+    "product": "IOS XE Web UI",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "CVE-2023-20273",
+    "vendor": "Cisco",
+    "product": "IOS XE Web UI",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "CVE-2018-0171",
+    "name": "Cisco Smart Install RCE",
+    "vendor": "Cisco",
+    "product": "IOS / IOS XE Smart Install",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "CVE-2017-0146",
+    "name": "EternalChampion (MS17-010)",
+    "vendor": "Microsoft",
+    "product": "Windows SMBv1",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "CVE-2017-0143",
+    "name": "EternalSynergy (MS17-010)",
+    "vendor": "Microsoft",
+    "product": "Windows SMBv1",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "CVE-2016-6366",
+    "name": "EXTRABACON",
+    "vendor": "Cisco",
+    "product": "ASA SNMP",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "CVE-2016-6367",
+    "name": "EPICBANANA",
+    "vendor": "Cisco",
+    "product": "ASA CLI",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "CVE-2016-6415",
+    "name": "BENIGNCERTAIN",
+    "vendor": "Cisco",
+    "product": "IOS / PIX IKEv1",
+    "attacks": [
+      "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "CVE-2025-49706",
+    "name": "SharePoint spoofing / authentication bypass (ToolShell)",
+    "vendor": "Microsoft",
+    "product": "SharePoint Server (on-premises)",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "CVE-2025-49704",
+    "name": "SharePoint remote code execution (ToolShell)",
+    "vendor": "Microsoft",
+    "product": "SharePoint Server (on-premises)",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "CVE-2025-53770",
+    "name": "SharePoint deserialization RCE — patch bypass of CVE-2025-49704",
+    "vendor": "Microsoft",
+    "product": "SharePoint Server (on-premises)",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "CVE-2025-53771",
+    "name": "SharePoint path traversal/spoofing — patch bypass of CVE-2025-49706",
+    "vendor": "Microsoft",
+    "product": "SharePoint Server (on-premises)",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "CVE-1999-0018",
+    "name": "rpc.statd arbitrary file / buffer overflow (Solaris)",
+    "vendor": "Sun Microsystems",
+    "product": "Solaris 2.4 rpc.statd",
+    "attacks": [
+      "solar-sunrise-1998"
+    ]
+  },
+  {
+    "id": "solarwinds-orion-build-compromise",
+    "name": "SolarWinds Orion build-system compromise (no CVE; supply-chain insertion)",
+    "vendor": "SolarWinds",
+    "product": "Orion Platform",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "golden-saml",
+    "name": "Golden SAML (AD FS token-signing key abuse; technique, not a CVE)",
+    "vendor": "Microsoft",
+    "product": "AD FS / Azure AD",
+    "attacks": [
+      "solarwinds-2020"
+    ]
+  },
+  {
+    "id": "psn-unpatched-server-software",
+    "name": "Outdated/unpatched server software on PSN infrastructure",
+    "vendor": "Sony",
+    "product": "PlayStation Network",
+    "attacks": [
+      "sony-psn-2011"
+    ]
+  },
+  {
+    "id": "CVE-2002-0649",
+    "name": "SQL Server 2000 Resolution Service buffer overflow (MS02-039)",
+    "vendor": "Microsoft",
+    "product": "SQL Server 2000 / MSDE 2000",
+    "attacks": [
+      "sql-slammer-2003"
+    ]
+  },
+  {
+    "id": "CVE-2010-2743",
+    "name": "Win32k keyboard layout EoP (MS10-073)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "CVE-2010-3338",
+    "name": "Task Scheduler EoP (MS10-092)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "CVE-2010-2772",
+    "name": "WinCC hard-coded database password",
+    "vendor": "Siemens",
+    "product": "SIMATIC WinCC / PCS 7",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "triconex-tricon-3008-firmware-zero-day",
+    "name": "Tricon MP 3008 firmware privilege escalation (v10.0-10.4)",
+    "vendor": "Schneider Electric",
+    "product": "Triconex Tricon 3008",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "office-macro-abuse",
+    "name": "Abuse of Microsoft Office macros (feature, not a CVE)",
+    "vendor": "Microsoft",
+    "product": "Office",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "gateway-unauthenticated-firmware-update",
+    "name": "Unauthenticated firmware update on serial-to-Ethernet converters",
+    "product": "Substation serial-to-Ethernet gateways",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "viasat-vpn-misconfiguration",
+    "name": "Misconfigured VPN appliance (no CVE disclosed)",
+    "vendor": "Viasat / Skylogic",
+    "product": "VPN appliance (KA-SAT management)",
+    "attacks": [
+      "viasat-kasat-2022"
+    ]
+  },
+  {
+    "id": "CVE-2022-42475",
+    "name": "FortiOS SSL-VPN heap overflow",
+    "vendor": "Fortinet",
+    "product": "FortiOS SSL-VPN",
+    "attacks": [
+      "volt-typhoon-2023"
+    ]
+  },
+  {
+    "id": "CVE-2024-3094",
+    "name": "XZ Utils backdoor",
+    "vendor": "Tukaani Project",
+    "product": "XZ Utils / liblzma 5.6.0-5.6.1",
+    "attacks": [
+      "xz-utils-2024"
+    ]
+  },
+  {
+    "id": "yahoo-cookie-forging",
+    "name": "Forged authentication cookies via stolen proprietary code / AMT",
+    "vendor": "Yahoo",
+    "product": "Yahoo Mail authentication",
+    "attacks": [
+      "yahoo-2013"
+    ]
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "id": "kaseya-2021",
+  "name": "Kaseya VSA supply-chain ransomware attack",
+  "aliases": ["Kaseya VSA ransomware attack", "REvil Kaseya attack"],
+  "summary": "On 2 July 2021, ahead of the US Independence Day weekend, a REvil affiliate exploited zero-day vulnerabilities in on-premises Kaseya VSA remote-monitoring servers to push a fake 'Kaseya VSA Agent Hot-fix' that deployed REvil ransomware through managed service providers to their clients. About 50-60 direct Kaseya customers (mostly MSPs) and up to roughly 1,500 downstream businesses in at least 17 countries were encrypted; REvil demanded $70 million for a universal decryptor.",
+  "why_it_matters": "The first mass ransomware deployment through a remote-management (RMM) supply chain, it showed how one zero-day in an MSP tool could encrypt over a thousand businesses at once and led to the first US prosecution and long sentence of a REvil affiliate.",
+  "dates": {
+    "start": "2021-07-02",
+    "end": "2021-07-22",
+    "discovered": "2021-07-02",
+    "disclosed": "2021-07-02",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "revil",
+        "name": "REvil / Sodinokibi (affiliate Yaroslav Vasinskyi)",
+        "aliases": ["Sodinokibi", "Gold Southfield"],
+        "type": "criminal",
+        "mitre_group": "G0115"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["US DOJ", "FBI", "Europol"],
+    "motive": ["financial"],
+    "notes": "REvil claimed the attack on its leak site. Ukrainian national Yaroslav Vasinskyi ('Rabotnik') was arrested in Poland in October 2021, extradited, pleaded guilty and was sentenced in May 2024 to 13 years 7 months and $16M restitution."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "primary"},
+      {"country": "SE", "role": "collateral", "note": "Coop Sweden closed ~800 stores after its POS provider Visma Esscom was hit."},
+      {"country": "NZ", "role": "collateral", "note": "Kindergartens and schools affected."},
+      {"country": "NL", "role": "collateral"},
+      {"country": "DE", "role": "collateral"},
+      {"country": "GB", "role": "collateral"},
+      {"country": "CA", "role": "collateral"},
+      {"country": "AU", "role": "collateral"}
+    ],
+    "countries_affected_count": 17,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["technology", "retail", "education-research", "legal-professional", "healthcare"],
+    "organizations": [
+      {"name": "Kaseya", "country": "US", "sector": "technology", "impact": "On-prem VSA servers exploited; SaaS VSA shut down as a precaution for over a week."},
+      {"name": "Coop Sweden", "country": "SE", "sector": "retail", "impact": "~800 supermarkets closed for days because checkout systems failed."},
+      {"name": "Visma Esscom", "country": "SE", "sector": "technology", "impact": "MSP whose VSA instance distributed the ransomware to Coop."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["managed-service-provider", "software-supply-chain", "web-application", "endpoint-os"],
+  "kill_chain": {
+    "initial_access": ["Exploitation of internet-facing on-premises Kaseya VSA servers via authentication bypass, credential disclosure and SQL injection zero-days (incl. CVE-2021-30116) reported months earlier by DIVD but not yet patched"],
+    "propagation": ["Malicious 'Kaseya VSA Agent Hot-fix' procedure pushed from VSA servers to all managed endpoints of each MSP"],
+    "persistence": [],
+    "payload_effect": ["Disabled Microsoft Defender, side-loaded REvil via an outdated, legitimate Defender binary (MsMpEng.exe DLL side-loading)", "Endpoints encrypted; no data exfiltration observed"],
+    "mitre_techniques": ["T1190", "T1072", "T1199", "T1562.001", "T1574.002", "T1486"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "revil", "name": "REvil / Sodinokibi ransomware", "kind": "ransomware", "role": "Encryption payload", "mitre_software": "S0496"},
+      {"id": "kaseya-vsa", "name": "Kaseya VSA agent", "kind": "legit-tool-abused", "role": "RMM channel used to distribute the payload"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2021-30116", "name": "Kaseya VSA credential leak / business-logic flaw", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true},
+      {"id": "CVE-2021-30119", "name": "Kaseya VSA cross-site scripting", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true},
+      {"id": "CVE-2021-30120", "name": "Kaseya VSA 2FA bypass", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true}
+    ],
+    "infrastructure_notes": "DIVD had reported seven VSA vulnerabilities to Kaseya in April 2021 and was coordinating disclosure when the attack occurred; exactly which subset REvil used is not fully public."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No aggregate estimate. REvil demanded $70M for a universal decryptor (not paid); per-victim demands ranged up to $5M for MSPs."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1500,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Days to weeks; Kaseya SaaS VSA offline 2-11 July 2021; universal decryptor available from 22 July 2021.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Fewer than 60 direct Kaseya customers and up to ~1,500 downstream businesses encrypted (Kaseya estimate)",
+      "Coop Sweden shut ~800 stores; schools in New Zealand and businesses in at least 17 countries affected",
+      "REvil infrastructure vanished on 13 July 2021; Kaseya obtained a universal decryptor on 22 July",
+      "FBI reportedly held the decryption key for about three weeks before sharing, prompting congressional criticism"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 2, "physical": 0, "scale": 4, "societal": 2, "strategic": 3, "novelty": 3},
+    "rationale": "Economic 2: dispersed costs over ~1,500 small and mid-size firms plausibly in the tens of millions, no reliable total. Physical 0. Scale 4: ~1,500 organisations in 17+ countries. Societal 2: regional retail disruption (Coop Sweden) and schools, but no national essential service. Strategic 3: arrests, extradition, a 13-year sentence and $6.1M seized from co-conspirator Polyanin; pressure on Russia. Novelty 3: first mass ransomware through an RMM zero-day supply chain."
+  },
+  "response": {
+    "indictments": [
+      "Aug 2021 (unsealed Nov 2021): Yaroslav Vasinskyi indicted in ND Texas; sentenced 1 May 2024 to 13 years 7 months",
+      "Nov 2021: Russian national Yevgeniy Polyanin charged as REvil affiliate; $6.1M seized"
+    ],
+    "sanctions": ["Nov 2021: US State Department reward up to $10M for REvil/Sodinokibi leaders"],
+    "policy_changes": ["CISA/FBI guidance for MSPs and their customers (July 2021)"],
+    "takedowns": ["Oct 2021: REvil servers hijacked by a multi-country law-enforcement operation; Jan 2022 Russian FSB detained REvil members"]
+  },
+  "timeline": [
+    {"date": "2021-04", "event": "DIVD reports VSA zero-days to Kaseya."},
+    {"date": "2021-07-02", "event": "Malicious VSA update deployed; Kaseya urges customers to shut down on-prem VSA."},
+    {"date": "2021-07-04", "event": "REvil demands $70M for a universal decryptor."},
+    {"date": "2021-07-11", "event": "Kaseya releases VSA patch 9.5.7a and restores SaaS."},
+    {"date": "2021-07-13", "event": "REvil leak site and infrastructure go offline."},
+    {"date": "2021-07-22", "event": "Kaseya obtains universal decryptor from a 'trusted third party'."},
+    {"date": "2021-10-08", "event": "Vasinskyi arrested at Polish border."},
+    {"date": "2021-11-08", "event": "DOJ announces charges against Vasinskyi and Polyanin."},
+    {"date": "2024-05-01", "event": "Vasinskyi sentenced to 13 years 7 months."}
+  ],
+  "relations": [
+    {"target": "jbs-2021", "type": "same-actor", "note": "Both REvil operations in mid-2021 that drove US pressure on Russia over ransomware."}
+  ],
+  "notable_facts": [
+    "The attack was timed for the US 4 July holiday weekend, when staffing was minimal.",
+    "Volunteer researchers at DIVD had found the exact class of bug and were days away from coordinated disclosure.",
+    "The payload deliberately used an old, signed Microsoft Defender binary to side-load the ransomware DLL."
+  ],
+  "disputed": [
+    "Whether CVE-2021-30116 was the specific bug exploited has not been definitively confirmed by Kaseya.",
+    "Victim count: Kaseya said 'fewer than 1,500'; other estimates were lower; REvil claimed over a million endpoints."
+  ],
+  "sources": [
+    {"title": "Ukrainian Arrested and Charged with Ransomware Attack on Kaseya", "publisher": "US DOJ", "url": "https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya", "type": "court-indictment", "date": "2021-11-08", "supports": ["attribution", "response.indictments"]},
+    {"title": "Sodinokibi/REvil Affiliate Sentenced for Role in $700M Ransomware Scheme", "publisher": "US DOJ (ND Texas)", "url": "https://www.justice.gov/usao-ndtx/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme", "type": "court-indictment", "date": "2024-05-01", "supports": ["response.indictments", "impact.organizations_affected"]},
+    {"title": "Kaseya Case Update 2", "publisher": "DIVD CSIRT", "url": "https://csirt.divd.nl/2021/07/04/Kaseya-Case-Update-2/", "type": "vendor-report", "date": "2021-07-04", "supports": ["tooling.vulnerabilities", "timeline"]},
+    {"title": "Important Notice July 2nd, 2021", "publisher": "Kaseya", "url": "https://helpdesk.kaseya.com/hc/en-gb/articles/4403440684689-Important-Notice-July-2nd-2021", "type": "company-disclosure", "date": "2021-07-02", "supports": ["timeline", "impact"]},
+    {"title": "Coop supermarket closes hundreds of stores after Kaseya supply chain ransomware attack", "publisher": "Security Affairs", "url": "https://securityaffairs.com/119663/cyber-crime/coop-supermarket-kaseya-ransomware-attack.html", "type": "journalism", "date": "2021-07-03", "supports": ["targets.organizations"]},
+    {"title": "REvil hacker behind Kaseya ransomware attack gets 13 years in prison", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/legal/revil-hacker-behind-kaseya-ransomware-attack-gets-13-years-in-prison/", "type": "journalism", "date": "2024-05-01", "supports": ["response.indictments"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Exact exploited CVE subset", "Aggregate financial loss"],
+    "last_reviewed": "2026-11-30"
+  }
+}

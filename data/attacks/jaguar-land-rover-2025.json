@@ -1,0 +1,175 @@
+{
+  "id": "jaguar-land-rover-2025",
+  "name": "Jaguar Land Rover production shutdown",
+  "aliases": [
+    "JLR cyber attack",
+    "JLR cyber incident"
+  ],
+  "summary": "In late August 2025 an intrusion into Jaguar Land Rover's IT environment led JLR to shut down its global systems, halting vehicle production at its UK plants and overseas sites for about five weeks; phased restart began on 8 October 2025. The 'Scattered Lapsus$ Hunters' collective claimed responsibility on Telegram with screenshots of internal systems. The Cyber Monitoring Centre estimated the UK economic cost at about £1.9bn (range £1.6bn–£2.1bn) across more than 5,000 organisations, and the UK government backed a £1.5bn loan guarantee to protect JLR's supply chain.",
+  "why_it_matters": "The CMC rated it the most economically damaging cyber event in UK history (Category 3) and it produced the first known instance of a UK government financial-support package for a company because of a cyber attack. It demonstrated how an IT-side compromise at a just-in-time manufacturer cascades into thousands of suppliers with thin cash buffers, turning one company's incident into a regional economic shock.",
+  "dates": {
+    "start": "2025-08",
+    "end": "2025-10-08",
+    "discovered": "2025-08-31",
+    "disclosed": "2025-09-02",
+    "precision": "approx"
+  },
+  "categories": ["extortion-data-theft"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "scattered-spider",
+        "name": "Scattered Spider (as part of 'Scattered Lapsus$ Hunters')",
+        "aliases": ["UNC3944", "Octo Tempest"],
+        "type": "criminal",
+        "mitre_group": "G1015"
+      },
+      {
+        "id": "shinyhunters",
+        "name": "ShinyHunters (as part of 'Scattered Lapsus$ Hunters')",
+        "type": "criminal"
+      },
+      {
+        "id": "lapsus",
+        "name": "LAPSUS$ (as part of 'Scattered Lapsus$ Hunters')",
+        "type": "criminal",
+        "mitre_group": "G1004"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": ["Self-claim by 'Scattered Lapsus$ Hunters' on Telegram (3 September 2025)", "Press and vendor reporting (BBC, CyCraft)"],
+    "motive": ["financial", "notoriety"],
+    "notes": "Attribution rests on the group's own Telegram claim and screenshots of internal JLR systems; neither JLR, the NCSC nor the NCA has publicly confirmed the perpetrator. 'Scattered Lapsus$ Hunters' presents itself as an alliance of Scattered Spider, LAPSUS$ and ShinyHunters personas; how much of the actual operation each contributed is unknown. The CMC reported no evidence of a ransom demand being made public."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "GB", "role": "primary", "note": "HQ and main plants (Solihull, Halewood, Wolverhampton engine plant); ~34,000 direct UK staff and ~120,000 UK supply-chain jobs."},
+      {"country": "SK", "role": "collateral", "note": "Nitra plant halted by global system shutdown."},
+      {"country": "BR", "role": "collateral", "note": "Production halted by global shutdown (per vendor analysis)."},
+      {"country": "IN", "role": "collateral", "note": "Production halted by global shutdown (per vendor analysis); parent Tata Motors reported the loss."}
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["automotive", "manufacturing"],
+    "organizations": [
+      {"name": "Jaguar Land Rover", "country": "GB", "sector": "automotive", "impact": "Global IT shutdown; production paused ~5 weeks; £196m direct cyber-related exceptional costs in Q2 FY26; Q2 revenue down 24% to £4.9bn; Q2 loss before tax and exceptional items £485m."},
+      {"name": "Tata Motors Passenger Vehicles", "country": "IN", "sector": "automotive", "impact": "Parent company booked ₹2,008 crore of cyber-related and supplier-claim expenses in Q2 FY26 exceptional items."},
+      {"name": "JLR UK supply chain", "country": "GB", "sector": "manufacturing", "impact": "Thousands of suppliers lost orders; layoffs and cash-flow crises at SMEs; JLR introduced a £500m supplier financing solution."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["enterprise-application", "endpoint-os", "identity-auth", "human"],
+  "kill_chain": {
+    "initial_access": ["Not officially disclosed. Analysts suggest social engineering/credential theft consistent with the Scattered Spider playbook and possible exploitation of SAP NetWeaver (CVE-2025-31324 / CVE-2025-42999) based on leaked screenshots — unconfirmed."],
+    "propagation": ["Unknown"],
+    "persistence": ["Unknown"],
+    "payload_effect": ["Compromise of internal IT systems prompting JLR's own precautionary global shutdown, which halted manufacturing, parts logistics, wholesale finance and dealer registration systems", "Some data affected (per later JLR disclosure)", "Public taunting and leak of internal screenshots on Telegram"],
+    "mitre_techniques": ["T1078", "T1566", "T1190", "T1490"]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [
+      {"id": "CVE-2025-31324", "name": "SAP NetWeaver Visual Composer unauthenticated file upload (suspected, unconfirmed)", "vendor": "SAP", "product": "NetWeaver", "zero_day": false},
+      {"id": "CVE-2025-42999", "name": "SAP NetWeaver Visual Composer deserialization (suspected, unconfirmed)", "vendor": "SAP", "product": "NetWeaver", "zero_day": false}
+    ],
+    "infrastructure_notes": "No malware family or ransomware encryptor has been publicly confirmed for JLR. The SAP NetWeaver CVEs are listed because analysts tied the leaked screenshots to an SAP exploit chain circulated by the group; JLR has not confirmed the vector. The group's Telegram channels were repeatedly banned and its leak activity relied on BreachForums infrastructure later seized by law enforcement."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 2140000000,
+      "high": 2810000000,
+      "best_estimate": 2550000000,
+      "basis": "Cyber Monitoring Centre (22 October 2025) modelled UK-only economic impact of £1.6bn–£2.1bn, central £1.9bn, converted at ~1.34 USD/GBP; excludes JLR's non-UK operations and could rise if OT was affected. JLR itself booked £196m of direct cyber-related exceptional costs in Q2 FY26 (excludes lost sales). JLR's losses were widely reported at ~£50m per week during the shutdown."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 5000,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Vehicle production halted from ~1 September 2025 for about five weeks; phased manufacturing restart from 8 October 2025, with production back to normal levels by mid-November 2025.",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "CMC: most economically damaging cyber event to hit the UK; Category 3 systemic event affecting over 5,000 UK organisations.",
+      "JLR Q2 FY26 revenue £4.9bn (down 24%), loss before tax and exceptional items £485m; FY26 EBIT margin guidance cut to 0–2%.",
+      "UK government agreed a UK Export Finance Export Development Guarantee expected to unlock up to £1.5bn of commercial lending to support JLR's supply chain (28 September 2025).",
+      "Suppliers in the West Midlands and elsewhere laid off or furloughed staff; JLR set up a £500m supplier financing solution.",
+      "Retail registrations and parts logistics disrupted globally until systems were restored in late September."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 4,
+      "physical": 1,
+      "scale": 3,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 1
+    },
+    "rationale": "Economic 4: CMC central estimate £1.9bn (~$2.5bn) UK-only. Physical 1: manufacturing processes halted for five weeks by the precautionary shutdown, but no reported OT manipulation or equipment damage. Scale 3: one company but >5,000 UK organisations affected through the supply chain, with plants in several countries idled. Societal 2: regional economic and employment shock in the West Midlands and Merseyside; not an essential public service. Strategic 3: first UK state financial backstop for a cyber-hit company, a CMC Category 3 rating and renewed debate on supply-chain resilience and cyber insurance — a real policy precedent, though no sanctions. Novelty 1: no new technique is publicly documented; the playbook matches known Scattered Spider/ShinyHunters activity."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "UK Business Secretary instructed UK Export Finance (26 September 2025) to back a commercial loan of up to £1.5bn to JLR via an Export Development Guarantee, outside UKEF's standard criteria; announced 28 September 2025.",
+      "Government–industry–supplier meetings convened by the Department for Business and Trade on JLR's supply chain."
+    ],
+    "takedowns": [
+      "BreachForums domain used by Scattered Lapsus$ Hunters for leak/extortion activity seized by US and French law enforcement in October 2025 (not specific to JLR)."
+    ]
+  },
+  "timeline": [
+    {"date": "2025-08-31", "event": "JLR detects the incident and proactively shuts down its global systems (approximate; JLR says it acted immediately)."},
+    {"date": "2025-09-02", "event": "JLR statement: retail and production 'severely disrupted'; no evidence of customer data theft at that stage."},
+    {"date": "2025-09-03", "event": "'Scattered Lapsus$ Hunters' claims the attack on Telegram, posting internal screenshots."},
+    {"date": "2025-09-05", "event": "NCSC says it is working with JLR to support its response."},
+    {"date": "2025-09-16", "event": "JLR extends production pause to 24 September."},
+    {"date": "2025-09-25", "event": "JLR reports phased restart of invoicing, parts logistics and wholesale finance systems."},
+    {"date": "2025-09-28", "event": "UK government announces loan guarantee expected to unlock up to £1.5bn."},
+    {"date": "2025-10-08", "event": "Phased restart of manufacturing begins."},
+    {"date": "2025-10-22", "event": "Cyber Monitoring Centre estimates UK cost at £1.9bn, Category 3 systemic event."},
+    {"date": "2025-11-14", "event": "JLR Q2 FY26 results: £196m cyber costs, revenue down 24%, production back to normal levels."}
+  ],
+  "relations": [
+    {"target": "marks-spencer-2025", "type": "successor", "note": "Claimed by the same English-speaking Scattered Spider-linked ecosystem months after the UK retail attacks; the CMC explicitly compared the two (Category 3 vs Category 2)."}
+  ],
+  "notable_facts": [
+    "Most of the damage came from JLR's own containment decision: shutting global systems stopped a just-in-time production line whose suppliers could not survive weeks without orders.",
+    "The CMC's £1.9bn estimate covers UK impacts only and is a modelled figure, not an audited loss.",
+    "Business Secretary Peter Kyle called it an assault 'on our world-leading automotive sector'."
+  ],
+  "disputed": [
+    "Perpetrator: rests on the group's own claim; no government attribution published.",
+    "Initial access vector (social engineering vs SAP NetWeaver exploitation) is analyst inference from leaked screenshots, not confirmed forensics.",
+    "Whether ransomware was deployed or a ransom demanded is not publicly established; the CMC reported no public evidence of ransom demands.",
+    "Some secondary sources describe the loan support as £1.2bn or a 'bailout'; the official package was a guarantee expected to unlock up to £1.5bn of commercial lending, not direct government lending.",
+    "Exact data affected: JLR initially said no evidence of customer data theft and later acknowledged some data had been affected; scope undisclosed."
+  ],
+  "sources": [
+    {"title": "Statement on Cyber Incident", "publisher": "JLR", "url": "https://media.jlr.com/corporate/news/2025/09/statement-cyber-incident", "type": "company-disclosure", "date": "2025-09-02", "supports": ["dates.disclosed", "impact.effects"]},
+    {"title": "Statement on Cyber Incident (production pause extended)", "publisher": "JLR", "url": "https://media.jlr.com/corporate/news/2025/09/statement-cyber-incident-2", "type": "company-disclosure", "date": "2025-09-16", "supports": ["timeline"]},
+    {"title": "Statement on Cyber Incident (phased restart)", "publisher": "JLR", "url": "https://media.jlr.com/corporate/news/2025/09/statement-cyber-incident-5", "type": "company-disclosure", "date": "2025-09-25", "supports": ["timeline"]},
+    {"title": "JLR performance impacted in challenging quarter", "publisher": "JLR", "url": "https://media.jlr.com/corporate/news/2025/11/jlr-performance-impacted-challenging-quarter", "type": "company-disclosure", "date": "2025-11-14", "supports": ["impact.economic_loss_usd", "dates.end", "targets.organizations"]},
+    {"title": "NCSC statement: Incident impacting Jaguar Land Rover", "publisher": "UK National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/news/jlr-incident", "type": "government", "date": "2025-09-05", "supports": ["timeline"]},
+    {"title": "Government backs Jaguar Land Rover with £1.5 billion loan guarantee", "publisher": "GOV.UK (Department for Business and Trade)", "url": "https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee", "type": "government", "date": "2025-09-28", "supports": ["response.policy_changes", "geography.target_countries"]},
+    {"title": "M&S hackers claim to be behind Jaguar Land Rover cyberattack", "publisher": "TechRadar", "url": "https://www.techradar.com/pro/security/m-and-s-hackers-claim-to-be-behind-jaguar-land-rover-cyberattack", "type": "journalism", "date": "2025-09-04", "supports": ["attribution"]},
+    {"title": "Jaguar Land Rover Cyberattack: Impact and Technique Analysis", "publisher": "CyCraft", "url": "https://www.cycraft.com/en/post/jaguar-land-rover-attack-en-20251230", "type": "vendor-report", "date": "2025-12-30", "supports": ["kill_chain", "tooling.vulnerabilities", "geography.target_countries"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official forensic report: initial access, dwell time and whether ransomware/encryption occurred are unknown.",
+      "CMC report was not opened directly (cybermonitoringcentre.com not fetched); £1.6bn–£2.1bn figures come from consistent secondary coverage of the 22 October 2025 statement.",
+      "Overseas plant impacts (Slovakia, Brazil, India, China JV) rely on vendor/journalistic reporting; China JV omitted for lack of a source.",
+      "Exact start date of intrusion unknown; 31 Aug/1 Sep is when JLR shut systems down.",
+      "Scope of data affected never quantified.",
+      "Whether the £1.5bn guarantee was finally drawn is not established."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

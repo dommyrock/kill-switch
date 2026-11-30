@@ -1,0 +1,303 @@
+{
+  "id": "operation-ababil-2012",
+  "name": "Operation Ababil (DDoS on US banks)",
+  "aliases": [
+    "Operation Ababil",
+    "Izz ad-Din al-Qassam Cyber Fighters bank attacks",
+    "itsoknoproblembro / Brobot campaign"
+  ],
+  "summary": "From late 2011, and escalating sharply from September 2012 into mid-2013, Iranian operators working for IRGC-linked contractors ITSec Team and Mersad Co. ran a sustained distributed denial-of-service campaign against nearly 50 US financial institutions, including Bank of America, JPMorgan Chase, Capital One, PNC and the New York Stock Exchange. The attacks, publicly claimed by the 'Izz ad-Din al-Qassam Cyber Fighters' as protest over the 'Innocence of Muslims' video, used botnets of compromised web servers to generate floods of up to 140 Gbps, knocking bank websites offline on 176 days and costing tens of millions of dollars in mitigation. One defendant also intruded into the SCADA system of the Bowman Avenue Dam in Rye, New York in 2013.",
+  "why_it_matters": "The largest and most sustained DDoS campaign against a single nation's financial sector to that date, widely seen as Iranian retaliation for sanctions and Stuxnet. It forced the US banking sector to invest heavily in DDoS mitigation and led to the first US indictment of state-linked hackers for attacks on critical infrastructure (March 2016), including the first public charge over intrusion into a US dam control system.",
+  "dates": {
+    "start": "2011-12",
+    "end": "2013-05",
+    "discovered": "2012-09-18",
+    "disclosed": "2012-09-18",
+    "precision": "month"
+  },
+  "categories": [
+    "ddos",
+    "hacktivism"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "izz-ad-din-al-qassam-cyber-fighters",
+        "name": "Izz ad-Din al-Qassam Cyber Fighters (persona); operators at ITSec Team and Mersad Co.",
+        "aliases": [
+          "ITSecTeam (ITSEC)",
+          "Mersad Co. (MERSAD)",
+          "Cyber Fighters of Izz ad-Din al-Qassam"
+        ],
+        "type": "state-affiliated",
+        "sponsor_country": "IR",
+        "unit": "Private contractors performing work for the Iranian government including the IRGC"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US DOJ (S.D.N.Y. indictment, March 24, 2016)",
+      "FBI",
+      "US officials (2012-2013)"
+    ],
+    "motive": [
+      "retaliation",
+      "geopolitical"
+    ],
+    "notes": "The indictment charges seven Iranians: Ahmad Fathi, Hamid Firoozi and Amin Shokohi (ITSec Team) and Sadegh Ahmadzadegan ('Nitr0jen26'), Omid Ghaffarinia ('PLuS'), Sina Keissar and Nader Saedi ('Turk Server') (Mersad), stating both companies performed work on behalf of the Iranian government including the IRGC. The public 'Innocence of Muslims' grievance was a cover story."
+  },
+  "geography": {
+    "origin_countries": [
+      "IR"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "~46 major US financial institutions and corporations; Bowman Avenue Dam, Rye, NY"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "finance-banking",
+      "water"
+    ],
+    "organizations": [
+      {
+        "name": "Bank of America",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Online banking site disrupted"
+      },
+      {
+        "name": "JPMorgan Chase",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Online banking site disrupted"
+      },
+      {
+        "name": "Capital One",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Online banking site disrupted"
+      },
+      {
+        "name": "PNC Bank",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Online banking site disrupted"
+      },
+      {
+        "name": "Wells Fargo",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Online banking site disrupted"
+      },
+      {
+        "name": "New York Stock Exchange",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Targeted"
+      },
+      {
+        "name": "Bowman Avenue Dam (Rye Brook, NY)",
+        "country": "US",
+        "sector": "water",
+        "impact": "SCADA system accessed Aug-Sep 2013; sluice gate disconnected for maintenance so no manipulation possible"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "web-application",
+    "internet-infrastructure",
+    "ics-supervisory"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Compromise of thousands of vulnerable web servers (notably outdated WordPress/Joomla installations in data centers) to host DDoS scripts",
+      "For the dam: access to an internet-connected server controlling the Bowman Avenue Dam SCADA"
+    ],
+    "propagation": [],
+    "persistence": [
+      "PHP web shells / DDoS toolkit (itsoknoproblembro, 'Brobot') planted on compromised servers"
+    ],
+    "payload_effect": [
+      "Application- and network-layer floods (HTTP GET/POST, SSL, UDP) of up to ~140 Gbps against bank websites",
+      "Repeated reading of dam water level, temperature and sluice-gate status"
+    ],
+    "mitre_techniques": [
+      "T1584.004",
+      "T1505.003",
+      "T1498",
+      "T1499.002",
+      "T1190"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "itsoknoproblembro",
+        "name": "itsoknoproblembro (Brobot) DDoS toolkit",
+        "kind": "botnet",
+        "role": "PHP-based DDoS scripts on compromised web servers forming a high-bandwidth server botnet"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Use of compromised data-center web servers rather than home PCs gave each bot far more bandwidth than typical botnets. Attacks ran in announced 'phases' with weekly target lists posted on Pastebin."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 10000000,
+      "high": 100000000,
+      "best_estimate": null,
+      "basis": "DOJ: attacks 'collectively cost the banks tens of millions of dollars in remediation costs' (March 2016); no itemized figure."
+    },
+    "systems_affected": null,
+    "organizations_affected": 46,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Bank websites disrupted intermittently on 176 days across the campaign; individual outages lasted hours.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Hundreds of thousands of customers unable to reach online banking on attack days",
+      "Tens of millions of dollars in remediation and mitigation costs (DOJ)",
+      "No theft of customer account data (DOJ)",
+      "Intrusion into a US dam control system revealed as a warning of CI risk"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "Economic 2: tens of millions in remediation. Physical 0: dam intrusion had no effect. Scale 2: dozens of organizations in one sector of one country. Societal 2: repeated disruption of online banking for millions of customers, nationally visible but not essential-service failure. Strategic 3: first US indictment of Iranian state-linked hackers for CI attacks and a template for treating DDoS as state retaliation. Novelty 2: notable use of high-bandwidth server botnets producing record volumes."
+  },
+  "response": {
+    "indictments": [
+      "US v. Fathi et al., 16 Cr. 48 (S.D.N.Y., unsealed March 24, 2016): seven Iranians charged with conspiracy to commit computer hacking; Firoozi additionally charged for the Bowman Avenue Dam intrusion"
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "FS-ISAC and US banks invested heavily in DDoS mitigation capacity; regulators (FFIEC, April 2014) issued DDoS guidance",
+      "US government provided banks with IP indicators and pressed hosting providers to clean compromised servers"
+    ],
+    "takedowns": [
+      "Ongoing cleanup of compromised web servers hosting Brobot scripts"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2011-12",
+      "event": "Sporadic DDoS attacks against US financial institutions begin (indictment)."
+    },
+    {
+      "date": "2012-09-18",
+      "event": "Izz ad-Din al-Qassam Cyber Fighters announce 'Operation Ababil' and begin Phase 1 against Bank of America and NYSE."
+    },
+    {
+      "date": "2012-12",
+      "event": "Phase 2 of attacks."
+    },
+    {
+      "date": "2013-03",
+      "event": "Phase 3 of attacks."
+    },
+    {
+      "date": "2013-05",
+      "event": "Campaign winds down."
+    },
+    {
+      "date": "2013-08",
+      "event": "Firoozi accesses Bowman Avenue Dam SCADA (Aug 28-Sep 18, 2013)."
+    },
+    {
+      "date": "2016-03-24",
+      "event": "DOJ unseals indictment of seven Iranians."
+    }
+  ],
+  "relations": [
+    {
+      "target": "stuxnet-2010",
+      "type": "retaliation",
+      "note": "US officials characterized the campaign as Iranian retaliation for sanctions and Western cyber operations, including Stuxnet."
+    },
+    {
+      "target": "shamoon-2012",
+      "type": "same-campaign",
+      "note": "Part of the same 2012 wave of Iranian retaliatory cyber operations."
+    }
+  ],
+  "notable_facts": [
+    "Attackers posted weekly target lists and 'phases' on Pastebin, an unusually public operational tempo for a state-linked campaign.",
+    "Peak volumes reported around 140 Gbps were exceptional for 2012.",
+    "The Bowman Avenue Dam is a small flood-control structure; early speculation confused it with the much larger Bowman Dam in Oregon."
+  ],
+  "disputed": [
+    "Exact number of targets varies between sources (46 vs nearly 50 institutions).",
+    "Start date: DOJ indictment places first attacks in late 2011, while the public campaign is dated from September 2012."
+  ],
+  "sources": [
+    {
+      "title": "Sealed Indictment: United States v. Ahmad Fathi et al. (16 Cr. 48)",
+      "publisher": "US DOJ, Southern District of New York",
+      "url": "https://www.justice.gov/opa/file/834996/download",
+      "type": "court-indictment",
+      "date": "2016-03-24",
+      "supports": [
+        "attribution",
+        "response.indictments"
+      ]
+    },
+    {
+      "title": "Feds Indict 7 Iranians in Infamous Bank Attacks",
+      "publisher": "Tom's Guide",
+      "url": "https://www.tomsguide.com/us/bank-attack-indictments,news-22467.html",
+      "type": "journalism",
+      "date": "2016-03-24",
+      "supports": [
+        "impact.economic_loss_usd",
+        "summary",
+        "attribution.notes"
+      ]
+    },
+    {
+      "title": "Seven Iranian Hackers Indicted over Alleged Cyber Attacks Targeting US Banks and NY Dam",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/vinfo/us/security/news/cyber-attacks/seven-iranian-hackers-indicted-over-attacks-on-banks-ny-dam",
+      "type": "vendor-report",
+      "date": "2016-03",
+      "supports": [
+        "targets.organizations",
+        "kill_chain.payload_effect",
+        "dates"
+      ]
+    },
+    {
+      "title": "Remarks by Secretary Panetta on Cybersecurity to the Business Executives for National Security",
+      "publisher": "US Department of Defense (via National Security Archive)",
+      "url": "https://nsarchive.gwu.edu/sites/default/files/documents/2700165/Document-78.pdf",
+      "type": "government",
+      "date": "2012-10-11",
+      "supports": [
+        "summary"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "DOJ press release could not be retrieved directly; figures (176 days, 46 institutions, tens of millions) via indictment and secondary reporting",
+      "No itemized loss figures"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "cdk-global-2024",
+  "name": "CDK Global ransomware attack",
+  "aliases": ["CDK dealer management system outage", "BlackSuit attack on CDK Global"],
+  "summary": "On 18–19 June 2024 the BlackSuit ransomware group hit CDK Global, whose SaaS dealer management system (DMS) runs about 15,000 car dealerships across North America. CDK shut down most systems, and a second incident hit during recovery. For about two to three weeks, dealers reverted to pen and paper for sales, financing, service and payroll. Blockchain analysis suggests a ransom of about $25M (387 BTC) was paid on 21 June. CDK has not confirmed this. Anderson Economic Group estimated that dealers lost $1.02B in direct revenue.",
+  "why_it_matters": "This showed the concentration risk of a vertical-SaaS monoculture: one vendor's outage stalled a large share of North American auto retail. Several listed dealer groups filed material-impact 8-Ks under the SEC's then-new cyber disclosure rules. The reported ~$25M ransom was among the largest ever recorded.",
+  "dates": {
+    "start": "2024-06-18",
+    "end": "2024-07-12",
+    "discovered": "2024-06-19",
+    "disclosed": "2024-06-19",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "blacksuit",
+        "name": "BlackSuit",
+        "aliases": ["Royal successor"],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": ["Bloomberg / CNN reporting citing sources", "TRM Labs (blockchain analysis)"],
+    "motive": ["financial"],
+    "notes": "Attribution rests on media reporting and blockchain tracing, not on any statement from CDK or a government. BlackSuit is widely assessed as a rebrand of Royal, which itself descended from Conti. TRM found that a receiving wallet had also taken payments from Wizard Spider-linked victims. 'blacksuit' is a new actor id proposed here."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Most of the roughly 15,000 dealer locations."},
+      {"country": "CA", "role": "secondary", "note": "Canadian dealers also run on CDK."}
+    ],
+    "countries_affected_count": 2,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["automotive", "retail", "technology"],
+    "organizations": [
+      {"name": "CDK Global (Brookfield Business Partners)", "country": "US", "sector": "technology", "impact": "Most systems shut down for about two to three weeks. Phased restoration."},
+      {"name": "Sonic Automotive", "country": "US", "sector": "automotive", "impact": "Lost DMS and CRM. Material Q2 impact disclosed. About $30M pretax hit to Q2 2024."},
+      {"name": "Lithia Motors, Group 1 Automotive, Penske Automotive Group, AutoNation", "country": "US", "sector": "automotive", "impact": "SEC disclosures of operational disruption."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["cloud-saas", "enterprise-application", "software-supply-chain", "managed-service-provider"],
+  "kill_chain": {
+    "initial_access": ["Not publicly disclosed."],
+    "propagation": [],
+    "persistence": ["A second incident occurred on 19 June while recovery was under way, suggesting the attacker still had access."],
+    "payload_effect": [
+      "Encryption of CDK systems.",
+      "Precautionary shutdown of the DMS used by about 15,000 dealer locations.",
+      "Downstream outage of dealer sales, F&I, parts, service and payroll functions."
+    ],
+    "mitre_techniques": ["T1486", "T1657"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "blacksuit-ransomware", "name": "BlackSuit ransomware", "kind": "ransomware", "role": "Encryption of CDK systems"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "TRM Labs traced about 387 BTC (~$25M) on 21 June 2024 to a wallet it links to BlackSuit. The funds reportedly came via a ransom-negotiation firm, not directly from CDK."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": 1020000000,
+      "basis": "Anderson Economic Group estimate (July 2024, revised from $944M) of direct revenue lost by US dealers over about three weeks (about 56,000 lost new-vehicle sales). This is lost revenue, not lost profit, and some sales were probably deferred rather than lost. It excludes CDK's own costs, the ransom, consumer harm and litigation."
+    },
+    "ransom_paid_usd": 25000000,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 15000,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "From 19 June 2024. Basic DMS functionality returned in early July. CDK said all major applications were available around 12 July 2024. Some functions (e.g. CRM) stayed offline longer for some dealers.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "About 15,000 North American dealer locations forced into manual operations.",
+      "Material-impact SEC filings by Sonic Automotive and others. Sonic estimated about a $30M hit to Q2 pretax income.",
+      "Some dealers had payroll disrupted.",
+      "Lower June 2024 US retail auto sales attributed partly to the outage."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 3,
+      "societal": 2,
+      "strategic": 1,
+      "novelty": 1
+    },
+    "rationale": "Economic: AEG's $1.02B is lost revenue, part of which was deferred, so true economic loss is probably in the $100M–$1B band. Scored 3, not 4. Physical: none. Scale: thousands of organisations (about 15,000 dealer sites) in two countries. Societal: a sector-wide consumer-facing disruption for about three weeks, but not an essential service. Strategic: a prominent case study for SaaS concentration risk and SEC 8-K disclosures, with no specific policy or legal response by states. Novelty: commodity ransomware. The impact came from vendor concentration."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["Several listed dealer groups (Sonic, Lithia, Group 1, Penske, AutoNation) filed 8-Ks under the SEC's 2023 cyber incident disclosure rules."],
+    "takedowns": ["International law enforcement (Operation Checkmate) seized BlackSuit's leak and negotiation sites in July 2025."]
+  },
+  "timeline": [
+    {"date": "2024-06-18", "event": "Ransomware attack on CDK Global."},
+    {"date": "2024-06-19", "event": "CDK shuts down most systems as a precaution. A second incident hits the same day."},
+    {"date": "2024-06-21", "event": "About 387 BTC (~$25M) sent to a BlackSuit-linked wallet (TRM Labs). Sonic files an 8-K."},
+    {"date": "2024-06-22", "event": "CDK begins phased restoration. Bloomberg reports ransom negotiations."},
+    {"date": "2024-07-05", "event": "Sonic 8-K update: basic DMS restored; impact reasonably likely to be material."},
+    {"date": "2024-07-12", "event": "CDK says all major applications are available. CNN reports the $25M payment."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "If confirmed, the about $25M payment would be among the largest ransom payments publicly traced.",
+    "Brookfield Business Partners, CDK's owner, said on 3 July that it did not expect a material impact, while customers were filing material-impact 8-Ks."
+  ],
+  "disputed": [
+    "Ransom: CDK and Brookfield declined to confirm payment. The $25M is inferred from TRM Labs blockchain tracing and CNN sources, and TRM said its evidence does not conclusively prove the payer.",
+    "Demand: Bloomberg reported an initial demand of about $10M rising to over $50M. These figures are unconfirmed.",
+    "Attribution to BlackSuit comes from media and blockchain analysis, not an official statement.",
+    "Economic loss: AEG measures lost dealer revenue, not net economic loss."
+  ],
+  "sources": [
+    {"title": "Sonic Automotive Form 8-K (Item 1.05 update, 5 July 2024)", "publisher": "Sonic Automotive / SEC", "url": "https://www.sec.gov/Archives/edgar/data/1043509/000104350924000060/sah-20240705.htm", "type": "company-disclosure", "date": "2024-07-05", "supports": ["targets.organizations", "impact.downtime", "timeline"]},
+    {"title": "The CDK Global outage: Explaining how it happened", "publisher": "TechTarget", "url": "https://www.techtarget.com/whatis/feature/The-CDK-Global-outage-Explaining-how-it-happened", "type": "journalism", "supports": ["attribution", "timeline", "impact.economic_loss_usd", "disputed"]},
+    {"title": "CDK Global likely paid $25M ransom to BlackSuit (TRM Labs analysis)", "publisher": "CyberScoop", "url": "https://cyberscoop.com/cdk-ransom-blacksuit-25-million/", "type": "journalism", "date": "2024-07", "supports": ["impact.ransom_paid_usd", "tooling.infrastructure_notes", "attribution.notes"]},
+    {"title": "CDK almost certainly paid $25M ransom", "publisher": "The Register", "url": "https://www.theregister.com/2024/07/12/cdk_ransom_payout/", "type": "journalism", "date": "2024-07-12", "supports": ["impact.ransom_paid_usd", "disputed"]},
+    {"title": "CDK cyberattack expected to cost car dealers more than $1 billion, Michigan study says", "publisher": "ArentFox Schiff (news digest)", "url": "https://www.afslaw.com/perspectives/news/cdk-cyberattack-expected-cost-car-dealers-more-1-billion-michigan-study-says", "type": "journalism", "date": "2024-07-16", "supports": ["impact.economic_loss_usd"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Initial access vector never disclosed.",
+      "Whether customer data was exfiltrated is not confirmed.",
+      "CDK's own costs are not disclosed. Brookfield described them as immaterial.",
+      "The original Anderson Economic Group study was not opened directly. The figure comes from secondary reporting.",
+      "Canadian impact is not quantified separately."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

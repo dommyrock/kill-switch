@@ -1,0 +1,214 @@
+{
+  "id": "german-steel-mill-2014",
+  "name": "German steel mill blast furnace attack",
+  "aliases": [
+    "BSI Lagebericht 2014 steel mill incident",
+    "Thyssenkrupp blast furnace attack (per later US DOE CyOTE report)",
+    "ICS Defense Use Case 2"
+  ],
+  "summary": "Germany's Federal Office for Information Security (BSI) reported in its December 2014 annual situation report that an advanced attacker had used spear-phishing and sophisticated social engineering to break into the office network of an unnamed German steel mill, then worked their way into the production network. Failures of individual control components and then entire systems followed, leaving a blast furnace unable to be shut down in a controlled manner and causing 'massive damage' to the plant. The victim was never officially named; a later US Department of Energy CyOTE precursor analysis titles the case as an attack on a Thyssenkrupp blast furnace.",
+  "why_it_matters": "Only the second publicly confirmed cyberattack, after Stuxnet, to cause physical damage to industrial equipment, and the first in heavy industry outside a military/nuclear context. It demonstrated that IT-network intrusions could cascade into uncontrolled physical processes even without purpose-built ICS malware, and it remains a key case study for IT/OT segmentation.",
+  "dates": {
+    "start": "2014",
+    "discovered": "2014",
+    "disclosed": "2014-12-17",
+    "precision": "year"
+  },
+  "categories": [
+    "sabotage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unknown advanced actor (BSI 'APT-attack')",
+        "type": "unknown"
+      }
+    ],
+    "confidence": "unknown",
+    "attributed_by": [],
+    "motive": [
+      "unknown"
+    ],
+    "notes": "BSI described an attacker with advanced technical skills and knowledge of both IT security and industrial control/production processes, but gave no attribution. SANS noted it was unclear whether the physical damage was intended or a side-effect of intrusion activity."
+  },
+  "geography": {
+    "target_countries": [
+      {
+        "country": "DE",
+        "role": "primary",
+        "note": "Unnamed German steel mill"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "metals-mining",
+      "manufacturing"
+    ],
+    "organizations": [
+      {
+        "name": "Unnamed German steel mill (reported in a 2024 US DOE CyOTE analysis as Thyssenkrupp)",
+        "country": "DE",
+        "sector": "metals-mining",
+        "impact": "Blast furnace could not be shut down in a controlled manner; massive damage to the plant"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "physical-process",
+    "ics-supervisory",
+    "ics-field",
+    "endpoint-os",
+    "email-collaboration",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Targeted spear-phishing combined with social engineering against staff, gaining access to the office (IT) network"
+    ],
+    "propagation": [
+      "Step-by-step movement from the office network into the production (OT) network"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "Increasing failures of individual control components and entire systems",
+      "Blast furnace could not be brought to a controlled shutdown, causing massive physical damage"
+    ],
+    "mitre_techniques": [
+      "T1566",
+      "T1598",
+      "T0817",
+      "T0886",
+      "T0826",
+      "T0879",
+      "T0880"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [],
+    "infrastructure_notes": "No malware, tooling or indicators were published. The incident is known only from a short passage in the BSI Lagebericht 2014 and secondary analyses."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "BSI described 'massive damage' without quantification; no public figure."
+    },
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Unknown.",
+    "physical_damage": true,
+    "casualties": "None reported.",
+    "effects": [
+      "Uncontrolled shutdown of a blast furnace and massive damage to plant equipment (BSI)",
+      "Failures of control components and whole systems in the production network"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 3,
+      "scale": 1,
+      "societal": 0,
+      "strategic": 2,
+      "novelty": 3
+    },
+    "rationale": "Physical 3: equipment damage at a blast furnace, with inherent safety risk, but no outage affecting civilians. Economic 1: unquantified; scored conservatively given no figure. Scale 1: a single large industrial facility. Societal 0. Strategic 2: frequently cited in IT/OT security policy and BSI guidance, no state response. Novelty 3: first confirmed cyber-induced physical damage in heavy industry / steel."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Cited in Germany's IT Security Act (IT-Sicherheitsgesetz, July 2015) debates on mandatory incident reporting for critical infrastructure",
+      "SANS ICS Defense Use Case No. 2 (Dec 30, 2014) published as an industry learning case"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2014",
+      "event": "Attackers compromise office network via spear-phishing and pivot to production network; blast furnace damaged."
+    },
+    {
+      "date": "2014-12-17",
+      "event": "BSI publishes 'Die Lage der IT-Sicherheit in Deutschland 2014' describing the incident."
+    },
+    {
+      "date": "2014-12-30",
+      "event": "SANS ICS publishes Defense Use Case analysis."
+    },
+    {
+      "date": "2015-01-08",
+      "event": "WIRED reports it as only the second confirmed case of cyber-caused physical damage."
+    }
+  ],
+  "relations": [
+    {
+      "target": "stuxnet-2010",
+      "type": "inspired",
+      "note": "Commonly cited as the second confirmed case of cyber-induced physical damage after Stuxnet; no shared actor or code."
+    }
+  ],
+  "notable_facts": [
+    "The entire public record rests on a few sentences in a BSI report; no victim, actor or malware has been officially named.",
+    "SANS analysts noted the damage may have been an unintended consequence of the intrusion rather than a deliberate sabotage goal."
+  ],
+  "disputed": [
+    "Victim identity: widely rumored and later labelled in a US DOE CyOTE report as Thyssenkrupp; not confirmed by BSI or the company.",
+    "Intent: unclear whether physical damage was deliberate.",
+    "Date of intrusion within 2014 is not specified."
+  ],
+  "sources": [
+    {
+      "title": "ICS Defense Use Case No. 2: German Steel Mill Cyber Attack",
+      "publisher": "SANS ICS (Robert M. Lee, Michael J. Assante, Tim Conway)",
+      "url": "https://assets.contentstack.io/v3/assets/blt36c2e63521272fdc/blt5bd1acefa6ad7c17/6323756c1ad88e716559ed66/ICS-UseCase2-ICS-CPPE-case-Study-2-German-Steelworks_Facility.pdf",
+      "type": "vendor-report",
+      "date": "2014-12-30",
+      "supports": [
+        "kill_chain",
+        "impact",
+        "attribution.notes",
+        "disputed"
+      ]
+    },
+    {
+      "title": "A Cyberattack Has Caused Confirmed Physical Damage for the Second Time Ever",
+      "publisher": "WIRED (Kim Zetter)",
+      "url": "https://www.wired.com/2015/01/german-steel-mill-hack-destruction/",
+      "type": "journalism",
+      "date": "2015-01-08",
+      "supports": [
+        "summary",
+        "why_it_matters"
+      ]
+    },
+    {
+      "title": "CyOTE Precursor Analysis Report: Cyber Attack on Thyssenkrupp Blast Furnace 2014",
+      "publisher": "US Department of Energy / OSTI",
+      "url": "https://www.osti.gov/biblio/3030060",
+      "type": "government",
+      "supports": [
+        "targets.organizations",
+        "disputed"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "low",
+    "gaps": [
+      "BSI Lagebericht 2014 primary PDF could not be retrieved (403); BSI wording taken from SANS analysis",
+      "No actor, malware, date or cost information",
+      "Victim identification only from a later US DOE report title"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

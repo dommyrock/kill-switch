@@ -1,0 +1,126 @@
+{
+  "id": "conficker-2008",
+  "name": "Conficker",
+  "aliases": ["Downadup", "Downup", "Kido", "Worm:Win32/Conficker", "W32.Downadup"],
+  "summary": "A Windows worm first seen in November 2008 that exploited the Server service RPC flaw MS08-067 (patched one month earlier out-of-band), later adding brute-forcing of admin shares and USB autorun propagation. Successive variants used a domain generation algorithm (250 domains/day for A/B, 50,000/day across 110 TLDs for C), RSA-signed updates and peer-to-peer channels to build one of the largest botnets ever, with millions of infected PCs including networks of the French Navy and UK military. Its authors largely refrained from using it, aside from an April 2009 push of Waledac spam bots and fake antivirus.",
+  "why_it_matters": "Conficker showed how resilient botnet command-and-control could become and triggered an unprecedented private-public coalition (the Conficker Working Group with ICANN and TLD registries) to pre-emptively block tens of thousands of domains a day—the model for later botnet takedowns—while its authors were never prosecuted.",
+  "dates": {
+    "start": "2008-11-20",
+    "end": "2009-04",
+    "discovered": "2008-11-21",
+    "disclosed": "2008-11",
+    "precision": "approx"
+  },
+  "categories": ["worm"],
+  "attribution": {
+    "actors": [
+      {"id": "unknown", "name": "Unknown authors (suspected Ukraine-linked cybercriminals)", "type": "criminal"}
+    ],
+    "confidence": "low",
+    "attributed_by": ["SRI International (circumstantial: Ukraine geolocation/keyboard avoidance, Antivirus XP link)"],
+    "motive": ["financial"],
+    "notes": "Conficker.A avoided Ukrainian IPs and keyboard layouts and attempted to download Antivirus XP fraudware associated with Kiev-linked scareware operators; SRI cautioned these links are unconfirmed. No arrests; the CWG described failure to attribute as a key shortcoming. Microsoft offered a $250,000 reward."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "CN", "role": "collateral", "note": "Among the largest infected populations (unpatched/pirated Windows)."},
+      {"country": "BR", "role": "collateral", "note": "Among the largest infected populations."},
+      {"country": "RU", "role": "collateral", "note": "Among the largest infected populations."},
+      {"country": "FR", "role": "collateral", "note": "French Navy Intramar network infected (Jan 2009)."},
+      {"country": "GB", "role": "collateral", "note": "Low-level UK military systems reportedly infected."},
+      {"country": "US", "role": "collateral"}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["consumer", "government", "military-defense", "healthcare", "education-research", "manufacturing"],
+    "organizations": [
+      {"name": "French Navy (Intramar network)", "country": "FR", "sector": "military-defense", "impact": "Infection detected 12 Jan 2009; network connectivity cut voluntarily; email and browsing disrupted; reports of grounded Rafales denied by the Navy."},
+      {"name": "UK military (low-level systems)", "country": "GB", "sector": "military-defense", "impact": "Reported infections in January 2009."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["endpoint-os", "identity-auth", "removable-media", "internet-infrastructure"],
+  "kill_chain": {
+    "initial_access": ["Exploit of MS08-067 Server service RPC path-canonicalisation overflow over SMB (TCP/445)"],
+    "propagation": ["Network scanning for MS08-067", "Brute-forcing ADMIN$/IPC$ shares with 240+ common passwords (B onward)", "USB autorun.inf ('Open folder to view files') (B onward)"],
+    "persistence": ["Service DLL registered under svchost", "Disables Windows Update, security services and blocks AV vendor domains", "Patches MS08-067 in memory to prevent reinfection by rivals"],
+    "payload_effect": ["Botnet C2 via DGA (250 domains/day A/B; 50,000/day in C) and P2P", "April 2009: pushed Waledac spam bot and SpyProtect 2009 scareware (E variant)", "Account lockouts in enterprises from password brute-forcing"],
+    "mitre_techniques": ["T1210", "T1110.001", "T1021.002", "T1091", "T1568.002", "T1562.001", "T1543.003", "T1105"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "conficker", "name": "Conficker / Downadup", "kind": "worm", "role": "Self-propagating botnet worm", "mitre_software": "S0608"},
+      {"id": "waledac", "name": "Waledac", "kind": "botnet", "role": "Spam botnet payload pushed via Conficker.E (April 2009)"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2008-4250", "name": "Windows Server service RPC vulnerability (MS08-067)", "vendor": "Microsoft", "product": "Windows 2000/XP/Server 2003/Vista/Server 2008", "zero_day": false}
+    ],
+    "infrastructure_notes": "Updates RSA-signed (1024-bit A, 4096-bit B) and RC4-encrypted; used Ron Rivest's MD6 hash shortly after its publication. DGA domains pre-registered/blocked by CWG with ICANN, Verisign, Neustar, Afilias, CNNIC and others."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No methodologically sound estimate; multi-billion-dollar figures circulated in 2009 lack published methodology."
+    },
+    "systems_affected": 7000000,
+    "organizations_affected": null,
+    "downtime": "Enterprise and government remediation over months; infections persisted for years.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "SRI cumulative census ~4.7M IPs (A) and ~6.7M IPs (B); SRI estimated active infections under 1M (A) and 3M (B); press figures cited >10M",
+      "French Navy Intramar network disconnected in January 2009",
+      "Global coordinated DNS pre-emption by the Conficker Working Group",
+      "April 1, 2009 C-variant activation drew global media alarm but produced little visible damage"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 3, "physical": 0, "scale": 5, "societal": 1, "strategic": 3, "novelty": 3},
+    "rationale": "Remediation costs plausibly hundreds of millions worldwide but unmeasured (3). Scale 5: millions of PCs across virtually all countries. Societal 1: largely latent botnet; disruptions limited to specific networks. Strategic 3: spawned the CWG industry–registry coalition and DHS lessons-learned process, shaping later takedown practice. Novelty 3: first large-scale use of a high-volume DGA plus signed updates and P2P fallback."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["Conficker Working Group (Microsoft, ICANN, registries, security vendors, researchers) formed February 2009", "DHS-funded CWG 'Lessons Learned' report (June 2010)", "Microsoft disabled AutoRun for USB drives via update (2011) partly in response"],
+    "takedowns": ["Pre-emptive registration/blocking of DGA domains across 110+ TLDs coordinated with ICANN and ccTLD operators"]
+  },
+  "timeline": [
+    {"date": "2008-10-23", "event": "Microsoft issues out-of-band patch MS08-067."},
+    {"date": "2008-11-21", "event": "Conficker.A begins propagating; rendezvous activity from 26 Nov."},
+    {"date": "2008-12-29", "event": "Conficker.B adds share brute-force and USB propagation; rendezvous from 1 Jan 2009."},
+    {"date": "2009-01-12", "event": "French Navy detects Conficker on Intramar."},
+    {"date": "2009-02-12", "event": "Microsoft announces industry coalition and $250,000 reward."},
+    {"date": "2009-03-04", "event": "Conficker.C (aka D) appears with 50,000-domain DGA and P2P."},
+    {"date": "2009-04-01", "event": "C variant activates its new DGA; no large-scale attack follows."},
+    {"date": "2009-04-08", "event": "E variant pushes Waledac and SpyProtect 2009 scareware."},
+    {"date": "2010-06-17", "event": "CWG Lessons Learned report published."}
+  ],
+  "relations": [
+    {"target": "blaster-2003", "type": "inspired", "note": "Reprised the Blaster-era model of a wormable Windows RPC bug at multi-million scale."}
+  ],
+  "notable_facts": [
+    "Conficker patched the MS08-067 hole in memory after infecting a host, to keep rival malware out.",
+    "It adopted the MD6 hash within weeks of its publication, and updated when a buffer-overflow flaw in the MD6 reference code was disclosed."
+  ],
+  "disputed": [
+    "Infection counts range from <1M active (SRI A) to 'more than 10 million' (press); depends on census method.",
+    "Reports that Conficker grounded French Navy Rafale jets were denied by the French Navy and Ministry of Defence.",
+    "Attribution to Ukrainian criminals is circumstantial only."
+  ],
+  "sources": [
+    {"title": "An Analysis of Conficker's Logic and Rendezvous Points (Porras, Saidi, Yegneswaran)", "publisher": "SRI International", "url": "http://www.csl.sri.com/users/vinod/papers/Conficker/", "type": "academic", "date": "2009-03", "supports": ["kill_chain", "impact.systems_affected", "attribution", "tooling"]},
+    {"title": "Microsoft Security Bulletin MS08-067", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2008/ms08-067", "type": "company-disclosure", "date": "2008-10-23", "supports": ["tooling.vulnerabilities"]},
+    {"title": "Microsoft Collaborates With Industry to Disrupt Conficker Worm", "publisher": "Microsoft News Center", "url": "https://news.microsoft.com/2009/02/12/microsoft-collaborates-with-industry-to-disrupt-conficker-worm/", "type": "company-disclosure", "date": "2009-02-12", "supports": ["response", "timeline"]},
+    {"title": "Conficker worm sinks French Navy network", "publisher": "Computerworld (Robert McMillan)", "url": "https://www.computerworld.com/article/1479818/conficker-worm-sinks-french-navy-network.html", "type": "journalism", "date": "2009-02-09", "supports": ["targets.organizations", "disputed"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["CWG Lessons Learned PDF unreachable at time of review (connection refused); its findings cited via secondary coverage only and not listed as a source.", "No sound economic estimate.", "Variant C/E details (50,000 domains, Waledac) from widely documented vendor analyses not re-fetched."],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "id": "exchange-proxylogon-2021",
+  "name": "Microsoft Exchange ProxyLogon mass exploitation",
+  "aliases": [
+    "ProxyLogon",
+    "HAFNIUM Exchange campaign",
+    "Exchange Server zero-day attacks 2021"
+  ],
+  "summary": "A Chinese state-linked group Microsoft calls HAFNIUM exploited a chain of four zero-day vulnerabilities in on-premises Microsoft Exchange Server (ProxyLogon) from January 2021 to steal mailboxes and plant web shells. In the days around Microsoft's 2 March 2021 emergency patch the activity turned into indiscriminate mass exploitation by HAFNIUM and at least ten other APT groups, followed by cryptominers and ransomware, compromising tens of thousands of servers worldwide.",
+  "why_it_matters": "One of the largest and most indiscriminate state-linked intrusion waves on record, it prompted the first court-authorised FBI operation to remove web shells from private servers and the first multinational (US, EU, NATO, UK, Japan and others) attribution to China's Ministry of State Security.",
+  "dates": {
+    "start": "2021-01-03",
+    "end": "2021-04",
+    "discovered": "2021-01",
+    "disclosed": "2021-03-02",
+    "precision": "day"
+  },
+  "categories": [
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "hafnium",
+        "name": "HAFNIUM / Silk Typhoon",
+        "aliases": [
+          "Silk Typhoon"
+        ],
+        "type": "state-affiliated",
+        "sponsor_country": "CN",
+        "unit": "MSS-affiliated contractors (Shanghai State Security Bureau tasking per DOJ)",
+        "mitre_group": "G0125"
+      },
+      {
+        "id": "apt41",
+        "name": "Winnti Group (one of >10 APTs exploiting ProxyLogon per ESET)",
+        "aliases": [
+          "Winnti"
+        ],
+        "type": "state-affiliated",
+        "sponsor_country": "CN",
+        "mitre_group": "G0096"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US White House",
+      "UK NCSC",
+      "European Union",
+      "NATO",
+      "Microsoft",
+      "ESET",
+      "US DOJ"
+    ],
+    "motive": [
+      "espionage"
+    ],
+    "notes": "Microsoft attributed the initial campaign to HAFNIUM on 2 March 2021. On 19 July 2021 the US, joined by the EU, UK, NATO, Japan, Australia, Canada and New Zealand, attributed the Exchange exploitation to actors affiliated with the PRC MSS. ESET observed at least ten APT groups (Tick, LuckyMouse, Calypso, Winnti, Tonto Team, Mikroceen and others) exploiting the bugs, some before the patch, suggesting the exploit leaked or was shared. A Nov 2023 indictment unsealed in 2025 charged Xu Zewei and Zhang Yu as HAFNIUM contractors; Xu was arrested in Italy in July 2025."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Initial HAFNIUM targeting of infectious-disease researchers, law firms, universities, defence contractors, think tanks and NGOs."
+      },
+      {
+        "country": "DE",
+        "role": "collateral"
+      },
+      {
+        "country": "GB",
+        "role": "collateral"
+      },
+      {
+        "country": "FR",
+        "role": "collateral"
+      },
+      {
+        "country": "IT",
+        "role": "collateral"
+      },
+      {
+        "country": "NO",
+        "role": "collateral",
+        "note": "Norwegian Parliament (Storting) breached via the Exchange bugs."
+      },
+      {
+        "country": "NL",
+        "role": "collateral"
+      },
+      {
+        "country": "AU",
+        "role": "collateral"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "legal-professional",
+      "education-research",
+      "pharma-biotech",
+      "military-defense",
+      "civil-society",
+      "finance-banking",
+      "healthcare"
+    ],
+    "organizations": [
+      {
+        "name": "European Banking Authority",
+        "country": "FR",
+        "sector": "finance-banking",
+        "impact": "Email servers compromised; taken offline."
+      },
+      {
+        "name": "Storting (Norwegian Parliament)",
+        "country": "NO",
+        "sector": "government",
+        "impact": "Data extracted via Exchange vulnerabilities."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "enterprise-application",
+    "email-collaboration",
+    "web-application",
+    "endpoint-os"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Server-side request forgery CVE-2021-26855 against internet-facing Exchange to authenticate as the Exchange server",
+      "Chained with CVE-2021-26857 (deserialisation, SYSTEM) and CVE-2021-26858/CVE-2021-27065 (post-auth arbitrary file write)"
+    ],
+    "propagation": [
+      "Automated internet-wide scanning and exploitation after early March 2021",
+      "Lateral movement using stolen credentials and PsExec, Procdump of LSASS"
+    ],
+    "persistence": [
+      "China Chopper and other ASPX web shells written to Exchange web directories"
+    ],
+    "payload_effect": [
+      "Exfiltration of full mailboxes and offline address books",
+      "Secondary actors deployed DearCry and Black Kingdom ransomware and cryptominers"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1505.003",
+      "T1003.001",
+      "T1114.001",
+      "T1560.001",
+      "T1059.001",
+      "T1486",
+      "T1496"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "china-chopper",
+        "name": "China Chopper",
+        "kind": "rat-backdoor",
+        "role": "Web shell dropped post-exploitation",
+        "mitre_software": "S0020"
+      },
+      {
+        "id": "procdump",
+        "name": "ProcDump",
+        "kind": "legit-tool-abused",
+        "role": "LSASS memory dumping"
+      },
+      {
+        "id": "psexec",
+        "name": "PsExec",
+        "kind": "legit-tool-abused",
+        "role": "Lateral movement",
+        "mitre_software": "S0029"
+      },
+      {
+        "id": "nishang",
+        "name": "Nishang",
+        "kind": "framework",
+        "role": "PowerShell reverse shells"
+      },
+      {
+        "id": "dearcry",
+        "name": "DearCry ransomware",
+        "kind": "ransomware",
+        "role": "Opportunistic secondary actors encrypted unpatched Exchange servers"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2021-26855",
+        "name": "ProxyLogon (SSRF)",
+        "vendor": "Microsoft",
+        "product": "Exchange Server",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2021-26857",
+        "name": "Exchange Unified Messaging insecure deserialisation",
+        "vendor": "Microsoft",
+        "product": "Exchange Server",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2021-26858",
+        "name": "Exchange post-auth arbitrary file write",
+        "vendor": "Microsoft",
+        "product": "Exchange Server",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2021-27065",
+        "name": "Exchange post-auth arbitrary file write",
+        "vendor": "Microsoft",
+        "product": "Exchange Server",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "HAFNIUM operated mainly from leased VPSs in the US. Researchers at DEVCORE (Orange Tsai) reported the SSRF to Microsoft in January 2021; Volexity and Dubex detected in-the-wild exploitation from 3-6 January 2021."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No credible aggregate estimate published; costs were dispersed across tens of thousands of small organisations' incident response."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": 250000,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Variable; many organisations rebuilt Exchange servers over weeks.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Estimates of compromised servers ranged from ~30,000 US organisations (KrebsOnSecurity) to ~250,000 servers worldwide (various researchers) — figures are approximate",
+      "CISA Emergency Directive 21-02 ordered federal agencies to patch or disconnect Exchange",
+      "FBI court-authorised operation (April 2021) deleted web shells from hundreds of unpatched US servers without owners' prior consent",
+      "Ransomware (DearCry, Black Kingdom) and cryptominers piggy-backed on the access"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 4,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 3
+    },
+    "rationale": "Economic 3: aggregate response cost across tens of thousands of victims plausibly exceeded $100M, but no reliable total. Physical 0. Scale 4: tens of thousands of servers in dozens of countries. Societal 1: little public-service disruption. Strategic 3: multinational attribution to the MSS incl. NATO/EU, indictments and an extradition; no sanctions. Novelty 3: zero-day chain against a ubiquitous enterprise product plus the first FBI web-shell removal operation."
+  },
+  "response": {
+    "indictments": [
+      "Nov 2023 (unsealed July 2025): US SD Texas indictment of Xu Zewei and Zhang Yu for HAFNIUM intrusions Feb 2020-June 2021 incl. Exchange exploitation; Xu arrested in Milan July 2025 and later extradited"
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "CISA Emergency Directive 21-02 (3 March 2021)",
+      "19 July 2021 joint attribution to PRC MSS by US, EU, NATO, UK and partners"
+    ],
+    "takedowns": [
+      "13 April 2021: FBI court-authorised removal of web shells from hundreds of US Exchange servers"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2021-01-03",
+      "event": "Earliest observed in-the-wild exploitation (Volexity)."
+    },
+    {
+      "date": "2021-01-05",
+      "event": "DEVCORE reports ProxyLogon SSRF to Microsoft."
+    },
+    {
+      "date": "2021-02-26",
+      "event": "Exploitation shifts toward mass, automated targeting."
+    },
+    {
+      "date": "2021-03-02",
+      "event": "Microsoft releases out-of-band patches and names HAFNIUM."
+    },
+    {
+      "date": "2021-03-03",
+      "event": "CISA issues ED 21-02 and alert AA21-062A."
+    },
+    {
+      "date": "2021-03-10",
+      "event": "ESET reports at least 10 APT groups exploiting the bugs."
+    },
+    {
+      "date": "2021-04-13",
+      "event": "DOJ announces court-authorised web-shell removal operation."
+    },
+    {
+      "date": "2021-07-19",
+      "event": "US and allies attribute to MSS-affiliated actors."
+    },
+    {
+      "date": "2025-07-03",
+      "event": "Xu Zewei arrested in Italy on US warrant."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Several unrelated APTs exploited ProxyLogon before Microsoft's patch, raising questions about leakage, possibly via Microsoft's MAPP partner-notification programme.",
+    "The FBI's web-shell removal was conducted under a Rule 41 search-and-seizure warrant and owners were notified afterwards.",
+    "Initial HAFNIUM targeting included US infectious-disease researchers during the COVID-19 pandemic."
+  ],
+  "disputed": [
+    "Number of victims: estimates ranged from 30,000 US organisations to 250,000+ servers globally; no authoritative count.",
+    "Source of the pre-patch exploit leak to multiple groups is unconfirmed."
+  ],
+  "sources": [
+    {
+      "title": "HAFNIUM targeting Exchange Servers with 0-day exploits",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/",
+      "type": "vendor-report",
+      "date": "2021-03-02",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Mitigate Microsoft Exchange Server Vulnerabilities (AA21-062A)",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-062a",
+      "type": "government",
+      "date": "2021-03-03",
+      "supports": [
+        "tooling.vulnerabilities",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Exchange servers under siege from at least 10 APT groups",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2021/03/10/exchange-servers-under-siege-10-apt-groups/",
+      "type": "vendor-report",
+      "date": "2021-03-10",
+      "supports": [
+        "attribution.notes",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Justice Department Announces Court-Authorized Effort to Disrupt Exploitation of Microsoft Exchange Server Vulnerabilities",
+      "publisher": "US DOJ",
+      "url": "https://www.justice.gov/opa/pr/justice-department-announces-court-authorized-effort-disrupt-exploitation-microsoft-exchange",
+      "type": "court-indictment",
+      "date": "2021-04-13",
+      "supports": [
+        "response.takedowns"
+      ]
+    },
+    {
+      "title": "The United States, Joined by Allies and Partners, Attributes Malicious Cyber Activity and Irresponsible State Behavior to the People's Republic of China",
+      "publisher": "The White House",
+      "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/07/19/the-united-states-joined-by-allies-and-partners-attributes-malicious-cyber-activity-and-irresponsible-state-behavior-to-the-peoples-republic-of-china/",
+      "type": "government",
+      "date": "2021-07-19",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Justice Department Announces Arrest of Prolific Chinese State-Sponsored Contract Hacker",
+      "publisher": "US DOJ",
+      "url": "https://www.justice.gov/opa/pr/justice-department-announces-arrest-prolific-chinese-state-sponsored-contract-hacker",
+      "type": "court-indictment",
+      "date": "2025-07-08",
+      "supports": [
+        "response.indictments",
+        "attribution"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No reliable victim count or cost total",
+      "Non-US victim breakdown incomplete"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

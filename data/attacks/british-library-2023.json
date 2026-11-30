@@ -1,0 +1,275 @@
+{
+  "id": "british-library-2023",
+  "name": "British Library ransomware attack",
+  "aliases": [
+    "British Library cyber incident",
+    "Rhysida attack on the British Library"
+  ],
+  "summary": "In late October 2023 the Rhysida ransomware gang broke into the British Library's network, most likely via a terminal server used by partners and IT admins that did not require MFA. They took about 600GB of files, encrypted systems and destroyed servers to block recovery. The Library refused to pay. The gang auctioned the data from a 20 BTC starting bid, then dumped it online. Research services were severely limited for months, and several legacy systems could not be restored at all.",
+  "why_it_matters": "This was the most damaging cyber attack on a national cultural institution to date. The Library's own March 2024 incident review was unusually candid and became a widely used case study. It showed how server destruction aimed at blocking recovery, combined with legacy infrastructure, can turn a ransomware incident into a months-long loss of a national research service even when no ransom is paid.",
+  "dates": {
+    "start": "2023-10-25",
+    "discovered": "2023-10-28",
+    "disclosed": "2023-10-28",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware",
+    "extortion-data-theft",
+    "destruction-wiper"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "rhysida",
+        "name": "Rhysida",
+        "aliases": [
+          "Rhysida ransomware"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "British Library (incident review, March 2024)",
+      "Rhysida (self-claim on leak site, 20 Nov 2023)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Rhysida claimed the attack and auctioned the data. The Library's review names Rhysida as the group that claimed it. The individual affiliate is unknown. CISA advisory AA23-319A notes open-source reporting of overlaps between Rhysida and Vice Society (DEV-0832), but does not confirm they are the same group."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "GB",
+        "role": "primary",
+        "note": "UK national library (St Pancras, London, and Boston Spa)."
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "education-research",
+      "government"
+    ],
+    "organizations": [
+      {
+        "name": "British Library",
+        "country": "GB",
+        "sector": "education-research",
+        "impact": "Network locked out. Server estate encrypted or destroyed. About 600GB of files (just under 500,000 documents) taken, including staff and user personal data. Online catalogue unavailable until 15 Jan 2024. Main library services platform could not be restored in its pre-attack form."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "network-edge",
+    "identity-auth",
+    "endpoint-os",
+    "database-data-store",
+    "enterprise-application"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Probable compromise of privileged account credentials (possibly through phishing or brute force) used against a Terminal Services server installed in 2020 for remote access by partners and IT admins. Domain logon was out of scope for MFA."
+    ],
+    "propagation": [
+      "Hostile reconnaissance from 25-26 Oct 2023. The 'historically complex' flat network gave the attackers wide access."
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "Targeted copying of Finance, Technology and People team records (about 60% of stolen content).",
+      "Keyword sweep of network drives for sensitive files (about 40%).",
+      "Native admin utilities used to force backups of 22 databases, which were then exfiltrated.",
+      "Encryption of the server estate on 28 Oct 2023. Encryption on laptops and desktops was blocked by endpoint protection.",
+      "Destruction of servers to prevent recovery and cover tracks."
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1133",
+      "T1021.001",
+      "T1005",
+      "T1039",
+      "T1041",
+      "T1486",
+      "T1485",
+      "T1657",
+      "T1070"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "rhysida-ransomware",
+        "name": "Rhysida ransomware",
+        "kind": "ransomware",
+        "role": "Encryption of the server estate; double extortion"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Jisc (the Library's network provider) identified an unusually large data transfer that the review links to the exfiltration. Data auctioned on Rhysida's Tor leak site (20 BTC opening bid), then dumped."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 7600000,
+      "high": 8900000,
+      "best_estimate": 8900000,
+      "basis": "UK press reports from Jan 2024 estimated recovery costs at £6–7m, which some reporting put at about 40% of the Library's reserves. Converted at about 1.27 USD/GBP. The Library's March 2024 review does not give a figure and says the financial impact is 'still under review'."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Website and online catalogue down from 28 Oct 2023. A read-only catalogue returned on 15 Jan 2024. Research and digital services stayed incomplete for well over a year, and some legacy systems were permanently retired.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "About 600GB (just under 500,000 files) of staff and user data, including passport scans and HR forms, were leaked on the dark web.",
+      "Researchers lost access to the catalogue, digitised collections, EThOS thesis service and inter-library loans for months.",
+      "Non-print legal deposit ingest platform could not be restored in its old form.",
+      "Credit monitoring was bought for all staff and some former staff.",
+      "Rebuild & Renew programme began in Dec 2023, with a planned large shift to cloud."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 1,
+      "societal": 2,
+      "strategic": 1,
+      "novelty": 1
+    },
+    "rationale": "Economic: low single-digit £ millions (under $10M), although that was large relative to the Library's reserves. Physical: none. Scale: one large national institution. Societal: a national research and heritage service was severely degraded for months, with personal data dumped, but it is not an essential life-safety service. Strategic: much-cited lessons-learned report and UK public-sector discussion, but no sanctions or major policy change attributable to this attack. Novelty: competent commodity RaaS playbook. Server destruction to block recovery is notable but not new."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "The British Library published a detailed cyber incident review (8 March 2024) with 16 lessons learned, including MFA across the domain, network segmentation and legacy retirement.",
+      "The Library cooperated with the ICO, which said it would publish its own findings."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2023-10-25",
+      "event": "First evidence of external presence on the network at 23:29, with movement around the network from 23:32."
+    },
+    {
+      "date": "2023-10-26",
+      "event": "Security alert at 00:21. The suspect account was blocked, then unblocked after a password reset. With hindsight this was hostile reconnaissance."
+    },
+    {
+      "date": "2023-10-28",
+      "event": "Major incident declared at 07:35. Mass data transfer, encryption and server destruction. Crisis Management Plan invoked. NCSC and NCC Group engaged."
+    },
+    {
+      "date": "2023-11-14",
+      "event": "Library confirms it was a ransomware attack."
+    },
+    {
+      "date": "2023-11-20",
+      "event": "Rhysida claims the attack and auctions the data with a 20 BTC (~$745k) opening bid."
+    },
+    {
+      "date": "2023-11",
+      "event": "No ransom paid. Rhysida dumps about 573GB / 490,000 files on its leak site."
+    },
+    {
+      "date": "2024-01-15",
+      "event": "Searchable read-only online catalogue restored."
+    },
+    {
+      "date": "2024-03-08",
+      "event": "British Library publishes 'Learning lessons from the cyber-attack' review."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "MFA had been rolled out for cloud apps in 2020, but domain and on-premise server access was explicitly left out for cost and practicality reasons. The review says that risk was 'perhaps under-appraised'.",
+    "The cloud-hosted finance and payroll systems kept working throughout the incident.",
+    "Endpoint protection stopped encryption on laptops and desktops, but older server-side defences did not.",
+    "The encrypted unedited Electoral Roll database is believed to have resisted the attack.",
+    "The attackers forced backups of 22 databases, including marketing extracts of the CRM, and exfiltrated them."
+  ],
+  "disputed": [
+    "Exact entry point: the review says it is 'not possible to be certain' because the destruction removed forensic evidence. The terminal server is the most likely point of entry.",
+    "Cost: the widely quoted £6–7m (about 40% of reserves) comes from press reporting, not the Library's published review."
+  ],
+  "sources": [
+    {
+      "title": "Learning lessons from the cyber-attack: British Library cyber incident review (8 March 2024)",
+      "publisher": "British Library",
+      "url": "https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf",
+      "type": "company-disclosure",
+      "date": "2024-03-08",
+      "supports": [
+        "dates",
+        "kill_chain",
+        "impact",
+        "attribution",
+        "notable_facts",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Learning lessons from the cyber-attack (blog)",
+      "publisher": "British Library",
+      "url": "https://www.bl.uk/stories/blogs/posts/learning-lessons-from-the-cyber-attack",
+      "type": "company-disclosure",
+      "date": "2024-03-08",
+      "supports": [
+        "attribution",
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "Rhysida claims British Library ransomware attack, puts data up for auction",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2023/11/20/rhysida_claims_british_library_ransomware/",
+      "type": "journalism",
+      "date": "2023-11-20",
+      "supports": [
+        "timeline",
+        "attribution"
+      ]
+    },
+    {
+      "title": "British Library slaps the cloud (review coverage)",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2024/03/11/british_library_slaps_the_cloud",
+      "type": "journalism",
+      "date": "2024-03-11",
+      "supports": [
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "#StopRansomware: Rhysida Ransomware (AA23-319A)",
+      "publisher": "CISA / FBI / MS-ISAC",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a",
+      "type": "government",
+      "date": "2023-11-15",
+      "supports": [
+        "attribution.notes",
+        "kill_chain.mitre_techniques"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No official cost figure. The £6–7m comes from press reports.",
+      "Number of individuals whose data was leaked has not been published.",
+      "ICO findings not reviewed."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

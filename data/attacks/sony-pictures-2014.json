@@ -1,0 +1,350 @@
+{
+  "id": "sony-pictures-2014",
+  "name": "Sony Pictures Entertainment hack",
+  "aliases": [
+    "Sony hack",
+    "Guardians of Peace attack",
+    "#GOP",
+    "Destover attack",
+    "Operation Blockbuster (Novetta analysis)"
+  ],
+  "summary": "On November 24, 2014, hackers calling themselves the 'Guardians of Peace' wiped thousands of computers and servers at Sony Pictures Entertainment in Culver City, displaying a red skull on employees' screens, and then leaked unreleased films, executives' emails, salary data and the Social Security numbers of ~47,000 current and former employees. The attackers demanded Sony cancel 'The Interview', a comedy depicting the assassination of Kim Jong Un, and threatened 9/11-style attacks on cinemas, after which major US theater chains declined to screen it and Sony briefly cancelled its release. The FBI attributed the attack to North Korea within four weeks, and the US imposed new sanctions under Executive Order 13687.",
+  "why_it_matters": "The first time the US government publicly and swiftly attributed a destructive cyberattack on a US company to a nation-state and responded with sanctions, establishing the model of 'name and sanction'. It showed a state using hack-and-leak plus physical threats to coerce a private company over speech, merged destructive and influence operations, and was later charged in the same DOJ case as the Bangladesh Bank theft and WannaCry.",
+  "dates": {
+    "start": "2014-09",
+    "end": "2014-12-19",
+    "discovered": "2014-11-24",
+    "disclosed": "2014-11-24",
+    "precision": "day"
+  },
+  "categories": [
+    "destruction-wiper",
+    "influence-operation",
+    "extortion-data-theft",
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group (posing as 'Guardians of Peace')",
+        "aliases": [
+          "Guardians of Peace",
+          "Hidden Cobra",
+          "Chosun Expo (front company)",
+          "Lab 110"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "Reconnaissance General Bureau; operator Park Jin Hyok employed by Chosun Expo Joint Venture",
+        "mitre_group": "G0032"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "FBI (December 19, 2014)",
+      "President Obama",
+      "US DOJ (criminal complaint against Park Jin Hyok, unsealed Sept 6, 2018)",
+      "Novetta-led Operation Blockbuster coalition (2016)"
+    ],
+    "motive": [
+      "retaliation",
+      "political-influence",
+      "geopolitical"
+    ],
+    "notes": "North Korea denied involvement but praised the attack. Early skepticism from some private researchers (insider theories) faded after the 2018 DOJ complaint detailed overlapping infrastructure, malware and accounts linking the Sony attack to Bangladesh Bank and WannaCry."
+  },
+  "geography": {
+    "origin_countries": [
+      "KP"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Sony Pictures Entertainment, Culver City, California"
+      },
+      {
+        "country": "JP",
+        "role": "collateral",
+        "note": "Parent Sony Corporation"
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "Sony Pictures offices / Mammoth Screen (UK) targeted for related production"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "media-entertainment"
+    ],
+    "organizations": [
+      {
+        "name": "Sony Pictures Entertainment",
+        "country": "US",
+        "sector": "media-entertainment",
+        "impact": "Thousands of computers wiped; ~100 TB claimed stolen; films, emails, salary and employee PII leaked; co-chair Amy Pascal resigned"
+      },
+      {
+        "name": "US theater chains (Regal, AMC, Cinemark, Carmike)",
+        "country": "US",
+        "sector": "media-entertainment",
+        "impact": "Declined to screen 'The Interview' after threats"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "endpoint-os",
+    "boot",
+    "identity-auth",
+    "email-collaboration",
+    "database-data-store",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Spear-phishing of Sony employees (from at least September 2014) using fake accounts, per DOJ complaint"
+    ],
+    "propagation": [
+      "SMB worm tool spreading via brute-forced/stolen credentials over Windows shares",
+      "Use of harvested domain admin credentials hard-coded into the wiper"
+    ],
+    "persistence": [
+      "Backdoors and listening implants (proxy tools) per US-CERT TA14-353A"
+    ],
+    "payload_effect": [
+      "Data exfiltration of films, emails, PII (claimed ~100 TB)",
+      "Destructive wiper (Destover) using EldoS RawDisk driver to overwrite MBR and data",
+      "Display of 'Hacked by #GOP' skull image",
+      "Staged public leaks via file-sharing sites and threats against theaters"
+    ],
+    "mitre_techniques": [
+      "T1566",
+      "T1078.002",
+      "T1021.002",
+      "T1110",
+      "T1485",
+      "T1561.002",
+      "T1529",
+      "T1491.001",
+      "T1567"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "destover",
+        "name": "Destover (Wiper.Destover / SMB worm tool)",
+        "kind": "wiper",
+        "role": "Network-propagating wiper with hard-coded Sony credentials"
+      },
+      {
+        "id": "rawdisk",
+        "name": "EldoS RawDisk driver",
+        "kind": "legit-tool-abused",
+        "role": "Raw disk access for MBR/data overwrite",
+        "mitre_software": "S0364"
+      },
+      {
+        "id": "brambul",
+        "name": "Brambul",
+        "kind": "worm",
+        "role": "SMB brute-forcing worm used by the group for hop points (DOJ complaint)"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "US-CERT TA14-353A described an SMB Worm Tool beaconing every five minutes, a listening implant, lightweight backdoor, proxy tool, destructive hard-drive tool and destructive target-cleaning tool. FBI cited infrastructure overlap with known DPRK operations and IP addresses tied to North Korea when the attackers slipped proxies."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 15000000,
+      "high": 100000000,
+      "best_estimate": 35000000,
+      "basis": "Sony reported $15M in investigation and remediation costs for the quarter ended Dec 2014 and later ~$35M for the fiscal year (Sony Corp. disclosures as reported in press); high end includes lost film revenue and employee class settlement (~$8M, 2015) as estimated by analysts."
+    },
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": 47000,
+    "people_affected": 47000,
+    "downtime": "Sony Pictures operated without email and networked computers for weeks; staff reverted to paper and fax.",
+    "physical_damage": false,
+    "casualties": "None; terror threats against cinemas were not carried out.",
+    "effects": [
+      "Thousands of Sony Pictures computers and servers rendered inoperable",
+      "Unreleased films (e.g., 'Annie', 'Fury' screener) leaked online",
+      "Embarrassing executive emails published; co-chair Amy Pascal stepped down",
+      "SSNs and medical/salary data of ~47,000 current and former employees exposed",
+      "'The Interview' pulled from wide theatrical release; released online/limited on Dec 24-25, 2014"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 1,
+      "societal": 2,
+      "strategic": 4,
+      "novelty": 2
+    },
+    "rationale": "Economic 2: tens of millions in direct costs. Scale 1: a single large organization. Societal 2: threats chilled film distribution nationwide and raised free-speech concerns, but no essential-service disruption. Strategic 4: first rapid US public attribution of a destructive attack to a state, followed by EO 13687 sanctions; shaped US 'name and shame' doctrine. Novelty 2: combination of wiper, hack-and-leak and coercion was notable, technology was not."
+  },
+  "response": {
+    "indictments": [
+      "US v. Park Jin Hyok (C.D. Cal. criminal complaint, filed June 2018, unsealed Sept 6, 2018) covering Sony Pictures, Bangladesh Bank and WannaCry"
+    ],
+    "sanctions": [
+      "Executive Order 13687 (January 2, 2015) and Treasury designations of the RGB, KOMID, Korea Tangun Trading Corp. and 10 officials",
+      "Treasury OFAC designation of Park Jin Hyok and Chosun Expo (September 6, 2018)"
+    ],
+    "policy_changes": [
+      "President Obama pledged a 'proportional response' (Dec 19, 2014); establishes public attribution + sanctions as standard US response",
+      "EO 13694 (April 2015) created a dedicated cyber-sanctions authority",
+      "US-CERT alert TA14-353A on targeted destructive malware"
+    ],
+    "takedowns": [
+      "North Korea's internet connectivity suffered a ~9-hour outage on Dec 22, 2014 (cause never officially acknowledged)"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2014-06",
+      "event": "North Korea condemns 'The Interview' as an 'act of war'."
+    },
+    {
+      "date": "2014-09",
+      "event": "Spear-phishing of Sony staff begins (DOJ complaint)."
+    },
+    {
+      "date": "2014-11-24",
+      "event": "Wiper triggers at Sony Pictures; 'Hacked by #GOP' skull displayed."
+    },
+    {
+      "date": "2014-11-27",
+      "event": "Unreleased films begin leaking online."
+    },
+    {
+      "date": "2014-12-01",
+      "event": "FBI issues flash alert on destructive malware."
+    },
+    {
+      "date": "2014-12-16",
+      "event": "GOP threatens 9/11-style attacks on theaters showing 'The Interview'."
+    },
+    {
+      "date": "2014-12-17",
+      "event": "Sony cancels theatrical release after major chains drop it."
+    },
+    {
+      "date": "2014-12-19",
+      "event": "FBI attributes attack to North Korea; US-CERT TA14-353A published; Obama criticizes Sony's decision."
+    },
+    {
+      "date": "2014-12-24",
+      "event": "Sony releases 'The Interview' online and in independent theaters."
+    },
+    {
+      "date": "2015-01-02",
+      "event": "Executive Order 13687 and new Treasury sanctions on North Korea."
+    },
+    {
+      "date": "2016-02-24",
+      "event": "Novetta-led Operation Blockbuster report ties Sony malware to Lazarus Group families."
+    },
+    {
+      "date": "2018-09-06",
+      "event": "DOJ unseals complaint against Park Jin Hyok."
+    }
+  ],
+  "relations": [
+    {
+      "target": "dark-seoul-2013",
+      "type": "successor",
+      "note": "Same DPRK actor repeated the Dark Seoul playbook (synchronized wiper, skull imagery, hacktivist persona) against a US company."
+    },
+    {
+      "target": "bangladesh-bank-2016",
+      "type": "same-actor",
+      "note": "Charged in the same 2018 DOJ complaint against Park Jin Hyok with shared infrastructure and tooling."
+    },
+    {
+      "target": "wannacry-2017",
+      "type": "same-actor",
+      "note": "Charged in the same 2018 DOJ complaint; code overlaps linked WannaCry to tools used against Sony."
+    },
+    {
+      "target": "sony-psn-2011",
+      "type": "same-target",
+      "note": "Sony group breached again three years after the PSN intrusion."
+    }
+  ],
+  "notable_facts": [
+    "The wiper binaries contained hard-coded Sony usernames and passwords, showing extensive prior reconnaissance.",
+    "Leaked emails dominated entertainment and political coverage for weeks, an early example of weaponized hack-and-leak.",
+    "The attack initially presented as an extortion demand ('monetary compensation') before pivoting to the film."
+  ],
+  "disputed": [
+    "Some security researchers (e.g., Norse) argued for an insider in December 2014; this was not supported by later evidence.",
+    "Volume of stolen data (~100 TB) is the attackers' claim.",
+    "Total cost to Sony is reported variously ($15M to well over $100M including lost revenue)."
+  ],
+  "sources": [
+    {
+      "title": "Criminal Complaint: United States v. Park Jin Hyok",
+      "publisher": "US DOJ, Central District of California",
+      "url": "https://www.justice.gov/opa/press-release/file/1092091/download",
+      "type": "court-indictment",
+      "date": "2018-06-08",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "response.indictments",
+        "relations"
+      ]
+    },
+    {
+      "title": "Targeted Destructive Malware (Alert TA14-353A)",
+      "publisher": "US-CERT / CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2014/12/19/targeted-destructive-malware",
+      "type": "government",
+      "date": "2014-12-19",
+      "supports": [
+        "tooling",
+        "kill_chain.propagation"
+      ]
+    },
+    {
+      "title": "Treasury Imposes Sanctions Against the Government of The Democratic People's Republic Of Korea",
+      "publisher": "US Department of the Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jl9733",
+      "type": "government",
+      "date": "2015-01-02",
+      "supports": [
+        "response.sanctions"
+      ]
+    },
+    {
+      "title": "Lazarus Group, Group G0032",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0032/",
+      "type": "standards-body",
+      "supports": [
+        "attribution",
+        "tooling.malware"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "FBI Dec 19, 2014 statement could not be retrieved directly (blocked); content via DOJ complaint",
+      "Economic loss figures from press summaries of Sony disclosures, not the filings themselves",
+      "Number of wiped machines not officially published"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

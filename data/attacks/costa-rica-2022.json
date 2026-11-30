@@ -1,0 +1,351 @@
+{
+  "id": "costa-rica-2022",
+  "name": "Conti and Hive ransomware attacks on the Costa Rican government",
+  "aliases": [
+    "Costa Rica ransomware attack",
+    "Conti vs Costa Rica",
+    "Hive CCSS attack"
+  ],
+  "summary": "From April 2022 the Conti ransomware group compromised Costa Rica's Ministry of Finance (Hacienda) and then several other government bodies, crippling tax collection and customs systems, leaking hundreds of gigabytes of data and demanding $10M, later $20M. On 8 May 2022 newly inaugurated President Rodrigo Chaves declared a national emergency — the first country to do so over a ransomware attack — while Conti openly called for the overthrow of the government. On 31 May the Hive gang, linked to former Conti affiliates, hit the Costa Rican Social Security Fund (CCSS), forcing the national health system offline.",
+  "why_it_matters": "The first time a criminal ransomware group openly waged a campaign against an entire national government and forced a state of emergency, illustrating how weakly defended developing-country states can be held hostage by cybercriminals; it was also Conti's final major operation before it disbanded.",
+  "dates": {
+    "start": "2022-04-11",
+    "end": "2022-06",
+    "discovered": "2022-04-18",
+    "disclosed": "2022-04-18",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware",
+    "extortion-data-theft"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "conti",
+        "name": "Conti (affiliate 'MemberX')",
+        "aliases": [
+          "Wizard Spider",
+          "Gold Ulrick"
+        ],
+        "type": "criminal",
+        "mitre_group": "G0102"
+      },
+      {
+        "id": "hive",
+        "name": "Hive ransomware",
+        "aliases": [],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "Conti (self-claimed)",
+      "Government of Costa Rica",
+      "Hive (self-claimed)",
+      "US State Department",
+      "ESET/AdvIntel"
+    ],
+    "motive": [
+      "financial",
+      "notoriety"
+    ],
+    "notes": "Conti claimed the attacks on its leak site and in public messages, and its leadership used the attack partly as a publicity stunt while it was winding down and rebranding (Krebs/AdvIntel). Hive's CCSS attack was widely linked to former Conti members. Hive's infrastructure was taken down by the FBI and partners in January 2023."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "CR",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "healthcare",
+      "logistics-shipping",
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "Ministerio de Hacienda (Ministry of Finance)",
+        "country": "CR",
+        "sector": "government",
+        "impact": "Tax (ATV) and customs (TICA) systems shut down for weeks; large data leak."
+      },
+      {
+        "name": "Ministry of Science, Innovation, Technology and Telecommunications (MICITT)",
+        "country": "CR",
+        "sector": "government",
+        "impact": "Website defaced and systems affected."
+      },
+      {
+        "name": "Ministry of Labour and Social Security (MTSS)",
+        "country": "CR",
+        "sector": "government",
+        "impact": "Systems encrypted."
+      },
+      {
+        "name": "Caja Costarricense de Seguro Social (CCSS)",
+        "country": "CR",
+        "sector": "healthcare",
+        "impact": "Hive attack on 31 May 2022; national health system's digital records and payroll offline; appointments cancelled."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "network-edge",
+    "identity-auth",
+    "endpoint-os",
+    "enterprise-application",
+    "database-data-store"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Credentials for a Ministry of Finance VPN connection, harvested earlier from a compromised device (AdvIntel via ESET)"
+    ],
+    "propagation": [
+      "Cobalt Strike beacons launched via PsExec",
+      "Reconnaissance with nltest, ShareFinder and AdFind",
+      "Credential dumping with Mimikatz; DCSync and Zerologon to obtain domain admin"
+    ],
+    "persistence": [
+      "Atera remote-administration agent installed via MSI"
+    ],
+    "payload_effect": [
+      "Data exfiltrated with Rclone to MEGA and leaked",
+      "Conti ransomware encryption",
+      "Hive ransomware encryption at CCSS"
+    ],
+    "mitre_techniques": [
+      "T1133",
+      "T1078",
+      "T1021.002",
+      "T1003.001",
+      "T1003.006",
+      "T1219",
+      "T1567.002",
+      "T1486"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "conti",
+        "name": "Conti ransomware",
+        "kind": "ransomware",
+        "role": "Encryption of government systems",
+        "mitre_software": "S0575"
+      },
+      {
+        "id": "hive",
+        "name": "Hive ransomware",
+        "kind": "ransomware",
+        "role": "Encryption of CCSS systems"
+      },
+      {
+        "id": "cobalt-strike",
+        "name": "Cobalt Strike",
+        "kind": "framework",
+        "role": "Post-exploitation",
+        "mitre_software": "S0154"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential dumping",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "psexec",
+        "name": "PsExec",
+        "kind": "legit-tool-abused",
+        "role": "Remote execution",
+        "mitre_software": "S0029"
+      },
+      {
+        "id": "atera",
+        "name": "Atera RMM",
+        "kind": "legit-tool-abused",
+        "role": "Persistence"
+      },
+      {
+        "id": "rclone",
+        "name": "Rclone",
+        "kind": "legit-tool-abused",
+        "role": "Exfiltration to MEGA"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2020-1472",
+        "name": "Zerologon",
+        "vendor": "Microsoft",
+        "product": "Windows Netlogon",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Conti's leak site published hundreds of gigabytes of Hacienda and other ministry data (reported as roughly 90% of what it claimed to hold) by mid-May 2022."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No official aggregate. Business chambers and media reported losses in the tens of millions of dollars per day from customs paralysis, but these figures were not independently verified."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 27,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Hacienda tax and customs systems disrupted for over a month; CCSS digital systems disrupted for weeks.",
+    "physical_damage": false,
+    "casualties": "None directly attributed; CCSS disruption delayed medical appointments and treatment.",
+    "effects": [
+      "National emergency declared on 8 May 2022 by executive decree covering the entire public sector",
+      "Customs and tax collection paralysed; exporters and importers delayed; manual processing",
+      "Public employees' salaries delayed or miscalculated",
+      "CCSS (national health insurer and hospital network) forced to switch to paper after Hive attack",
+      "Conti claimed to have hit 27 institutions"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 1,
+      "scale": 3,
+      "societal": 4,
+      "strategic": 3,
+      "novelty": 3
+    },
+    "rationale": "Economic 2: likely tens of millions or more but unverified. Physical 1: healthcare and customs operations disrupted, no physical damage. Scale 3: dozens of national institutions — national scale. Societal 4: multi-week disruption of tax, customs, payroll and national health services; formal state of emergency. Strategic 3: US $10M+$5M Conti reward, US/Spain/Israel assistance, Costa Rica national cybersecurity strategy overhaul. Novelty 3: first ransomware campaign to force a national emergency, with explicit political threats against a state."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [
+      "6 May 2022: US State Department offers up to $10M for Conti leaders and $5M for affiliates, citing the Costa Rica attack"
+    ],
+    "policy_changes": [
+      "8 May 2022: national emergency decree",
+      "US provided incident-response assistance and later security-assistance funding to Costa Rica",
+      "Costa Rica pursued a new national cybersecurity agency and strategy"
+    ],
+    "takedowns": [
+      "Jan 2023: FBI/German/Dutch-led takedown of Hive infrastructure"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2022-04-11",
+      "event": "Conti affiliate gains access to Ministry of Finance network."
+    },
+    {
+      "date": "2022-04-18",
+      "event": "Ministry of Finance systems shut down; Conti claims the attack."
+    },
+    {
+      "date": "2022-04-20",
+      "event": "Conti begins leaking Hacienda data; demands $10M."
+    },
+    {
+      "date": "2022-05-06",
+      "event": "US State Department announces Conti reward."
+    },
+    {
+      "date": "2022-05-08",
+      "event": "President Chaves declares national emergency."
+    },
+    {
+      "date": "2022-05-14",
+      "event": "Conti raises demand to $20M and calls on Costa Ricans to pressure the government."
+    },
+    {
+      "date": "2022-05-31",
+      "event": "Hive attacks CCSS."
+    },
+    {
+      "date": "2022-06",
+      "event": "Conti brand shuts down its infrastructure."
+    }
+  ],
+  "relations": [
+    {
+      "target": "hse-ireland-2021",
+      "type": "same-actor",
+      "note": "Both Conti attacks against national public services."
+    }
+  ],
+  "notable_facts": [
+    "Conti publicly stated it intended to 'overthrow' the Costa Rican government — unusual political rhetoric from a criminal group.",
+    "AdvIntel and Krebs assessed the attack was partly a smokescreen for Conti's rebranding into smaller groups.",
+    "Costa Rica refused to pay."
+  ],
+  "disputed": [
+    "Ransom demand reported as $10M, later $20M; Conti's claims were partly propaganda.",
+    "Daily economic loss figures (reported as up to ~$30M/day for customs) are unverified.",
+    "Number of affected institutions: Conti claimed 27; ESET counted at least eight confirmed."
+  ],
+  "sources": [
+    {
+      "title": "Costa Rica's new president declares state of emergency after Conti ransomware attack",
+      "publisher": "The Record",
+      "url": "https://therecord.media/costa-ricas-new-president-declares-state-of-emergency-after-conti-ransomware-attack/",
+      "type": "journalism",
+      "date": "2022-05-09",
+      "supports": [
+        "impact",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Costa Rica May Be Pawn in Conti Ransomware Group's Bid to Rebrand, Evade Sanctions",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2022/05/costa-rica-may-be-pawn-in-conti-ransomware-groups-bid-to-rebrand-evade-sanctions/",
+      "type": "journalism",
+      "date": "2022-05-31",
+      "supports": [
+        "attribution.notes",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Detalles de cómo se produjo el ataque de Conti a organismos de Costa Rica",
+      "publisher": "ESET",
+      "url": "https://www.welivesecurity.com/la-es/2022/07/22/detalles-como-produjo-ataque-conti-organismos-costa-rica/",
+      "type": "vendor-report",
+      "date": "2022-07-22",
+      "supports": [
+        "kill_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Conti ransomware attack was aimed at destabilizing government transition, Costa Rican president says",
+      "publisher": "The Record",
+      "url": "https://therecord.media/conti-ransomware-attack-was-aimed-at-destabilizing-government-transition-costa-rican-president-says/",
+      "type": "journalism",
+      "date": "2022-05",
+      "supports": [
+        "impact",
+        "notable_facts"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official economic estimate",
+      "Number of institutions confirmed vs claimed differs",
+      "State Department reward page not retrievable (secondary confirmation only)"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

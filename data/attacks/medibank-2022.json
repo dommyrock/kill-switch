@@ -1,0 +1,304 @@
+{
+  "id": "medibank-2022",
+  "name": "Medibank Private data breach and extortion",
+  "aliases": [
+    "Medibank hack",
+    "Medibank cybercrime event"
+  ],
+  "summary": "In October 2022 a REvil-linked Russian criminal used credentials stolen from a third-party IT contractor to log into Medibank's VPN, which lacked multi-factor authentication, and exfiltrated about 520 GB of data on 9.7 million current and former customers of Australia's largest private health insurer, including health claims data for ~480,000 people. Medibank refused a ransom demand of about US$10M ($1 per customer), and the attackers published the data, including records related to abortions, mental health and drug treatment, on a dark-web leak site.",
+  "why_it_matters": "Exposure of sensitive health records of over a third of Australia's population. It triggered Australia's first use of its autonomous cyber sanctions framework (against Aleksandr Ermakov, jointly with the US and UK), a major privacy-law penalty overhaul and Federal Court civil-penalty proceedings by the privacy regulator.",
+  "dates": {
+    "start": "2022-08-07",
+    "end": "2022-12",
+    "discovered": "2022-10-12",
+    "disclosed": "2022-10-13",
+    "precision": "day"
+  },
+  "categories": [
+    "extortion-data-theft",
+    "data-breach"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "revil",
+        "name": "REvil-linked operators",
+        "aliases": [
+          "BlogXX leak site"
+        ],
+        "type": "criminal",
+        "mitre_group": "G0115"
+      },
+      {
+        "id": "aleksandr-ermakov",
+        "name": "Aleksandr Gennadievich Ermakov",
+        "aliases": [
+          "blade_runner",
+          "GustaveDore",
+          "JimJones"
+        ],
+        "type": "individual",
+        "sponsor_country": "RU"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "Australian Government (DFAT/Home Affairs/ASD)",
+      "US Treasury (OFAC)",
+      "UK FCDO",
+      "Australian Federal Police"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "The AFP said in Nov 2022 it believed Russia-based criminals were responsible. On 23 Jan 2024 Australia, the US and UK sanctioned Ermakov for his role; US Treasury said the actors are believed linked to REvil. The leak site used was associated with former REvil operators."
+  },
+  "geography": {
+    "origin_countries": [
+      "RU"
+    ],
+    "target_countries": [
+      {
+        "country": "AU",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "insurance",
+      "healthcare"
+    ],
+    "organizations": [
+      {
+        "name": "Medibank Private (incl. ahm and international student/visitor policies)",
+        "country": "AU",
+        "sector": "insurance",
+        "impact": "~520 GB exfiltrated; personal data of 9.7M people and health claims of ~480,000 published."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "identity-auth",
+    "network-edge",
+    "database-data-store",
+    "managed-service-provider"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Credentials of a contractor's IT service-desk operator, saved in a browser profile synced to a personal device and stolen there by infostealer malware around 7 Aug 2022, used to log into Medibank's GlobalProtect VPN, which did not require MFA (OAIC allegations)"
+    ],
+    "propagation": [
+      "Use of the contractor's privileged account to access the Microsoft Exchange server and internal systems; scripts to extract customer data"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "~520 GB of customer data exfiltrated",
+      "Extortion of Medibank and some individual customers; data leaked in tranches from 9 November 2022"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1133",
+      "T1555.003",
+      "T1005",
+      "T1041",
+      "T1657"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [
+      {
+        "id": "medibank-vpn-no-mfa",
+        "name": "VPN without multi-factor authentication (misconfiguration, no CVE)",
+        "vendor": "Medibank",
+        "product": "Palo Alto GlobalProtect VPN deployment",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Data was published on a leak site ('Extortion Gang' blog) linked to former REvil infrastructure; the gang asked $10M, later offered at $9.7M, i.e. $1 per affected customer."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 55000000,
+      "high": 85000000,
+      "best_estimate": 80000000,
+      "basis": "Medibank reported non-recurring cybercrime costs of A$46.4M (FY23) and A$39.8M (FY24) and guided to ~A$126M total including security uplift by mid-2025 (~US$80M). Excludes any penalties or class-action outcomes."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": 9700000,
+    "people_affected": 9700000,
+    "downtime": "Limited operational downtime; impact was data exposure.",
+    "physical_damage": false,
+    "casualties": "None reported; serious privacy and psychological harm from publication of sensitive health data.",
+    "effects": [
+      "Names, dates of birth, addresses, phone numbers, emails, Medicare numbers and passport numbers of millions exposed",
+      "Health claims data incl. diagnosis/procedure codes for ~480,000 people leaked",
+      "Individual customers directly extorted",
+      "Medibank shares fell sharply; class actions filed",
+      "OAIC began Federal Court civil-penalty proceedings in June 2024 alleging 9.7M contraventions of APP 11.1"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 1
+    },
+    "rationale": "Economic 2: ~US$80M in direct costs before penalties. Physical 0. Scale 2: single organisation but records of ~38% of the national population. Societal 2: highly sensitive health data published, causing widespread distress but not service disruption. Strategic 3: first Australian cyber sanctions (joint with US/UK), Privacy Act penalty increases to A$50M, AFP/ASD standing operation against hackers. Novelty 1: credential reuse and no-MFA VPN."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [
+      "23 Jan 2024: Australia (first use of autonomous cyber sanctions), US Treasury and UK sanction Aleksandr Ermakov"
+    ],
+    "policy_changes": [
+      "Nov 2022: Australian Parliament raised maximum privacy penalties to the greater of A$50M, 3x benefit, or 30% of turnover",
+      "Nov 2022: AFP/ASD joint standing operation to 'hack the hackers'",
+      "June 2024: OAIC commences civil-penalty proceedings against Medibank in the Federal Court"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2022-08-07",
+      "event": "Contractor credentials used to access Medibank VPN (per OAIC)."
+    },
+    {
+      "date": "2022-10-12",
+      "event": "Medibank detects unusual network activity."
+    },
+    {
+      "date": "2022-10-13",
+      "event": "Medibank announces cyber incident; trading halt follows."
+    },
+    {
+      "date": "2022-11-07",
+      "event": "Medibank confirms it will not pay ransom."
+    },
+    {
+      "date": "2022-11-09",
+      "event": "Attackers begin publishing data."
+    },
+    {
+      "date": "2022-12-01",
+      "event": "Attackers post a final large data dump and declare 'case closed'."
+    },
+    {
+      "date": "2024-01-23",
+      "event": "Australia, US and UK sanction Ermakov."
+    },
+    {
+      "date": "2024-06-05",
+      "event": "OAIC files civil penalty proceedings."
+    }
+  ],
+  "relations": [
+    {
+      "target": "kaseya-2021",
+      "type": "same-actor",
+      "note": "Ermakov/REvil linkage; Medibank used REvil-associated leak infrastructure."
+    }
+  ],
+  "notable_facts": [
+    "Leaked files included a folder labelled 'abortions', designed to maximise pressure and harm.",
+    "The ransom demand of $9.7M was framed as $1 per customer.",
+    "It came weeks after the Optus breach, compounding Australian public concern."
+  ],
+  "disputed": [
+    "Degree of current REvil organisational involvement vs. former members using REvil branding is unclear.",
+    "Ermakov was reportedly later detained in Russia on unrelated charges; status unverified.",
+    "Initial access details are the OAIC's allegations in pending Federal Court proceedings, not judicial findings; Medibank earlier described a 'misconfigured firewall'."
+  ],
+  "sources": [
+    {
+      "title": "Treasury Sanctions Russian Cyber Actor for Virtual Currency-Enabled Ransomware Attack on Australian Health Care Insurance Company",
+      "publisher": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2041",
+      "type": "government",
+      "date": "2024-01-23",
+      "supports": [
+        "attribution",
+        "response.sanctions",
+        "impact.people_affected"
+      ]
+    },
+    {
+      "title": "UK, US, Australia sanction Russian man over Medibank hack",
+      "publisher": "The Record",
+      "url": "https://therecord.media/uk-us-australia-sanction-russian-ermakov-medibank",
+      "type": "journalism",
+      "date": "2024-01-23",
+      "supports": [
+        "attribution",
+        "response.sanctions"
+      ]
+    },
+    {
+      "title": "Medibank cybercrime event: AIC files proceedings",
+      "publisher": "Medibank",
+      "url": "https://www.medibank.com.au/livebetter/newsroom/post/medibank-cybercrime-event-aic-files-proceedings",
+      "type": "company-disclosure",
+      "date": "2024-06-05",
+      "supports": [
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Cyber security incident: information and updates",
+      "publisher": "Medibank",
+      "url": "https://www.medibank.com.au/health-insurance/info/cyber-security/",
+      "type": "company-disclosure",
+      "supports": [
+        "impact",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Medibank's data breach costs anticipated to reach $126m by mid-2025",
+      "publisher": "iTnews",
+      "url": "https://www.itnews.com.au/news/medibanks-data-breach-costs-anticipated-to-reach-126m-by-mid-2025-610905",
+      "type": "journalism",
+      "date": "2024-08",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "Scathing report on Medibank cyberattack highlights unenforced MFA",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/scathing-report-on-medibank-cyberattack-highlights-unenforced-mfa/",
+      "type": "journalism",
+      "supports": [
+        "kill_chain.initial_access",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Medibank hack: Australian government report details MFA failures",
+      "publisher": "The Record",
+      "url": "https://therecord.media/medibank-hack-australian-government-report-mfa",
+      "type": "journalism",
+      "supports": [
+        "kill_chain.initial_access"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "OAIC court outcome pending at time of review",
+      "ASD and OAIC pages blocked automated retrieval"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

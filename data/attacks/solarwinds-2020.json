@@ -1,0 +1,170 @@
+{
+  "id": "solarwinds-2020",
+  "name": "SolarWinds Orion supply-chain compromise (SUNBURST)",
+  "aliases": ["SUNBURST", "Solorigate", "UNC2452 campaign", "Dark Halo", "SolarStorm"],
+  "summary": "Russia's SVR implanted the SUNBURST backdoor into the build process of SolarWinds Orion IT-monitoring software, so that trojanized, validly signed updates shipped between March and June 2020 were installed by roughly 18,000 customers. The operators then hand-picked a much smaller set of high-value victims — including US federal departments, Microsoft, FireEye and other technology firms — for follow-on intrusion, often pivoting into Microsoft 365/Azure AD by forging SAML tokens. The campaign was discovered in December 2020 when FireEye investigated the theft of its own red-team tools.",
+  "why_it_matters": "The defining software-supply-chain espionage operation: it showed that a single compromised build server at a mid-size vendor could hand a foreign intelligence service a foothold in thousands of networks, and it drove US Executive Order 14028, SBOM requirements, the Cyber Safety Review Board and secure-by-design policy.",
+  "dates": {
+    "start": "2019-09",
+    "end": "2021-01",
+    "discovered": "2020-12-08",
+    "disclosed": "2020-12-13",
+    "precision": "month"
+  },
+  "categories": ["espionage", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "apt29",
+        "name": "APT29 / SVR",
+        "aliases": ["Cozy Bear", "Nobelium", "UNC2452", "Midnight Blizzard", "Dark Halo", "StellarParticle"],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "SVR (Foreign Intelligence Service of the Russian Federation)",
+        "mitre_group": "G0016"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["US White House", "US Treasury", "UK NCSC", "UK Foreign Office", "FBI/CISA/NSA", "Microsoft", "Mandiant/FireEye"],
+    "motive": ["espionage"],
+    "notes": "Initially tracked as UNC2452 (FireEye) and Nobelium (Microsoft). On 15 April 2021 the US and UK formally attributed the campaign to the SVR; the US imposed sanctions (EO 14024) and expelled diplomats the same day."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Federal departments (Treasury, Commerce/NTIA, DHS, State, Justice, Energy incl. NNSA) and major tech firms."},
+      {"country": "GB", "role": "secondary"},
+      {"country": "BE", "role": "secondary"},
+      {"country": "CA", "role": "secondary"},
+      {"country": "IL", "role": "secondary"},
+      {"country": "AE", "role": "secondary"},
+      {"country": "ES", "role": "secondary"},
+      {"country": "MX", "role": "secondary"}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["government", "technology", "cybersecurity-vendor", "telecom", "energy-electric", "nuclear", "legal-professional", "civil-society"],
+    "organizations": [
+      {"name": "SolarWinds", "country": "US", "sector": "technology", "impact": "Orion build environment compromised by the SUNSPOT implant; trojanized updates signed and distributed to ~18,000 customers."},
+      {"name": "FireEye", "country": "US", "sector": "cybersecurity-vendor", "impact": "Red-team tools stolen; its investigation uncovered the campaign."},
+      {"name": "Microsoft", "country": "US", "sector": "technology", "impact": "Internal access; some source-code repositories viewed."},
+      {"name": "US Department of the Treasury", "country": "US", "sector": "government", "impact": "Email accounts accessed."},
+      {"name": "US Department of Justice", "country": "US", "sector": "government", "impact": "Roughly 3% of Office 365 mailboxes accessed (DOJ statement)."},
+      {"name": "US Department of Homeland Security", "country": "US", "sector": "government", "impact": "Accounts of senior officials accessed."},
+      {"name": "National Nuclear Security Administration (DOE)", "country": "US", "sector": "nuclear", "impact": "Business networks affected; DOE said no national-security systems compromised."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["software-supply-chain", "pki-trust", "identity-auth", "cloud-saas", "enterprise-application", "email-collaboration", "endpoint-os"],
+  "kill_chain": {
+    "initial_access": ["SUNSPOT implant in SolarWinds build server inserted SUNBURST into SolarWinds.Orion.Core.BusinessLayer.dll during compilation", "Trojanized, digitally signed Orion updates (2019.4 HF5 to 2020.2.1 HF1) installed by customers", "Separately: password spraying and abuse of other vendors/resellers (non-Orion vectors)"],
+    "propagation": ["SUNBURST dormant ~12-14 days, then DNS-based C2 via avsvmcloud[.]com subdomains to triage victims", "Second-stage TEARDROP/RAINDROP Cobalt Strike loaders on selected victims", "Theft of AD FS token-signing certificates to forge SAML tokens (Golden SAML) into Microsoft 365/Azure AD"],
+    "persistence": ["Forged SAML tokens", "Added credentials to OAuth applications and service principals", "Mailbox access via Graph API"],
+    "payload_effect": ["Long-running email and document exfiltration from government and corporate targets", "Theft of FireEye red-team tools and access to Microsoft source code"],
+    "mitre_techniques": ["T1195.002", "T1553.002", "T1071.004", "T1606.002", "T1550.001", "T1098.001", "T1114.002", "T1078.004", "T1027", "T1497"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "sunspot", "name": "SUNSPOT", "kind": "other", "role": "Build-server implant that swapped Orion source file during compilation", "mitre_software": "S0562"},
+      {"id": "sunburst", "name": "SUNBURST / Solorigate", "kind": "rat-backdoor", "role": "Trojanized Orion DLL backdoor", "mitre_software": "S0559"},
+      {"id": "teardrop", "name": "TEARDROP", "kind": "loader-dropper", "role": "Memory-only dropper for Cobalt Strike Beacon", "mitre_software": "S0560"},
+      {"id": "raindrop", "name": "Raindrop", "kind": "loader-dropper", "role": "Cobalt Strike loader for lateral movement", "mitre_software": "S0565"},
+      {"id": "cobalt-strike", "name": "Cobalt Strike", "kind": "framework", "role": "Post-exploitation beacon", "mitre_software": "S0154"},
+      {"id": "sunshuttle", "name": "SUNSHUTTLE / GoldMax", "kind": "rat-backdoor", "role": "Second-stage backdoor on select victims", "mitre_software": "S0588"}
+    ],
+    "vulnerabilities": [
+      {"id": "solarwinds-orion-build-compromise", "name": "SolarWinds Orion build-system compromise (no CVE; supply-chain insertion)", "vendor": "SolarWinds", "product": "Orion Platform", "zero_day": true},
+      {"id": "golden-saml", "name": "Golden SAML (AD FS token-signing key abuse; technique, not a CVE)", "vendor": "Microsoft", "product": "AD FS / Azure AD", "zero_day": false}
+    ],
+    "infrastructure_notes": "DNS C2 through avsvmcloud[.]com using DGA-encoded victim identifiers; follow-on C2 hosted on US-based infrastructure with hostnames mimicking victims' own to evade geolocation-based detection. Microsoft and GoDaddy turned avsvmcloud[.]com into a killswitch sinkhole in December 2020."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 40000000,
+      "high": null,
+      "best_estimate": null,
+      "basis": "SolarWinds disclosed incident-related expenses in the tens of millions of USD in 2021 SEC filings; aggregate remediation cost across ~18,000 customer organisations and US agencies has never been credibly totalled. Figures of $100B+ in media are speculative."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 18000,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "No operational outage; Orion servers disconnected under CISA Emergency Directive 21-01 (13 Dec 2020).",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "About 18,000 SolarWinds customers installed a trojanized Orion update (SolarWinds SEC 8-K, Dec 2020)",
+      "Follow-on intrusion confirmed at roughly 9 US federal agencies and ~100 private companies (White House, Feb 2021)",
+      "FireEye red-team tools stolen; Microsoft source code viewed",
+      "CISA Emergency Directive 21-01 ordered federal agencies to disconnect Orion",
+      "Months of incident response across government; CISA said eviction required rebuilding identity infrastructure"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 3, "physical": 0, "scale": 4, "societal": 1, "strategic": 4, "novelty": 4},
+    "rationale": "Economic 3: direct and remediation costs clearly exceeded $100M across vendor and victims, but no defensible >$1B figure exists. Physical 0: pure espionage. Scale 4: ~18,000 organisations in many countries received the implant, though only ~100+ were actively exploited. Societal 1: little direct public effect. Strategic 4: triggered US/UK formal attribution, sanctions and expulsions, EO 14028, SBOM and the CSRB — reshaped US cyber policy. Novelty 4: build-pipeline implant producing signed updates plus large-scale Golden SAML abuse set a new bar for supply-chain tradecraft."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [
+      "15 Apr 2021: US EO 14024 sanctions on Russian entities and expulsion of 10 Russian diplomats, citing SolarWinds and election interference",
+      "15 Apr 2021: US Treasury sanctions on Russian technology companies supporting SVR/FSB/GRU cyber programmes"
+    ],
+    "policy_changes": [
+      "CISA Emergency Directive 21-01 (13 Dec 2020)",
+      "US Executive Order 14028 'Improving the Nation's Cybersecurity' (12 May 2021): SBOMs, zero trust, Cyber Safety Review Board",
+      "Oct 2023: US SEC sued SolarWinds and its CISO for misleading investors about security; most claims dismissed July 2024 and the SEC dropped the case in Nov 2025"
+    ],
+    "takedowns": ["Dec 2020: Microsoft/GoDaddy/FireEye seized and sinkholed avsvmcloud[.]com, activating SUNBURST's kill switch"]
+  },
+  "timeline": [
+    {"date": "2019-09", "event": "Attackers access SolarWinds network (SolarWinds/CrowdStrike timeline)."},
+    {"date": "2019-10", "event": "Test code injected into Orion build to validate the technique."},
+    {"date": "2020-02-20", "event": "SUNBURST compiled into Orion builds; trojanized updates released from March 2020."},
+    {"date": "2020-06", "event": "Malicious code removed from build environment."},
+    {"date": "2020-12-08", "event": "FireEye discloses theft of its red-team tools."},
+    {"date": "2020-12-13", "event": "FireEye/Microsoft publish SUNBURST analysis; CISA issues ED 21-01."},
+    {"date": "2020-12-17", "event": "CISA alert AA20-352A: APT compromise of government, critical infrastructure and private sector."},
+    {"date": "2021-01-05", "event": "FBI/CISA/ODNI/NSA joint statement: actor 'likely Russian in origin'."},
+    {"date": "2021-01-11", "event": "CrowdStrike publishes SUNSPOT build-implant analysis."},
+    {"date": "2021-04-15", "event": "US and UK formally attribute to SVR; US sanctions and diplomatic expulsions."},
+    {"date": "2021-05-12", "event": "Executive Order 14028 signed."},
+    {"date": "2023-10-30", "event": "SEC sues SolarWinds and CISO Timothy Brown."},
+    {"date": "2025-11-20", "event": "SEC voluntarily dismisses remaining SolarWinds case."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "SUNBURST stayed dormant for up to two weeks and checked for security tools and analysis environments before beaconing.",
+    "Its C2 traffic masqueraded as the legitimate Orion Improvement Program protocol.",
+    "The SVR deliberately limited second-stage activity to a small fraction of the 18,000 installs, reducing detection risk.",
+    "Discovery came from a vendor (FireEye) noticing an anomalous MFA device registration, not from government sensors such as EINSTEIN."
+  ],
+  "disputed": [
+    "Total cost: speculative estimates of $100B in remediation circulated in media; no authoritative aggregate exists.",
+    "Initial access vector into SolarWinds itself was never publicly established (password spraying, third-party compromise and a JetBrains TeamCity theory were all reported; JetBrains denied involvement).",
+    "Whether the operation was 'espionage within norms' or an unacceptable indiscriminate supply-chain attack was debated among states and scholars."
+  ],
+  "sources": [
+    {"title": "Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations (AA20-352A)", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a", "type": "government", "date": "2020-12-17", "supports": ["kill_chain", "tooling", "targets"]},
+    {"title": "ED 21-01: Mitigate SolarWinds Orion Code Compromise", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise", "type": "government", "date": "2020-12-13", "supports": ["response.policy_changes"]},
+    {"title": "Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor", "publisher": "Mandiant / FireEye", "url": "https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor", "type": "vendor-report", "date": "2020-12-13", "supports": ["kill_chain", "tooling", "geography"]},
+    {"title": "SUNBURST Additional Technical Details", "publisher": "Mandiant", "url": "https://www.mandiant.com/resources/blog/sunburst-additional-technical-details", "type": "vendor-report", "date": "2020-12-24", "supports": ["kill_chain"]},
+    {"title": "Analyzing Solorigate, the compromised DLL file that started a sophisticated cyberattack", "publisher": "Microsoft", "url": "https://www.microsoft.com/en-us/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/", "type": "vendor-report", "date": "2020-12-18", "supports": ["tooling"]},
+    {"title": "SUNSPOT: An Implant in the Build Process", "publisher": "CrowdStrike", "url": "https://www.crowdstrike.com/blog/sunspot-malware-technical-analysis/", "type": "vendor-report", "date": "2021-01-11", "supports": ["tooling", "timeline"]},
+    {"title": "Detecting Post-Compromise Threat Activity in Microsoft Cloud Environments (AA21-008A)", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-008a", "type": "government", "date": "2021-01-08", "supports": ["kill_chain.persistence"]},
+    {"title": "FACT SHEET: Imposing Costs for Harmful Foreign Activities by the Russian Government", "publisher": "The White House", "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/04/15/fact-sheet-imposing-costs-for-harmful-foreign-activities-by-the-russian-government/", "type": "government", "date": "2021-04-15", "supports": ["attribution", "response.sanctions"]},
+    {"title": "Treasury Sanctions Russia with Sweeping New Sanctions Authority", "publisher": "US Treasury", "url": "https://home.treasury.gov/news/press-releases/jy0127", "type": "government", "date": "2021-04-15", "supports": ["response.sanctions", "attribution"]},
+    {"title": "UK and US call out Russia for SolarWinds compromise", "publisher": "UK NCSC", "url": "https://www.ncsc.gov.uk/news/uk-and-us-call-out-russia-for-solarwinds-compromise", "type": "government", "date": "2021-04-15", "supports": ["attribution"]},
+    {"title": "Executive Order on Improving the Nation's Cybersecurity", "publisher": "The White House", "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/", "type": "government", "date": "2021-05-12", "supports": ["response.policy_changes"]},
+    {"title": "SolarWinds (2020)", "publisher": "NATO CCDCOE Cyber Law Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/SolarWinds_(2020)", "type": "academic", "supports": ["disputed"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Initial access into SolarWinds never publicly confirmed", "No authoritative aggregate cost", "Full non-US victim list not public"],
+    "last_reviewed": "2026-11-30"
+  }
+}

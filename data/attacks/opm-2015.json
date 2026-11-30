@@ -1,0 +1,310 @@
+{
+  "id": "opm-2015",
+  "name": "US Office of Personnel Management breach",
+  "aliases": [
+    "OPM hack",
+    "OPM data breach",
+    "SF-86 breach"
+  ],
+  "summary": "Between 2013 and 2015, hackers widely attributed to China stole highly sensitive records from the US Office of Personnel Management: personnel files of about 4.2 million current and former federal employees and the background-investigation records of about 21.5 million people (22.1 million unique individuals in total), including every SF-86 security-clearance questionnaire filed since 2000 and roughly 5.6 million fingerprint records. The attackers first stole network manuals in 2013-2014 (actor 'X1'), then used credentials of a background-check contractor (KeyPoint) to enter and deploy PlugX/Hikit-family malware (actor 'X2'), exfiltrating data before OPM detected the intrusion in April 2015.",
+  "why_it_matters": "Probably the most damaging counterintelligence breach in US government history: it gave a foreign intelligence service the detailed life histories, contacts, vulnerabilities and fingerprints of millions of cleared personnel, including covert officers, data that cannot be changed. It led to the OPM director's resignation, a 30-day federal 'Cybersecurity Sprint', creation of the National Background Investigations Bureau and was a backdrop to the 2015 US-China cyber agreement.",
+  "dates": {
+    "start": "2013-11",
+    "end": "2015-04",
+    "discovered": "2015-04-15",
+    "disclosed": "2015-06-04",
+    "precision": "month"
+  },
+  "categories": [
+    "espionage",
+    "data-breach",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "china-state-unknown",
+        "name": "PRC state-sponsored actors ('X1' and 'X2' in House report)",
+        "aliases": [
+          "Deep Panda / APT19 (vendor association)",
+          "Sakula/Hikit users",
+          "MSS-linked (press reporting)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "CN"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "DNI James Clapper ('China is the leading suspect', June 2015)",
+      "US House Oversight Committee (2016)",
+      "Multiple US officials (anonymous)",
+      "Vendors (CrowdStrike, ThreatConnect) linking infrastructure to Anthem breach actors"
+    ],
+    "motive": [
+      "espionage"
+    ],
+    "notes": "The US government never formally attributed OPM through indictment or sanctions; Clapper publicly named China as leading suspect. China claimed in December 2015 to have arrested 'criminal' hackers responsible. Tooling and infrastructure overlap with the Anthem healthcare breach (2015) and Sakula malware; FBI arrested Chinese national Yu Pingan in 2017 for supplying Sakula, used in OPM and other breaches."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Federal workforce and clearance holders; spouses, relatives and references also exposed"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "intelligence",
+      "military-defense"
+    ],
+    "organizations": [
+      {
+        "name": "US Office of Personnel Management",
+        "country": "US",
+        "sector": "government",
+        "impact": "Personnel records (4.2M) and background investigation records (21.5M) exfiltrated; Director Katherine Archuleta resigned July 10, 2015"
+      },
+      {
+        "name": "KeyPoint Government Solutions",
+        "country": "US",
+        "sector": "legal-professional",
+        "impact": "Contractor credentials used to access OPM networks"
+      },
+      {
+        "name": "US Department of the Interior (data center)",
+        "country": "US",
+        "sector": "government",
+        "impact": "Hosted OPM personnel records that were stolen"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "identity-auth",
+    "database-data-store",
+    "managed-service-provider",
+    "enterprise-application",
+    "endpoint-os"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "2013-2014: intrusion ('X1') stealing OPM IT system documentation and manuals",
+      "2014: use of stolen KeyPoint contractor credentials to log in via remote access ('X2')"
+    ],
+    "propagation": [
+      "Lateral movement to the background investigation (PIPS/EPIC) systems and to the Interior Department-hosted personnel database"
+    ],
+    "persistence": [
+      "PlugX malware and Hikit-family rootkit; spoofed domains such as opm-security.org"
+    ],
+    "payload_effect": [
+      "Exfiltration of SF-86 forms, adjudication records, personnel files and fingerprint data"
+    ],
+    "mitre_techniques": [
+      "T1199",
+      "T1078",
+      "T1133",
+      "T1021.001",
+      "T1005",
+      "T1041",
+      "T1036",
+      "T1014"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "plugx",
+        "name": "PlugX",
+        "kind": "rat-backdoor",
+        "role": "Remote access implant",
+        "mitre_software": "S0013"
+      },
+      {
+        "id": "hikit",
+        "name": "Hikit",
+        "kind": "rootkit",
+        "role": "Rootkit/backdoor on OPM servers (House report)",
+        "mitre_software": "S0009"
+      },
+      {
+        "id": "sakula",
+        "name": "Sakula",
+        "kind": "rat-backdoor",
+        "role": "RAT linked by DOJ/vendors to OPM and Anthem intrusions",
+        "mitre_software": "S0074"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "OPM detected the intrusion after noticing SSL traffic to opmsecurity.org, a domain spoofing the agency. The House report concluded OPM lacked multi-factor authentication for remote access and had ignored repeated Inspector General warnings."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 350000000,
+      "high": 1000000000,
+      "best_estimate": null,
+      "basis": "Rough range: OPM's identity-protection contracts (~$133M ID Experts contract plus earlier ~$20M Winvale/CSID contract), Congress-mandated coverage through 2026, remediation spending and a $63M class settlement (2022); strategic counterintelligence cost not quantifiable. No authoritative total."
+    },
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": 25700000,
+    "people_affected": 22100000,
+    "downtime": "None to public services; OPM's e-QIP clearance system taken offline for weeks in mid-2015.",
+    "physical_damage": false,
+    "casualties": "None directly; CIA reportedly withdrew officers from Beijing over exposure risk (press).",
+    "effects": [
+      "Background investigation records of 21.5 million people, including 19.7 million applicants, stolen",
+      "Personnel records of 4.2 million current/former federal employees stolen (3.6M overlap)",
+      "Fingerprints of ~5.6 million people (initially reported as 1.1 million)",
+      "OPM Director Katherine Archuleta resigned",
+      "Years of identity-protection services for affected individuals"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 3,
+      "societal": 2,
+      "strategic": 4,
+      "novelty": 2
+    },
+    "rationale": "Economic 3: hundreds of millions in remediation and protection costs. Scale 3: 22 million people, national scale. Societal 2: long-term personal and counterintelligence risk for the cleared workforce, no service outage. Strategic 4: reshaped federal cybersecurity (Cybersecurity Sprint, CDM, MFA mandates, NBIB) and influenced the Sept 2015 US-China agreement. Novelty 2: competent contractor-credential abuse and conventional PRC tooling."
+  },
+  "response": {
+    "indictments": [
+      "Yu Pingan (Chinese national) arrested Aug 2017 for supplying Sakula malware used in breaches including OPM (S.D. Cal. complaint)"
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "Federal 30-day Cybersecurity Sprint (June 2015) mandating MFA (PIV) for privileged users",
+      "Creation of the National Background Investigations Bureau (2016) with DoD-managed IT",
+      "US-China cyber agreement on commercial espionage (September 25, 2015) concluded amid OPM fallout",
+      "House Oversight Committee report (Sept 7, 2016) recommending zero-trust and modernization"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2013-11",
+      "event": "Actor 'X1' breaches OPM and steals IT documentation (detected March 2014)."
+    },
+    {
+      "date": "2014-05",
+      "event": "Actor 'X2' logs in with KeyPoint contractor credentials and installs malware."
+    },
+    {
+      "date": "2014-12",
+      "event": "Personnel records exfiltrated from Interior-hosted database."
+    },
+    {
+      "date": "2015-03",
+      "event": "Background investigation records exfiltrated."
+    },
+    {
+      "date": "2015-04-15",
+      "event": "OPM detects suspicious traffic to opmsecurity.org."
+    },
+    {
+      "date": "2015-06-04",
+      "event": "OPM announces breach of personnel records (4.2M)."
+    },
+    {
+      "date": "2015-07-09",
+      "event": "OPM announces background investigation breach (21.5M)."
+    },
+    {
+      "date": "2015-07-10",
+      "event": "Director Katherine Archuleta resigns."
+    },
+    {
+      "date": "2015-09-23",
+      "event": "OPM revises fingerprint count to ~5.6 million."
+    },
+    {
+      "date": "2015-09-25",
+      "event": "US-China cyber agreement announced."
+    },
+    {
+      "date": "2016-09-07",
+      "event": "House Oversight report 'How the Government Jeopardized Our National Security for More than a Generation'."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "SF-86 forms include details of foreign contacts, relatives, finances, drug use and mental health, giving a ready-made recruitment and targeting database.",
+    "Clapper said of China's role: 'you have to kind of salute the Chinese for what they did'.",
+    "OPM had been warned by its Inspector General since 2007 of material weaknesses in its IT security."
+  ],
+  "disputed": [
+    "Fingerprint count: initially 1.1 million, revised to 5.6 million (Sept 2015).",
+    "Attribution has never been formalized by indictment or sanctions of the operators; specific group naming (Deep Panda/APT19 vs MSS units) varies across vendors.",
+    "China's December 2015 claim of arresting 'criminal' culprits was not independently verified."
+  ],
+  "sources": [
+    {
+      "title": "The OPM Data Breach: How the Government Jeopardized Our National Security for More than a Generation",
+      "publisher": "US House Committee on Oversight and Government Reform (Majority Staff)",
+      "url": "https://oversight.house.gov/wp-content/uploads/2016/09/The-OPM-Data-Breach-How-the-Government-Jeopardized-Our-National-Security-for-More-than-a-Generation.pdf",
+      "type": "government",
+      "date": "2016-09-07",
+      "supports": [
+        "kill_chain",
+        "timeline",
+        "tooling",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "OPM Data Breach: Government Jeopardized National Security for a Generation (report page)",
+      "publisher": "US House Committee on Oversight",
+      "url": "https://oversight.house.gov/report/opm-data-breach-government-jeopardized-national-security-generation/",
+      "type": "government",
+      "date": "2016-09-07",
+      "supports": [
+        "response.policy_changes",
+        "why_it_matters"
+      ]
+    },
+    {
+      "title": "21.5 Million Breached In Second OPM Hack; Director Resigns",
+      "publisher": "IAPP",
+      "url": "https://iapp.org/news/a/21-5-million-breached-in-second-opm-hack",
+      "type": "journalism",
+      "date": "2015-07-10",
+      "supports": [
+        "impact.people_affected",
+        "impact.records_exposed",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "OPM: 21.5 million affected by background-check breach",
+      "publisher": "Route Fifty",
+      "url": "https://route-fifty.com/cybersecurity/2015/07/opm-215-million-affected-by-background-check-breach/284168/",
+      "type": "journalism",
+      "date": "2015-07-09",
+      "supports": [
+        "impact.effects"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "House report PDF is image-based; detailed findings (X1/X2, KeyPoint, Hikit) are from prior knowledge of the report and were not text-verified in this review",
+      "Fingerprint revision (5.6M) and Yu Pingan arrest not verified against a primary source here",
+      "No authoritative total cost"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

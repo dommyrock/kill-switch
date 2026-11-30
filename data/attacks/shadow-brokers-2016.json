@@ -1,0 +1,396 @@
+{
+  "id": "shadow-brokers-2016",
+  "name": "Shadow Brokers leaks of NSA Equation Group tools",
+  "aliases": [
+    "The Shadow Brokers",
+    "Equation Group leak",
+    "Lost in Translation (Apr 2017 dump)",
+    "NSA tool leak"
+  ],
+  "summary": "Beginning 13 August 2016, an anonymous group calling itself the Shadow Brokers published and 'auctioned' hacking tools stolen from the NSA's Tailored Access Operations unit (tracked by Kaspersky as the Equation Group). Successive dumps through 2017 exposed firewall exploits (Cisco, Fortinet, Juniper), the staging-server list, and on 14 April 2017 the 'Lost in Translation' release of Windows exploits including EternalBlue, EternalRomance, EternalChampion, EternalSynergy and the DoublePulsar implant. Those leaked weapons were repurposed within weeks by WannaCry and NotPetya, two of the most damaging cyber events in history.",
+  "why_it_matters": "The most consequential loss of state cyber-weapons ever disclosed. It turned NSA exploits into commodity tools for North Korean, Russian and criminal actors, made 'EternalBlue' a staple of ransomware and cryptomining for years, and forced an unprecedented public reckoning over the US Vulnerabilities Equities Process and governments' duty to disclose. The leak itself was a strategic intelligence operation that has never been publicly attributed.",
+  "dates": {
+    "start": "2013",
+    "end": "2017-09",
+    "discovered": "2016-08-13",
+    "disclosed": "2016-08-13",
+    "precision": "approx"
+  },
+  "categories": [
+    "data-breach",
+    "influence-operation"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "shadow-brokers",
+        "name": "The Shadow Brokers",
+        "type": "unknown"
+      },
+      {
+        "id": "equation-group",
+        "name": "Equation Group (victim / tool owner)",
+        "aliases": [
+          "NSA Tailored Access Operations"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "US",
+        "mitre_group": "G0020"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [
+      "Kaspersky (Equation Group tool linkage)",
+      "US officials (anonymous, reported by NYT/Washington Post)"
+    ],
+    "motive": [
+      "political-influence",
+      "geopolitical",
+      "financial"
+    ],
+    "notes": "Equation Group is listed because the leaked tools were its own; it is the victim, not the perpetrator. The leakers' identity remains unknown. Many analysts (incl. Edward Snowden on 16 Aug 2016) speculated about Russian intelligence because the timing followed the DNC hack and the posts used broken-English personas; others suspected an insider. NSA contractors Harold Martin (arrested Aug 2016, hoarded ~50 TB) and Nghia Pho (TAO, took material home, sentenced 2018) were investigated, but neither was publicly charged as the Shadow Brokers source. Kaspersky showed the tools shared a rare RC5/RC6 constant implementation with Equation Group malware."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "NSA was the victim of the theft and leak."
+      },
+      {
+        "country": "CN",
+        "role": "collateral",
+        "note": "Leaked staging-server lists exposed compromised hosts largely in China and elsewhere in Asia."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "intelligence",
+      "government",
+      "technology",
+      "cybersecurity-vendor"
+    ],
+    "organizations": [
+      {
+        "name": "National Security Agency (Tailored Access Operations)",
+        "country": "US",
+        "sector": "intelligence",
+        "impact": "Exploit and implant arsenal exposed; operational infrastructure burned."
+      },
+      {
+        "name": "Cisco, Fortinet, Juniper, Microsoft",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Undisclosed vulnerabilities in their products published; emergency patches required."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "network-edge",
+    "endpoint-os",
+    "os-kernel",
+    "firmware-hardware"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Unknown: theories include an insider, tools left on an external staging server (~2013), or theft from a contractor's home systems"
+    ],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": [
+      "Public release of exploit and implant source/binaries in staged dumps (Aug 2016, Oct 2016, Jan 2017, Apr 2017) and a monthly 'subscription' offering (2017)",
+      "Leaked firewall exploits: EPICBANANA, EXTRABACON (Cisco ASA), EGREGIOUSBLUNDER (Fortinet), BENIGNCERTAIN (Cisco PIX)",
+      "Leaked Windows exploits: EternalBlue, EternalRomance, EternalChampion, EternalSynergy, EsteemAudit, ExplodingCan; implant DoublePulsar; framework FuzzBunch"
+    ],
+    "mitre_techniques": []
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "eternalblue",
+        "name": "EternalBlue",
+        "kind": "exploit",
+        "role": "Leaked SMBv1 RCE exploit"
+      },
+      {
+        "id": "eternalromance",
+        "name": "EternalRomance",
+        "kind": "exploit",
+        "role": "Leaked SMBv1 exploit"
+      },
+      {
+        "id": "eternalchampion",
+        "name": "EternalChampion",
+        "kind": "exploit",
+        "role": "Leaked SMBv1 exploit"
+      },
+      {
+        "id": "eternalsynergy",
+        "name": "EternalSynergy",
+        "kind": "exploit",
+        "role": "Leaked SMBv1 exploit"
+      },
+      {
+        "id": "doublepulsar",
+        "name": "DoublePulsar",
+        "kind": "rat-backdoor",
+        "role": "Leaked kernel-mode implant"
+      },
+      {
+        "id": "fuzzbunch",
+        "name": "FuzzBunch",
+        "kind": "framework",
+        "role": "Leaked exploitation framework"
+      },
+      {
+        "id": "extrabacon",
+        "name": "EXTRABACON",
+        "kind": "exploit",
+        "role": "Leaked Cisco ASA SNMP exploit"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2017-0144",
+        "name": "EternalBlue (MS17-010)",
+        "vendor": "Microsoft",
+        "product": "Windows SMBv1",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2017-0145",
+        "name": "EternalRomance (MS17-010)",
+        "vendor": "Microsoft",
+        "product": "Windows SMBv1",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2017-0146",
+        "name": "EternalChampion (MS17-010)",
+        "vendor": "Microsoft",
+        "product": "Windows SMBv1",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2017-0143",
+        "name": "EternalSynergy (MS17-010)",
+        "vendor": "Microsoft",
+        "product": "Windows SMBv1",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2016-6366",
+        "name": "EXTRABACON",
+        "vendor": "Cisco",
+        "product": "ASA SNMP",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2016-6367",
+        "name": "EPICBANANA",
+        "vendor": "Cisco",
+        "product": "ASA CLI",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2016-6415",
+        "name": "BENIGNCERTAIN",
+        "vendor": "Cisco",
+        "product": "IOS / PIX IKEv1",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "Dumps hosted on GitHub, Tumblr, Pastebin, Medium and Steemit; bitcoin 'auction' for 1M BTC raised almost nothing. Microsoft had patched the 'Eternal' bugs in MS17-010 on 14 Mar 2017, a month before the dump, suggesting the NSA warned Microsoft in advance."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No direct loss estimate for the leak itself; downstream damage (WannaCry ~US$4B, NotPetya ~US$10B) is recorded on those events."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": null,
+    "physical_damage": false,
+    "casualties": "None directly.",
+    "effects": [
+      "EternalBlue weaponised by WannaCry (May 2017), NotPetya (June 2017), Bad Rabbit (EternalRomance, Oct 2017), Olympic Destroyer, cryptominers (Adylkuzz, WannaMine) and banking trojans (TrickBot, Emotet).",
+      "Within ~2 weeks of the April 2017 dump, scans found tens of thousands of hosts infected with DoublePulsar.",
+      "Cisco and Fortinet issued emergency advisories after the Aug 2016 firewall exploit release.",
+      "Exposure of NSA operational infrastructure and target lists (e.g. EastNets SWIFT bureau in the Middle East, Apr 2017 dump).",
+      "Undermined NSA operations and internal morale; triggered a long counterintelligence investigation."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 4,
+      "societal": 2,
+      "strategic": 5,
+      "novelty": 4
+    },
+    "rationale": "Economic 2: direct costs to the NSA and vendors are unknown but downstream damage is counted on WannaCry/NotPetya to avoid double counting. Physical 0. Scale 4: the leaked tools enabled attacks across >100 countries but the leak itself hit a handful of organisations. Societal 2: indirect. Strategic 5: landmark loss of a state cyber arsenal that reshaped the vulnerability-disclosure debate and arguably enabled the two most damaging cyberattacks ever. Novelty 4: first public mass-release of a superpower's operational exploit kit."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Microsoft publicly blamed government stockpiling of vulnerabilities and called for a Digital Geneva Convention (May 2017).",
+      "US White House published the Vulnerabilities Equities Policy and Process charter (15 Nov 2017).",
+      "Microsoft patched MS17-010 (Mar 2017) and later released out-of-band XP patches."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2013",
+      "event": "Approximate date of the most recent files in the leaked tool caches, suggesting theft around then."
+    },
+    {
+      "date": "2016-08-13",
+      "event": "Shadow Brokers announce an 'auction' of Equation Group cyber weapons and release firewall exploits (EXTRABACON, EPICBANANA)."
+    },
+    {
+      "date": "2016-08-16",
+      "event": "Kaspersky publishes 'The Equation giveaway', linking the leaked code to Equation Group."
+    },
+    {
+      "date": "2016-10-31",
+      "event": "Dump of NSA staging-server list ('Trick or Treat')."
+    },
+    {
+      "date": "2017-01-12",
+      "event": "Shadow Brokers announce retirement after offering Windows tools for sale."
+    },
+    {
+      "date": "2017-03-14",
+      "event": "Microsoft releases MS17-010 patching the 'Eternal' SMB flaws."
+    },
+    {
+      "date": "2017-04-08",
+      "event": "Release of password to earlier encrypted archive with an open letter to President Trump."
+    },
+    {
+      "date": "2017-04-14",
+      "event": "'Lost in Translation' dump releases EternalBlue, DoublePulsar, FuzzBunch and SWIFT-bureau targeting files."
+    },
+    {
+      "date": "2017-05-12",
+      "event": "WannaCry weaponises EternalBlue."
+    },
+    {
+      "date": "2017-06-27",
+      "event": "NotPetya weaponises EternalBlue and EternalRomance."
+    },
+    {
+      "date": "2017-09",
+      "event": "Last Shadow Brokers monthly 'dump service' releases."
+    }
+  ],
+  "relations": [
+    {
+      "target": "wannacry-2017",
+      "type": "precursor",
+      "note": "Leaked EternalBlue and DoublePulsar were the propagation engine of WannaCry four weeks after the April 2017 dump."
+    },
+    {
+      "target": "notpetya-2017",
+      "type": "precursor",
+      "note": "Leaked EternalBlue and EternalRomance were embedded in NotPetya (June 2017)."
+    },
+    {
+      "target": "bad-rabbit-2017",
+      "type": "precursor",
+      "note": "Bad Rabbit used a modified EternalRomance."
+    },
+    {
+      "target": "stuxnet-2010",
+      "type": "same-actor",
+      "note": "The leaked tools belong to Equation Group, which Kaspersky links to the developers behind Stuxnet-era operations (victim-side link, not the leakers)."
+    }
+  ],
+  "notable_facts": [
+    "The Shadow Brokers wrote in deliberately broken English and asked 1 million BTC (~US$500M at the time) for the full archive.",
+    "Microsoft patched MS17-010 a month before the leak; whether the NSA tipped Microsoft has never been officially confirmed.",
+    "The April 2017 dump revealed NSA access to EastNets, a SWIFT service bureau serving Middle East banks."
+  ],
+  "disputed": [
+    "Identity of the Shadow Brokers is unknown; Russian intelligence involvement is suspected but unproven.",
+    "How the tools were obtained (insider vs external staging server vs contractor) is unresolved."
+  ],
+  "sources": [
+    {
+      "title": "The Equation giveaway",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/the-equation-giveaway/75812/",
+      "type": "vendor-report",
+      "date": "2016-08-16",
+      "supports": [
+        "attribution",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Microsoft Security Bulletin MS17-010 - Critical",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010",
+      "type": "company-disclosure",
+      "date": "2017-03-14",
+      "supports": [
+        "tooling.vulnerabilities",
+        "timeline"
+      ]
+    },
+    {
+      "title": "How Leaked NSA Spy Tool 'EternalBlue' Became a Hacker Favorite",
+      "publisher": "WIRED",
+      "url": "https://www.wired.com/story/eternalblue-leaked-nsa-spy-tool-hacked-world/",
+      "type": "journalism",
+      "date": "2019-03-07",
+      "supports": [
+        "impact.effects",
+        "relations"
+      ]
+    },
+    {
+      "title": "The need for urgent collective action to keep people safe online: Lessons from last week's cyberattack",
+      "publisher": "Microsoft On the Issues",
+      "url": "https://blogs.microsoft.com/on-the-issues/2017/05/14/need-urgent-collective-action-keep-people-safe-online-lessons-last-weeks-cyberattack/",
+      "type": "company-disclosure",
+      "date": "2017-05-14",
+      "supports": [
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "New Ransomware, Old Techniques: Petya adds worm capabilities",
+      "publisher": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/",
+      "type": "vendor-report",
+      "date": "2017-06-27",
+      "supports": [
+        "relations"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No official attribution of the leakers.",
+      "Dates of individual dumps and CVE mappings for firewall exploits from memory of vendor advisories; Cisco/Fortinet advisories not re-opened here.",
+      "NYT 'Security Breach and Spilled Secrets Have Shaken the N.S.A.' (Nov 2017) could not be fetched."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

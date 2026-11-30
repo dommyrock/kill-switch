@@ -1,0 +1,118 @@
+{
+  "id": "georgia-2008",
+  "name": "Cyberattacks during the Russo-Georgian War",
+  "aliases": ["Georgia cyberattacks 2008", "StopGeorgia campaign"],
+  "summary": "Weeks before and during Russia's August 2008 war with Georgia, botnets and Russian volunteer hackers coordinated on forums such as StopGeorgia.ru launched DDoS attacks and defacements against Georgian government, banking and media websites. A July 2008 test flood knocked the president's site offline; from 8 August, concurrent with Russian troop movements, six botnets and volunteers using tools like DoSHTTP took down sites of the president, parliament, defence and foreign ministries, the National Bank and leading news outlets. Georgia relocated key sites to hosts in the US (Tulip Systems, Google Blogger) and Estonia.",
+  "why_it_matters": "The first time cyberattacks were synchronised with conventional military operations, demonstrating the use of criminal botnets and patriotic volunteers to blind a target state's communications while Moscow kept deniability.",
+  "dates": {
+    "start": "2008-07-20",
+    "end": "2008-08-28",
+    "discovered": "2008-07-20",
+    "disclosed": "2008-07-21",
+    "precision": "approx"
+  },
+  "categories": ["ddos", "hacktivism"],
+  "attribution": {
+    "actors": [
+      {"id": "russian-patriotic-hackers", "name": "Russian nationalist volunteer hackers (StopGeorgia.ru forum)", "type": "hacktivist", "sponsor_country": "RU"},
+      {"id": "russian-business-network", "name": "Russian organised-crime botnet operators (Russian Business Network-linked infrastructure)", "aliases": ["RBN"], "type": "criminal", "sponsor_country": "RU"}
+    ],
+    "confidence": "medium",
+    "attributed_by": ["US Cyber Consequences Unit (US-CCU, 2009)", "Government of Georgia", "Shadowserver Foundation (botnet tracking)"],
+    "motive": ["military", "geopolitical"],
+    "notes": "US-CCU concluded attackers were civilians with little or no direct government or military involvement, yet the timing was so close to military operations that there must have been close cooperation and advance warning; some target lists and tools were prepared well before the invasion. Criminal botnet operators made no effort to hide involvement. Russia denied state involvement."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [
+      {"country": "GE", "role": "primary", "note": "Government, parliament, ministries, National Bank, media."},
+      {"country": "US", "role": "collateral", "note": "Hosting of relocated Georgian sites (Tulip Systems, Atlanta; Google Blogger); US Embassy Tbilisi site listed on StopGeorgia target board."},
+      {"country": "GB", "role": "secondary", "note": "British Embassy Tbilisi site listed as target on StopGeorgia.ru."}
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["government", "military-defense", "finance-banking", "media-entertainment"],
+    "organizations": [
+      {"name": "President of Georgia (president.gov.ge)", "country": "GE", "sector": "government", "impact": "Offline ~24h in July 2008 ('win+love+in+Rusia' flood); attacked again in August and moved to Tulip Systems (US)."},
+      {"name": "Ministry of Foreign Affairs of Georgia", "country": "GE", "sector": "government", "impact": "Defaced with Saakashvili–Hitler collage; moved to Blogspot and then hosted by Estonia."},
+      {"name": "National Bank of Georgia", "country": "GE", "sector": "finance-banking", "impact": "Site defaced; bank cut its internet connection for ~10 days, disrupting electronic transactions."},
+      {"name": "Parliament of Georgia", "country": "GE", "sector": "government"},
+      {"name": "Ministry of Defence of Georgia", "country": "GE", "sector": "military-defense"},
+      {"name": "Rustavi 2, civil.ge, The Messenger", "country": "GE", "sector": "media-entertainment", "impact": "News sites knocked offline during the war."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["web-application", "internet-infrastructure", "financial-messaging"],
+  "kill_chain": {
+    "initial_access": ["SQL injection used to deface some government sites; none needed for DDoS"],
+    "propagation": ["Recruitment on Russian-language forums (StopGeorgia.ru, xakep.ru) with target lists and DoSHTTP tool downloads", "Botnet tasking (six botnets observed by Shadowserver on 8 Aug)"],
+    "persistence": [],
+    "payload_effect": ["HTTP, SYN and ICMP floods against government, banking and media sites", "Defacements (Saakashvili depicted as Hitler)", "Email spam against politicians"],
+    "mitre_techniques": ["T1498", "T1499.002", "T1491.002", "T1584.005", "T1190"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "doshttp", "name": "DoSHTTP", "kind": "legit-tool-abused", "role": "HTTP flood tool distributed to volunteers via StopGeorgia.ru"},
+      {"id": "machbot", "name": "Machbot / BlackEnergy-family botnets", "kind": "botnet", "role": "Botnets observed in the floods (per Shadowserver/Arbor reporting)"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "July flood command-and-control reported in the US; StopGeorgia.ru hosted in Russia with links to RBN-associated infrastructure. US-CCU found HTTP-based floods more efficient than the ICMP floods used against Estonia in 2007."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate."},
+    "organizations_affected": 54,
+    "downtime": "Government and media sites intermittently down 8–~28 August 2008; National Bank internet link cut ~10 days.",
+    "physical_damage": false,
+    "casualties": "None directly; occurred during a war with hundreds of deaths from kinetic action.",
+    "effects": [
+      "54 websites attacked, mostly media and government (US-CCU)",
+      "Georgian government lost much of its ability to communicate online with citizens and the world during the invasion",
+      "National Bank of Georgia disconnected from the internet for ~10 days, disrupting financial transactions",
+      "Georgian sites relocated to US, Estonian and Google hosting"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 1, "physical": 0, "scale": 3, "societal": 3, "strategic": 4, "novelty": 4},
+    "rationale": "Little measurable economic loss. National-scale campaign against Georgia's government and media (scale 3). Societal 3: national government communications and central bank connectivity disrupted during a war. Strategic 4: first cyber operation synchronised with a kinetic invasion, studied as a model of Russian hybrid warfare and shaping NATO and US doctrine. Novelty 4: first-of-kind combined cyber-kinetic campaign globally, though technically simple DDoS/defacement."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["Estonia sent CERT specialists and hosted Georgian government sites", "US-CCU report (2009) shaped Western thinking on Russian use of civilian proxies"],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2008-07-20", "event": "Weekend DDoS takes president.gov.ge offline for ~24 hours with 'win+love+in+Rusia' traffic."},
+    {"date": "2008-08-07", "event": "War begins; Georgian forces move into South Ossetia, Russia responds."},
+    {"date": "2008-08-08T14:00Z", "event": "First concerted botnet attacks per Shadowserver; six botnets identified."},
+    {"date": "2008-08-09", "event": "President's site and Rustavi 2 moved to Tulip Systems (Atlanta)."},
+    {"date": "2008-08-11", "event": "MFA site defaced; MFA relocates to Blogspot; Estonia begins hosting MFA site."},
+    {"date": "2008-08-12", "event": "Ceasefire agreed; attacks taper off over following weeks."},
+    {"date": "2009-08-17", "event": "US Cyber Consequences Unit publishes findings."}
+  ],
+  "relations": [
+    {"target": "estonia-2007", "type": "precursor", "note": "Same patriotic-hacker DDoS model first used against Estonia; Estonia then helped Georgia defend."}
+  ],
+  "notable_facts": [
+    "US-CCU said the absence of attacks on reachable critical infrastructure suggested 'someone on the Russian side was exercising considerable constraint'.",
+    "Some attack materials targeting Georgia were reportedly prepared up to two years in advance."
+  ],
+  "disputed": [
+    "Degree of Russian state or GRU coordination is contested: US-CCU found no direct state involvement but implied advance coordination.",
+    "Machbot/BlackEnergy botnet attribution of traffic is from vendor tracking summarized in secondary sources."
+  ],
+  "sources": [
+    {"title": "Cyberwar Case Study: Georgia 2008", "publisher": "Small Wars Journal (David Hollis)", "url": "https://smallwarsjournal.com/jrnl/art/cyberwar-case-study-georgia-2008", "type": "academic", "date": "2011-01-06", "supports": ["summary", "dates"]},
+    {"title": "Georgia cyberattacks linked to Russian organized crime (US-CCU report)", "publisher": "Computerworld (Jeremy Kirk)", "url": "https://www.computerworld.com/article/1554815/georgia-cyberattacks-linked-to-russian-organized-crime.html", "type": "journalism", "date": "2009-08-17", "supports": ["attribution", "impact.organizations_affected", "impact.effects"]},
+    {"title": "The Cyber Dimension of Russia's Attack on Georgia", "publisher": "Jamestown Foundation, Eurasia Daily Monitor (Alexander Melikishvili)", "url": "https://jamestown.org/the-cyber-dimension-of-russias-attack-on-georgia/", "type": "other", "date": "2008-09-12", "supports": ["targets.organizations", "timeline", "tooling"]},
+    {"title": "Georgian president's website hit by DDoS attack", "publisher": "The Register", "url": "https://www.theregister.com/2008/07/21/georgia_presidential_site_ddos/", "type": "journalism", "date": "2008-07-21", "supports": ["timeline", "dates"]},
+    {"title": "Georgia–Russia conflict (2008) — International Cyber Law: Interactive Toolkit", "publisher": "NATO CCDCOE", "url": "https://cyberlaw.ccdcoe.org/wiki/Georgia-Russia_conflict_(2008)", "type": "academic", "supports": ["summary", "attribution"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": ["Full US-CCU report is restricted; only summary public.", "Exact end date of activity approximate.", "Botnet family attribution (Machbot/BlackEnergy) not verified against primary Arbor/Shadowserver data."],
+    "last_reviewed": "2026-11-30"
+  }
+}

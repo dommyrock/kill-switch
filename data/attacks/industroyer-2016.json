@@ -1,0 +1,118 @@
+{
+  "id": "industroyer-2016",
+  "name": "Industroyer / CrashOverride attack on Ukrenergo (Kyiv blackout 2016)",
+  "aliases": ["Industroyer", "CrashOverride", "Win32/Industroyer", "2016 Ukraine Electric Power Attack (MITRE C0025)", "Ukraine grid attack 2016"],
+  "summary": "Shortly before midnight on 17 December 2016, Sandworm used purpose-built ICS malware to open circuit breakers at Ukrenergo's 330 kV Pivnichna (North) transmission substation near Kyiv, cutting power to part of the capital and surrounding area for roughly an hour (about 200 MW, around a fifth of Kyiv's consumption at that time). Industroyer spoke the grid protocols IEC 60870-5-101, IEC 60870-5-104, IEC 61850 and OPC DA directly, carried a wiper to destroy ICS configuration files, and included a denial-of-service module targeting Siemens SIPROTEC protective relays. ESET and Dragos published the malware in June 2017.",
+  "why_it_matters": "The first known malware purpose-built to attack electric grids, and only the second ICS-specific cyber weapon after Stuxnet. Where the 2015 attack used hands-on remote HMI control, Industroyer automated grid manipulation via native industrial protocols in a modular, reusable framework, and its relay-DoS module aimed to block protection systems - a possible attempt to cause physical damage. It was the template for Industroyer2 (2022).",
+  "dates": {"start": "2016-04", "end": "2016-12-18", "discovered": "2016-12-17", "disclosed": "2017-06-12", "precision": "day"},
+  "categories": ["sabotage", "destruction-wiper"],
+  "attribution": {
+    "actors": [
+      {"id": "sandworm", "name": "Sandworm Team", "aliases": ["ELECTRUM (Dragos)", "Telebots", "Voodoo Bear", "IRIDIUM"], "type": "nation-state", "sponsor_country": "RU", "unit": "GRU Unit 74455", "mitre_group": "G0034"}
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["US DOJ indictment (Oct 2020)", "Council of the EU sanctions (Jul 2020)", "ESET (TeleBots/Exaramel link, 2018)", "Dragos (ELECTRUM)", "Ukrainian SBU"],
+    "motive": ["geopolitical", "military", "testing"],
+    "notes": "The 2020 DOJ indictment states Unit 74455 had been inside 'Electric Company 1' since about April 2016, deployed Industroyer with a disk-wiper plugin, and disrupted electricity supply to Kyiv for about one hour. Dragos tracks the operators as ELECTRUM, linked to Sandworm. The attack came during a wider December 2016 campaign that also hit Ukraine's Ministry of Finance and State Treasury."
+  },
+  "geography": {
+    "origin_countries": ["RU"],
+    "target_countries": [{"country": "UA", "role": "primary", "note": "Ukrenergo Pivnichna 330 kV substation, Kyiv region."}],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["energy-electric"],
+    "organizations": [
+      {"name": "Ukrenergo (national transmission system operator)", "country": "UA", "sector": "energy-electric", "impact": "Pivnichna substation breakers opened; ~200 MW lost for ~1 hour; key ICS files wiped."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["physical-process", "ics-field", "ics-supervisory", "endpoint-os", "identity-auth"],
+  "kill_chain": {
+    "initial_access": ["Network compromise of the utility from about April 2016 (DOJ); likely spearphishing and credential theft as in earlier Sandworm operations"],
+    "propagation": ["Lateral movement with stolen credentials to ICS-facing Windows hosts; Industroyer backdoor with Tor-based C2"],
+    "persistence": ["Main backdoor registered as a service; secondary backdoor via a trojanised Windows Notepad"],
+    "payload_effect": [
+      "Protocol payloads for IEC 60870-5-101, IEC 60870-5-104, IEC 61850 and OPC DA iterate over and toggle breaker states at the substation",
+      "Data wiper deletes ICS project/configuration files and registry entries to render hosts unbootable and slow recovery",
+      "Siemens SIPROTEC DoS tool (CVE-2015-5374) to render protective relays unresponsive",
+      "Port scanner for reconnaissance"
+    ],
+    "mitre_techniques": ["T0855", "T0831", "T0813", "T0814", "T0809", "T0816", "T0846", "T0888", "T0800", "T1485", "T1543.003", "T1090.003", "T1078"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "industroyer", "name": "Industroyer / CrashOverride", "kind": "ics-malware", "role": "Modular grid-attack framework with protocol payloads", "mitre_software": "S0604"},
+      {"id": "industroyer-wiper", "name": "Industroyer data wiper module", "kind": "wiper", "role": "Destroys ICS configuration files and system files"},
+      {"id": "siprotec-dos", "name": "SIPROTEC DoS tool", "kind": "exploit", "role": "Renders Siemens SIPROTEC relays unresponsive"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2015-5374", "name": "Siemens SIPROTEC 4 / Compact EN100 DoS", "vendor": "Siemens", "product": "SIPROTEC 4 and SIPROTEC Compact (EN100 module)", "zero_day": false}
+    ],
+    "infrastructure_notes": "C2 over HTTPS via Tor and internal proxies; activation time hard-coded. Industroyer's protocol modules were written from the specifications rather than using vendor libraries."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate."},
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "About 1 hour of outage (operators restored power manually).",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "Loss of ~200 MW at Pivnichna, roughly one fifth of Kyiv's consumption that night, for about an hour.",
+      "ICS hosts wiped, forcing manual operation.",
+      "Relay-DoS module failed due to coding errors, per later analyses, which may have prevented worse consequences."
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 1, "physical": 3, "scale": 1, "societal": 2, "strategic": 4, "novelty": 5},
+    "rationale": "Economic 1: short outage, no disclosed cost. Physical 3: an outage hitting civilians in a capital city, with an attempt to disable protection relays. Scale 1: one large utility. Societal 2: regional essential-service disruption for about an hour. Strategic 4: second grid blackout by the same state actor, indicted and sanctioned; reshaped global grid-security policy (e.g. US/EU ICS advisories). Novelty 5: first malware designed specifically to attack power grids via native protocols - a historic technical leap comparable to Stuxnet."
+  },
+  "response": {
+    "indictments": ["US v. Andrienko et al. (W.D. Pa., Oct 2020) charges Unit 74455 officers for the Dec 2015 and Dec 2016 Ukraine grid attacks."],
+    "sanctions": ["Council of the EU (30 Jul 2020) sanctioned GRU GTsST (Unit 74455) for the 2015-2016 Ukraine power grid attacks and NotPetya."],
+    "policy_changes": ["US-CERT alert TA17-163A on CrashOverride (12 Jun 2017); spurred US/EU grid ICS detection investments and protocol-aware monitoring."],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2016-04", "event": "Attackers inside Ukrenergo's network (DOJ)."},
+    {"date": "2016-12-06", "event": "Same campaign hits Ukraine's Ministry of Finance and State Treasury Service."},
+    {"date": "2016-12-17", "event": "About 23:53 local time: Industroyer opens breakers at Pivnichna substation; outage of about an hour."},
+    {"date": "2017-06-12", "event": "ESET (Industroyer) and Dragos (CrashOverride) publish analyses; US-CERT issues alert."},
+    {"date": "2018-10-11", "event": "ESET publishes Exaramel backdoor linking Industroyer to NotPetya operators."},
+    {"date": "2020-10-19", "event": "DOJ unseals indictment of six Unit 74455 officers."},
+    {"date": "2022-04-08", "event": "Industroyer2 attempted against a Ukrainian energy company."}
+  ],
+  "relations": [
+    {"target": "ukraine-grid-2015", "type": "successor", "note": "Second grid attack by the same actor one year later, automating what was done manually in 2015."},
+    {"target": "industroyer2-2022", "type": "code-lineage", "note": "Industroyer2 reused the IEC-104 payload design of Industroyer."},
+    {"target": "notpetya-2017", "type": "same-actor", "note": "ESET's Exaramel backdoor links the two operations; both charged in the 2020 DOJ indictment."},
+    {"target": "stuxnet-2010", "type": "inspired", "note": "Widely described as the most significant ICS-specific malware since Stuxnet."}
+  ],
+  "notable_facts": [
+    "Only the fourth known ICS-tailored malware family at the time (after Stuxnet, BlackEnergy 2 ICS plugins and Havex).",
+    "Modular design meant payloads for other protocols could be added, raising concern for grids worldwide.",
+    "Dragos assessed the attack as a proof of concept rather than a maximum-effect operation."
+  ],
+  "disputed": [
+    "Whether the relay DoS module was intended to cause physical equipment damage (Dragos/academic analysis) or merely to delay restoration.",
+    "Exact affected load and customers: commonly ~200 MW / about a fifth of Kyiv's consumption; some reporting suggested larger customer counts."
+  ],
+  "sources": [
+    {"title": "Industroyer: Biggest threat to industrial control systems since Stuxnet", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/", "type": "vendor-report", "date": "2017-06-12", "supports": ["kill_chain", "tooling"]},
+    {"title": "Win32/Industroyer: A new threat for industrial control systems (white paper)", "publisher": "ESET", "url": "https://www.welivesecurity.com/wp-content/uploads/2017/06/Win32_Industroyer.pdf", "type": "vendor-report", "date": "2017-06-12", "supports": ["kill_chain", "tooling.vulnerabilities"]},
+    {"title": "CRASHOVERRIDE: Analyzing the Threat to Electric Grid Operations", "publisher": "Dragos (archived by National Security Archive)", "url": "https://nsarchive.gwu.edu/sites/default/files/documents/3869008/Dragos-CRASHOVERRIDE-Analyzing-the-Threat-to.pdf", "type": "vendor-report", "date": "2017-06-12", "supports": ["attribution", "impact"]},
+    {"title": "CrashOverride Malware (Alert TA17-163A)", "publisher": "US-CERT / CISA", "url": "https://www.cisa.gov/news-events/alerts/2017/06/12/crashoverride-malware", "type": "government", "date": "2017-06-12", "supports": ["tooling", "response.policy_changes"]},
+    {"title": "United States v. Andrienko et al. - Indictment", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/press-release/file/1328521/download", "type": "court-indictment", "date": "2020-10-15", "supports": ["attribution", "timeline", "impact"]},
+    {"title": "New TeleBots backdoor: First evidence linking Industroyer to NotPetya", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2018/10/11/new-telebots-backdoor-linking-industroyer-notpetya/", "type": "vendor-report", "date": "2018-10-11", "supports": ["relations"]},
+    {"title": "Industroyer - Crash Override (2016)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Industroyer_-_Crash_Override_(2016)", "type": "academic", "supports": ["targets.organizations", "impact"]},
+    {"title": "2016 Ukraine Electric Power Attack, Campaign C0025", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/campaigns/C0025/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]},
+    {"title": "Industroyer, Software S0604", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0604/", "type": "standards-body", "supports": ["tooling.malware"]}
+  ],
+  "data_quality": {"confidence": "high", "gaps": ["ICS ATT&CK technique ids chosen from MITRE campaign page categories, not exhaustively re-checked.", "No economic estimate."], "last_reviewed": "2026-11-30"}
+}

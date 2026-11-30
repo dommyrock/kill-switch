@@ -1,0 +1,119 @@
+{
+  "id": "jbs-2021",
+  "name": "JBS meat-processing ransomware attack",
+  "aliases": ["JBS USA cyberattack", "JBS REvil attack"],
+  "summary": "On 30 May 2021 REvil (Sodinokibi) ransomware hit JBS, the world's largest meat processor, forcing it to halt beef and pork plants in the United States, Canada and Australia. Most plants were back within days, but JBS USA paid an $11 million ransom in bitcoin to guard against further disruption and data leakage.",
+  "why_it_matters": "Coming three weeks after Colonial Pipeline, it showed that ransomware could interrupt food supply chains in several countries at once and cemented ransomware as a White House-level issue in the run-up to the June 2021 Biden-Putin summit.",
+  "dates": {
+    "start": "2021-05-30",
+    "end": "2021-06-03",
+    "discovered": "2021-05-30",
+    "disclosed": "2021-05-31",
+    "precision": "day"
+  },
+  "categories": ["ransomware"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "revil",
+        "name": "REvil / Sodinokibi",
+        "aliases": ["Sodinokibi", "Gold Southfield", "Pinchy Spider (overlap)"],
+        "type": "criminal",
+        "mitre_group": "G0115"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": ["FBI"],
+    "motive": ["financial"],
+    "notes": "The FBI publicly attributed the attack to REvil on 2 June 2021, describing it as one of the most specialised and sophisticated cybercriminal groups. The White House said the group was likely based in Russia."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "primary"},
+      {"country": "AU", "role": "primary"},
+      {"country": "CA", "role": "primary"}
+    ],
+    "countries_affected_count": 3,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["food-agriculture", "manufacturing"],
+    "organizations": [
+      {"name": "JBS S.A. / JBS USA", "country": "US", "sector": "food-agriculture", "impact": "Servers supporting North American and Australian IT systems encrypted; slaughter and processing halted at plants in the US, Canada and Australia for up to several days."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["endpoint-os", "enterprise-application", "database-data-store"],
+  "kill_chain": {
+    "initial_access": ["Not publicly disclosed"],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": ["REvil ransomware encrypted servers supporting North American and Australian operations", "Plants halted production; livestock deliveries cancelled"],
+    "mitre_techniques": ["T1486"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "revil", "name": "REvil / Sodinokibi ransomware", "kind": "ransomware", "role": "Encryption payload", "mitre_software": "S0496"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Ransom paid in bitcoin after most plants had restarted, per JBS."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 11000000,
+      "high": null,
+      "best_estimate": null,
+      "basis": "$11M ransom confirmed by JBS USA CEO Andre Nogueira; lost production and remediation costs not disclosed."
+    },
+    "ransom_paid_usd": 11000000,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Roughly 1-4 days depending on plant; JBS said most facilities were operational by 2-3 June 2021.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "All nine US beef plants (about a fifth of US beef capacity) and Canadian and Australian plants interrupted",
+      "Wholesale beef prices rose and US Department of Agriculture contacted major processors about supply",
+      "JBS paid $11M; it said no customer, supplier or employee data was compromised"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 2, "physical": 1, "scale": 1, "societal": 2, "strategic": 2, "novelty": 1},
+    "rationale": "Economic 2: $11M ransom plus several days of lost output at the world's largest meat processor. Physical 1: food-processing operations briefly stopped. Scale 1: one large organisation, albeit across three countries. Societal 2: short regional disruption of food supply and prices. Strategic 2: raised in Biden-Putin talks and contributed to ransomware policy push, but no direct sanctions or indictments specific to JBS. Novelty 1: standard RaaS operation."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["Ransomware raised directly by President Biden with President Putin at the 16 June 2021 Geneva summit"],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2021-05-30", "event": "JBS detects attack on servers supporting North American and Australian IT."},
+    {"date": "2021-05-31", "event": "JBS USA announces the incident; plants halt."},
+    {"date": "2021-06-02", "event": "FBI attributes attack to REvil."},
+    {"date": "2021-06-03", "event": "JBS says plants are operating at near full capacity."},
+    {"date": "2021-06-09", "event": "JBS USA confirms it paid $11M ransom."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "JBS said it paid after most plants were already back online, to prevent unforeseen issues and data exfiltration.",
+    "The attack came the same week the US Justice Department elevated ransomware investigations to terrorism-like priority."
+  ],
+  "disputed": [
+    "Timing of payment relative to recovery, and whether decryption keys were needed, was never fully clarified."
+  ],
+  "sources": [
+    {"title": "JBS Paid An $11 Million Ransom To Cyberattackers", "publisher": "NPR", "url": "https://www.npr.org/2021/06/09/1004964822/jbs-paid-an-11-million-ransom-to-cyberattackers", "type": "journalism", "date": "2021-06-09", "supports": ["impact.ransom_paid_usd"]},
+    {"title": "Meat supplier JBS paid ransomware hackers $11 million", "publisher": "NBC News", "url": "https://www.nbcnews.com/tech/security/meat-supplier-jbs-paid-ransomware-hackers-11-million-n1270271", "type": "journalism", "date": "2021-06-09", "supports": ["impact", "attribution"]},
+    {"title": "JBS confirms it paid $11 million ransom after cyberattack", "publisher": "CBS News", "url": "https://www.cbsnews.com/news/jbs-ransom-11-million/", "type": "journalism", "date": "2021-06-09", "supports": ["impact", "timeline"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": ["Initial access vector never disclosed", "No primary FBI statement retrievable (fbi.gov blocked automated access)", "Total cost unknown"],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,1161 @@
+{
+ "$comment": "development: IMF WEO advanced vs emerging & developing economies. income: World Bank FY2026 income groups (verify edge cases). lat/lon: approximate centroids for map placement.",
+ "sources": [
+  "https://www.imf.org/en/Publications/WEO/weo-database/2025/april/groups-and-aggregates",
+  "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+ ],
+ "countries": {
+  "US": {
+   "name": "United States",
+   "region": "Americas",
+   "subregion": "Northern America",
+   "development": "advanced",
+   "income": "high",
+   "lat": 39.8,
+   "lon": -98.6
+  },
+  "CA": {
+   "name": "Canada",
+   "region": "Americas",
+   "subregion": "Northern America",
+   "development": "advanced",
+   "income": "high",
+   "lat": 56.1,
+   "lon": -106.3
+  },
+  "MX": {
+   "name": "Mexico",
+   "region": "Americas",
+   "subregion": "Central America",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 23.6,
+   "lon": -102.5
+  },
+  "BR": {
+   "name": "Brazil",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -14.2,
+   "lon": -51.9
+  },
+  "AR": {
+   "name": "Argentina",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -38.4,
+   "lon": -63.6
+  },
+  "CL": {
+   "name": "Chile",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": -35.7,
+   "lon": -71.5
+  },
+  "CO": {
+   "name": "Colombia",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 4.6,
+   "lon": -74.3
+  },
+  "PE": {
+   "name": "Peru",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -9.2,
+   "lon": -75.0
+  },
+  "EC": {
+   "name": "Ecuador",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -1.8,
+   "lon": -78.2
+  },
+  "VE": {
+   "name": "Venezuela",
+   "region": "Americas",
+   "subregion": "South America",
+   "development": "emerging-developing",
+   "income": "unclassified",
+   "lat": 6.4,
+   "lon": -66.6
+  },
+  "CR": {
+   "name": "Costa Rica",
+   "region": "Americas",
+   "subregion": "Central America",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 9.7,
+   "lon": -83.8
+  },
+  "PA": {
+   "name": "Panama",
+   "region": "Americas",
+   "subregion": "Central America",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 8.5,
+   "lon": -80.8
+  },
+  "GU": {
+   "name": "Guam",
+   "region": "Oceania",
+   "subregion": "Micronesia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 13.4,
+   "lon": 144.8
+  },
+  "BB": {
+   "name": "Barbados",
+   "region": "Americas",
+   "subregion": "Caribbean",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 13.2,
+   "lon": -59.5
+  },
+  "PR": {
+   "name": "Puerto Rico",
+   "region": "Americas",
+   "subregion": "Caribbean",
+   "development": "advanced",
+   "income": "high",
+   "lat": 18.2,
+   "lon": -66.6
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 55.4,
+   "lon": -3.4
+  },
+  "IE": {
+   "name": "Ireland",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 53.4,
+   "lon": -8.2
+  },
+  "FR": {
+   "name": "France",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 46.2,
+   "lon": 2.2
+  },
+  "DE": {
+   "name": "Germany",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 51.2,
+   "lon": 10.5
+  },
+  "NL": {
+   "name": "Netherlands",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 52.1,
+   "lon": 5.3
+  },
+  "BE": {
+   "name": "Belgium",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 50.5,
+   "lon": 4.5
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 49.8,
+   "lon": 6.1
+  },
+  "CH": {
+   "name": "Switzerland",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 46.8,
+   "lon": 8.2
+  },
+  "AT": {
+   "name": "Austria",
+   "region": "Europe",
+   "subregion": "Western Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 47.5,
+   "lon": 14.6
+  },
+  "IT": {
+   "name": "Italy",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 41.9,
+   "lon": 12.6
+  },
+  "ES": {
+   "name": "Spain",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 40.5,
+   "lon": -3.7
+  },
+  "PT": {
+   "name": "Portugal",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 39.4,
+   "lon": -8.2
+  },
+  "GR": {
+   "name": "Greece",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 39.1,
+   "lon": 21.8
+  },
+  "MT": {
+   "name": "Malta",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 35.9,
+   "lon": 14.4
+  },
+  "CY": {
+   "name": "Cyprus",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 35.1,
+   "lon": 33.4
+  },
+  "HR": {
+   "name": "Croatia",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 45.1,
+   "lon": 15.2
+  },
+  "SI": {
+   "name": "Slovenia",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 46.2,
+   "lon": 14.9
+  },
+  "RS": {
+   "name": "Serbia",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 44.0,
+   "lon": 21.0
+  },
+  "BA": {
+   "name": "Bosnia and Herzegovina",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 43.9,
+   "lon": 17.7
+  },
+  "ME": {
+   "name": "Montenegro",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 42.7,
+   "lon": 19.4
+  },
+  "MK": {
+   "name": "North Macedonia",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 41.6,
+   "lon": 21.7
+  },
+  "AL": {
+   "name": "Albania",
+   "region": "Europe",
+   "subregion": "Southern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 41.2,
+   "lon": 20.2
+  },
+  "DK": {
+   "name": "Denmark",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 56.3,
+   "lon": 9.5
+  },
+  "NO": {
+   "name": "Norway",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 60.5,
+   "lon": 8.5
+  },
+  "SE": {
+   "name": "Sweden",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 60.1,
+   "lon": 18.6
+  },
+  "FI": {
+   "name": "Finland",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 61.9,
+   "lon": 25.7
+  },
+  "IS": {
+   "name": "Iceland",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 64.9,
+   "lon": -19.0
+  },
+  "EE": {
+   "name": "Estonia",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 58.6,
+   "lon": 25.0
+  },
+  "LV": {
+   "name": "Latvia",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 56.9,
+   "lon": 24.6
+  },
+  "LT": {
+   "name": "Lithuania",
+   "region": "Europe",
+   "subregion": "Northern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 55.2,
+   "lon": 23.9
+  },
+  "PL": {
+   "name": "Poland",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 51.9,
+   "lon": 19.1
+  },
+  "CZ": {
+   "name": "Czechia",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 49.8,
+   "lon": 15.5
+  },
+  "SK": {
+   "name": "Slovakia",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "advanced",
+   "income": "high",
+   "lat": 48.7,
+   "lon": 19.7
+  },
+  "HU": {
+   "name": "Hungary",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 47.2,
+   "lon": 19.5
+  },
+  "RO": {
+   "name": "Romania",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 45.9,
+   "lon": 25.0
+  },
+  "BG": {
+   "name": "Bulgaria",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 42.7,
+   "lon": 25.5
+  },
+  "MD": {
+   "name": "Moldova",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 47.4,
+   "lon": 28.4
+  },
+  "UA": {
+   "name": "Ukraine",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 48.4,
+   "lon": 31.2
+  },
+  "BY": {
+   "name": "Belarus",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 53.7,
+   "lon": 28.0
+  },
+  "RU": {
+   "name": "Russia",
+   "region": "Europe",
+   "subregion": "Eastern Europe",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 61.5,
+   "lon": 105.3
+  },
+  "GE": {
+   "name": "Georgia",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 42.3,
+   "lon": 43.4
+  },
+  "AM": {
+   "name": "Armenia",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 40.1,
+   "lon": 45.0
+  },
+  "AZ": {
+   "name": "Azerbaijan",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 40.1,
+   "lon": 47.6
+  },
+  "TR": {
+   "name": "Turkey",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 39.0,
+   "lon": 35.2
+  },
+  "IL": {
+   "name": "Israel",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 31.0,
+   "lon": 34.9
+  },
+  "PS": {
+   "name": "Palestine",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 31.9,
+   "lon": 35.2
+  },
+  "LB": {
+   "name": "Lebanon",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 33.9,
+   "lon": 35.9
+  },
+  "SY": {
+   "name": "Syria",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 34.8,
+   "lon": 39.0
+  },
+  "JO": {
+   "name": "Jordan",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 30.6,
+   "lon": 36.2
+  },
+  "IQ": {
+   "name": "Iraq",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 33.2,
+   "lon": 43.7
+  },
+  "IR": {
+   "name": "Iran",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 32.4,
+   "lon": 53.7
+  },
+  "SA": {
+   "name": "Saudi Arabia",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 23.9,
+   "lon": 45.1
+  },
+  "AE": {
+   "name": "United Arab Emirates",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 23.4,
+   "lon": 53.8
+  },
+  "QA": {
+   "name": "Qatar",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 25.4,
+   "lon": 51.2
+  },
+  "KW": {
+   "name": "Kuwait",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 29.3,
+   "lon": 47.5
+  },
+  "BH": {
+   "name": "Bahrain",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 26.0,
+   "lon": 50.6
+  },
+  "OM": {
+   "name": "Oman",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 21.5,
+   "lon": 55.9
+  },
+  "YE": {
+   "name": "Yemen",
+   "region": "Asia",
+   "subregion": "Western Asia",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 15.6,
+   "lon": 48.5
+  },
+  "SD": {
+   "name": "Sudan",
+   "region": "Africa",
+   "subregion": "Northern Africa",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 12.9,
+   "lon": 30.2
+  },
+  "EG": {
+   "name": "Egypt",
+   "region": "Africa",
+   "subregion": "Northern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 26.8,
+   "lon": 30.8
+  },
+  "MA": {
+   "name": "Morocco",
+   "region": "Africa",
+   "subregion": "Northern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 31.8,
+   "lon": -7.1
+  },
+  "DZ": {
+   "name": "Algeria",
+   "region": "Africa",
+   "subregion": "Northern Africa",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 28.0,
+   "lon": 1.7
+  },
+  "TN": {
+   "name": "Tunisia",
+   "region": "Africa",
+   "subregion": "Northern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 33.9,
+   "lon": 9.5
+  },
+  "LY": {
+   "name": "Libya",
+   "region": "Africa",
+   "subregion": "Northern Africa",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 26.3,
+   "lon": 17.2
+  },
+  "NG": {
+   "name": "Nigeria",
+   "region": "Africa",
+   "subregion": "Western Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 9.1,
+   "lon": 8.7
+  },
+  "GH": {
+   "name": "Ghana",
+   "region": "Africa",
+   "subregion": "Western Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 7.9,
+   "lon": -1.0
+  },
+  "SN": {
+   "name": "Senegal",
+   "region": "Africa",
+   "subregion": "Western Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 14.5,
+   "lon": -14.5
+  },
+  "CI": {
+   "name": "Cote d'Ivoire",
+   "region": "Africa",
+   "subregion": "Western Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 7.5,
+   "lon": -5.5
+  },
+  "KE": {
+   "name": "Kenya",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": -0.0,
+   "lon": 37.9
+  },
+  "ET": {
+   "name": "Ethiopia",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 9.1,
+   "lon": 40.5
+  },
+  "TZ": {
+   "name": "Tanzania",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": -6.4,
+   "lon": 34.9
+  },
+  "UG": {
+   "name": "Uganda",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 1.4,
+   "lon": 32.3
+  },
+  "RW": {
+   "name": "Rwanda",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": -1.9,
+   "lon": 29.9
+  },
+  "ZA": {
+   "name": "South Africa",
+   "region": "Africa",
+   "subregion": "Southern Africa",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -30.6,
+   "lon": 22.9
+  },
+  "NA": {
+   "name": "Namibia",
+   "region": "Africa",
+   "subregion": "Southern Africa",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -22.9,
+   "lon": 18.5
+  },
+  "BW": {
+   "name": "Botswana",
+   "region": "Africa",
+   "subregion": "Southern Africa",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -22.3,
+   "lon": 24.7
+  },
+  "ZW": {
+   "name": "Zimbabwe",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": -19.0,
+   "lon": 29.2
+  },
+  "ZM": {
+   "name": "Zambia",
+   "region": "Africa",
+   "subregion": "Eastern Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": -13.1,
+   "lon": 27.8
+  },
+  "AO": {
+   "name": "Angola",
+   "region": "Africa",
+   "subregion": "Middle Africa",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": -11.2,
+   "lon": 17.9
+  },
+  "CD": {
+   "name": "DR Congo",
+   "region": "Africa",
+   "subregion": "Middle Africa",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": -4.0,
+   "lon": 21.8
+  },
+  "CN": {
+   "name": "China",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 35.9,
+   "lon": 104.2
+  },
+  "HK": {
+   "name": "Hong Kong",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 22.3,
+   "lon": 114.2
+  },
+  "MO": {
+   "name": "Macao",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 22.2,
+   "lon": 113.5
+  },
+  "TW": {
+   "name": "Taiwan",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 23.7,
+   "lon": 121.0
+  },
+  "JP": {
+   "name": "Japan",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 36.2,
+   "lon": 138.3
+  },
+  "KR": {
+   "name": "South Korea",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 35.9,
+   "lon": 127.8
+  },
+  "KP": {
+   "name": "North Korea",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 40.3,
+   "lon": 127.5
+  },
+  "MN": {
+   "name": "Mongolia",
+   "region": "Asia",
+   "subregion": "Eastern Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 46.9,
+   "lon": 103.8
+  },
+  "IN": {
+   "name": "India",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 20.6,
+   "lon": 79.0
+  },
+  "PK": {
+   "name": "Pakistan",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 30.4,
+   "lon": 69.3
+  },
+  "BD": {
+   "name": "Bangladesh",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 23.7,
+   "lon": 90.4
+  },
+  "LK": {
+   "name": "Sri Lanka",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 7.9,
+   "lon": 80.8
+  },
+  "BT": {
+   "name": "Bhutan",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 27.5,
+   "lon": 90.4
+  },
+  "NP": {
+   "name": "Nepal",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 28.4,
+   "lon": 84.1
+  },
+  "AF": {
+   "name": "Afghanistan",
+   "region": "Asia",
+   "subregion": "Southern Asia",
+   "development": "emerging-developing",
+   "income": "low",
+   "lat": 33.9,
+   "lon": 67.7
+  },
+  "KZ": {
+   "name": "Kazakhstan",
+   "region": "Asia",
+   "subregion": "Central Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 48.0,
+   "lon": 66.9
+  },
+  "UZ": {
+   "name": "Uzbekistan",
+   "region": "Asia",
+   "subregion": "Central Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 41.4,
+   "lon": 64.6
+  },
+  "KG": {
+   "name": "Kyrgyzstan",
+   "region": "Asia",
+   "subregion": "Central Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 41.2,
+   "lon": 74.8
+  },
+  "TJ": {
+   "name": "Tajikistan",
+   "region": "Asia",
+   "subregion": "Central Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 38.9,
+   "lon": 71.3
+  },
+  "VN": {
+   "name": "Vietnam",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 14.1,
+   "lon": 108.3
+  },
+  "TH": {
+   "name": "Thailand",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 15.9,
+   "lon": 100.9
+  },
+  "MY": {
+   "name": "Malaysia",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": 4.2,
+   "lon": 101.9
+  },
+  "BN": {
+   "name": "Brunei",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "high",
+   "lat": 4.5,
+   "lon": 114.7
+  },
+  "SG": {
+   "name": "Singapore",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "advanced",
+   "income": "high",
+   "lat": 1.35,
+   "lon": 103.8
+  },
+  "ID": {
+   "name": "Indonesia",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -0.8,
+   "lon": 113.9
+  },
+  "PH": {
+   "name": "Philippines",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 12.9,
+   "lon": 121.8
+  },
+  "MM": {
+   "name": "Myanmar",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 21.9,
+   "lon": 96.0
+  },
+  "KH": {
+   "name": "Cambodia",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 12.6,
+   "lon": 105.0
+  },
+  "LA": {
+   "name": "Laos",
+   "region": "Asia",
+   "subregion": "South-eastern Asia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": 19.9,
+   "lon": 102.5
+  },
+  "AU": {
+   "name": "Australia",
+   "region": "Oceania",
+   "subregion": "Australia and New Zealand",
+   "development": "advanced",
+   "income": "high",
+   "lat": -25.3,
+   "lon": 133.8
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "region": "Oceania",
+   "subregion": "Australia and New Zealand",
+   "development": "advanced",
+   "income": "high",
+   "lat": -40.9,
+   "lon": 174.9
+  },
+  "PG": {
+   "name": "Papua New Guinea",
+   "region": "Oceania",
+   "subregion": "Melanesia",
+   "development": "emerging-developing",
+   "income": "lower-middle",
+   "lat": -6.3,
+   "lon": 143.9
+  },
+  "FJ": {
+   "name": "Fiji",
+   "region": "Oceania",
+   "subregion": "Melanesia",
+   "development": "emerging-developing",
+   "income": "upper-middle",
+   "lat": -17.7,
+   "lon": 178.1
+  }
+ }
+}

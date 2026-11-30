@@ -1,0 +1,284 @@
+{
+  "id": "bybit-2025",
+  "name": "Bybit cold-wallet heist",
+  "aliases": [
+    "Bybit hack",
+    "Bybit ETH cold wallet incident",
+    "Safe{Wallet} compromise"
+  ],
+  "summary": "On 21 February 2025 North Korean operators (FBI: TraderTraitor) stole roughly 400,000 ETH and staked-ETH tokens, worth about US$1.46-1.5 billion, from a Bybit Ethereum multisig cold wallet during a routine transfer to a hot wallet. They had compromised a Safe{Wallet} developer's macOS workstation on 4 February via a poisoned Docker project, hijacked AWS session tokens, and planted JavaScript in Safe's S3-hosted web interface that showed Bybit's signers a legitimate-looking transaction while having them sign a contract change handing over the wallet. Most proceeds were swapped to bitcoin through THORChain and other services within about ten days.",
+  "why_it_matters": "The largest theft in cryptocurrency history and likely the largest single theft of any kind, achieved by subverting a third-party wallet interface rather than the exchange itself. It roughly matched North Korea's entire 2024 crypto haul in one operation, funding a sanctioned weapons programme.",
+  "dates": {
+    "start": "2025-02-04",
+    "end": "2025-02-21",
+    "discovered": "2025-02-21",
+    "disclosed": "2025-02-21",
+    "precision": "day"
+  },
+  "categories": [
+    "financial-theft",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group (TraderTraitor)",
+        "aliases": [
+          "TraderTraitor",
+          "UNC4899",
+          "Jade Sleet",
+          "Slow Pisces"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "unit": "TraderTraitor / UNC4899 (RGB)",
+        "mitre_group": "G0032"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "US FBI",
+      "Mandiant (via Safe)",
+      "Elliptic",
+      "TRM Labs",
+      "ZachXBT"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "FBI PSA of 26 February 2025 attributed the theft to North Korea's TraderTraitor activity. Safe's investigation with Mandiant found TTPs and domains matching UNC4899. Blockchain analytics firms linked laundering wallets to prior DPRK heists (Phemex, BingX, Poloniex)."
+  },
+  "geography": {
+    "origin_countries": [
+      "KP"
+    ],
+    "target_countries": [
+      {
+        "country": "AE",
+        "role": "primary",
+        "note": "Bybit headquartered in Dubai"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "crypto",
+      "finance-banking",
+      "technology"
+    ],
+    "organizations": [
+      {
+        "name": "Bybit",
+        "country": "AE",
+        "sector": "crypto",
+        "impact": "~US$1.46-1.5B in ETH/stETH/mETH stolen from cold wallet; reserves replenished via loans and purchases; remained solvent"
+      },
+      {
+        "name": "Safe{Wallet} (Safe Ecosystem Foundation)",
+        "sector": "crypto",
+        "impact": "Developer workstation and AWS front-end hosting compromised; infrastructure rebuilt and credentials rotated"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "human",
+    "endpoint-os",
+    "cloud-saas",
+    "web-application",
+    "software-supply-chain",
+    "identity-auth",
+    "financial-messaging"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Social-engineering lure: Safe developer added files from a malicious Docker project (contacting getstockprice[.]com) to a macOS workstation on 4 Feb 2025"
+    ],
+    "propagation": [
+      "Hijacked active AWS STS session tokens from the developer machine to bypass MFA after failing to register own MFA device",
+      "Modified Safe{Wallet} JavaScript in AWS S3 to target Bybit's multisig signers only"
+    ],
+    "persistence": [],
+    "payload_effect": [
+      "Signers shown a masked transaction; actual payload changed the cold-wallet contract logic giving attackers control",
+      "~400,000 ETH plus staked-ETH tokens drained to attacker addresses",
+      "Malicious JS removed from S3 about two minutes after the theft",
+      "Laundering: swaps to BTC mainly via THORChain, partly via eXch; FBI listed 51 Ethereum addresses"
+    ],
+    "mitre_techniques": [
+      "T1566",
+      "T1204.002",
+      "T1550.001",
+      "T1195.002",
+      "T1565.003",
+      "T1657"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "safe-wallet-js-implant",
+        "name": "Malicious Safe{Wallet} JavaScript",
+        "kind": "other",
+        "role": "Front-end implant that swapped the transaction presented to Bybit signers"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Attacker infrastructure included getstockprice[.]com (registered 2 Feb 2025 via Namecheap) plus further UNC4899 domains seen in AWS and workstation logs; AWS access used a 'distrib#kali.2024' user-agent. Safe smart contracts themselves were not vulnerable."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 1400000000,
+      "high": 1500000000,
+      "best_estimate": 1460000000,
+      "basis": "Market value of ~400k ETH and ~113k ETH-derivative tokens on 21 Feb 2025 as reported by Bybit, FBI (~$1.5B) and press ($1.4-1.5B). Nominal USD 2025. Excludes Bybit's response costs and bounty payouts."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": 1460000000,
+    "systems_affected": null,
+    "organizations_affected": 2,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Bybit stayed operational; withdrawals processed despite a surge of requests.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Largest crypto theft on record",
+      "Bybit replenished ETH reserves and stated customer assets were backed 1:1",
+      "By 4 March 2025: ~77% of funds traceable, ~20% 'gone dark', ~3% (~$42M) frozen, per Bybit CEO Ben Zhou",
+      "~72% of proceeds routed through THORChain, which recorded record swap volume and internal dissent",
+      "Proceeds benefit DPRK's sanctioned state programmes"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 4,
+      "physical": 0,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 2
+    },
+    "rationale": "Economic 4: ~$1.46B stolen, the largest crypto theft ever. Physical 0. Scale 1: one large exchange plus one wallet provider compromised. Societal 1: limited customer impact since Bybit absorbed the loss. Strategic 2: rapid FBI attribution and public address blocklist, adds materially to DPRK sanctions-evasion financing, but no new sanctions or indictments specific to this case found. Novelty 2: targeted front-end supply-chain manipulation of a multisig signing UI is a notable technique but an evolution of established TraderTraitor developer-lure tradecraft."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "FBI PSA I-022625-PSA attributing the theft and publishing 51 attacker Ethereum addresses for blocking (26 Feb 2025)",
+      "Safe temporarily disabled Ledger integration, added transaction-hash/data/signature validations and rebuilt infrastructure"
+    ],
+    "takedowns": [
+      "~US$42M of stolen funds frozen by exchanges and issuers (as of 4 March 2025)"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2025-02-02",
+      "event": "Attacker domain getstockprice[.]com registered"
+    },
+    {
+      "date": "2025-02-04",
+      "event": "Safe{Wallet} developer's macOS workstation compromised via malicious Docker project"
+    },
+    {
+      "date": "2025-02-19",
+      "event": "Malicious JavaScript planted in Safe{Wallet} S3 bucket (two days before theft, per Sygnia)"
+    },
+    {
+      "date": "2025-02-21",
+      "event": "Bybit cold-wallet transfer hijacked; ~400k ETH + tokens stolen"
+    },
+    {
+      "date": "2025-02-26",
+      "event": "FBI attributes theft to DPRK TraderTraitor; Safe confirms developer-machine compromise"
+    },
+    {
+      "date": "2025-03-04",
+      "event": "Bybit CEO: 20% of funds gone dark, 3% frozen"
+    },
+    {
+      "date": "2025-03-06",
+      "event": "Safe publishes preliminary report linking to UNC4899"
+    }
+  ],
+  "relations": [
+    {
+      "target": "ronin-bridge-2022",
+      "type": "same-actor",
+      "note": "Both FBI-attributed to DPRK Lazarus/TraderTraitor; Bybit (~$1.46B) displaced Ronin (~$620M) as the largest crypto theft."
+    }
+  ],
+  "notable_facts": [
+    "The malicious code was designed to activate only for Bybit's signers, leaving other Safe{Wallet} users unaffected",
+    "Attackers removed the malicious JavaScript about two minutes after the theft",
+    "Bybit launched a public bounty programme to incentivise freezes of stolen funds"
+  ],
+  "disputed": [
+    "Loss figure: reported between $1.4B and $1.5B depending on token pricing and date",
+    "Responsibility split between Bybit's signing process and Safe's infrastructure was publicly argued by industry figures",
+    "Share of funds laundered vs traceable varies between Bybit and on-chain analysts at different dates"
+  ],
+  "sources": [
+    {
+      "title": "North Korea Responsible for $1.5 Billion Bybit Hack (PSA I-022625-PSA)",
+      "publisher": "FBI IC3",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250226",
+      "type": "government",
+      "date": "2025-02-26",
+      "supports": [
+        "attribution",
+        "impact.stolen_usd",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Lazarus hacked Bybit via breached Safe{Wallet} developer machine",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/lazarus-hacked-bybit-via-a-breached-safe-wallet-developer-machine/",
+      "type": "journalism",
+      "date": "2025-02-26",
+      "supports": [
+        "kill_chain",
+        "summary",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Safe's internal investigation reveals developer's laptop breach led to Bybit hack",
+      "publisher": "CryptoSlate",
+      "url": "https://cryptoslate.com/safes-internal-investigation-reveals-developers-laptop-breach-led-to-bybit-hack/",
+      "type": "journalism",
+      "date": "2025-03-06",
+      "supports": [
+        "kill_chain",
+        "attribution",
+        "tooling.infrastructure_notes"
+      ]
+    },
+    {
+      "title": "Bybit CEO says 20% from $1.4 billion theft has 'gone dark' as hackers swap to bitcoin",
+      "publisher": "The Block",
+      "url": "https://www.theblock.co/post/344384/bybit-ceo-says-20-from-1-4-billion-theft-has-gone-dark-as-hackers-swap-to-bitcoin",
+      "type": "journalism",
+      "date": "2025-03-04",
+      "supports": [
+        "impact.effects",
+        "response.takedowns"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "Safe/Mandiant preliminary report cited via secondary reporting, not opened directly",
+      "Bybit's own incident announcement could not be fetched",
+      "Final recovered/frozen total after March 2025 not established",
+      "Exact token breakdown and USD valuation differ across sources"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

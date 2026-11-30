@@ -1,0 +1,215 @@
+{
+  "id": "aiims-delhi-2022",
+  "name": "AIIMS New Delhi ransomware attack",
+  "aliases": [
+    "AIIMS cyberattack",
+    "AIIMS server hack"
+  ],
+  "summary": "On 23 November 2022 a ransomware attack encrypted servers running the NIC e-Hospital system at the All India Institute of Medical Sciences (AIIMS) in New Delhi, India's premier public hospital, forcing it to run outpatient registration, admissions, billing and lab reporting manually for about two weeks. The government told Parliament five servers and about 1.3 TB of data were encrypted; the investigation was led by Delhi Police's IFSO unit with CERT-In and the NIA, and the perpetrators were not publicly identified.",
+  "why_it_matters": "The most prominent cyberattack on Indian public healthcare, it exposed the fragility of centralised government hospital IT serving VIPs and millions of patients, and spurred India's push on healthcare cybersecurity and incident reporting.",
+  "dates": {
+    "start": "2022-11-23",
+    "end": "2022-12",
+    "discovered": "2022-11-23",
+    "disclosed": "2022-11-23",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unknown",
+        "type": "unknown"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [],
+    "motive": [
+      "unknown"
+    ],
+    "notes": "No official attribution. Indian media, citing unnamed officials, reported that the attack was traced to China/Hong Kong-linked email addresses or infrastructure, but the Minister of State for IT gave no attribution in Parliament, and Delhi Police denied media reports of a Rs 200 crore ransom demand."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "IN",
+        "role": "primary"
+      }
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "healthcare",
+      "government",
+      "education-research"
+    ],
+    "organizations": [
+      {
+        "name": "All India Institute of Medical Sciences, New Delhi",
+        "country": "IN",
+        "sector": "healthcare",
+        "impact": "e-Hospital servers encrypted; manual operations for ~2 weeks."
+      },
+      {
+        "name": "National Informatics Centre (NIC) e-Hospital",
+        "country": "IN",
+        "sector": "government",
+        "impact": "Hosted hospital information system affected."
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "endpoint-os",
+    "enterprise-application",
+    "database-data-store"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Not publicly disclosed; the Minister of State for IT told the Rajya Sabha that 'unknown threat actors' breached the servers 'due to improper network segmentation'"
+    ],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": [
+      "Five servers encrypted (~1.3 TB); e-Hospital database unavailable",
+      "Data recovered from an unaffected backup server; most e-Hospital services restored about two weeks after the attack"
+    ],
+    "mitre_techniques": [
+      "T1486"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Media citing unnamed officials reported ransomware found on NIC and AIIMS servers by CERT-In and DRDO; strains not officially named."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public figure."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": 5,
+    "organizations_affected": 1,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "About two weeks of manual operations from 23 Nov 2022.",
+    "physical_damage": false,
+    "casualties": "None reported; delays to outpatient services and lab reporting.",
+    "effects": [
+      "OPD registration, admissions, billing and lab reports handled manually",
+      "Long queues for patients at India's leading public hospital",
+      "Fears of exposure of records of millions of patients incl. VIPs; no confirmed leak",
+      "Cases registered under extortion and cyber-terrorism provisions"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 1,
+      "scale": 1,
+      "societal": 2,
+      "strategic": 2,
+      "novelty": 1
+    },
+    "rationale": "Economic 1: costs unknown, likely below $10M. Physical 1: clinical operations slowed, not halted. Scale 1: one large institution. Societal 2: regional disruption of a major tertiary hospital for two weeks. Strategic 2: national debate and CERT-In/healthcare cybersecurity measures, no attribution or sanctions. Novelty 1."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Delhi Police IFSO case registered under extortion and cyber-terrorism (IT Act s.66F) provisions",
+      "Government reiterated CERT-In incident-reporting directions and healthcare cyber-hygiene measures"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2022-11-23",
+      "event": "e-Hospital servers go down at ~7am; AIIMS shifts to manual."
+    },
+    {
+      "date": "2022-11-25",
+      "event": "Delhi Police IFSO registers case."
+    },
+    {
+      "date": "2022-12",
+      "event": "Most e-Hospital services restored from backup about two weeks after the attack."
+    },
+    {
+      "date": "2022-12-16",
+      "event": "Minister of State for IT tells Rajya Sabha 5 servers and ~1.3 TB affected, citing improper network segmentation."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "AIIMS treats senior politicians and officials, raising national-security concerns about patient data.",
+    "Delhi Police publicly denied a widely reported Rs 200 crore crypto ransom demand."
+  ],
+  "disputed": [
+    "Reports of Chinese involvement come from unnamed sources and have not been officially confirmed.",
+    "Whether data was exfiltrated is unclear."
+  ],
+  "sources": [
+    {
+      "title": "5 servers of AIIMS were affected, about 1.3 TB of data encrypted in cyber attack: MoS IT",
+      "publisher": "Deccan Herald (PTI)",
+      "url": "https://www.deccanherald.com/india/5-servers-of-aiims-were-affected-about-13-tb-of-data-encrypted-in-cyber-attack-mos-it-1172460.html",
+      "type": "journalism",
+      "date": "2022-12-15",
+      "supports": [
+        "impact.systems_affected"
+      ]
+    },
+    {
+      "title": "5 AIIMS servers hacked, 1.3 TB data encrypted: government in Rajya Sabha",
+      "publisher": "The Wire",
+      "url": "https://thewire.in/government/aiims-servers-cyberattack-ransomware-rajya-sabha",
+      "type": "journalism",
+      "date": "2022-12-16",
+      "supports": [
+        "impact.systems_affected"
+      ]
+    },
+    {
+      "title": "FIR registered after AIIMS Delhi services hit due to suspected ransomware attack on server",
+      "publisher": "ThePrint",
+      "url": "https://theprint.in/india/fir-registered-after-aiims-delhi-services-hit-due-to-suspected-ransomware-attack-on-server/1234205/",
+      "type": "journalism",
+      "date": "2022-11-25",
+      "supports": [
+        "timeline",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Five AIIMS servers were affected, 1.3 TB of data encrypted in cyber attack: MoS IT",
+      "publisher": "The News Minute (PTI)",
+      "url": "https://www.thenewsminute.com/news/five-aiims-servers-were-affected-13-tb-data-encrypted-cyber-attack-mos-it-171032",
+      "type": "journalism",
+      "date": "2022-12-16",
+      "supports": [
+        "kill_chain.initial_access",
+        "impact"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "low",
+    "gaps": [
+      "No official technical report published",
+      "Initial access and ransomware family unknown",
+      "Attribution unconfirmed"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

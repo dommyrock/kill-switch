@@ -1,0 +1,280 @@
+{
+  "id": "morris-worm-1988",
+  "name": "Morris Worm",
+  "aliases": [
+    "Internet Worm of 1988",
+    "Great Worm",
+    "RTM worm"
+  ],
+  "summary": "On the evening of 2 November 1988 Cornell graduate student Robert Tappan Morris released a self-replicating program from a computer at MIT that spread across the early Internet by exploiting a sendmail debug mode, a buffer overflow in fingerd, trusted-host (rsh/rexec) relationships and password guessing. A flaw in its reinfection logic caused machines to be infected repeatedly, exhausting resources on VAX and Sun-3 systems running Berkeley UNIX. Roughly 6,000 of an estimated 60,000 Internet hosts were reported affected, and cleanup took most sites 48–72 hours.",
+  "why_it_matters": "The first worm to cause widespread disruption of the Internet; it produced the first felony conviction under the 1986 Computer Fraud and Abuse Act and prompted DARPA to fund the CERT Coordination Center at Carnegie Mellon, the template for every national CERT since.",
+  "dates": {
+    "start": "1988-11-02",
+    "end": "1988-11-11",
+    "discovered": "1988-11-03",
+    "disclosed": "1988-11-03",
+    "precision": "day"
+  },
+  "categories": [
+    "worm"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "robert-morris",
+        "name": "Robert Tappan Morris",
+        "type": "individual",
+        "sponsor_country": "US"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US DOJ (prosecution)",
+      "US District Court N.D. New York (conviction 1990)",
+      "US Court of Appeals, 2nd Circuit (affirmed 1991)"
+    ],
+    "motive": [
+      "testing"
+    ],
+    "notes": "Morris said the worm was intended to gauge the size of the Internet and was not meant to cause damage; a programming error in its reinfection check (it reinfected 1 in 7 times even when a copy was already present) turned it into a denial-of-service against hosts. Convicted under 18 U.S.C. 1030(a)(5)(A)."
+  },
+  "geography": {
+    "origin_countries": [
+      "US"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Universities, research labs, NASA, military research sites on ARPANET/MILNET/NSFNET."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "education-research",
+      "government",
+      "military-defense"
+    ],
+    "organizations": [
+      {
+        "name": "Massachusetts Institute of Technology",
+        "country": "US",
+        "sector": "education-research",
+        "impact": "Launch point; MIT team helped decompile the worm."
+      },
+      {
+        "name": "University of California, Berkeley",
+        "country": "US",
+        "sector": "education-research",
+        "impact": "Infected; Berkeley team decompiled worm and issued patches."
+      },
+      {
+        "name": "University of Colorado",
+        "country": "US",
+        "sector": "education-research",
+        "impact": "About 200 machines infected; ~1,000 staff hours to clean (per NBC News retrospective)."
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "endpoint-os",
+    "identity-auth",
+    "email-collaboration",
+    "internet-infrastructure"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Exploit of sendmail DEBUG command",
+      "Stack buffer overflow in fingerd via gets() (4.3BSD VAX only)"
+    ],
+    "propagation": [
+      "rsh/rexec abuse of /etc/hosts.equiv and .rhosts trust",
+      "Password guessing with username variants and a 432-word dictionary plus /usr/dict/words",
+      "Target discovery from routing tables, gateways and hosts files"
+    ],
+    "persistence": [
+      "None (memory-resident process, renamed to sh; removed by reboot)"
+    ],
+    "payload_effect": [
+      "No destructive payload; repeated reinfection overloaded CPU and process tables, rendering hosts unusable"
+    ],
+    "mitre_techniques": [
+      "T1210",
+      "T1110.001",
+      "T1110.002",
+      "T1021.004",
+      "T1018",
+      "T1499"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "morris-worm",
+        "name": "Morris worm",
+        "kind": "worm",
+        "role": "Self-propagating program written in C with bootstrap 'grappling hook' loader"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "sendmail-debug-1988",
+        "name": "sendmail DEBUG mode remote command execution",
+        "vendor": "BSD / sendmail",
+        "product": "sendmail",
+        "zero_day": true
+      },
+      {
+        "id": "fingerd-gets-overflow-1988",
+        "name": "fingerd gets() buffer overflow",
+        "vendor": "BSD",
+        "product": "fingerd (4.3BSD VAX)",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "Released from an MIT machine to obscure Cornell origin. Affected only DEC VAX and Sun-3 systems running 4.2/4.3 BSD-derived UNIX."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 100000,
+      "high": 10000000,
+      "best_estimate": null,
+      "basis": "GAO report IMTEC-89-57 (1989) as quoted in secondary sources gives a very broad $100,000–$10M range for lost access and cleanup (nominal 1988 USD). The trial and appeals court cited per-site removal costs of roughly $200–$53,000. No rigorous total exists."
+    },
+    "systems_affected": 6000,
+    "organizations_affected": null,
+    "downtime": "Most sites cleaned within 48–72 hours; some sites disconnected for days; worm activity logged 2–11 Nov 1988.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Roughly 5–10% of the ~60,000 hosts then on the Internet crippled",
+      "Many sites disconnected from ARPANET/MILNET, slowing email for days",
+      "Creation of the CERT Coordination Center at Carnegie Mellon SEI (funded by DARPA, Nov/Dec 1988)",
+      "First felony conviction under the Computer Fraud and Abuse Act"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 4
+    },
+    "rationale": "Economic loss under $10M even at the high end. Hit a meaningful fraction of the entire 1988 Internet (national-scale for the network that existed), but affected users were overwhelmingly researchers. Strategically important: first CFAA conviction and the creation of CERT/CC shaped incident response for decades. Novelty 4 as the first Internet-scale self-propagating worm combining multiple exploits and credential attacks."
+  },
+  "response": {
+    "indictments": [
+      "US v. Robert Tappan Morris, N.D.N.Y., indicted July 1989 under 18 U.S.C. 1030(a)(5)(A); convicted January 1990; sentenced May 1990 to three years' probation, 400 hours community service and a $10,050 fine; conviction affirmed 928 F.2d 504 (2d Cir. 1991)"
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "DARPA established the Computer Emergency Response Team Coordination Center (CERT/CC) at Carnegie Mellon University",
+      "GAO report IMTEC-89-57 recommended an interagency Internet security focal point (not implemented)",
+      "RFC 1135 'The Helminthiasis of the Internet' documented lessons learned"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "1988-11-02",
+      "event": "Worm released around 18:00 ET from an MIT computer."
+    },
+    {
+      "date": "1988-11-03",
+      "event": "System administrators across the US notice overloaded machines; Berkeley and MIT teams begin decompiling the worm and circulating patches."
+    },
+    {
+      "date": "1989-06-12",
+      "event": "GAO publishes IMTEC-89-57 'Virus Highlights Need for Improved Internet Management'."
+    },
+    {
+      "date": "1989-07",
+      "event": "Morris indicted under the Computer Fraud and Abuse Act."
+    },
+    {
+      "date": "1990-01-22",
+      "event": "Jury convicts Morris."
+    },
+    {
+      "date": "1991-03-07",
+      "event": "Second Circuit affirms conviction (US v. Morris, 928 F.2d 504)."
+    }
+  ],
+  "relations": [
+    {
+      "target": "code-red-2001",
+      "type": "inspired",
+      "note": "Code Red, Slammer and later network worms followed the Morris model of exploiting a remotely reachable service bug to self-propagate."
+    }
+  ],
+  "notable_facts": [
+    "Robert T. Morris's father, Robert Morris Sr., was chief scientist at the NSA's National Computer Security Center at the time.",
+    "Morris later co-founded Viaweb and Y Combinator and became a tenured MIT professor.",
+    "A floppy disk with the worm's source code is held by the Boston Museum of Science."
+  ],
+  "disputed": [
+    "The often-quoted figure of 6,000 infected machines derives from an extrapolation of MIT's own infection rate; other contemporaneous estimates put it between ~1,000 and 3,000.",
+    "Cost estimates range over two orders of magnitude ($100k–$10M+) and lack methodology."
+  ],
+  "sources": [
+    {
+      "title": "RFC 1135: The Helminthiasis of the Internet",
+      "publisher": "IETF / USC-ISI (J. Reynolds)",
+      "url": "https://www.rfc-editor.org/rfc/rfc1135.txt",
+      "type": "standards-body",
+      "date": "1989-12",
+      "supports": [
+        "kill_chain",
+        "dates",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "The Internet Worm Program: An Analysis (Purdue CSD-TR-823)",
+      "publisher": "Eugene H. Spafford, Purdue University",
+      "url": "https://spaf.cerias.purdue.edu/tech-reps/823.pdf",
+      "type": "academic",
+      "date": "1988-11-29",
+      "supports": [
+        "kill_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Computer Security: Virus Highlights Need for Improved Internet Management (IMTEC-89-57)",
+      "publisher": "US General Accounting Office",
+      "url": "https://www.gao.gov/products/IMTEC-89-57",
+      "type": "government",
+      "date": "1989-06-12",
+      "supports": [
+        "impact",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Remembering the Net crash of '88",
+      "publisher": "NBC News",
+      "url": "https://www.nbcnews.com/news/amp/wbna3078819",
+      "type": "journalism",
+      "supports": [
+        "impact.systems_affected",
+        "response.indictments",
+        "targets.organizations"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No reliable economic total; infection count is an extrapolation.",
+      "Sentencing details (probation, 400 hours, $10,050 fine) are from court records summarized in secondary sources; the 2d Cir. opinion was not fetched."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

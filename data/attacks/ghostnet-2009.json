@@ -1,0 +1,350 @@
+{
+  "id": "ghostnet-2009",
+  "name": "GhostNet",
+  "aliases": [
+    "Ghost Net",
+    "Tracking GhostNet"
+  ],
+  "summary": "A cyber-espionage network uncovered by the Information Warfare Monitor (Citizen Lab, University of Toronto, and the SecDev Group) after a 10-month investigation prompted by the Office of the Dalai Lama. Using targeted emails carrying malicious documents that installed the gh0st RAT, operators compromised at least 1,295 computers in 103 countries, about 30% of them high-value targets such as foreign ministries, embassies, ASEAN, SAARC, the Asian Development Bank, news organisations and an unclassified NATO computer. Control servers were overwhelmingly in the People's Republic of China, including Hainan Island; the report declined to attribute the operation to the Chinese government.",
+  "why_it_matters": "The first large-scale, publicly documented forensic exposure of a state-scale espionage network by civil-society researchers, and an early demonstration that targeted malware could turn webcams and microphones of diplomats and NGOs into surveillance tools.",
+  "dates": {
+    "start": "2007",
+    "end": "2009-03",
+    "discovered": "2008-06",
+    "disclosed": "2009-03-28",
+    "precision": "approx"
+  },
+  "categories": [
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "china-state-unknown",
+        "name": "Unidentified operators using PRC-based infrastructure",
+        "type": "unknown",
+        "sponsor_country": "CN"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [
+      "Information Warfare Monitor / Citizen Lab (circumstantial, China-based infrastructure)",
+      "University of Cambridge (Nagaraja & Anderson) attributed the Tibetan-targeting component to agents of the Chinese state"
+    ],
+    "motive": [
+      "espionage",
+      "geopolitical"
+    ],
+    "notes": "Citizen Lab stated the evidence circumstantially points to China but that it could not determine identity or motivation, noting possible criminal or non-Chinese actors. The parallel Cambridge study of the same Tibetan intrusions was more direct, attributing them to Chinese state agents. China denied involvement."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "IN",
+        "role": "primary",
+        "note": "Tibetan exile institutions in Dharamsala (Office of the Dalai Lama); Indian embassies."
+      },
+      {
+        "country": "IR",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "BD",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "LV",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "ID",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs and embassies."
+      },
+      {
+        "country": "PH",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "BN",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "BB",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "BT",
+        "role": "secondary",
+        "note": "Ministry of Foreign Affairs."
+      },
+      {
+        "country": "KR",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "RO",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "CY",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "MT",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "TH",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "TW",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "PT",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "DE",
+        "role": "secondary",
+        "note": "Embassy."
+      },
+      {
+        "country": "PK",
+        "role": "secondary",
+        "note": "Embassy."
+      }
+    ],
+    "countries_affected_count": 103,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "civil-society",
+      "media-entertainment",
+      "finance-banking",
+      "military-defense"
+    ],
+    "organizations": [
+      {
+        "name": "Office of His Holiness the Dalai Lama",
+        "country": "IN",
+        "sector": "civil-society",
+        "impact": "Computers compromised; sensitive documents and correspondence extracted."
+      },
+      {
+        "name": "Tibetan Government-in-Exile and Tibetan NGOs",
+        "country": "IN",
+        "sector": "civil-society"
+      },
+      {
+        "name": "ASEAN Secretariat",
+        "country": "ID",
+        "sector": "government"
+      },
+      {
+        "name": "SAARC Secretariat",
+        "country": "NP",
+        "sector": "government"
+      },
+      {
+        "name": "Asian Development Bank",
+        "country": "PH",
+        "sector": "finance-banking"
+      },
+      {
+        "name": "NATO headquarters (unclassified computer)",
+        "country": "BE",
+        "sector": "military-defense"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "email-collaboration",
+    "human",
+    "endpoint-os"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Contextually tailored spear-phishing emails with malicious Office/PDF attachments",
+      "Socially engineered emails spoofing known contacts"
+    ],
+    "propagation": [
+      "Using stolen documents/addresses to craft further lures to victims' contacts"
+    ],
+    "persistence": [
+      "gh0st RAT installed as service with remote C2"
+    ],
+    "payload_effect": [
+      "Full remote control, file exfiltration, keylogging",
+      "Remote activation of webcams and microphones",
+      "Collection of diplomatic correspondence"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1204.002",
+      "T1105",
+      "T1005",
+      "T1056.001",
+      "T1125",
+      "T1123",
+      "T1041"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "gh0st-rat",
+        "name": "gh0st RAT",
+        "kind": "rat-backdoor",
+        "role": "Primary remote access trojan",
+        "mitre_software": "S0032"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Investigators found insecure web interfaces to four control servers and six command servers, mostly on PRC IP space (including Hainan Island), which exposed victim lists."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate."
+    },
+    "systems_affected": 1295,
+    "organizations_affected": null,
+    "physical_damage": false,
+    "casualties": "None reported; Tibetan activists and contacts faced potential reprisal risk (e.g., a diplomat contacted by Chinese officials after an email invitation from the Dalai Lama's office).",
+    "effects": [
+      "1,295 compromised hosts in 103 countries; ~30% high-value",
+      "Diplomatic, NGO and media communications exposed",
+      "Tibetan movement's operational security undermined"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 4,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 2
+    },
+    "rationale": "No quantifiable economic loss. Small host count but spread across 103 countries and many foreign ministries (scale 4). Limited public effect beyond the targeted diaspora. Strategic 2: high-profile exposure shaping debate on Chinese espionage and civil-society targeting, but no formal state response. Novelty 2: commodity RAT, notable for civil-society forensic exposure and webcam/mic surveillance of diplomats."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Spurred civil-society digital security programmes for Tibetan and other diaspora groups"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2008-06",
+      "event": "Fieldwork begins at the Office of the Dalai Lama in Dharamsala."
+    },
+    {
+      "date": "2009-03-28",
+      "event": "Information Warfare Monitor publishes 'Tracking GhostNet', with New York Times coverage by John Markoff."
+    },
+    {
+      "date": "2009-03",
+      "event": "Cambridge publishes 'The snooping dragon' (UCAM-CL-TR-746)."
+    },
+    {
+      "date": "2010-04",
+      "event": "Follow-up 'Shadows in the Cloud' report documents a related network."
+    }
+  ],
+  "relations": [
+    {
+      "target": "titan-rain-2003",
+      "type": "precursor",
+      "note": "Earlier suspected PRC state-linked espionage; GhostNet extended targeting to foreign ministries and civil society globally."
+    }
+  ],
+  "notable_facts": [
+    "The investigation began at the request of the Dalai Lama's office, which suspected its emails were being read.",
+    "Researchers gained visibility through unprotected web interfaces on the attackers' own control servers."
+  ],
+  "disputed": [
+    "Citizen Lab declined to attribute GhostNet to the Chinese state; Cambridge's companion study did so for the Tibetan intrusions.",
+    "Whether all GhostNet victims were deliberately targeted or some were incidental is unclear."
+  ],
+  "sources": [
+    {
+      "title": "Tracking GhostNet: Investigating a Cyber Espionage Network",
+      "publisher": "Information Warfare Monitor (Citizen Lab & SecDev Group)",
+      "url": "https://citizenlab.ca/2009/03/tracking-ghostnet-investigating-a-cyber-espionage-network/",
+      "type": "academic",
+      "date": "2009-03-28",
+      "supports": [
+        "summary",
+        "impact",
+        "attribution",
+        "dates"
+      ]
+    },
+    {
+      "title": "The snooping dragon: social-malware surveillance of the Tibetan movement (UCAM-CL-TR-746)",
+      "publisher": "University of Cambridge Computer Laboratory (Nagaraja & Anderson)",
+      "url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-746.pdf",
+      "type": "academic",
+      "date": "2009-03",
+      "supports": [
+        "attribution",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Cyber espionage network detected in U of T investigation",
+      "publisher": "University of Toronto Scarborough",
+      "url": "https://utsc.utoronto.ca/news-events/archived/cyber-espionage-network-detected-u-t-investigation",
+      "type": "academic",
+      "date": "2009-04-02",
+      "supports": [
+        "targets.organizations",
+        "geography"
+      ]
+    },
+    {
+      "title": "gh0st RAT (S0032)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0032/",
+      "type": "standards-body",
+      "supports": [
+        "tooling.malware"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Control-server geography and webcam/microphone capability taken from the full report as widely summarised; the Citizen Lab landing page did not include them.",
+      "Start date of intrusions approximate."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

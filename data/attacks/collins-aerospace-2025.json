@@ -1,0 +1,151 @@
+{
+  "id": "collins-aerospace-2025",
+  "name": "Collins Aerospace MUSE airport check-in ransomware",
+  "aliases": [
+    "European airports cyber attack",
+    "MUSE ransomware incident",
+    "Heathrow/Brussels/Berlin check-in outage"
+  ],
+  "summary": "On the night of 19–20 September 2025 ransomware hit systems supporting Collins Aerospace's MUSE (ARINC cMUSE/vMUSE) shared passenger-processing software, knocking out electronic check-in and bag drop at several European airports including London Heathrow, Brussels, Berlin Brandenburg, Dublin and Cork. Airports fell back to manual check-in; Brussels asked airlines to cancel about half of its departures for a day and moved to replace the system. RTX disclosed the ransomware in an SEC 8-K, ENISA confirmed it was a third-party ransomware incident, and the UK NCA arrested a man in West Sussex.",
+  "why_it_matters": "A single vendor's shared-use platform was a common point of failure for multiple national hub airports across four countries, showing how aviation's dependence on a handful of passenger-processing providers turns one ransomware infection into cross-border transport disruption.",
+  "dates": {
+    "start": "2025-09-19",
+    "end": "2025-09-29",
+    "discovered": "2025-09-19",
+    "disclosed": "2025-09-20",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "unknown",
+        "name": "Unknown ransomware operator",
+        "type": "criminal"
+      }
+    ],
+    "confidence": "unknown",
+    "attributed_by": [],
+    "motive": ["financial"],
+    "notes": "No authority has named a perpetrator. Independent researchers (Kevin Beaumont, Dominic Alvieri) linked the encryptor to HardBit ransomware; other variants (BlackBit, LokiLocker) circulated speculatively. The Everest ransomware/extortion group listed Collins on its leak site in October 2025 claiming data from the incident, unconfirmed by RTX. The NCA arrested a man in his forties in West Sussex on 23 September 2025 on suspicion of Computer Misuse Act offences; he was released on conditional bail and his role is not public."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "BE", "role": "collateral", "note": "Brussels Airport worst hit; asked airlines to cancel ~half of Monday 22 Sept departures; accelerated replacement of the check-in system."},
+      {"country": "GB", "role": "collateral", "note": "London Heathrow check-in/bag drop disrupted; Collins vendor arrest by NCA."},
+      {"country": "DE", "role": "collateral", "note": "Berlin Brandenburg (BER) delays and cancellations."},
+      {"country": "IE", "role": "collateral", "note": "Dublin and Cork airports used manual bag tags/boarding passes."},
+      {"country": "US", "role": "primary", "note": "Collins Aerospace (RTX) — the vendor whose MUSE systems were encrypted; operational impact was in European airport deployments."}
+    ],
+    "countries_affected_count": 4,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["transportation-aviation", "technology"],
+    "organizations": [
+      {"name": "Collins Aerospace (RTX Corporation)", "country": "US", "sector": "transportation-aviation", "impact": "Ransomware on systems supporting MUSE; RTX states no material financial impact."},
+      {"name": "Brussels Airport", "country": "BE", "sector": "transportation-aviation", "impact": "Most severe disruption; dozens of cancellations per day; airlines asked to cancel ~half of 22 Sept departures; new check-in system rolled out from 29 Sept."},
+      {"name": "London Heathrow Airport", "country": "GB", "sector": "transportation-aviation", "impact": "Delays and some cancellations; 'vast majority' of flights operated with manual workarounds."},
+      {"name": "Berlin Brandenburg Airport", "country": "DE", "sector": "transportation-aviation", "impact": "Long queues, delays and cancellations over the weekend."},
+      {"name": "Dublin Airport", "country": "IE", "sector": "transportation-aviation", "impact": "Manual issuing of bag tags and boarding passes by some airlines."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["enterprise-application", "software-supply-chain", "managed-service-provider"],
+  "kill_chain": {
+    "initial_access": ["Unknown; not disclosed by RTX/Collins."],
+    "propagation": ["Ransomware affected MUSE systems that RTX says reside on customer-specific networks outside the RTX enterprise network"],
+    "persistence": ["Unknown; Brussels reported Collins had not yet delivered a secure updated version days later"],
+    "payload_effect": ["Encryption of MUSE passenger-processing systems; loss of electronic check-in, kiosk, bag-drop and boarding functions", "Fallback to manual check-in causing delays and cancellations"],
+    "mitre_techniques": ["T1486", "T1489"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "hardbit", "name": "HardBit ransomware (reported, unconfirmed)", "kind": "ransomware", "role": "Encryptor reportedly identified by independent researchers"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "MUSE (Multi-User System Environment) lets airlines share check-in desks, kiosks and gates; offered as locally hosted vMUSE and cloud cMUSE. ENISA said it had identified the ransomware type but did not name it publicly."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No credible public estimate. RTX's 8-K states the incident has not had and is not reasonably expected to have a material financial impact on RTX; airline and airport losses not disclosed."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Electronic check-in/bag drop disrupted from 19–20 September 2025; Heathrow and Berlin near-normal within a few days; Brussels ran reduced schedules into the following week and began rolling out a replacement system from 29 September 2025.",
+    "physical_damage": false,
+    "casualties": "None reported.",
+    "effects": [
+      "Hundreds of flights delayed or cancelled across affected European airports over 20–22 September 2025.",
+      "Brussels Airport asked airlines to cancel nearly half of departures on 22 September.",
+      "Thousands of passengers queued at manual check-in counters.",
+      "Brussels Airport accelerated replacement of its check-in and boarding system."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 1,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 1,
+      "novelty": 1
+    },
+    "rationale": "Economic 1: no public loss estimate; RTX deems it immaterial and disruption lasted days, so likely under or near $10M aggregate (low confidence). Physical 1: airport operations (physical passenger/baggage flow) briefly disrupted. Scale 2: one vendor platform, several airports across four countries in one sector. Societal 2: regional transport disruption for several days with manual fallback working. Strategic 1: NCA arrest and ENISA statement, but no notable policy change identified. Novelty 1: conventional ransomware; significance comes from the shared-platform dependency rather than technique."
+  },
+  "response": {
+    "indictments": [
+      "NCA (with South East ROCU) arrested a man in his forties in West Sussex on 23 September 2025 on suspicion of Computer Misuse Act offences; released on conditional bail."
+    ],
+    "sanctions": [],
+    "policy_changes": [],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2025-09-19", "event": "RTX becomes aware of ransomware on systems supporting MUSE; disruption begins Friday night."},
+    {"date": "2025-09-20", "event": "Heathrow, Brussels, Berlin and others report check-in disruption; manual processing."},
+    {"date": "2025-09-22", "event": "ENISA confirms third-party ransomware incident; Brussels asks airlines to cancel ~half of departures; Collins says fixes in 'final stages'."},
+    {"date": "2025-09-23", "event": "NCA arrests a man in West Sussex."},
+    {"date": "2025-09-24", "event": "RTX files Form 8-K describing a product cybersecurity incident involving ransomware."},
+    {"date": "2025-09-29", "event": "Brussels Airport begins rolling out a new check-in and boarding system."},
+    {"date": "2025-10-17", "event": "Everest group lists Collins on its leak site claiming related data (unconfirmed)."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "RTX filed under Item 8.01 rather than Item 1.05 (material cybersecurity incident), signalling it did not consider the incident material.",
+    "RTX stressed that MUSE systems reside on customer-specific networks outside the RTX enterprise network.",
+    "India's IT ministry reported no impact at Delhi, which reportedly also uses MUSE."
+  ],
+  "disputed": [
+    "Ransomware family: HardBit is a researcher assessment; ENISA identified the type but did not publish it; other names circulated speculatively.",
+    "Everest's October 2025 claim is unverified and may concern data rather than the encryption event.",
+    "The arrested West Sussex man's relation to the attack has not been publicly established."
+  ],
+  "sources": [
+    {"title": "RTX Corporation Form 8-K (Item 8.01) — product cybersecurity incident involving ransomware", "publisher": "U.S. SEC EDGAR / RTX Corporation", "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182925000036/rtx-20250919.htm", "type": "company-disclosure", "date": "2025-09-24", "supports": ["dates", "impact.economic_loss_usd", "kill_chain"]},
+    {"title": "UK arrest following aerospace cyber incident", "publisher": "National Crime Agency", "url": "https://www.nationalcrimeagency.gov.uk/news/uk-arrest-following-aerospace-cyber-incident", "type": "government", "date": "2025-09-24", "supports": ["response.indictments"]},
+    {"title": "EU's cyber agency blames ransomware as Euro airport check-in chaos continues", "publisher": "The Register", "url": "https://www.theregister.com/2025/09/22/eus_cyber_agency_confirms_ransomware/", "type": "journalism", "date": "2025-09-22", "supports": ["targets.organizations", "geography.target_countries", "attribution"]},
+    {"title": "European airports face delays after ransomware attack on check-in systems", "publisher": "The Record by Recorded Future News", "url": "https://therecord.media/europe-airports-delays-ransomware-attack-checkin-systems", "type": "journalism", "date": "2025-09-22", "supports": ["impact.effects", "timeline"]},
+    {"title": "What we know (and what we don't) so far about the cyberattack on European airports", "publisher": "Acronis TRU", "url": "https://www.acronis.com/en-us/tru/posts/arincs-common-use-passenger-processing-system-muse-disruption-impacts-flights-across-europe/", "type": "vendor-report", "date": "2025-09-25", "supports": ["tooling", "disputed", "notable_facts"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "No technical post-mortem from Collins/RTX; initial access, encryptor and whether data was stolen are unknown.",
+      "No authoritative count of cancelled/delayed flights or affected passengers across all airports.",
+      "No economic loss estimate for airlines/airports.",
+      "End date (29 Sept) reflects Brussels' replacement rollout; full MUSE restoration date not confirmed.",
+      "Everest claim date (17 Oct 2025) taken from search-result snippet of aviation press, not the leak site.",
+      "Outcome of the NCA investigation unknown as of review."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

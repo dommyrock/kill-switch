@@ -1,0 +1,140 @@
+{
+  "id": "albania-2022",
+  "name": "Iranian destructive attacks on the Albanian government",
+  "aliases": ["HomeLand Justice attacks on Albania", "Albania cyberattack 2022", "ROADSWEEP / ZeroCleare Albania"],
+  "summary": "Iranian state actors, operating behind the 'HomeLand Justice' persona, deployed ROADSWEEP ransomware and a ZeroCleare-variant wiper against Albanian government networks on 15-18 July 2022, knocking out the e-Albania portal and many state websites and services, after having been inside some networks for about 14 months. The timing targeted a planned conference of the exiled Iranian opposition group MEK, hosted in Albania. Albania severed diplomatic relations with Iran on 7 September 2022; a second wave on 9 September hit the border-control (TIMS) system.",
+  "why_it_matters": "The first time a state is known to have cut diplomatic relations with another state over a cyberattack, and a test of NATO's collective response to destructive state cyber operations against a member.",
+  "dates": {
+    "start": "2021-05",
+    "end": "2022-09-10",
+    "discovered": "2022-07-15",
+    "disclosed": "2022-07-17",
+    "precision": "month"
+  },
+  "categories": ["destruction-wiper", "ransomware", "espionage", "hacktivism", "influence-operation"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "homeland-justice",
+        "name": "HomeLand Justice (Iranian MOIS-linked persona)",
+        "aliases": ["DEV-0861/DEV-0166/DEV-0133/DEV-0842 (Microsoft)", "Hazel Sandstorm / Void Manticore overlap"],
+        "type": "nation-state",
+        "sponsor_country": "IR",
+        "unit": "Ministry of Intelligence and Security (MOIS)"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": ["Government of Albania", "US White House/NSC", "US Treasury", "CISA/FBI", "Microsoft", "Mandiant", "NATO", "UK", "European Union"],
+    "motive": ["retaliation", "geopolitical", "political-influence"],
+    "notes": "Microsoft assessed with high confidence that multiple Iranian state actors were involved: DEV-0861 (initial access, email exfiltration), DEV-0166 (data theft), DEV-0133 (reconnaissance) and DEV-0842 (ransomware and wiper deployment), with links to MOIS. CISA/FBI confirmed initial access ~14 months before the attack. Albania cited motive: hosting the MEK. Iran denied involvement."
+  },
+  "geography": {
+    "origin_countries": ["IR"],
+    "target_countries": [
+      {"country": "AL", "role": "primary"}
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["government", "elections-political"],
+    "organizations": [
+      {"name": "National Agency for Information Society (AKSHI) / e-Albania", "country": "AL", "sector": "government", "impact": "Government online portal and many websites taken offline for days."},
+      {"name": "Total Information Management System (TIMS) border control", "country": "AL", "sector": "government", "impact": "Second wave on 9 Sept 2022 disrupted border-crossing systems."},
+      {"name": "Albanian State Police", "country": "AL", "sector": "government", "impact": "Data leaked by HomeLand Justice."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["web-application", "enterprise-application", "email-collaboration", "endpoint-os", "boot", "database-data-store"],
+  "kill_chain": {
+    "initial_access": ["Exploitation of internet-facing Microsoft SharePoint (CVE-2019-0604) around May 2021 (Microsoft, CISA)"],
+    "propagation": ["Web shells and RDP/SMB lateral movement; Mimikatz credential dumping", "Mailbox exfiltration via Exchange web services for over a year"],
+    "persistence": ["Web shells", "Compromised accounts"],
+    "payload_effect": ["ROADSWEEP ransomware (no decryption intended)", "ZeroCleare-variant wiper using signed EldoS RawDisk driver", "Leak of government data and propaganda on Telegram/website"],
+    "mitre_techniques": ["T1190", "T1505.003", "T1003.001", "T1114.002", "T1486", "T1561.002", "T1485", "T1021.001"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "roadsweep", "name": "ROADSWEEP", "kind": "ransomware", "role": "Pseudo-ransomware with political message"},
+      {"id": "chimneysweep", "name": "CHIMNEYSWEEP", "kind": "rat-backdoor", "role": "Backdoor (Mandiant)"},
+      {"id": "zerocleare", "name": "ZeroCleare", "kind": "wiper", "role": "Disk wiper abusing EldoS RawDisk driver"},
+      {"id": "mimikatz", "name": "Mimikatz", "kind": "credential-stealer", "role": "Credential dumping", "mitre_software": "S0002"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2019-0604", "name": "SharePoint remote code execution", "vendor": "Microsoft", "product": "SharePoint Server", "zero_day": false}
+    ],
+    "infrastructure_notes": "Microsoft noted the wiper was signed with a certificate previously used against a Saudi victim of DEV-0861 in 2021."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No official figure."
+    },
+    "ransom_paid_usd": 0,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "e-Albania and government websites offline for several days in July 2022; border system disrupted in September.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Albanian government digital services, used for nearly all public services, went offline",
+      "Government emails and data leaked, including allegedly police and intelligence-related material",
+      "MEK 'Free Iran World Summit' in Albania postponed for security reasons",
+      "Albania expelled Iranian diplomats and cut relations on 7 Sept 2022",
+      "Second wave on 9 Sept 2022 disrupted border-control systems"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 1, "physical": 0, "scale": 3, "societal": 3, "strategic": 4, "novelty": 2},
+    "rationale": "Economic 1: costs not disclosed, likely modest in absolute terms. Physical 0. Scale 3: national government infrastructure of a NATO member. Societal 3: national e-government and border services disrupted. Strategic 4: first diplomatic break over a cyberattack; NATO and US public backing; US sanctions on MOIS. Novelty 2: known Iranian wiper lineage, notable for persona-driven political targeting."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [
+      "9 Sept 2022: US Treasury sanctions Iran's MOIS and Minister of Intelligence Esmaeil Khatib for cyber activities incl. the Albania attack"
+    ],
+    "policy_changes": [
+      "7 Sept 2022: Albania severs diplomatic relations with Iran and expels embassy staff",
+      "NATO North Atlantic Council statement condemning the attack (Sept 2022)",
+      "CISA/FBI advisory AA22-264A"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2021-05", "event": "Initial access to Albanian government networks."},
+    {"date": "2022-07-15", "event": "ROADSWEEP/wiper deployment; e-Albania and sites go down."},
+    {"date": "2022-07-18", "event": "HomeLand Justice claims attack."},
+    {"date": "2022-08-04", "event": "Mandiant publishes ROADSWEEP analysis."},
+    {"date": "2022-09-07", "event": "Albania severs diplomatic ties with Iran."},
+    {"date": "2022-09-08", "event": "Microsoft publishes investigation."},
+    {"date": "2022-09-09", "event": "Second attack on TIMS border system; US sanctions MOIS."},
+    {"date": "2022-09-21", "event": "CISA/FBI advisory AA22-264A."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "ROADSWEEP's note read 'Why should our taxes be spent on the benefit of DURRES terrorists?' — a reference to the MEK camp near Durrës.",
+    "Microsoft and the FBI both noted the attack mirrored Albania's hosting of the MEK."
+  ],
+  "disputed": [
+    "Iran denied responsibility and called the accusations baseless.",
+    "Exact allocation of roles among Iranian clusters differs between vendors (Microsoft vs Mandiant vs later Check Point 'Void Manticore')."
+  ],
+  "sources": [
+    {"title": "Iranian State Actors Conduct Cyber Operations Against the Government of Albania (AA22-264A)", "publisher": "CISA / FBI", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a", "type": "government", "date": "2022-09-21", "supports": ["attribution", "kill_chain", "timeline"]},
+    {"title": "Microsoft investigates Iranian attacks against the Albanian government", "publisher": "Microsoft", "url": "https://www.microsoft.com/en-us/security/blog/2022/09/08/microsoft-investigates-iranian-attacks-against-the-albanian-government/", "type": "vendor-report", "date": "2022-09-08", "supports": ["attribution", "kill_chain", "tooling"]},
+    {"title": "Likely Iranian Threat Actor Conducts Politically Motivated Disruptive Activity Against Albanian Government Organizations", "publisher": "Mandiant", "url": "https://cloud.google.com/blog/topics/threat-intelligence/likely-iranian-threat-actor-conducts-politically-motivated-disruptive-activity-against/", "type": "vendor-report", "date": "2022-08-04", "supports": ["tooling"]},
+    {"title": "Treasury Sanctions Iranian Ministry of Intelligence and Minister for Malign Cyber Activities", "publisher": "US Treasury", "url": "https://home.treasury.gov/news/press-releases/jy0941", "type": "government", "date": "2022-09-09", "supports": ["response.sanctions"]},
+    {"title": "Homeland Justice operations against Albania (2022)", "publisher": "NATO CCDCOE Cyber Law Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Homeland_Justice_operations_against_Albania_(2022)", "type": "academic", "supports": ["response.policy_changes", "disputed"]},
+    {"title": "CISA: Iranian hackers spent 14 months in Albanian gov't network before launching ransomware", "publisher": "The Record", "url": "https://therecord.media/cisa-iranian-hackers-spent-14-months-in-albanian-govt-network-before-launching-ransomware/", "type": "journalism", "date": "2022-09-21", "supports": ["timeline"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Costs and number of affected institutions not public"],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "id": "cloud-hopper-2016",
+  "name": "Operation Cloud Hopper (APT10 MSP campaign)",
+  "aliases": [
+    "Operation Cloud Hopper",
+    "APT10 MSP Theft Campaign",
+    "Cloudhopper"
+  ],
+  "summary": "From at least 2014, and intensively in 2016-2017, China's APT10, a group working with the Ministry of State Security's Tianjin State Security Bureau, systematically compromised major managed IT service providers (MSPs) and used their trusted remote-administration access to break into the networks of the MSPs' clients worldwide. Using spear-phishing, stolen administrator credentials and implants such as PlugX, RedLeaves, ChChes and QuasarRAT, the group exfiltrated intellectual property and business data across at least 12 countries and sectors from banking to aerospace and mining. PwC UK and BAE Systems exposed the campaign in April 2017, and the US and allies indicted two APT10 members and publicly attributed it to the MSS in December 2018.",
+  "why_it_matters": "Cloud Hopper turned outsourced IT into a force multiplier for espionage: one MSP compromise yielded dozens of downstream victims. It was the first large documented campaign exploiting MSP trust relationships, foreshadowing Kaseya and SolarWinds-style supply-chain attacks, and its December 2018 attribution was among the first coordinated multi-government attributions (US, UK, Australia, Canada, New Zealand, Japan and others) against China, citing breach of the 2015 commitments on commercial cyber-espionage.",
+  "dates": {
+    "start": "2014",
+    "end": "2018",
+    "discovered": "2016",
+    "disclosed": "2017-04-03",
+    "precision": "year"
+  },
+  "categories": [
+    "espionage",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "apt10",
+        "name": "APT10",
+        "aliases": [
+          "Stone Panda",
+          "menuPass",
+          "POTASSIUM",
+          "Red Apollo",
+          "CVNX",
+          "Cicada",
+          "BRONZE RIVERSIDE"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "unit": "Ministry of State Security, Tianjin State Security Bureau (via Huaying Haitai Science and Technology Development Co.)",
+        "mitre_group": "G0045"
+      }
+    ],
+    "confidence": "confirmed",
+    "attributed_by": [
+      "US DOJ (indictment of Zhu Hua and Zhang Shilong, Dec 20, 2018)",
+      "UK NCSC / Foreign Office (Dec 2018)",
+      "Australia, Canada, New Zealand, Japan and other allies (Dec 2018)",
+      "PwC UK and BAE Systems (2017)",
+      "US-CERT TA17-117A"
+    ],
+    "motive": [
+      "espionage"
+    ],
+    "notes": "The indictment states APT10 members Zhu Hua and Zhang Shilong worked for Huaying Haitai in Tianjin in association with the MSS Tianjin State Security Bureau. PwC/BAE assessed targeting aligned with China's 13th Five-Year Plan priorities."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "MSP and clients; also >40 US Navy computers in related activity"
+      },
+      {
+        "country": "GB",
+        "role": "primary",
+        "note": "UK MSPs and clients; NCSC led notification"
+      },
+      {
+        "country": "JP",
+        "role": "primary",
+        "note": "Japanese organizations targeted directly (PwC/BAE)"
+      },
+      {
+        "country": "BR",
+        "role": "secondary"
+      },
+      {
+        "country": "CA",
+        "role": "secondary"
+      },
+      {
+        "country": "FI",
+        "role": "secondary"
+      },
+      {
+        "country": "FR",
+        "role": "secondary"
+      },
+      {
+        "country": "DE",
+        "role": "secondary"
+      },
+      {
+        "country": "IN",
+        "role": "secondary"
+      },
+      {
+        "country": "SE",
+        "role": "secondary"
+      },
+      {
+        "country": "CH",
+        "role": "secondary"
+      },
+      {
+        "country": "AE",
+        "role": "secondary"
+      },
+      {
+        "country": "AU",
+        "role": "secondary",
+        "note": "Australian MSPs reported targeted (ACSC)"
+      }
+    ],
+    "countries_affected_count": 14,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "technology",
+      "finance-banking",
+      "telecom",
+      "healthcare",
+      "pharma-biotech",
+      "automotive",
+      "energy-oil-gas",
+      "metals-mining",
+      "manufacturing",
+      "military-defense"
+    ],
+    "organizations": [
+      {
+        "name": "Unnamed MSP with offices in the Southern District of New York",
+        "country": "US",
+        "sector": "technology",
+        "impact": "MSP and clients in at least 12 countries compromised (DOJ indictment)"
+      },
+      {
+        "name": "US Department of the Navy",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "More than 40 computers compromised; PII of 100,000+ Navy personnel stolen (DOJ indictment, related APT10 activity)"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "managed-service-provider",
+    "identity-auth",
+    "email-collaboration",
+    "endpoint-os",
+    "database-data-store",
+    "cloud-saas"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Well-researched spear-phishing emails against MSP staff",
+      "Use of stolen MSP administrator credentials and remote-access tools to reach client networks"
+    ],
+    "propagation": [
+      "Lateral movement from MSP shared infrastructure into client environments via legitimate trust relationships and credentials",
+      "Credential dumping (Mimikatz) and remote execution (PsExec, WMI)"
+    ],
+    "persistence": [
+      "DLL side-loading of PlugX and RedLeaves, some memory-only",
+      "Scheduled tasks; implants on relay/staging machines"
+    ],
+    "payload_effect": [
+      "Data collected, compressed (RAR) and staged on MSP systems before exfiltration to actor-controlled servers"
+    ],
+    "mitre_techniques": [
+      "T1199",
+      "T1566.001",
+      "T1078",
+      "T1003.001",
+      "T1574.002",
+      "T1021.001",
+      "T1047",
+      "T1569.002",
+      "T1560.001",
+      "T1074",
+      "T1041",
+      "T1053.005"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "plugx",
+        "name": "PlugX (Sogu)",
+        "kind": "rat-backdoor",
+        "role": "Primary implant via DLL side-loading",
+        "mitre_software": "S0013"
+      },
+      {
+        "id": "redleaves",
+        "name": "RedLeaves",
+        "kind": "rat-backdoor",
+        "role": "Unique APT10 RAT, often memory-resident",
+        "mitre_software": "S0153"
+      },
+      {
+        "id": "chches",
+        "name": "ChChes",
+        "kind": "rat-backdoor",
+        "role": "First-stage backdoor in spear-phishing",
+        "mitre_software": "S0144"
+      },
+      {
+        "id": "quasarrat",
+        "name": "QuasarRAT",
+        "kind": "rat-backdoor",
+        "role": "Open-source RAT used by APT10",
+        "mitre_software": "S0262"
+      },
+      {
+        "id": "poison-ivy",
+        "name": "Poison Ivy",
+        "kind": "rat-backdoor",
+        "role": "Earlier APT10 implant before transition to PlugX",
+        "mitre_software": "S0012"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential dumping",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "psexec",
+        "name": "PsExec",
+        "kind": "legit-tool-abused",
+        "role": "Remote execution",
+        "mitre_software": "S0029"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Domain registrations and activity aligned with China Standard Time working hours (PwC/BAE). Re-tooling in mid-2016 from Poison Ivy/PlugX to PlugX, ChChes, Quasar and RedLeaves. Dynamic DNS and actor-controlled infrastructure; exfiltration routed back through compromised MSP networks."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "Intellectual-property theft; no credible quantification published."
+    },
+    "systems_affected": null,
+    "organizations_affected": 45,
+    "records_exposed": 100000,
+    "people_affected": null,
+    "downtime": "None; espionage.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Compromise of multiple global MSPs and their clients across at least 12-14 countries",
+      "Theft of IP and confidential business data in banking, telecom, consumer electronics, medical equipment, biotech, automotive, oil and gas and mining (DOJ)",
+      "In the broader APT10 indictment, more than 45 technology companies and US agencies hacked and PII of 100,000+ US Navy personnel stolen",
+      "Industry-wide reassessment of MSP access controls"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 4,
+      "societal": 1,
+      "strategic": 4,
+      "novelty": 3
+    },
+    "rationale": "Economic 3: large-scale IP theft across many firms (unquantified; scored on breadth). Scale 4: MSP clients in at least 12-14 countries. Societal 1: no public service disruption. Strategic 4: triggered one of the first coordinated multi-nation attributions against China's MSS and indictments, and reshaped MSP security guidance. Novelty 3: first well-documented systematic campaign using MSPs as a gateway to their customers."
+  },
+  "response": {
+    "indictments": [
+      "US v. Zhu Hua and Zhang Shilong (S.D.N.Y., unsealed December 20, 2018): conspiracy to commit computer intrusion, wire fraud and aggravated identity theft"
+    ],
+    "sanctions": [],
+    "policy_changes": [
+      "Coordinated public attribution of APT10 to China's MSS by the US, UK, Australia, Canada, New Zealand, Japan and others (Dec 20-21, 2018)",
+      "US-CERT TA17-117A (April 2017) and later CISA/NCSC MSP security guidance",
+      "UK NCSC notified affected MSPs and clients via Certified Incident Response scheme"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2006",
+      "event": "APT10 'Technology Theft Campaign' begins against technology firms and government agencies (DOJ)."
+    },
+    {
+      "date": "2014",
+      "event": "MSP Theft Campaign begins (DOJ: at least in or about 2014)."
+    },
+    {
+      "date": "2016",
+      "event": "APT10 re-tools (PlugX, ChChes, Quasar, RedLeaves) and escalates MSP targeting; PwC/BAE investigation begins late 2016."
+    },
+    {
+      "date": "2017-04-03",
+      "event": "PwC UK and BAE Systems publish 'Operation Cloud Hopper' with NCSC."
+    },
+    {
+      "date": "2017-04-27",
+      "event": "US-CERT publishes TA17-117A on intrusions affecting multiple victims via MSPs."
+    },
+    {
+      "date": "2018-12-20",
+      "event": "DOJ unseals indictment of Zhu Hua and Zhang Shilong; allies jointly attribute APT10 to MSS."
+    },
+    {
+      "date": "2019-06-26",
+      "event": "Reuters 'Stealing Clouds' investigation names affected MSPs including HPE and IBM."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Exfiltrated data was often moved back through the victim MSP's own network before leaving, hiding it inside expected traffic.",
+    "Zhu Hua's aliases included 'CVNX', also used by vendors as an APT10 group name.",
+    "Reuters later reported victims of MSPs including Hewlett Packard Enterprise, IBM, Fujitsu, Tata Consultancy, NTT Data, Dimension Data, CSC and DXC (2019)."
+  ],
+  "disputed": [
+    "Number of countries: PwC/BAE and press reported 14-15; the DOJ indictment lists 12 for one MSP's clients.",
+    "Full list of affected MSPs and clients has never been officially published; names come from investigative journalism (Reuters)."
+  ],
+  "sources": [
+    {
+      "title": "Indictment: United States v. Zhu Hua and Zhang Shilong",
+      "publisher": "US DOJ, Southern District of New York",
+      "url": "https://www.justice.gov/opa/press-release/file/1121706/download",
+      "type": "court-indictment",
+      "date": "2018-12-17",
+      "supports": [
+        "attribution",
+        "geography",
+        "impact.effects",
+        "response.indictments",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Intrusions Affecting Multiple Victims Across Multiple Sectors (TA17-117A)",
+      "publisher": "US-CERT / CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2017/04/27/intrusions-affecting-multiple-victims-across-multiple-sectors",
+      "type": "government",
+      "date": "2017-04-27",
+      "supports": [
+        "kill_chain",
+        "tooling.malware"
+      ]
+    },
+    {
+      "title": "Operation Cloud Hopper: China-based Hackers Target Managed Service Providers",
+      "publisher": "SecurityWeek (on PwC UK / BAE Systems report)",
+      "url": "https://www.securityweek.com/operation-cloud-hopper-china-based-hackers-target-managed-service-providers",
+      "type": "journalism",
+      "date": "2017-04-05",
+      "supports": [
+        "summary",
+        "geography.countries_affected_count",
+        "tooling",
+        "disputed"
+      ]
+    },
+    {
+      "title": "menuPass (APT10), Group G0045",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0045/",
+      "type": "standards-body",
+      "supports": [
+        "attribution",
+        "kill_chain.mitre_techniques"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "PwC/BAE primary report could not be retrieved directly (access denied)",
+      "Reuters 2019 investigation not retrievable; MSP names reported from prior knowledge",
+      "No impact quantification"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

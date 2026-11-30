@@ -1,0 +1,525 @@
+{
+  "id": "stuxnet-2010",
+  "name": "Stuxnet",
+  "aliases": [
+    "W32.Stuxnet",
+    "W32.Temphid",
+    "RootkitTmphider",
+    "Operation Olympic Games (covert program name)",
+    "Stuxnet 0.5 (2007 overpressure variant)"
+  ],
+  "summary": "Stuxnet was a Windows worm and PLC rootkit built to sabotage uranium-enrichment centrifuges at Iran's Natanz Fuel Enrichment Plant. It reached the air-gapped plant via infected contractors and USB media, then reprogrammed Siemens S7-315 PLCs to drive IR-1 centrifuge rotor speeds outside safe limits (an earlier 0.5 variant targeted S7-417 cascade-protection valves to cause overpressure) while replaying normal values to operators. A 2010 variant with aggressive propagation escaped into the wild, infecting roughly 100,000 hosts worldwide (about 60% in Iran) before it was discovered in June 2010.",
+  "why_it_matters": "The first publicly known cyber weapon to cause physical destruction of industrial equipment, and the first widely accepted case of a state using code as a covert instrument of military/counter-proliferation sabotage. It demonstrated air-gap crossing, PLC rootkits, stolen code-signing certificates and the use of four Windows zero-days in a single operation, and its escape and public dissection handed the blueprint for ICS attacks to every other state, shaping all later cyber-physical operations and doctrine.",
+  "dates": {
+    "start": "2007",
+    "end": "2010",
+    "discovered": "2010-06-17",
+    "disclosed": "2010-07",
+    "precision": "approx"
+  },
+  "categories": [
+    "sabotage",
+    "worm",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "olympic-games",
+        "name": "Operation Olympic Games (US-Israel joint program)",
+        "aliases": [
+          "NSA",
+          "CIA",
+          "Mossad",
+          "Unit 8200 (Israeli SIGINT National Unit)",
+          "Equation Group (code-sharing links)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "US",
+        "unit": "NSA/CIA with Israel's Mossad, Ministry of Defense and Unit 8200; Dutch AIVD assisted with access"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": [
+      "US officials (anonymous, via David Sanger/New York Times, June 2012)",
+      "Yahoo News / de Volkskrant investigation (Zetter & Modderkolk, 2019)",
+      "Kaspersky (shared code with Flame and Equation Group)",
+      "Symantec (Iran-centric targeting analysis)"
+    ],
+    "motive": [
+      "military",
+      "geopolitical"
+    ],
+    "notes": "Neither the US nor Israel has officially acknowledged the operation, so attribution rests on detailed, consistent leaks from US officials and multiple investigative reports rather than formal government attribution; hence 'high' rather than 'confirmed'. Program authorized under George W. Bush (after a 2006 sabotage test) and accelerated under Barack Obama. Israel's role is per the brief's convention captured under the olympic-games actor with sponsor_country US."
+  },
+  "geography": {
+    "origin_countries": [
+      "US",
+      "IL"
+    ],
+    "target_countries": [
+      {
+        "country": "IR",
+        "role": "primary",
+        "note": "Natanz Fuel Enrichment Plant and Iranian ICS contractors (Foolad Technic, Behpajooh, Neda, Control-Gostar Jahed, Kalaye Electric)"
+      },
+      {
+        "country": "ID",
+        "role": "collateral",
+        "note": "Second-largest share of infected hosts in Symantec telemetry"
+      },
+      {
+        "country": "IN",
+        "role": "collateral",
+        "note": "Third-largest share of infected hosts"
+      },
+      {
+        "country": "AZ",
+        "role": "collateral",
+        "note": "Notable infection share"
+      },
+      {
+        "country": "US",
+        "role": "collateral",
+        "note": "Infections without payload activation"
+      },
+      {
+        "country": "PK",
+        "role": "collateral",
+        "note": "Notable infection share"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "nuclear",
+      "military-defense",
+      "manufacturing",
+      "energy-electric"
+    ],
+    "organizations": [
+      {
+        "name": "Natanz Fuel Enrichment Plant (Atomic Energy Organization of Iran)",
+        "country": "IR",
+        "sector": "nuclear",
+        "impact": "Approximately 1,000 IR-1 centrifuges decommissioned and replaced in late 2009 / early 2010 (ISIS analysis of IAEA data)"
+      },
+      {
+        "name": "Foolad Technic Engineering Co (FIECO)",
+        "country": "IR",
+        "sector": "manufacturing",
+        "impact": "Patient-zero infection June 2009 and April 2010 (Kaspersky)"
+      },
+      {
+        "name": "Behpajooh Co. Elec & Comp. Engineering",
+        "country": "IR",
+        "sector": "manufacturing",
+        "impact": "Infected 2009 and 2010; source of the March 2010 global epidemic variant (Kaspersky)"
+      },
+      {
+        "name": "Neda Industrial Group",
+        "country": "IR",
+        "sector": "manufacturing",
+        "impact": "Infected July 7, 2009"
+      },
+      {
+        "name": "Control-Gostar Jahed",
+        "country": "IR",
+        "sector": "manufacturing",
+        "impact": "Infected July 7, 2009"
+      },
+      {
+        "name": "Kalaye Electric Co. (probable)",
+        "country": "IR",
+        "sector": "nuclear",
+        "impact": "Infected May 11, 2010 (Kaspersky's most probable identification)"
+      },
+      {
+        "name": "Siemens (product targeted)",
+        "country": "DE",
+        "sector": "technology",
+        "impact": "Step 7 / WinCC software and S7-315/S7-417 PLCs abused as the attack platform"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "physical-process",
+    "ics-field",
+    "ics-supervisory",
+    "os-kernel",
+    "endpoint-os",
+    "pki-trust",
+    "removable-media",
+    "software-supply-chain",
+    "human"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Infection of Iranian ICS contractors/integrators who serviced Natanz (Kaspersky 'patient zero' analysis)",
+      "Physical delivery via USB removable media into the air-gapped plant; 2019 reporting says an Iranian engineer recruited by Dutch AIVD provided access for an early version"
+    ],
+    "propagation": [
+      "USB autorun.inf and Windows LNK shortcut zero-day (MS10-046, CVE-2010-2568)",
+      "Print Spooler zero-day (MS10-061, CVE-2010-2729)",
+      "Server Service vulnerability MS08-067 (CVE-2008-4250)",
+      "Network shares and WinCC database server via hard-coded password (CVE-2010-2772)",
+      "Infection of Step 7 project files"
+    ],
+    "persistence": [
+      "Kernel-mode rootkit drivers (MrxNet.sys, MrxCls.sys) signed with stolen Realtek and JMicron certificates",
+      "Hooking of s7otbxdx.dll to intercept PLC communications and hide malicious PLC code (first known PLC rootkit)",
+      "Local privilege escalation zero-days MS10-073 (Win32k keyboard layout, CVE-2010-2743) and MS10-092 (Task Scheduler, CVE-2010-3338)"
+    ],
+    "payload_effect": [
+      "S7-315 sequence: altered Vacon / Fararo Paya frequency-converter setpoints to drive centrifuge rotors to ~1,410 Hz then down to ~2 Hz before returning to ~1,064 Hz, causing mechanical stress and failure",
+      "Earlier S7-417 sequence (Stuxnet 0.5): manipulated cascade protection system valves to raise rotor pressure",
+      "Man-in-the-middle replay of recorded normal process values to the HMI so operators saw nothing wrong",
+      "Fingerprinting so the payload only activated on configurations matching Natanz cascades"
+    ],
+    "mitre_techniques": [
+      "T1091",
+      "T1210",
+      "T1068",
+      "T1553.002",
+      "T1014",
+      "T1574",
+      "T1080",
+      "T1071.001",
+      "T1027",
+      "T0847",
+      "T0843",
+      "T0873",
+      "T0874",
+      "T0836",
+      "T0831",
+      "T0832",
+      "T0856",
+      "T0851",
+      "T0866",
+      "T0879",
+      "T0827"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "stuxnet",
+        "name": "Stuxnet",
+        "kind": "ics-malware",
+        "role": "Worm, Windows rootkit and PLC rootkit sabotage payload",
+        "mitre_software": "S0603"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "CVE-2010-2568",
+        "name": "Windows Shell LNK (MS10-046)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2010-2729",
+        "name": "Print Spooler (MS10-061)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2010-2743",
+        "name": "Win32k keyboard layout EoP (MS10-073)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2010-3338",
+        "name": "Task Scheduler EoP (MS10-092)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2008-4250",
+        "name": "Server Service RPC (MS08-067)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2010-2772",
+        "name": "WinCC hard-coded database password",
+        "vendor": "Siemens",
+        "product": "SIMATIC WinCC / PCS 7",
+        "zero_day": true
+      }
+    ],
+    "infrastructure_notes": "C2 domains mypremierfutbol.com and todaysfutbol.com (registered 2005 per later reporting); Symantec observed C2 traffic from July 20, 2010. Driver signing certificates stolen from Realtek Semiconductor and JMicron Technology (both Taiwan), revoked by VeriSign July 16 and July 22, 2010. Symantec gathered 3,280 unique samples representing three variants (June 2009, March 2010, April 2010)."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No credible public loss figure. Physical damage estimated as ~1,000 IR-1 centrifuges replaced (ISIS, Dec 2010) out of ~5,000-9,000 installed; the strategic cost was a delay to Iran's enrichment program variously estimated at months to two years."
+    },
+    "systems_affected": 100000,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Centrifuge cascades at Natanz disconnected/replaced through late 2009-2010; IAEA Feb 2010 report showed 11 of 18 cascades in module A26 disconnected (1,804 centrifuges).",
+    "physical_damage": true,
+    "casualties": "None reported.",
+    "effects": [
+      "Approximately 1,000 IR-1 centrifuges decommissioned and replaced at Natanz in late 2009-early 2010 (ISIS estimate from IAEA safeguards data)",
+      "About 100,000 infected hosts worldwide by late September 2010, ~60% in Iran (Symantec)",
+      "Global emergency patching of four Windows zero-days and Siemens WinCC/Step 7",
+      "Revocation of Realtek and JMicron code-signing certificates",
+      "Iran's enrichment program delayed (magnitude disputed)"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 3,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 5,
+      "novelty": 5
+    },
+    "rationale": "Physical 3: real equipment destroyed (~1,000 centrifuges) but at a single military-industrial site with no civilian outage or casualties. Economic 2: no public figure; centrifuge replacement plus program delay plausibly tens of millions of dollars. Scale 3: payload affected one plant, but the worm spread to ~100,000 hosts in many countries. Societal 1: no public service effect. Strategic 5: the landmark that defined cyber as a means of interstate physical sabotage and triggered Iranian retaliatory cyber programs. Novelty 5: first known cyber-physical weapon and PLC rootkit, four zero-days, stolen signing certificates."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Microsoft MS10-046 (Aug 2, 2010), MS10-061 (Sep 14, 2010), MS10-073 and MS10-092 patches",
+      "Siemens advisories and WinCC/Step 7 security updates; ICS-CERT advisories",
+      "Accelerated national ICS security programs (US DHS ICS-CERT, Germany BSI) and Iran's creation of offensive cyber capacity",
+      "Catalyzed international debate on the applicability of the law of armed conflict to cyber operations (Tallinn Manual work)"
+    ],
+    "takedowns": [
+      "C2 domains sinkholed / redirected by researchers in 2010"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2005-11",
+      "event": "C2 domains for Stuxnet 0.5 registered (Symantec 2013 reporting)."
+    },
+    {
+      "date": "2006",
+      "event": "Sabotage test on centrifuges presented to President George W. Bush, who authorizes Olympic Games (Yahoo News 2019)."
+    },
+    {
+      "date": "2007-11",
+      "event": "First known Stuxnet variant (0.5, valve/overpressure attack) submitted to VirusTotal."
+    },
+    {
+      "date": "2009-06",
+      "event": "Earliest Symantec-seen variant of the rotor-speed attack; Foolad Technic infected."
+    },
+    {
+      "date": "2010-01",
+      "event": "IAEA inspectors notice unusual centrifuge failure/replacement rates at Natanz."
+    },
+    {
+      "date": "2010-01-25",
+      "event": "Stuxnet driver signed with a valid Realtek certificate."
+    },
+    {
+      "date": "2010-03-23",
+      "event": "Behpajooh infection starts the global epidemic of the aggressive 2010 variant (Kaspersky)."
+    },
+    {
+      "date": "2010-06-17",
+      "event": "VirusBlokAda (Belarus) reports the malware (RootkitTmphider) after crashes on Iranian client machines."
+    },
+    {
+      "date": "2010-07-16",
+      "event": "Microsoft advisory 2286198 on LNK flaw; VeriSign revokes Realtek certificate."
+    },
+    {
+      "date": "2010-07-19",
+      "event": "Siemens confirms investigation of malware targeting WinCC; Symantec names it W32.Stuxnet."
+    },
+    {
+      "date": "2010-08-02",
+      "event": "Microsoft issues MS10-046."
+    },
+    {
+      "date": "2010-09",
+      "event": "Ralph Langner publicly identifies Stuxnet as a targeted PLC sabotage weapon aimed at Iran."
+    },
+    {
+      "date": "2010-12-22",
+      "event": "ISIS report estimates ~1,000 centrifuges replaced at Natanz."
+    },
+    {
+      "date": "2011-02",
+      "event": "Symantec publishes W32.Stuxnet Dossier v1.4."
+    },
+    {
+      "date": "2012-06-01",
+      "event": "New York Times reports Olympic Games as a US-Israeli operation."
+    },
+    {
+      "date": "2019-09-02",
+      "event": "Yahoo News/de Volkskrant report Dutch AIVD recruited an Iranian insider to help deliver Stuxnet."
+    }
+  ],
+  "relations": [
+    {
+      "target": "flame-2012",
+      "type": "code-lineage",
+      "note": "Kaspersky found that Resource 207 of the 2009 Stuxnet variant was a Flame platform module; Flame also used the same LNK/autorun and MS10-061 print-spooler techniques. Both assessed as parallel Olympic Games-era projects."
+    },
+    {
+      "target": "shamoon-2012",
+      "type": "precursor",
+      "note": "Iran's investment in destructive cyber capabilities, culminating in Shamoon against Saudi Aramco, is widely assessed as a reaction to Stuxnet and the 2012 Wiper attack on Iran's oil ministry."
+    },
+    {
+      "target": "operation-ababil-2012",
+      "type": "precursor",
+      "note": "US officials framed the Iranian DDoS campaign against US banks as retaliation for Western sanctions and cyber operations including Stuxnet."
+    },
+    {
+      "target": "ukraine-grid-2015",
+      "type": "inspired",
+      "note": "Stuxnet proved ICS sabotage by code was feasible; the 2015 Ukraine blackout was the next landmark cyber-physical attack, though with no shared code or actor."
+    }
+  ],
+  "notable_facts": [
+    "Infection sequence A targeted Vacon (Finland) frequency converters and sequence B targeted Fararo Paya (Iran) converters; the code expected drives running between 807 Hz and 1,210 Hz, a range matching gas centrifuges.",
+    "The payload checked for specific cascade configurations so it would only fire against Natanz-like setups, an unusually precise 'fire control' for malware.",
+    "Contained a 'kill date' (June 24, 2012) and would only use the MS10-061 exploit before June 1, 2011.",
+    "The string '19790509' in a registry marker matches the date of the 1979 execution of Iranian Jewish businessman Habib Elghanian; Symantec cautioned against reading attribution into it.",
+    "Michael Hayden, former head of both NSA and CIA, compared the operation's significance to the bombings of Hiroshima and Nagasaki.",
+    "Stuxnet's code size (~500 KB) and engineering effort were unprecedented for malware at the time; its PLC payload required detailed knowledge of the plant's centrifuge cascade layout."
+  ],
+  "disputed": [
+    "Effect on Iran's program: ISIS estimates ~1,000 centrifuges destroyed and a modest delay; some US officials claimed a setback of up to two years, while other analysts argue Iran recovered within months and production of LEU actually rose in 2010.",
+    "Why it escaped: NYT reporting blamed a programming error in a 2010 version that let it spread via an engineer's laptop; Langner and Kaspersky argue the aggressive 2010 propagation was a deliberate design choice and infection started at contractors.",
+    "Relative roles of the US vs Israel (some officials blamed Israeli modifications for the aggressive 2010 variant) remain unconfirmed.",
+    "The date of first deployment (2007 for 0.5 vs 2009 for the speed attack) and whether the 0.5 overpressure attack caused measurable damage are uncertain."
+  ],
+  "sources": [
+    {
+      "title": "W32.Stuxnet Dossier (Version 1.4)",
+      "publisher": "Symantec (Falliere, O Murchu, Chien)",
+      "url": "https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en",
+      "type": "vendor-report",
+      "date": "2011-02",
+      "supports": [
+        "tooling",
+        "kill_chain",
+        "impact.systems_affected",
+        "timeline",
+        "geography"
+      ]
+    },
+    {
+      "title": "Did Stuxnet Take Out 1,000 Centrifuges at the Natanz Enrichment Plant?",
+      "publisher": "Institute for Science and International Security (Albright, Brannan, Walrond)",
+      "url": "https://isis-online.org/isis-reports/detail/did-stuxnet-take-out-1000-centrifuges-at-the-natanz-enrichment-plant/",
+      "type": "academic",
+      "date": "2010-12-22",
+      "supports": [
+        "impact.effects",
+        "impact.downtime",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Stuxnet: Zero victims",
+      "publisher": "Kaspersky GReAT / Securelist",
+      "url": "https://securelist.com/stuxnet-zero-victims/67483/",
+      "type": "vendor-report",
+      "date": "2014-11-11",
+      "supports": [
+        "targets.organizations",
+        "kill_chain.initial_access",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Microsoft Security Bulletin MS10-046 - Critical",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-046",
+      "type": "vendor-report",
+      "date": "2010-08-02",
+      "supports": [
+        "tooling.vulnerabilities"
+      ]
+    },
+    {
+      "title": "Microsoft Security Bulletin MS10-061 - Critical",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-061",
+      "type": "vendor-report",
+      "date": "2010-09-14",
+      "supports": [
+        "tooling.vulnerabilities"
+      ]
+    },
+    {
+      "title": "An Unprecedented Look at Stuxnet, the World's First Digital Weapon",
+      "publisher": "WIRED (Kim Zetter)",
+      "url": "https://www.wired.com/2014/11/countdown-to-zero-day-stuxnet/",
+      "type": "journalism",
+      "date": "2014-11-03",
+      "supports": [
+        "timeline",
+        "targets.organizations",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Stuxnet's Secret Twin",
+      "publisher": "Foreign Policy (Ralph Langner)",
+      "url": "https://foreignpolicy.com/2013/11/19/stuxnets-secret-twin/",
+      "type": "journalism",
+      "date": "2013-11-19",
+      "supports": [
+        "kill_chain.payload_effect",
+        "dates.start",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Revealed: How a secret Dutch mole aided the U.S.-Israeli Stuxnet cyberattack on Iran",
+      "publisher": "Yahoo News (Kim Zetter, Huib Modderkolk)",
+      "url": "https://news.yahoo.com/revealed-how-a-secret-dutch-mole-aided-the-us-israeli-stuxnet-cyber-attack-on-iran-160026018.html",
+      "type": "journalism",
+      "date": "2019-09-02",
+      "supports": [
+        "attribution",
+        "kill_chain.initial_access",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Stuxnet, Software S0603",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0603/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques",
+        "tooling.malware"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No official US/Israeli acknowledgement; attribution relies on leaks and investigative reporting",
+      "Exact number of centrifuges destroyed and duration of program setback are estimates",
+      "Country-by-country infection breakdown only from vendor telemetry (Symantec ~60% Iran); precise collateral country count not published"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "id": "flame-2012",
+  "name": "Flame",
+  "aliases": [
+    "Flamer",
+    "sKyWIper",
+    "Worm.Win32.Flame",
+    "Skywiper"
+  ],
+  "summary": "Flame was a modular cyber-espionage toolkit, almost 20 MB when fully deployed and partly scripted in Lua, that infected targeted machines across the Middle East, chiefly in Iran, from at least 2010 until its discovery in May 2012. It could record audio through microphones, take screenshots, log keystrokes, sniff network traffic and harvest data from nearby Bluetooth devices. Most strikingly, it spread inside networks by posing as Windows Update, using a Microsoft Terminal Server licensing certificate forged with a previously unknown MD5 chosen-prefix collision attack.",
+  "why_it_matters": "Flame showed a state actor fielding novel cryptanalysis (a new MD5 collision variant) to subvert Microsoft's own software-update trust chain, a capability previously thought academic. Its discovery, triggered by a destructive 'Wiper' attack on Iran's oil ministry, linked it by code to Stuxnet and exposed the breadth of the Olympic Games-era toolkit, and its abuse of the update channel foreshadowed later software-supply-chain attacks.",
+  "dates": {
+    "start": "2010-02",
+    "end": "2012-06",
+    "discovered": "2012-05-28",
+    "disclosed": "2012-05-28",
+    "precision": "month"
+  },
+  "categories": [
+    "espionage",
+    "worm"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "olympic-games",
+        "name": "US-Israel joint program (Olympic Games-era toolset)",
+        "aliases": [
+          "NSA",
+          "CIA",
+          "Israeli military",
+          "Equation Group (related toolset)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "US"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "US officials via The Washington Post (June 19, 2012)",
+      "Kaspersky (code links to Stuxnet; same exploits)"
+    ],
+    "motive": [
+      "espionage",
+      "military"
+    ],
+    "notes": "The Washington Post reported, citing Western officials, that the US and Israel jointly developed Flame to map Iranian networks in preparation for sabotage operations. Kaspersky found Flame code (Resource 207) inside a 2009 Stuxnet variant and judged Flame a parallel project by a separate team with access to the same exploits. Israel is a co-developer per those reports."
+  },
+  "geography": {
+    "origin_countries": [
+      "US",
+      "IL"
+    ],
+    "target_countries": [
+      {
+        "country": "IR",
+        "role": "primary",
+        "note": "Largest number of infections (Kaspersky top-7 map)"
+      },
+      {
+        "country": "IL",
+        "role": "secondary",
+        "note": "Infections in Israel/Palestinian territories per Kaspersky"
+      },
+      {
+        "country": "PS",
+        "role": "secondary",
+        "note": "Palestinian territories infections"
+      },
+      {
+        "country": "SD",
+        "role": "secondary",
+        "note": "Sudan infections"
+      },
+      {
+        "country": "SY",
+        "role": "secondary",
+        "note": "Syria infections"
+      },
+      {
+        "country": "LB",
+        "role": "secondary",
+        "note": "Lebanon infections"
+      },
+      {
+        "country": "SA",
+        "role": "secondary",
+        "note": "Saudi Arabia infections"
+      },
+      {
+        "country": "EG",
+        "role": "secondary",
+        "note": "Egypt infections"
+      },
+      {
+        "country": "HU",
+        "role": "collateral",
+        "note": "CrySyS Lab (Hungary) reported infections in Europe including Hungary"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "energy-oil-gas",
+      "education-research",
+      "civil-society"
+    ],
+    "organizations": [
+      {
+        "name": "Iranian Ministry of Petroleum and oil terminals (Wiper incident that led to discovery)",
+        "country": "IR",
+        "sector": "energy-oil-gas",
+        "impact": "April 2012 data-wiping incident investigated by ITU/Kaspersky led to Flame's discovery; Flame itself was espionage"
+      },
+      {
+        "name": "Microsoft (abused trust)",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Terminal Server Licensing Service intermediate CAs abused to sign malware as Windows Update; revoked"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "pki-trust",
+    "software-supply-chain",
+    "endpoint-os",
+    "removable-media",
+    "network-edge"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Unknown; likely targeted delivery. Removable media with autorun.inf and the Stuxnet LNK exploit observed"
+    ],
+    "propagation": [
+      "Fake Windows Update via WPAD/proxy spoofing (SNACK/MUNCH/GADGET modules) signed with forged Microsoft certificate",
+      "USB removable media (autorun.inf, LNK vulnerability CVE-2010-2568)",
+      "Print spooler vulnerability CVE-2010-2729 (MS10-061) and network shares"
+    ],
+    "persistence": [
+      "Security package / LSA autoload",
+      "Encrypted SQLite configuration and module storage"
+    ],
+    "payload_effect": [
+      "Audio recording via microphone, screenshots, keylogging, network sniffing",
+      "Bluetooth discovery of nearby devices and beacon mode",
+      "Exfiltration to ~80 C2 domains; remote 'suicide' module issued by operators in late May/June 2012"
+    ],
+    "mitre_techniques": [
+      "T1091",
+      "T1210",
+      "T1553.002",
+      "T1557",
+      "T1123",
+      "T1113",
+      "T1056.001",
+      "T1040",
+      "T1011",
+      "T1547",
+      "T1036",
+      "T1070.004"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "flame",
+        "name": "Flame (sKyWIper)",
+        "kind": "framework",
+        "role": "Modular espionage platform with Lua-scripted logic",
+        "mitre_software": "S0143"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "flame-md5-collision-ms-terminal-server-licensing",
+        "name": "MD5 chosen-prefix collision against Microsoft Terminal Server Licensing Service certificates (Security Advisory 2718704)",
+        "vendor": "Microsoft",
+        "product": "Windows PKI / Terminal Server Licensing",
+        "zero_day": true
+      },
+      {
+        "id": "CVE-2010-2568",
+        "name": "Windows Shell LNK (MS10-046)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2010-2729",
+        "name": "Print Spooler (MS10-061)",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "Kaspersky and Symantec sinkholed parts of an infrastructure of roughly 80 domains and ~20 servers; operators issued a self-destruct ('browse32') command shortly after exposure. The file WAVESUP3.DRV was first seen in Europe on Dec 5, 2007 (CrySyS), suggesting possible earlier activity."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "Espionage operation; no loss estimate."
+    },
+    "systems_affected": 1000,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "None directly; espionage.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Roughly 1,000 machines infected across the Middle East, mostly Iran (Kaspersky estimate, 2012)",
+      "Microsoft emergency revocation of three intermediate certificates and hardening of Windows Update",
+      "Accelerated deprecation of MD5 in certificate signing",
+      "Iran's MAHER CERT published detection, calling it Flamer"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 2,
+      "societal": 0,
+      "strategic": 3,
+      "novelty": 4
+    },
+    "rationale": "Economic 1 and physical 0: espionage only. Scale 2: about 1,000 targeted machines across several countries. Societal 0. Strategic 3: exposed the breadth of US-Israeli cyber operations against Iran and forced Microsoft to re-engineer update trust. Novelty 4: first known in-the-wild use of a novel MD5 chosen-prefix collision to forge a code-signing certificate and hijack Windows Update."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Microsoft Security Advisory 2718704 (June 3, 2012) revoked trust in Microsoft Enforced Licensing intermediate CAs; Windows Update channel hardened",
+      "Microsoft accelerated blocking of weak RSA keys and MD5-based certificates",
+      "ITU issued warning to member states"
+    ],
+    "takedowns": [
+      "Kaspersky/Symantec sinkholing of Flame C2 domains (June 2012)"
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2007-12-05",
+      "event": "Flame component WAVESUP3.DRV first seen in Europe (CrySyS, citing Webroot)."
+    },
+    {
+      "date": "2010-02",
+      "event": "Flame in the wild by Feb-March 2010 per Kaspersky collateral data."
+    },
+    {
+      "date": "2012-04",
+      "event": "Wiper malware erases data at Iran's oil ministry; ITU asks Kaspersky to investigate."
+    },
+    {
+      "date": "2012-05-28",
+      "event": "Kaspersky, CrySyS Lab (sKyWIper report) and Iran's MAHER disclose Flame."
+    },
+    {
+      "date": "2012-06-03",
+      "event": "Microsoft issues Security Advisory 2718704 revoking abused certificates."
+    },
+    {
+      "date": "2012-06-11",
+      "event": "Kaspersky links Flame to Stuxnet via Resource 207."
+    },
+    {
+      "date": "2012-06-19",
+      "event": "Washington Post reports Flame was jointly developed by the US and Israel."
+    }
+  ],
+  "relations": [
+    {
+      "target": "stuxnet-2010",
+      "type": "code-lineage",
+      "note": "Resource 207 in the 2009 Stuxnet variant was a Flame-platform module; both used the LNK and MS10-061 exploits."
+    },
+    {
+      "target": "shamoon-2012",
+      "type": "precursor",
+      "note": "The April 2012 'Wiper' attack on Iran's oil sector that led to Flame's discovery is widely seen as the provocation for Shamoon; Shamoon's internal 'wiper' string echoes it (Kaspersky)."
+    }
+  ],
+  "notable_facts": [
+    "Flame is about 20 times larger than Stuxnet; its size itself served as camouflage.",
+    "Cryptographer Marc Stevens found the collision used a new variant of the chosen-prefix MD5 attack, implying world-class cryptanalysts on the development team.",
+    "Flame could turn an infected laptop into a Bluetooth beacon and enumerate nearby phones.",
+    "Kaspersky estimated the Lua portion alone at over 3,000 lines."
+  ],
+  "disputed": [
+    "Attribution rests on anonymous officials (Washington Post) and code links; no government acknowledgement.",
+    "Start date: Kaspersky says 2010 at the latest; CrySyS file-first-seen data hint at 2007.",
+    "Infection count (~1,000) is a vendor telemetry estimate."
+  ],
+  "sources": [
+    {
+      "title": "The Flame: Questions and Answers",
+      "publisher": "Kaspersky / Securelist (Alexander Gostev)",
+      "url": "https://securelist.com/the-flame-questions-and-answers/34344/",
+      "type": "vendor-report",
+      "date": "2012-05-28",
+      "supports": [
+        "summary",
+        "kill_chain",
+        "geography",
+        "dates.start",
+        "relations"
+      ]
+    },
+    {
+      "title": "sKyWIper (a.k.a. Flame a.k.a. Flamer): A complex malware for targeted attacks",
+      "publisher": "CrySyS Lab, Budapest University of Technology and Economics",
+      "url": "https://www.crysys.hu/publications/files/skywiper.pdf",
+      "type": "academic",
+      "date": "2012-05-31",
+      "supports": [
+        "tooling",
+        "timeline",
+        "geography"
+      ]
+    },
+    {
+      "title": "Microsoft Security Advisory 2718704: Unauthorized Digital Certificates Could Allow Spoofing",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securityadvisories/2012/2718704",
+      "type": "vendor-report",
+      "date": "2012-06-03",
+      "supports": [
+        "tooling.vulnerabilities",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Flame, Software S0143",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0143/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Washington Post attribution article could not be retrieved for this review; attribution from secondary references",
+      "Victim organizations largely unknown"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

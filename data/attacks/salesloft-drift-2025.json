@@ -1,0 +1,323 @@
+{
+  "id": "salesloft-drift-2025",
+  "name": "Salesloft Drift OAuth supply-chain data theft",
+  "aliases": [
+    "UNC6395 Salesforce data theft",
+    "Drift OAuth token compromise",
+    "GRUB1"
+  ],
+  "summary": "An actor who held a Salesloft GitHub account from March to June 2025 pivoted into the AWS environment of Salesloft's Drift AI chat product and stole OAuth tokens that Drift customers had granted to their Salesforce (and some Google Workspace) tenants. Between 8 and 18 August 2025 the actor used those tokens to bulk-export Salesforce objects (Cases, Accounts, Users, Opportunities) from hundreds of companies and mined the data for AWS keys, passwords and Snowflake tokens. Google said at least 700 organizations were potentially affected, including Cloudflare, Zscaler, Palo Alto Networks, Proofpoint and other security vendors.",
+  "why_it_matters": "The defining SaaS-to-SaaS supply-chain breach: no Salesforce vulnerability, just one compromised integration whose long-lived OAuth tokens opened hundreds of downstream tenants. It turned CRM support tickets into a credential mine for further intrusions and pushed vendors to treat connected-app tokens as crown-jewel secrets.",
+  "dates": {
+    "start": "2025-03",
+    "end": "2025-08-20",
+    "discovered": "2025-08-20",
+    "disclosed": "2025-08-20",
+    "precision": "month"
+  },
+  "categories": [
+    "supply-chain",
+    "data-breach",
+    "extortion-data-theft"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "shinyhunters",
+        "name": "UNC6395 (suspected ShinyHunters overlap)",
+        "aliases": [
+          "UNC6395",
+          "GRUB1"
+        ],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "low",
+    "attributed_by": [
+      "Google GTIG (UNC6395, no group link)",
+      "Cloudflare Cloudforce One (GRUB1)",
+      "DataBreaches.net / BleepingComputer (ShinyHunters claim)"
+    ],
+    "motive": [
+      "financial"
+    ],
+    "notes": "Google tracks the operator as UNC6395 and Cloudflare as GRUB1; neither formally ties it to a known group. Press reported ShinyHunters involvement and private extortion of victims; Google noted only some overlap. Mapping to the shinyhunters actor id is provisional."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Salesloft and most named victims (Cloudflare, Zscaler, Palo Alto Networks, Proofpoint, Tenable, Elastic, Rubrik, Nutanix)"
+      },
+      {
+        "country": "CA",
+        "role": "secondary",
+        "note": "Wealthsimple: customer government IDs and SINs accessed"
+      },
+      {
+        "country": "IL",
+        "role": "secondary",
+        "note": "Cato Networks"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": [
+      "technology",
+      "cybersecurity-vendor",
+      "finance-banking",
+      "internet-services"
+    ],
+    "organizations": [
+      {
+        "name": "Salesloft (Drift)",
+        "country": "US",
+        "sector": "technology",
+        "impact": "GitHub and Drift AWS environment compromised; OAuth tokens stolen; Drift taken offline"
+      },
+      {
+        "name": "Cloudflare",
+        "country": "US",
+        "sector": "internet-services",
+        "impact": "Salesforce Case data exfiltrated 17 Aug; 104 API tokens found in data and rotated"
+      },
+      {
+        "name": "Zscaler",
+        "country": "US",
+        "sector": "cybersecurity-vendor",
+        "impact": "Salesforce data accessed"
+      },
+      {
+        "name": "Palo Alto Networks",
+        "country": "US",
+        "sector": "cybersecurity-vendor",
+        "impact": "Salesforce data accessed"
+      },
+      {
+        "name": "Proofpoint",
+        "country": "US",
+        "sector": "cybersecurity-vendor",
+        "impact": "Confirmed impact"
+      },
+      {
+        "name": "Google",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Small number of Workspace accounts integrated with Drift Email accessed"
+      },
+      {
+        "name": "Wealthsimple",
+        "country": "CA",
+        "sector": "finance-banking",
+        "impact": "Customer IDs, account numbers and SINs accessed; no funds stolen"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "software-supply-chain",
+    "cloud-saas",
+    "identity-auth",
+    "database-data-store",
+    "email-collaboration"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Compromise of a Salesloft GitHub account (March 2025; vector not published)"
+    ],
+    "propagation": [
+      "Downloaded repositories, added a guest user, created workflows; reconnaissance of Salesloft and Drift environments through June",
+      "Access to Drift's AWS environment; theft of customer OAuth/refresh tokens for Salesforce and Google Workspace integrations"
+    ],
+    "persistence": [
+      "Long-lived OAuth refresh tokens valid until mass revocation on 20 Aug 2025"
+    ],
+    "payload_effect": [
+      "Bulk SOQL / Bulk API 2.0 export of Salesforce objects from hundreds of tenants (8-18 Aug 2025)",
+      "Exfiltrated data searched with tools such as TruffleHog for AWS keys (AKIA), passwords and Snowflake tokens",
+      "Query jobs deleted to hinder forensics; private extortion of some victims reported"
+    ],
+    "mitre_techniques": [
+      "T1195",
+      "T1199",
+      "T1528",
+      "T1550.001",
+      "T1213",
+      "T1552",
+      "T1070",
+      "T1090.003"
+    ]
+  },
+  "tooling": {
+    "malware": [
+      {
+        "id": "trufflehog",
+        "name": "TruffleHog",
+        "kind": "legit-tool-abused",
+        "role": "Secret scanning of exfiltrated data and token validation"
+      },
+      {
+        "id": "salesforce-cli",
+        "name": "Salesforce CLI / Bulk API scripts",
+        "kind": "legit-tool-abused",
+        "role": "Bulk data export (custom User-Agents e.g. Salesforce-Multi-Org-Fetcher/1.0)"
+      }
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Tor exit nodes, DigitalOcean and AWS IPs; Python requests/aiohttp clients. No Salesforce platform vulnerability involved."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No aggregate estimate published; costs spread across hundreds of victims (rotation, notification, extortion)."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": 700,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Drift application taken offline (late Aug-early Sep 2025); Salesforce integration restored 7 Sep 2025",
+    "physical_damage": false,
+    "casualties": "None",
+    "effects": [
+      "Google GTIG: at least 700 potentially affected organizations",
+      "Dozens of security and tech vendors disclosed exposure of support-case data and embedded credentials",
+      "Mass revocation of all Drift tokens by Salesloft and Salesforce; Google disabled Drift-Workspace integration",
+      "Harvested secrets enabled potential follow-on intrusions into victims' cloud estates"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 3,
+      "societal": 1,
+      "strategic": 1,
+      "novelty": 3
+    },
+    "rationale": "Scale 3: ~700 organizations across many countries, though country spread is undocumented so not scored 4. Economic 2: no estimate; distributed response costs across hundreds of firms plausibly tens of millions. Societal 1: business/customer data, limited consumer harm (Wealthsimple IDs the main exception). Strategic 1: industry hardening but no government action. Novelty 3: first mass compromise of a SaaS integration's OAuth tokens used to harvest credentials across hundreds of tenants."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Salesloft and Salesforce revoked all active Drift access and refresh tokens (20 Aug 2025); Drift taken offline",
+      "GTIG advised treating all Drift-connected tokens as compromised"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2025-03",
+      "event": "Salesloft GitHub account compromised; access until June"
+    },
+    {
+      "date": "2025-08-08",
+      "event": "Earliest Salesforce data theft using Drift OAuth tokens"
+    },
+    {
+      "date": "2025-08-09",
+      "event": "Drift Email tokens used against Google Workspace accounts"
+    },
+    {
+      "date": "2025-08-17",
+      "event": "Cloudflare Case data exfiltrated via Bulk API"
+    },
+    {
+      "date": "2025-08-20",
+      "event": "All Drift tokens revoked"
+    },
+    {
+      "date": "2025-08-26",
+      "event": "Salesloft publishes Drift/Salesforce security update; GTIG UNC6395 advisory out in late August"
+    },
+    {
+      "date": "2025-09-06",
+      "event": "Salesloft publishes Mandiant findings (GitHub origin)"
+    },
+    {
+      "date": "2025-09-07",
+      "event": "Salesforce integration restored; incident declared contained"
+    }
+  ],
+  "relations": [
+    {
+      "target": "snowflake-2024",
+      "type": "inspired",
+      "note": "Same mass-SaaS-tenant theft model; actor explicitly hunted Snowflake tokens; suspected ShinyHunters overlap"
+    }
+  ],
+  "notable_facts": [
+    "Attacker sat in Salesloft's GitHub for about three months before the theft",
+    "Many victims were security vendors whose support tickets contained customer secrets",
+    "Cloudflare found 104 of its own API tokens in exfiltrated case data"
+  ],
+  "disputed": [
+    "Attribution to ShinyHunters is press-reported; Google/Cloudflare use uncategorised names (UNC6395, GRUB1)",
+    "Victim count: 700+ potentially affected (Google) vs a few dozen publicly confirmed"
+  ],
+  "sources": [
+    {
+      "title": "Widespread Data Theft Targets Salesforce Instances via Salesloft Drift",
+      "publisher": "Google Threat Intelligence Group",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+      "type": "vendor-report",
+      "date": "2025-08",
+      "supports": [
+        "kill_chain",
+        "dates",
+        "tooling"
+      ]
+    },
+    {
+      "title": "The impact of the Salesloft Drift breach on Cloudflare and our customers",
+      "publisher": "Cloudflare",
+      "url": "https://blog.cloudflare.com/response-to-salesloft-drift-incident/",
+      "type": "company-disclosure",
+      "supports": [
+        "targets.organizations",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Salesloft hacker broke into GitHub in March",
+      "publisher": "The Record",
+      "url": "https://therecord.media/salesloft-hacker-broke-into-github",
+      "type": "journalism",
+      "date": "2025-09-08",
+      "supports": [
+        "kill_chain.initial_access",
+        "impact.organizations_affected",
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Salesloft says Drift customer data thefts linked to March GitHub account hack",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2025/09/08/salesloft-says-drift-customer-data-thefts-linked-to-march-github-account-hack/",
+      "type": "journalism",
+      "date": "2025-09-08",
+      "supports": [
+        "attribution",
+        "timeline"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Salesloft trust-center advisory not directly reviewed",
+      "How the GitHub account was compromised is not public",
+      "No aggregate count of confirmed victims or records",
+      "Attribution unresolved"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

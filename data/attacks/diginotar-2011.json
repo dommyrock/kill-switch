@@ -1,0 +1,300 @@
+{
+  "id": "diginotar-2011",
+  "name": "DigiNotar certificate authority compromise",
+  "aliases": [
+    "Operation Black Tulip",
+    "DigiNotar hack",
+    "Comodohacker DigiNotar breach"
+  ],
+  "summary": "Between June and July 2011 an intruder gained complete control of the Dutch certificate authority DigiNotar, including all servers managing its CAs, and issued at least 531 rogue certificates, among them a wildcard certificate for *.google.com. The fraudulent Google certificate was used for a large-scale man-in-the-middle attack on roughly 300,000 unique IP addresses, about 99% in Iran, exposing Gmail and other traffic. When the breach became public in late August 2011, browsers and the Dutch government revoked trust in DigiNotar, disrupting Dutch e-government services, and the company went bankrupt within weeks.",
+  "why_it_matters": "The first compromise of a certificate authority used for mass state surveillance, and the first time a CA was effectively put out of business by distrust. It exposed the fragility of the web PKI (any CA can vouch for any domain) and directly drove Certificate Transparency, certificate pinning, stricter CA/Browser Forum baseline requirements and EU eIDAS supervision rules.",
+  "dates": {
+    "start": "2011-06-17",
+    "end": "2011-08-30",
+    "discovered": "2011-07-19",
+    "disclosed": "2011-08-29",
+    "precision": "day"
+  },
+  "categories": [
+    "espionage",
+    "supply-chain"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "comodohacker",
+        "name": "Comodohacker (self-described Iranian hacker 'Ich Sun')",
+        "type": "state-affiliated",
+        "sponsor_country": "IR"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "Fox-IT (IP evidence points to Iran)",
+      "ENISA",
+      "Self-claim by Comodohacker on Pastebin"
+    ],
+    "motive": [
+      "espionage",
+      "political-influence"
+    ],
+    "notes": "Fox-IT found the attacker's IP addresses, tooling and signature matched the March 2011 Comodo RA breach and that the MITM traffic targeted Iranian users, indicating an actor in Iran working for or alongside Iranian authorities. A lone hacker claimed responsibility; whether he acted alone or for the Iranian state remains unproven."
+  },
+  "geography": {
+    "origin_countries": [
+      "IR"
+    ],
+    "target_countries": [
+      {
+        "country": "IR",
+        "role": "primary",
+        "note": "~99% of the 298,140 IPs that hit the rogue Google certificate OCSP checks were Iranian (Fox-IT)"
+      },
+      {
+        "country": "NL",
+        "role": "secondary",
+        "note": "Dutch CA and government PKIoverheid services compromised; DigiD and other e-government services disrupted"
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "cybersecurity-vendor",
+      "government",
+      "internet-services",
+      "civil-society"
+    ],
+    "organizations": [
+      {
+        "name": "DigiNotar B.V. (subsidiary of VASCO Data Security)",
+        "country": "NL",
+        "sector": "cybersecurity-vendor",
+        "impact": "All CA servers compromised; removed from trust stores; declared bankrupt September 20, 2011"
+      },
+      {
+        "name": "Google (Gmail users)",
+        "country": "US",
+        "sector": "internet-services",
+        "impact": "Rogue *.google.com certificate used to intercept Iranian users' traffic"
+      },
+      {
+        "name": "Dutch government (Logius / PKIoverheid, DigiD)",
+        "country": "NL",
+        "sector": "government",
+        "impact": "Government took over DigiNotar operations; government certificates had to be replaced"
+      }
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": [
+    "pki-trust",
+    "web-application",
+    "internet-infrastructure",
+    "endpoint-os"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Compromise of public-facing web servers in DigiNotar's DMZ (outdated, unpatched software) on June 17, 2011"
+    ],
+    "propagation": [
+      "Tunnelled from DMZ into the Secure-net segment containing CA servers by July 1, 2011",
+      "Gained control of all CA management servers"
+    ],
+    "persistence": [
+      "Custom tools and scripts left on CA servers; log tampering to hide issuance"
+    ],
+    "payload_effect": [
+      "Issued at least 531 rogue certificates (Google, Yahoo, Mozilla, Microsoft, Skype, Facebook, Twitter, Tor, CIA, MI6, Mossad etc.) starting July 10, 2011",
+      "Large-scale MITM on Iranian users of Google services, likely via DNS/ISP-level interception"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1587.003",
+      "T1557",
+      "T1070",
+      "T1078"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [
+      {
+        "id": "diginotar-unpatched-dmz-web-servers",
+        "name": "Outdated software on DigiNotar public web servers",
+        "vendor": "DigiNotar",
+        "product": "Public web servers",
+        "zero_day": false
+      }
+    ],
+    "infrastructure_notes": "OCSP logs for the rogue *.google.com certificate showed 298,140 unique IPs, 99% from Iran across only 4 Iranian autonomous systems, consistent with interception at national ISP level. Browser vendors (Mozilla, Google, Microsoft advisory 2607712, Apple) removed DigiNotar roots."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No consolidated estimate. DigiNotar (owned by VASCO, which had bought it for ~EUR 10M in early 2011) went bankrupt; Dutch government incurred migration costs."
+    },
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": 300000,
+    "downtime": "Dutch government digital services relying on DigiNotar certificates disrupted for weeks while certificates were replaced.",
+    "physical_damage": false,
+    "casualties": "None documented; concern that Iranian dissidents' communications were exposed during the 2011 period of repression.",
+    "effects": [
+      "At least 531 rogue certificates issued, including for intelligence agencies and Tor",
+      "MITM interception of ~300,000 mostly Iranian users' Google traffic",
+      "DigiNotar removed from all major trust stores; company bankrupt within a month of disclosure",
+      "Dutch state took control of DigiNotar's operations; PKIoverheid certificates replaced"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 2,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 3
+    },
+    "rationale": "Economic 1: costs modest in absolute terms (small CA bankrupt, migration costs). Scale 2: ~300,000 users in essentially one country plus Dutch government services. Societal 2: surveillance of a population under repression and disruption of Dutch e-government. Strategic 3: reshaped web PKI governance (Certificate Transparency, stricter CA audits, eIDAS supervision). Novelty 3: first CA compromise used for population-scale state interception."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Browsers removed DigiNotar roots (Mozilla, Google Chrome, Microsoft Security Advisory 2607712, Apple)",
+      "Google's Certificate Transparency initiative (RFC 6962, 2013) was motivated by DigiNotar and Comodo",
+      "Netherlands amended its Telecommunications Act to require breach notification by trust-service providers; EU eIDAS Regulation (2014) introduced stricter supervision and breach notification for trust services",
+      "CA/Browser Forum Baseline Requirements and Network Security Requirements tightened"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2011-03-15",
+      "event": "Comodo RA breach by the same self-described Iranian hacker issues nine rogue certificates."
+    },
+    {
+      "date": "2011-06-17",
+      "event": "Attacker first compromises DigiNotar public web servers."
+    },
+    {
+      "date": "2011-07-01",
+      "event": "Attacker gains access to Secure-net segment hosting CA servers."
+    },
+    {
+      "date": "2011-07-10",
+      "event": "First rogue certificate successfully issued."
+    },
+    {
+      "date": "2011-07-19",
+      "event": "DigiNotar detects the breach, revokes some certificates, but does not report publicly."
+    },
+    {
+      "date": "2011-08-28",
+      "event": "An Iranian Gmail user reports the rogue *.google.com certificate (detected by Chrome pinning)."
+    },
+    {
+      "date": "2011-08-29",
+      "event": "Google and Mozilla announce revocation of trust; Mozilla blog post."
+    },
+    {
+      "date": "2011-09-03",
+      "event": "Dutch government revokes trust in DigiNotar and assumes operational control."
+    },
+    {
+      "date": "2011-09-05",
+      "event": "Fox-IT interim report 'Operation Black Tulip' published."
+    },
+    {
+      "date": "2011-09-20",
+      "event": "DigiNotar declared bankrupt."
+    },
+    {
+      "date": "2012-08-13",
+      "event": "Fox-IT final report released by Dutch Ministry of the Interior."
+    }
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Chrome's built-in certificate pinning for Google domains is what exposed the attack, an early real-world proof of pinning's value.",
+    "Rogue certificates included names of intelligence agencies (CIA, MI6, Mossad) and the Tor Project.",
+    "Fox-IT found that all CA servers were in a single Windows domain with weak passwords and that DigiNotar's logs had been tampered with.",
+    "The hacker left a signature 'Janam Fadaye Rahbar' ('I will sacrifice my soul for my leader') on a DigiNotar server."
+  ],
+  "disputed": [
+    "Whether Comodohacker acted alone or on behalf of Iranian state organs remains unproven.",
+    "The exact number of rogue certificates is a non-exhaustive minimum (531) because DigiNotar's logs were incomplete or altered."
+  ],
+  "sources": [
+    {
+      "title": "Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach",
+      "publisher": "Fox-IT for the Dutch Ministry of the Interior and Kingdom Relations",
+      "url": "https://zoek.officielebekendmakingen.nl/blg-191225.pdf",
+      "type": "government",
+      "date": "2012-08-13",
+      "supports": [
+        "kill_chain",
+        "impact",
+        "geography",
+        "attribution",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Operation Black Tulip: Certificate authorities lose authority",
+      "publisher": "ENISA",
+      "url": "https://www.enisa.europa.eu/media/news-items/operation-black-tulip",
+      "type": "government",
+      "date": "2011-12",
+      "supports": [
+        "response.policy_changes",
+        "summary"
+      ]
+    },
+    {
+      "title": "Fraudulent *.google.com Certificate",
+      "publisher": "Mozilla Security Blog",
+      "url": "https://blog.mozilla.org/security/2011/08/29/fraudulent-google-com-certificate/",
+      "type": "vendor-report",
+      "date": "2011-08-29",
+      "supports": [
+        "timeline",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "An update on attempted man-in-the-middle attacks",
+      "publisher": "Google Online Security Blog",
+      "url": "https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html",
+      "type": "vendor-report",
+      "date": "2011-08-29",
+      "supports": [
+        "targets.organizations",
+        "geography"
+      ]
+    },
+    {
+      "title": "Microsoft Security Advisory 2607712: Fraudulent Digital Certificates Could Allow Spoofing",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securityadvisories/2011/2607712",
+      "type": "vendor-report",
+      "date": "2011-08-29",
+      "supports": [
+        "response.policy_changes"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "No economic loss estimate",
+      "State sponsorship of the attacker unconfirmed"
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

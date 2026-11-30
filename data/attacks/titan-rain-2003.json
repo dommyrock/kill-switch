@@ -1,0 +1,297 @@
+{
+  "id": "titan-rain-2003",
+  "name": "Titan Rain",
+  "aliases": [
+    "TITAN RAIN"
+  ],
+  "summary": "US government code name for a series of coordinated intrusions, observed from at least 2003, into unclassified networks of US defense contractors, military commands, national laboratories and agencies, and later reported against UK government departments. Intrusions were fast and methodical (10–30 minutes per operation), staged stolen files through hop points in South Korea, Hong Kong and Taiwan, and were traced by Sandia analyst Shawn Carpenter to three routers in Guangdong province, China.",
+  "why_it_matters": "The first widely publicised campaign of suspected Chinese state cyber-espionage against the US, it introduced the public to the concept later called 'advanced persistent threat' and began two decades of US efforts to deter Chinese network intrusions.",
+  "dates": {
+    "start": "2003",
+    "end": "2005",
+    "discovered": "2003-09",
+    "disclosed": "2005-08-24",
+    "precision": "approx"
+  },
+  "categories": [
+    "espionage"
+  ],
+  "attribution": {
+    "actors": [
+      {
+        "id": "china-state-unknown",
+        "name": "Suspected PRC state actors (Guangdong-based)",
+        "type": "nation-state",
+        "sponsor_country": "CN"
+      }
+    ],
+    "confidence": "medium",
+    "attributed_by": [
+      "US DoD / FBI officials (anonymous, via press)",
+      "Shawn Carpenter (Sandia, independent tracing)",
+      "UK government (2007, for UK intrusions)"
+    ],
+    "motive": [
+      "espionage",
+      "military"
+    ],
+    "notes": "US officials in 2005 said it was unclear whether the activity was an orchestrated PLA campaign or other hackers using Chinese networks as stepping stones. Some later analyses (e.g., SANS's Alan Paller) attributed it to the PLA; China denied involvement."
+  },
+  "geography": {
+    "origin_countries": [
+      "CN"
+    ],
+    "target_countries": [
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "DoD, defense contractors, DOE labs, NASA, State, DHS."
+      },
+      {
+        "country": "GB",
+        "role": "secondary",
+        "note": "Ministry of Defence, Foreign Office, House of Commons reported targeted."
+      },
+      {
+        "country": "KR",
+        "role": "collateral",
+        "note": "Staging hop points."
+      },
+      {
+        "country": "HK",
+        "role": "collateral",
+        "note": "Staging hop points."
+      },
+      {
+        "country": "TW",
+        "role": "collateral",
+        "note": "Staging hop points."
+      }
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": [
+      "military-defense",
+      "government",
+      "nuclear",
+      "transportation-aviation"
+    ],
+    "organizations": [
+      {
+        "name": "Lockheed Martin",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Break-in investigated September 2003."
+      },
+      {
+        "name": "Sandia National Laboratories",
+        "country": "US",
+        "sector": "nuclear",
+        "impact": "Intruded several months after Lockheed."
+      },
+      {
+        "name": "US Department of Defense (unclassified networks)",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Officials said hundreds of unclassified networks breached; ~1,300 successful intrusions into DoD computers in 2004."
+      },
+      {
+        "name": "NASA",
+        "country": "US",
+        "sector": "government"
+      },
+      {
+        "name": "US Departments of State, Energy and Homeland Security",
+        "country": "US",
+        "sector": "government"
+      },
+      {
+        "name": "UK Ministry of Defence and Foreign Office",
+        "country": "GB",
+        "sector": "government"
+      }
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": [
+    "endpoint-os",
+    "email-collaboration",
+    "identity-auth"
+  ],
+  "kill_chain": {
+    "initial_access": [
+      "Exploitation of internet-facing systems and (in UK cases) targeted trojan emails; precise vectors not public"
+    ],
+    "propagation": [
+      "Rapid internal reconnaissance and collection within 10–30 minute sessions"
+    ],
+    "persistence": [
+      "Implanted beacons allowing re-entry at will"
+    ],
+    "payload_effect": [
+      "Exfiltration of files (incl. aerospace and military planning data) via relay hosts in KR, HK, TW to mainland China",
+      "Log wiping"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1566.001",
+      "T1005",
+      "T1090",
+      "T1041",
+      "T1070"
+    ]
+  },
+  "tooling": {
+    "malware": [],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Traffic traced to three routers in Guangdong province serving as first internet hop from a local network."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate."
+    },
+    "records_exposed": null,
+    "systems_affected": null,
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "Theft of sensitive but unclassified defense and aerospace data (e.g., Army aviation planning files reported by TIME)",
+      "DoD reported ~79,000 attempted intrusions in 2004 (up from ~54,000 in 2003), with ~1,300 successful",
+      "Sandia fired Shawn Carpenter (Jan 2005) for sharing findings with the Army/FBI; a New Mexico jury in Feb 2007 awarded him ~$4.7M total, including $4.3M punitive damages"
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 2,
+      "societal": 0,
+      "strategic": 3,
+      "novelty": 2
+    },
+    "rationale": "No quantified losses. Dozens of US/UK government and defense organisations. Strategic 3: established China as the principal cyber-espionage threat in US policy discourse and coincided with stepped-up DoD network defense, though no formal sanctions. Novelty 2: disciplined, fast, persistent operations that defined the APT pattern, not a technical breakthrough."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "Raised US/UK official concern over Chinese state cyber-espionage; UK publicly linked intrusions into Whitehall to China in 2007"
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {
+      "date": "2003-09",
+      "event": "Shawn Carpenter investigates intrusion at Lockheed Martin."
+    },
+    {
+      "date": "2004",
+      "event": "Similar intrusion at Sandia; Carpenter traces activity to Guangdong and works with Army CI and FBI."
+    },
+    {
+      "date": "2004-11-01",
+      "event": "TIME-reported intrusion run against US Army systems from southern China."
+    },
+    {
+      "date": "2005-08-24",
+      "event": "Washington Post (Bradley Graham) reports intrusions via Chinese websites."
+    },
+    {
+      "date": "2005-08-29",
+      "event": "TIME publishes 'The Invasion of the Chinese Cyberspies' naming Titan Rain."
+    },
+    {
+      "date": "2007-09-04",
+      "event": "The Guardian reports UK government officially blames Chinese hackers for Whitehall intrusions."
+    }
+  ],
+  "relations": [
+    {
+      "target": "ghostnet-2009",
+      "type": "successor",
+      "note": "Later suspected PRC espionage campaign in the same lineage of state-linked collection against governments."
+    },
+    {
+      "target": "operation-aurora-2009",
+      "type": "successor",
+      "note": "Shift from government targets to commercial intellectual property by suspected PRC actors."
+    }
+  ],
+  "notable_facts": [
+    "Carpenter's military-intelligence handlers nicknamed him 'Spiderman'; he noted the operators 'never hit a wrong key'.",
+    "The name 'Titan Rain' was a US government code name, later replaced by other classified designators."
+  ],
+  "disputed": [
+    "Whether the activity was directed by the PLA or by others routing through Chinese infrastructure was not publicly resolved.",
+    "Scope of UK victimisation is reported via press and the CFR tracker rather than a primary UK government document."
+  ],
+  "sources": [
+    {
+      "title": "The Invasion of the Chinese Cyberspies (And the Man Who Tried to Stop Them)",
+      "publisher": "TIME (Nathan Thornburgh)",
+      "url": "https://content.time.com/time/subscriber/article/0,33009,1098961,00.html",
+      "type": "journalism",
+      "date": "2005-08-29",
+      "supports": [
+        "summary",
+        "kill_chain",
+        "targets.organizations",
+        "attribution"
+      ]
+    },
+    {
+      "title": "Hackers Attack Via Chinese Web Sites (Washington Post, Bradley Graham; reprint)",
+      "publisher": "Spokesman-Review / Washington Post",
+      "url": "https://www.spokesman.com/stories/2005/aug/25/hackers-based-in-chinese-sites",
+      "type": "journalism",
+      "date": "2005-08-25",
+      "supports": [
+        "impact.effects",
+        "attribution.notes"
+      ]
+    },
+    {
+      "title": "Titan Rain — Cyber Operations Tracker",
+      "publisher": "Council on Foreign Relations",
+      "url": "https://www.cfr.org/cyber-operations/titan-rain",
+      "type": "other",
+      "supports": [
+        "targets",
+        "geography",
+        "attribution"
+      ]
+    },
+    {
+      "title": "U.S. Government Computers Attacked from China",
+      "publisher": "Bruce Schneier",
+      "url": "https://www.schneier.com/blog/archives/2005/08/us_government_c.html",
+      "type": "journalism",
+      "date": "2005-08",
+      "supports": [
+        "disputed"
+      ]
+    },
+    {
+      "title": "Reverse hacker wins $4.3M in suit against Sandia Labs",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/2543470/reverse-hacker-wins--4-3m-in-suit-against-sandia-labs.html",
+      "type": "journalism",
+      "date": "2007-02",
+      "supports": [
+        "impact.effects"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Technical tooling never publicly documented."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

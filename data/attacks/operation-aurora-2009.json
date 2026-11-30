@@ -1,0 +1,120 @@
+{
+  "id": "operation-aurora-2009",
+  "name": "Operation Aurora",
+  "aliases": ["Aurora", "Google China hack", "Hydraq attacks"],
+  "summary": "A cyber-espionage campaign from mid-2009 to December 2009 in which attackers used spear-phishing links and a zero-day Internet Explorer use-after-free (CVE-2010-0249) to plant the Hydraq backdoor at Google and at least 20–34 other companies including Adobe, Juniper, Rackspace and reportedly Yahoo, Symantec, Northrop Grumman, Dow Chemical and Morgan Stanley. The intruders targeted source-code repositories and, at Google, the Gmail accounts of Chinese human-rights activists and reportedly a database of US surveillance orders. Google publicly disclosed the attack on 12 January 2010, said it originated in China, and announced it would stop censoring Google.cn.",
+  "why_it_matters": "The first time a major corporation publicly accused China of a state-linked intrusion and changed its business in response; Aurora exposed source-code theft as a supply-chain risk, popularised the term APT in corporate boardrooms, and helped trigger Google's zero-trust BeyondCorp architecture.",
+  "dates": {
+    "start": "2009-06",
+    "end": "2009-12",
+    "discovered": "2009-12",
+    "disclosed": "2010-01-12",
+    "precision": "approx"
+  },
+  "categories": ["espionage", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {"id": "elderwood", "name": "Elderwood Group", "aliases": ["Elderwood Gang", "Beijing Group", "Sneaky Panda", "Aurora Panda", "APT17 (overlap)"], "type": "nation-state", "sponsor_country": "CN", "mitre_group": "G0066"}
+    ],
+    "confidence": "high",
+    "attributed_by": ["Google (origin in China)", "McAfee", "Symantec (Elderwood Project, 2012)", "Dell SecureWorks ('Beijing Group')", "US State Department cable via WikiLeaks (Politburo-level direction, per a Chinese source)"],
+    "motive": ["espionage", "geopolitical"],
+    "notes": "Google said the attack originated in China but did not formally blame the government. A 2010 US diplomatic cable reported a Chinese contact's claim that the Politburo directed the intrusion. In 2013 US officials told the Washington Post the attackers accessed Google's database of US court-ordered surveillance targets, suggesting a counter-intelligence aim. China denied involvement."
+  },
+  "geography": {
+    "origin_countries": ["CN"],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "Google, Adobe, Juniper, Rackspace and other US firms."},
+      {"country": "CN", "role": "secondary", "note": "Gmail accounts of Chinese human-rights activists."}
+    ],
+    "countries_affected_count": null,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["technology", "internet-services", "cybersecurity-vendor", "military-defense", "chemicals", "finance-banking", "civil-society"],
+    "organizations": [
+      {"name": "Google", "country": "US", "sector": "internet-services", "impact": "Intellectual property (source code incl. Gaia password system) stolen; two activist Gmail accounts accessed; surveillance-order database reportedly accessed."},
+      {"name": "Adobe Systems", "country": "US", "sector": "technology", "impact": "Confirmed being targeted."},
+      {"name": "Juniper Networks", "country": "US", "sector": "technology", "impact": "Investigated intrusion."},
+      {"name": "Rackspace", "country": "US", "sector": "internet-services", "impact": "Confirmed being targeted."},
+      {"name": "Yahoo, Symantec, Northrop Grumman, Dow Chemical, Morgan Stanley", "country": "US", "impact": "Reported as targets in press coverage."}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["email-collaboration", "human", "endpoint-os", "software-supply-chain", "identity-auth"],
+  "kill_chain": {
+    "initial_access": ["Targeted messages (email/IM) linking to a malicious website serving an Internet Explorer 6 zero-day (CVE-2010-0249)"],
+    "propagation": ["Lateral movement to source-code management systems (e.g., Perforce) and directory/identity systems"],
+    "persistence": ["Hydraq (Aurora) backdoor installed as a service DLL with custom encrypted C2"],
+    "payload_effect": ["Exfiltration of source code and intellectual property", "Access to activists' Gmail accounts", "Reported access to lawful-intercept/court-order records"],
+    "mitre_techniques": ["T1566.002", "T1189", "T1203", "T1543.003", "T1071.001", "T1213", "T1005", "T1041"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "hydraq", "name": "Hydraq (Trojan.Hydraq / Aurora backdoor)", "kind": "rat-backdoor", "role": "Primary implant", "mitre_software": "S0203"},
+      {"id": "aurora-ie-exploit", "name": "Aurora IE exploit", "kind": "exploit", "role": "Zero-day drive-by exploit for CVE-2010-0249"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2010-0249", "name": "Internet Explorer HTML Object Memory Corruption / use-after-free (Aurora; Advisory 979352, MS10-002)", "vendor": "Microsoft", "product": "Internet Explorer 6/7/8", "zero_day": true}
+    ],
+    "infrastructure_notes": "McAfee named the operation after a file path ('Aurora') found in the attackers' binaries. Symantec later tied the group to a shared 'Elderwood platform' with an unusually large supply of zero-days (8 used 2010–2012) and watering-hole tactics."
+  },
+  "impact": {
+    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate; losses were primarily IP and strategic."},
+    "organizations_affected": 34,
+    "physical_damage": false,
+    "casualties": "None reported; exposure of activists' communications posed risk to dissidents.",
+    "effects": [
+      "Google source code and IP stolen; Google stopped censoring search and redirected google.cn to Hong Kong (March 2010)",
+      "German BSI and French CERTA advised users to switch away from Internet Explorer pending a patch",
+      "Microsoft released out-of-band patch MS10-002 on 21 January 2010",
+      "US Secretary of State Clinton's 21 January 2010 internet-freedom speech called on China to investigate"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 2, "physical": 0, "scale": 2, "societal": 1, "strategic": 4, "novelty": 3},
+    "rationale": "Economic loss unquantified but likely tens of millions in response and IP value (2). Dozens of major companies (scale 2). Limited public effect beyond activists. Strategic 4: a Fortune-500 firm publicly blamed China and exited its censored market, US–China diplomatic friction, and a shift in corporate security (zero trust). Novelty 3: first well-documented state campaign targeting source-code repositories of tech firms via a browser zero-day."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["Google ended censorship of google.cn and redirected to google.com.hk (22 March 2010)", "Google began BeyondCorp zero-trust redesign", "Microsoft Security Advisory 979352 and out-of-band MS10-002", "Google–NSA information-sharing arrangement reported (Feb 2010)"],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2009-06", "event": "Approximate start of the campaign."},
+    {"date": "2009-12", "event": "Google detects the intrusion in mid-December."},
+    {"date": "2010-01-12", "event": "Google blog post 'A new approach to China' discloses the attack."},
+    {"date": "2010-01-14", "event": "McAfee links the attack to an IE zero-day and names it 'Operation Aurora'; Microsoft issues Advisory 979352."},
+    {"date": "2010-01-21", "event": "Microsoft releases MS10-002; Clinton delivers internet-freedom speech."},
+    {"date": "2010-03-22", "event": "Google redirects google.cn to Hong Kong."},
+    {"date": "2012-09-07", "event": "Symantec publishes 'The Elderwood Project'."},
+    {"date": "2013-05-20", "event": "Washington Post reports access to Google's surveillance-order database."}
+  ],
+  "relations": [
+    {"target": "titan-rain-2003", "type": "successor", "note": "Suspected PRC espionage pivots from government to commercial IP and source code."},
+    {"target": "rsa-securid-2011", "type": "precursor", "note": "Aurora established targeting of security/tech vendors' crown jewels for downstream access, a pattern repeated against RSA SecurID in 2011."}
+  ],
+  "notable_facts": [
+    "Google said only two activist Gmail accounts appeared to have been accessed, and only account metadata/subject lines.",
+    "The stolen Google code reportedly included its Gaia single-sign-on password system."
+  ],
+  "disputed": [
+    "Victim count ranges from 'at least 20' (Google) to 34+ (later reporting); several named victims never confirmed.",
+    "Claim of Politburo-level direction rests on a single source in a leaked US cable.",
+    "Whether the surveillance-order database was a primary target or opportunistic access is debated."
+  ],
+  "sources": [
+    {"title": "A new approach to China", "publisher": "Google Official Blog (David Drummond)", "url": "https://googleblog.blogspot.com/2010/01/new-approach-to-china.html", "type": "company-disclosure", "date": "2010-01-12", "supports": ["summary", "dates.disclosed", "response.policy_changes"]},
+    {"title": "Microsoft Security Bulletin MS10-002 — Cumulative Security Update for Internet Explorer", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002", "type": "company-disclosure", "date": "2010-01-21", "supports": ["tooling.vulnerabilities"]},
+    {"title": "The Elderwood Project (O'Gorman, McDonald)", "publisher": "Symantec (course mirror, University of Maryland)", "url": "https://www.umiacs.umd.edu/~tudor/courses/ENEE759D/Fall13/papers/the-elderwood-project.pdf", "type": "vendor-report", "date": "2012-09-07", "supports": ["attribution", "tooling.malware"]},
+    {"title": "Google Hack Attack Was Ultra Sophisticated, New Details Show", "publisher": "Wired (Kim Zetter)", "url": "https://www.wired.com/2010/01/operation-aurora/", "type": "journalism", "date": "2010-01-14", "supports": ["kill_chain", "targets.organizations"]},
+    {"title": "Google Aurora hack: Chinese hackers targeted spy data", "publisher": "The Register", "url": "https://www.theregister.com/2013/05/22/google_aurora_hack_spy_data_nabbed/", "type": "journalism", "date": "2013-05-22", "supports": ["attribution.notes", "disputed"]},
+    {"title": "Elderwood (G0066)", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0066/", "type": "standards-body", "supports": ["attribution.actors"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Google blog body not machine-parsed; quoted figures (at least 20 companies, two Gmail accounts) are from the widely reproduced post.", "Wired article reachable but not parsed by fetch tool.", "Gaia source-code detail from later NYT reporting, not re-fetched."],
+    "last_reviewed": "2026-11-30"
+  }
+}

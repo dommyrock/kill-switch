@@ -1,0 +1,147 @@
+{
+  "id": "synnovis-2024",
+  "name": "Synnovis pathology ransomware attack",
+  "aliases": ["NHS London pathology cyber attack", "Qilin attack on Synnovis"],
+  "summary": "On 3 June 2024 the Qilin ransomware group attacked Synnovis, a pathology joint venture between SYNLAB and two London NHS trusts. Synnovis runs blood testing and transfusion services for hospitals and GP practices across south-east London. With blood matching impaired, King's College Hospital and Guy's and St Thomas' declared critical incidents. More than 11,000 outpatient and elective appointments were delayed, and the NHS made a national appeal for O-type blood donors. Synnovis did not pay, and Qilin published the stolen data. In June 2025 King's College Hospital confirmed the disruption contributed to a patient's death.",
+  "why_it_matters": "This is one of the first cases where a UK NHS body officially confirmed that a ransomware attack contributed to a patient death. It showed how one outsourced diagnostic supplier is a single point of failure for acute hospital care across a whole region, and the disruption to blood typing spilled into national blood stocks. It fed directly into the UK's 2025 moves to ban ransom payments by public bodies and to bring managed service suppliers under cyber regulation.",
+  "dates": {
+    "start": "2024-06-03",
+    "discovered": "2024-06-03",
+    "disclosed": "2024-06-04",
+    "precision": "day"
+  },
+  "categories": ["ransomware", "extortion-data-theft", "supply-chain"],
+  "attribution": {
+    "actors": [
+      {
+        "id": "qilin",
+        "name": "Qilin",
+        "aliases": ["Agenda"],
+        "type": "criminal"
+      }
+    ],
+    "confidence": "high",
+    "attributed_by": ["Qilin (self-claim)", "NHS England / former NCSC CEO Ciaran Martin (public statements, June 2024)", "UK government ministerial statement (Nov 2025)"],
+    "motive": ["financial"],
+    "notes": "Qilin is a Russian-speaking RaaS operation. Synnovis's forensic investigation could not determine the initial access vector."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "GB", "role": "primary", "note": "South-east London NHS: King's College Hospital, Guy's and St Thomas', GP practices in six boroughs. National blood-stock effects."}
+    ],
+    "countries_affected_count": 1,
+    "global": false
+  },
+  "targets": {
+    "sectors": ["healthcare"],
+    "organizations": [
+      {"name": "Synnovis (SYNLAB / King's College Hospital / Guy's and St Thomas' partnership)", "country": "GB", "sector": "healthcare", "impact": "Pathology IT encrypted. All affected infrastructure replaced. Data from a working drive exfiltrated and published."},
+      {"name": "King's College Hospital NHS Foundation Trust", "country": "GB", "sector": "healthcare", "impact": "Critical incident. Postponed appointments and operations. One patient death with the attack as a contributing factor."},
+      {"name": "Guy's and St Thomas' NHS Foundation Trust", "country": "GB", "sector": "healthcare", "impact": "Critical incident. Postponed appointments and operations."},
+      {"name": "NHS Blood and Transplant", "country": "GB", "sector": "healthcare", "impact": "National appeal for O-negative and O-positive donors because hospitals had to use universal blood types."}
+    ],
+    "critical_infrastructure": true
+  },
+  "layers": ["endpoint-os", "enterprise-application", "database-data-store", "managed-service-provider"],
+  "kill_chain": {
+    "initial_access": ["Unknown. Synnovis's 18-month investigation could not determine the entry vector."],
+    "propagation": [],
+    "persistence": [],
+    "payload_effect": [
+      "Encryption of pathology IT systems on 3 June 2024.",
+      "Exfiltration of files from a working drive (not the primary lab database), later published by Qilin.",
+      "Hospitals forced to use universal-donor blood and manual processes."
+    ],
+    "mitre_techniques": ["T1486", "T1657", "T1041"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "qilin-ransomware", "name": "Qilin (Agenda) ransomware", "kind": "ransomware", "role": "Encryption of Synnovis systems; double extortion"}
+    ],
+    "vulnerabilities": [],
+    "infrastructure_notes": "Data posted to Qilin's Tor leak site in June 2024. A ransom demand of about $50M was reported in the media and not confirmed."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": 41500000,
+      "high": null,
+      "best_estimate": 41500000,
+      "basis": "Synnovis 2023 accounts (filed Jan 2025) estimated direct 2024 losses of £32.7m, about $41.5M at 1.27 USD/GBP. This figure was restated in a UK ministerial statement in Nov 2025. It excludes NHS trust costs and the cost of delayed care."
+    },
+    "ransom_paid_usd": null,
+    "stolen_usd": null,
+    "systems_affected": null,
+    "organizations_affected": null,
+    "records_exposed": null,
+    "people_affected": null,
+    "downtime": "Pathology services severely degraded from June 2024 and restored in phases over the following months. Synnovis says all systems have now fully recovered (GSTT update, Nov 2025).",
+    "physical_damage": false,
+    "casualties": "One patient death. King's College Hospital's patient safety investigation (June 2025) found that a long wait for a blood test result caused by the attack was among several contributing factors. South East London ICB reported 170 cases of patient harm, mostly 'low harm', with at least two classed as severe.",
+    "effects": [
+      "More than 11,000 outpatient and elective appointments delayed (ministerial statement, Nov 2025). NHS England had counted 10,152 outpatient appointments and 1,710 elective procedures postponed by late Sept 2024.",
+      "National O-type blood stock shortage and donor appeal.",
+      "Patient data published, including some test results. CaseMatrix estimated over 900,000 patients, a figure Synnovis has not confirmed.",
+      "Synnovis notified all NHS organisations whose data was involved by 21 Nov 2025."
+    ]
+  },
+  "severity": {
+    "dimensions": {
+      "economic": 2,
+      "physical": 5,
+      "scale": 2,
+      "societal": 3,
+      "strategic": 2,
+      "novelty": 1
+    },
+    "rationale": "Economic: £32.7m direct cost to Synnovis ($10–100M band). Physical: per the rubric, a death plausibly attributable to the attack scores 5. This is a single death where the attack was officially found to be one of several contributing factors, so it sits at the low end of that band. Scale: two major trusts and dozens of GP practices in one region. Societal: multi-month disruption of acute care in a region of about 2M people, plus a national blood-stock appeal. Scored 3 rather than 4 because it was regional. Strategic: a cited driver of UK proposals to ban public-sector ransom payments and of the Cyber Security and Resilience Bill. No indictments or sanctions specific to this attack. Novelty: commodity RaaS."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "UK government in July 2025 confirmed plans to ban ransom payments by public sector bodies and critical national infrastructure operators. NHS-supplier attacks such as Synnovis were part of the context.",
+      "The UK Cyber Security and Resilience Bill (2025) extends regulation to managed service providers and key suppliers."
+    ],
+    "takedowns": []
+  },
+  "timeline": [
+    {"date": "2024-06-03", "event": "Ransomware attack on Synnovis. King's and GSTT declare critical incidents."},
+    {"date": "2024-06-04", "event": "NHS England London and Synnovis publicly confirm the cyber incident. Qilin is named in the press."},
+    {"date": "2024-06-10", "event": "NHS Blood and Transplant appeals for O-type blood donors."},
+    {"date": "2024-06", "event": "Qilin publishes stolen data on its leak site after no ransom is paid."},
+    {"date": "2024-09-26", "event": "NHS England reports a cumulative 10,152 outpatient appointments and 1,710 elective procedures postponed."},
+    {"date": "2025-01-07", "event": "Synnovis accounts filing shows an estimated £32.7m of 2024 losses."},
+    {"date": "2025-06-25", "event": "King's College Hospital confirms the attack contributed to a patient's death."},
+    {"date": "2025-11", "event": "Synnovis completes its forensic investigation (about 18 months). Ministerial statement to MPs. NHS organisations notified by 21 Nov."}
+  ],
+  "relations": [],
+  "notable_facts": [
+    "Synnovis said the stolen data was 'unstructured, incomplete and fragmented', taken from a working drive and not the core laboratory database.",
+    "Synnovis said the decision not to pay was taken jointly with its NHS trust partners.",
+    "Synnovis's losses were reported as more than seven times its 2023 profit of £4.3m."
+  ],
+  "disputed": [
+    "Number of patients whose data was leaked: about 900,000 (CaseMatrix estimate, reported by The Record/Recorded Future). Not confirmed by Synnovis.",
+    "Ransom demand of about $50M was reported in media and never confirmed.",
+    "The single death was attributed to 'a number of contributing factors', of which the blood-test delay was one. Causation is partial."
+  ],
+  "sources": [
+    {"title": "Ransomware attack contributed to patient's death, says Britain's NHS", "publisher": "The Record (Recorded Future News)", "url": "https://therecord.media/ransomware-attack-contributed-patient-death-uk-nhs", "type": "journalism", "date": "2025-06-25", "supports": ["impact.casualties", "impact.effects", "attribution"]},
+    {"title": "Qilin ransomware attack on NHS supplier contributed to patient fatality", "publisher": "The Register", "url": "https://www.theregister.com/2025/06/26/qilin_ransomware_nhs_death/", "type": "journalism", "date": "2025-06-26", "supports": ["impact.casualties"]},
+    {"title": "NHS supplier ends probe into ransomware attack that contributed to patient death", "publisher": "The Register", "url": "https://www.theregister.com/2025/11/13/synnovis_qilin_investigation/", "type": "journalism", "date": "2025-11-13", "supports": ["kill_chain", "notable_facts", "disputed", "timeline"]},
+    {"title": "Synnovis concludes probe into complex NHS cyberattack that breached random and fragmented data", "publisher": "PublicTechnology", "url": "https://www.publictechnology.net/2025/11/14/news/synnovis-concludes-probe-into-complex-nhs-cyberattack-that-breached-random-and-fragmented-data/", "type": "journalism", "date": "2025-11-14", "supports": ["impact.economic_loss_usd", "impact.effects", "impact.casualties"]},
+    {"title": "Synnovis cyber-attack update 10 November 2025", "publisher": "Guy's and St Thomas' NHS Foundation Trust", "url": "https://guysandstthomas.nhs.uk/about-us/synnovis-cyber-attack-update-10-november-2025", "type": "government", "date": "2025-11-10", "supports": ["impact.downtime"]}
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "Initial access vector unknown, even after Synnovis's investigation.",
+      "Number of individuals whose data was exposed has not been officially confirmed.",
+      "The NHS England weekly impact pages (source of the 10,152 / 1,710 figures) could not be fetched directly. Those figures rely on search-indexed text of the 26 Sep 2024 update. The ministerial '11,000+' figure is confirmed.",
+      "NHS trusts' own financial costs are not published.",
+      "June 2024 dates for the blood appeal and data publication are approximate."
+    ],
+    "last_reviewed": "2026-11-30"
+  }
+}

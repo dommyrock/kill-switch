@@ -1,0 +1,120 @@
+{
+  "id": "code-red-2001",
+  "name": "Code Red",
+  "aliases": ["CodeRed", "CRv1", "CRv2", "Code Red II", "CodeRedII", "Bady"],
+  "summary": "A memory-resident worm that exploited a buffer overflow in the Microsoft IIS Indexing Service ISAPI extension (idq.dll, MS01-033) a month after the patch was released. Version 1 (12 July 2001) used a static random seed and spread slowly; version 2 (19 July) fixed the seed and infected more than 359,000 hosts in about 14 hours, defacing English-language sites with 'Hacked By Chinese!' and launching a scheduled flood against the White House website. The unrelated Code Red II (4 August) reused the exploit to install a root-level backdoor.",
+  "why_it_matters": "The first worm to compromise hundreds of thousands of internet servers in under a day and to aim an automated DDoS at a head of state's website; Moore, Shannon and Brown's CAIDA measurements made it the founding case study of worm epidemiology and drove the 'patch latency' debate and Microsoft's Trustworthy Computing pivot.",
+  "dates": {
+    "start": "2001-07-12",
+    "end": "2001-08",
+    "discovered": "2001-07-13",
+    "disclosed": "2001-07-17",
+    "precision": "day"
+  },
+  "categories": ["worm", "ddos", "hacktivism"],
+  "attribution": {
+    "actors": [
+      {"id": "unknown", "name": "Unknown author", "type": "unknown"}
+    ],
+    "confidence": "unknown",
+    "attributed_by": [],
+    "motive": ["notoriety", "unknown"],
+    "notes": "The defacement string 'Hacked By Chinese!' and timing (shortly after the April 2001 US–China EP-3 incident and associated patriotic hacker defacement war) led to speculation of Chinese hacktivist origin, but no attribution was ever established; the string is not evidence of origin. Code Red II used more threads on Chinese-language systems."
+  },
+  "geography": {
+    "origin_countries": [],
+    "target_countries": [
+      {"country": "US", "role": "primary", "note": "43% of CRv2-infected hosts; whitehouse.gov was the DDoS target."},
+      {"country": "KR", "role": "collateral", "note": "11% of infected hosts."},
+      {"country": "CN", "role": "collateral", "note": "5% of infected hosts."},
+      {"country": "TW", "role": "collateral", "note": "4% of infected hosts."}
+    ],
+    "countries_affected_count": null,
+    "global": true
+  },
+  "targets": {
+    "sectors": ["internet-services", "technology", "government", "telecom"],
+    "organizations": [
+      {"name": "The White House (www1.whitehouse.gov)", "country": "US", "sector": "government", "impact": "Scheduled DDoS (20th–28th of month); White House changed the site's IP address to evade the hard-coded target."},
+      {"name": "Microsoft (Hotmail and other web properties reported affected by Code Red II)", "country": "US", "sector": "technology"}
+    ],
+    "critical_infrastructure": false
+  },
+  "layers": ["web-application", "endpoint-os", "internet-infrastructure", "iot-embedded"],
+  "kill_chain": {
+    "initial_access": ["HTTP GET with long string of 'N' (CRv1/v2) or 'X' (CRII) characters overflowing the IIS .ida ISAPI filter"],
+    "propagation": ["Random IP scanning on TCP/80 (CRv2 random seed; CRII preferential local-subnet scanning)"],
+    "persistence": ["CRv1/v2: none (memory resident, cleared by reboot)", "CRII: copied cmd.exe to IIS scripts directory as root.exe and installed trojaned explorer.exe for persistent backdoor"],
+    "payload_effect": ["Defacement of English-language web pages ('Hacked By Chinese!')", "SYN/HTTP flood against whitehouse.gov 20th–28th of each month", "Crashed web-managed routers, DSL modems and printers that received the probes"],
+    "mitre_techniques": ["T1190", "T1210", "T1046", "T1491.002", "T1498", "T1505.003"]
+  },
+  "tooling": {
+    "malware": [
+      {"id": "code-red", "name": "Code Red (v1/v2)", "kind": "worm", "role": "Memory-resident IIS worm with defacement and DDoS payload"},
+      {"id": "code-red-ii", "name": "Code Red II", "kind": "worm", "role": "Separate worm reusing the idq.dll exploit to plant a backdoor"}
+    ],
+    "vulnerabilities": [
+      {"id": "CVE-2001-0500", "name": "IIS Indexing Service idq.dll buffer overflow (MS01-033)", "vendor": "Microsoft", "product": "IIS 4.0/5.0 Index Server", "zero_day": false}
+    ],
+    "infrastructure_notes": "Vulnerability disclosed by eEye Digital Security and patched 18 June 2001; eEye analysts named the worm after the Code Red Mountain Dew they were drinking."
+  },
+  "impact": {
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": 2600000000,
+      "basis": "Computer Economics (2001): ~$1.1B cleanup plus ~$1.5B lost productivity for Code Red and variants, ≈$2.6B worldwide (nominal 2001 USD). Repeated in Moore/Shannon/Brown CAIDA paper. Methodology not published."
+    },
+    "systems_affected": 359000,
+    "organizations_affected": null,
+    "downtime": "Most infections cleaned within weeks; CRv2 self-terminated propagation on 20 July and switched to DDoS phase; CRII hard-coded to stop in October 2001.",
+    "physical_damage": false,
+    "casualties": "None.",
+    "effects": [
+      "More than 359,000 hosts infected by CRv2 in ~14 hours on 19 July 2001, peaking at >2,000 new infections per minute",
+      "Collateral crashes of networked devices with embedded web servers",
+      "White House moved whitehouse.gov to a new IP address to blunt the flood",
+      "Joint FBI/NIPC–Microsoft public appeal to patch on 30 July 2001"
+    ]
+  },
+  "severity": {
+    "dimensions": {"economic": 4, "physical": 0, "scale": 5, "societal": 1, "strategic": 2, "novelty": 3},
+    "rationale": "Estimated $2.6B loss puts economic at 4 (estimate soft). Hundreds of thousands of servers worldwide = scale 5. Limited public effect beyond defaced sites and slowed web. Strategic 2: high-profile NIPC/Microsoft response and a flood aimed at the White House, but no doctrine change. Novelty 3: first fileless worm to reach hundreds of thousands of servers in hours with a built-in DDoS against a government target."
+  },
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": ["FBI NIPC and Microsoft joint press conference urging patching (30 July 2001)", "Helped catalyse Microsoft's January 2002 Trustworthy Computing memo"],
+    "takedowns": ["White House changed whitehouse.gov IP address to sidestep the hard-coded flood"]
+  },
+  "timeline": [
+    {"date": "2001-06-18", "event": "Microsoft releases MS01-033 for the idq.dll overflow reported by eEye."},
+    {"date": "2001-07-12", "event": "Code Red v1 begins infecting IIS servers (static seed)."},
+    {"date": "2001-07-19", "event": "Code Red v2 infects 359,000+ hosts in ~14 hours."},
+    {"date": "2001-07-20", "event": "Worm switches to DDoS phase against whitehouse.gov; White House changes IP."},
+    {"date": "2001-07-30", "event": "FBI/NIPC and Microsoft public warning ahead of 1 August reactivation."},
+    {"date": "2001-08-04", "event": "Code Red II appears, installing backdoors."}
+  ],
+  "relations": [
+    {"target": "sql-slammer-2003", "type": "inspired", "note": "Slammer applied the random-scanning service-exploit model at two orders of magnitude greater speed; both were analysed by the same CAIDA/UCSD team."}
+  ],
+  "notable_facts": [
+    "Named by eEye researchers Marc Maiffret and Ryan Permeh after the soft drink they were drinking.",
+    "CRv2's random seed fix turned a slow-spreading worm into one infecting 2,000+ hosts per minute."
+  ],
+  "disputed": [
+    "'Hacked By Chinese!' is sometimes cited as Chinese attribution; it is a defacement string, not forensic evidence.",
+    "Computer Economics' $2.6B figure is widely cited but unaudited."
+  ],
+  "sources": [
+    {"title": "The Spread of the Code-Red Worm (CRv2) — CAIDA analysis archive", "publisher": "CAIDA / UC San Diego", "url": "https://www.caida.org/archive/code-red/", "type": "academic", "supports": ["impact.systems_affected", "geography", "kill_chain", "dates"]},
+    {"title": "Code-Red: a case study on the spread and victims of an Internet worm (Moore, Shannon, Brown, IMW 2002)", "publisher": "CAIDA / ACM", "url": "https://www.caida.org/catalog/papers/2002_codered/", "type": "academic", "date": "2002-11", "supports": ["impact", "geography"]},
+    {"title": "Microsoft Security Bulletin MS01-033: Unchecked Buffer in Index Server ISAPI Extension Could Enable Web Server Compromise", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033", "type": "company-disclosure", "date": "2001-06-18", "supports": ["tooling.vulnerabilities"]},
+    {"title": "Code Red cost $2.6 billion worldwide", "publisher": "Pinsent Masons Out-Law", "url": "https://www.pinsentmasons.com/out-law/news/code-red-cost-26-billion-worldwide", "type": "journalism", "date": "2001-08", "supports": ["impact.economic_loss_usd"]}
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": ["Author never identified.", "Code Red II infection count not separately measured."],
+    "last_reviewed": "2026-11-30"
+  }
+}
