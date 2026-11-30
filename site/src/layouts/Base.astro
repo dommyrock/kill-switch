@@ -9,7 +9,7 @@ const links = [
 ];
 ---
 <!doctype html>
-<html lang="en" data-bg="fibers">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,9 +17,6 @@ const links = [
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&family=VT323&display=swap" />
-  <script is:inline>
-    try { const b = localStorage.getItem('nnp-bg'); if (b) document.documentElement.dataset.bg = b; } catch {}
-  </script>
 </head>
 <body>
   <div class="fx-bg" id="fx-bg"></div>
@@ -33,35 +30,19 @@ const links = [
       </nav>
       <div class="spacer"></div>
       <div class="stats" id="stats"></div>
-      <button class="tog" id="bg-toggle" aria-pressed="true" title="Toggle Ghost Fibers background">BG: FIBERS</button>
     </header>
     <slot />
   </div>
   <script>
     import { mountGhostFibers } from '../lib/ghost-fibers.js';
     const host = document.getElementById('fx-bg')!;
-    const btn = document.getElementById('bg-toggle')!;
     const FIBERS = {
       glowColor: '#b8b8b8', secondaryColor: '#5c5c5c', lineColor: '#f2f2f2', gradient: 'depth',
       layers: 3, twist: 1.2, threads: 72, fiberStyle: 'dots', depthOfField: 0.85, particles: 0.45,
       sparkle: 0.5, glow: 0.75, brightness: 0.85, vignette: 0.35, grain: 0.06, rotation: 18,
       hoverEffect: 'focus', mouseInteraction: true, pulseOnClick: true, intro: true,
     };
-    let fx: ReturnType<typeof mountGhostFibers> | null = null;
-    const apply = () => {
-      const on = document.documentElement.dataset.bg !== 'off';
-      btn.setAttribute('aria-pressed', String(on));
-      btn.textContent = on ? 'BG: FIBERS' : 'BG: OFF';
-      if (on && !fx) fx = mountGhostFibers(host, FIBERS);
-      if (!on && fx) { fx.destroy(); fx = null; }
-    };
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.bg === 'off' ? 'fibers' : 'off';
-      document.documentElement.dataset.bg = next;
-      try { localStorage.setItem('nnp-bg', next); } catch {}
-      apply();
-    });
-    apply();
+    mountGhostFibers(host, FIBERS);
   </script>
 </body>
 </html>
