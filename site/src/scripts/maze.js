@@ -209,6 +209,9 @@ export async function initMaze() {
       <dl><dt>LOSS</dt><dd>${fmtUsd(F.loss)}</dd><dt>ACTOR</dt><dd>${esc(F.an.join(', ') || 'unattributed')}</dd><dt>CONFIDENCE</dt><dd>${esc(F.conf)}</dd><dt>TYPE</dt><dd>${esc(F.ct.join(' · '))}</dd></dl>
       <p>${esc(F.sum)}</p>
       ${F.why ? `<div class="sect"><span class="kicker">WHY IT MATTERS</span><p>${esc(F.why)}</p></div>` : ''}
+      <div class="sect"><span class="kicker">ATTACK CHAIN · ${F.ch.length ? `${F.ch.length} STAGES` : 'PENDING'}</span>
+        ${F.ch.length ? `<ol class="chain">${F.ch.map(([seq, tac, title, layer, amp]) => `<li class="${amp ? 'amp' : ''}"><span class="cs">${String(seq).padStart(2, '0')}</span><span class="cb"><small>${esc(tac.replace(/-/g, ' '))} · ${esc(layer)}</small>${esc(title)}${amp ? ' <b>▲</b>' : ''}</span></li>`).join('')}</ol>` : ''}
+        <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
     $('dossier').classList.add('open');

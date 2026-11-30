@@ -1,0 +1,254 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+
+const ROOT = path.resolve(process.cwd(), '..');
+const DIR = path.join(ROOT, 'data/attacks');
+const vocab = JSON.parse(fs.readFileSync(path.join(ROOT, 'taxonomy/vocab.json'), 'utf8'));
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/index.json'), 'utf8')).attacks;
+
+export function getStaticPaths() {
+  const dir = path.resolve(process.cwd(), '..', 'data/attacks');
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ params: { id: f.replace(/\.json$/, '') } }));
+}
+
+const { id } = Astro.params;
+const a = JSON.parse(fs.readFileSync(path.join(DIR, `${id}.json`), 'utf8'));
+const meta = index.find((x: any) => x.id === id);
+const sev = meta.severity;
+const TL: Record<string, string> = { S: 'CATASTROPHIC', A: 'CRITICAL', B: 'SEVERE', C: 'MAJOR' };
+const chain = a.attack_chain;
+
+// stack order, top (people) → bottom (physical)
+const STACK = ['human', 'email-collaboration', 'removable-media', 'iot-embedded', 'financial-messaging', 'managed-service-provider', 'software-supply-chain', 'cloud-saas', 'web-application', 'enterprise-application', 'database-data-store', 'identity-auth', 'pki-trust', 'internet-infrastructure', 'space-satellite', 'telecom-core', 'network-edge', 'endpoint-os', 'os-kernel', 'boot', 'firmware-hardware', 'ics-supervisory', 'ics-field', 'physical-process'];
+
+const tools: Record<string, any> = {};
+(a.tooling?.malware || []).forEach((m: any) => { tools[m.id] = { name: m.name, kind: m.kind || 'tool', cve: null }; });
+(a.tooling?.vulnerabilities || []).forEach((v: any) => { tools[v.id] = { name: v.name || v.id, kind: 'vulnerability', cve: /^CVE-/.test(v.id) ? v.id : null, product: [v.vendor, v.product].filter(Boolean).join(' '), zero: v.zero_day }; });
+const toolLabel = (u: string) => tools[u]?.cve && tools[u].name !== u ? `${tools[u].name} · ${u}` : tools[u]?.name || u;
+
+// diagram geometry
+const stages = chain ? [...chain.stages].sort((x: any, y: any) => x.seq - y.seq) : [];
+const rows = STACK.filter((l) => stages.some((s: any) => s.layer === l));
+stages.forEach((s: any) => { if (!rows.includes(s.layer)) rows.push(s.layer); });
+const COLW = 188, ROWH = 104, LABW = 170, CARDW = 164, CARDH = 84, PAD = 18;
+const W = LABW + stages.length * COLW + PAD, H = rows.length * ROWH + PAD;
+const cx = (i: number) => LABW + i * COLW + COLW / 2;
+const cy = (layer: string) => rows.indexOf(layer) * ROWH + ROWH / 2;
+const connectors = stages.slice(1).map((s: any, i: number) => {
+  const p = stages[i];
+  const x1 = cx(i) + CARDW / 2, y1 = cy(p.layer), x2 = cx(i + 1) - CARDW / 2, y2 = cy(s.layer);
+  const mx = (x1 + x2) / 2, r = Math.min(10, Math.abs(y2 - y1) / 2);
+  if (y1 === y2) return { d: `M${x1},${y1} H${x2}`, amp: s.amplifier };
+  const dir = y2 > y1 ? 1 : -1;
+  return { d: `M${x1},${y1} H${mx - r} Q${mx},${y1} ${mx},${y1 + dir * r} V${y2 - dir * r} Q${mx},${y2} ${mx + r},${y2} H${x2}`, amp: s.amplifier };
+});
+const tacticName = (t: string) => t.replace(/-/g, ' ').toUpperCase();
+const tacticId = (t: string) => vocab.chain_tactics[t] || '';
+const mitreUrl = (t: string) => `https://attack.mitre.org/techniques/${t.replace('.', '/')}/`;
+const tacticUrl = (t: string) => { const id = tacticId(t); return /^TA\d+$/.test(id) ? `https://attack.mitre.org/tactics/${id}/` : null; };
+const ampStages = new Set(stages.filter((s: any) => s.amplifier).map((s: any) => s.seq));
+const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 1e9 ? `$${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, '')}B` : n >= 1e6 ? `$${Math.round(n / 1e6)}M` : `$${Math.round(n / 1e3)}K`;
+---
+<Base title={a.name} page="attack">
+  <article class="ad">
+    <header class="ad-h">
+      <a class="back pix" href={`/#${a.id}`}>← back to network</a>
+      <div class="ad-top">
+        <span class={`tier t-${meta.severity.tier}`}>{sev.tier} · {TL[sev.tier]}</span>
+        <span class="pix dates">{a.dates.start}{a.dates.end ? ` → ${a.dates.end}` : ''}</span>
+      </div>
+      <h1>{a.name}</h1>
+      {a.aliases?.length ? <p class="al">a.k.a. {a.aliases.slice(0, 5).join(' · ')}</p> : null}
+      <div class="facts">
+        <div><b class="big">{sev.composite}</b><span>/100 severity</span></div>
+        <div><span class="kicker">LOSS</span><b>{fmt(meta.economic_loss_usd)}</b></div>
+        <div><span class="kicker">ACTOR</span><b>{a.attribution.actors.map((x: any) => x.name).join(', ') || 'unattributed'}</b><small>{a.attribution.confidence} confidence</small></div>
+        <div><span class="kicker">STAGES</span><b>{stages.length || '—'}</b><small>{ampStages.size} amplifying</small></div>
+      </div>
+      <p class="sum">{chain?.summary || a.summary}</p>
+    </header>
+
+    {chain ? (
+      <section class="sec" aria-labelledby="h-path">
+        <div class="sec-h"><h2 id="h-path">PATH THROUGH THE STACK</h2><span class="pix">each stage sits on the system layer it hit · red = amplified the impact</span></div>
+        <div class="diagram panel">
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Attack chain of ${a.name}: ${stages.map((s: any) => `${s.seq} ${s.title}`).join(', ')}`}>
+            {rows.map((l, i) => (
+              <g>
+                <rect x="0" y={i * ROWH + 4} width={W} height={ROWH - 8} class={i % 2 ? 'row odd' : 'row'} />
+                <text x="12" y={i * ROWH + ROWH / 2} dy="0.35em" class="rowl">{l}</text>
+              </g>
+            ))}
+            {connectors.map((c) => <path d={c.d} class={c.amp ? 'cn amp' : 'cn'} />)}
+            {stages.map((s: any, i: number) => (
+              <a href={`#stage-${s.seq}`}>
+                <g class={s.amplifier ? 'card amp' : 'card'} transform={`translate(${cx(i) - CARDW / 2},${cy(s.layer) - CARDH / 2})`}>
+                  <rect width={CARDW} height={CARDH} rx="3" />
+                  <text x="10" y="18" class="cs">{String(s.seq).padStart(2, '0')} · {tacticName(s.tactic)}</text>
+                  <foreignObject x="8" y="24" width={CARDW - 16} height={CARDH - 28}>
+                    <div class="ct">{s.title}</div>
+                  </foreignObject>
+                  {s.amplifier ? <text x={CARDW - 10} y="18" text-anchor="end" class="ampf">▲</text> : null}
+                </g>
+              </a>
+            ))}
+          </svg>
+        </div>
+      </section>
+    ) : (
+      <section class="sec"><div class="panel pending pix">Attack-chain reconstruction for this attack is still being researched.</div></section>
+    )}
+
+    <div class="cols2">
+      <section class="sec stages" aria-labelledby="h-stages">
+        <div class="sec-h"><h2 id="h-stages">STAGES</h2></div>
+        <ol class="st-list">
+          {stages.map((s: any) => (
+            <li id={`stage-${s.seq}`} class={s.amplifier ? 'st amp' : 'st'}>
+              <div class="st-n pix">{String(s.seq).padStart(2, '0')}</div>
+              <div class="st-b">
+                <div class="st-meta">
+                  {tacticUrl(s.tactic) ? <a class="tac" href={tacticUrl(s.tactic)} target="_blank" rel="noopener">{tacticName(s.tactic)}</a> : <span class="tac">{tacticName(s.tactic)}</span>}
+                  <span class="lay pix">{s.layer}</span>
+                  {s.when ? <span class="pix when">{s.when}</span> : null}
+                  {s.confidence ? <span class={`conf c-${s.confidence}`}>{s.confidence}</span> : null}
+                </div>
+                <h3>{s.title}</h3>
+                <p>{s.description}</p>
+                {s.amplifier && s.amplifier_note ? <p class="ampn"><b>▲ AMPLIFIER</b> {s.amplifier_note}</p> : null}
+                <div class="chips2">
+                  {(s.uses || []).map((u: string) => tools[u]?.cve
+                    ? <a class="ch vuln" href={`https://nvd.nist.gov/vuln/detail/${tools[u].cve}`} target="_blank" rel="noopener" title={tools[u].product}>{toolLabel(u)}{tools[u].zero ? ' · 0-day' : ''}</a>
+                    : <span class={`ch k-${tools[u]?.kind || 'tool'}`}>{toolLabel(u)}</span>)}
+                  {(s.techniques || []).map((t: string) => <a class="ch tech" href={mitreUrl(t)} target="_blank" rel="noopener">{t}</a>)}
+                  {(s.source_refs || []).map((r: number) => <a class="ch ref" href={`#src-${r}`}>[{r + 1}]</a>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <aside class="side2">
+        {chain?.exploit_combos?.length ? (
+          <section class="sec">
+            <div class="sec-h"><h2>EXPLOIT COMBOS</h2></div>
+            {chain.exploit_combos.map((c: any) => (
+              <div class="panel combo">
+                <h3>{c.name}</h3>
+                <div class="combo-parts">{c.components.map((u: string, i: number) => <><span class="ch">{toolLabel(u)}</span>{i < c.components.length - 1 ? <span class="plus">+</span> : null}</>)}</div>
+                <p>{c.why_it_worked}</p>
+              </div>
+            ))}
+          </section>
+        ) : null}
+        {chain?.amplifiers?.length ? (
+          <section class="sec">
+            <div class="sec-h"><h2>WHAT AMPLIFIED IT</h2></div>
+            <ul class="amps">
+              {chain.amplifiers.map((m: any) => (
+                <li class="panel"><h3>{m.factor}</h3><p>{m.explanation}</p>
+                  {m.stages?.length ? <div class="chips2">{m.stages.map((q: number) => <a class="ch ref" href={`#stage-${q}`}>stage {q}</a>)}</div> : null}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {chain?.defender_gaps?.length ? (
+          <section class="sec">
+            <div class="sec-h"><h2>DEFENDER GAPS</h2></div>
+            <ul class="gaps">{chain.defender_gaps.map((g: string) => <li>{g}</li>)}</ul>
+          </section>
+        ) : null}
+      </aside>
+    </div>
+
+    <section class="sec" aria-labelledby="h-src">
+      <div class="sec-h"><h2 id="h-src">SOURCES</h2><span class="pix">{a.sources.length} cited</span></div>
+      <ol class="srcs">
+        {a.sources.map((s: any, i: number) => (
+          <li id={`src-${i}`}><a href={s.url} target="_blank" rel="noopener">{s.title}</a>{s.publisher ? <span> — {s.publisher}</span> : null}{s.date ? <span class="pix"> · {s.date}</span> : null}<em class="pix"> {s.type}</em></li>
+        ))}
+      </ol>
+    </section>
+  </article>
+</Base>
+
+<style is:global>
+  .ad { max-width: 1440px; width: 100%; margin: 0 auto; padding: 22px 24px 60px; display: flex; flex-direction: column; gap: 28px; }
+  .back { font-size: 18px; color: var(--text-dim); text-decoration: none; }
+  .back:hover { color: #fff; }
+  .ad-top { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .ad-top .tier { font-size: 12px; padding: 6px 10px; letter-spacing: .06em; }
+  .dates { font-size: 19px; color: var(--text-dim); }
+  .ad-h h1 { margin: 10px 0 0; font: 700 44px/1.05 var(--f-display); color: #fff; }
+  .ad-h .al { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); }
+  .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 20px; align-items: flex-end; }
+  .facts > div { display: flex; flex-direction: column; gap: 4px; }
+  .facts .big { font: 400 64px/.8 var(--f-pixel); color: var(--sig-hot); }
+  .facts b { font: 500 15px var(--f-body); color: #fff; }
+  .facts span:not(.kicker) { font: 20px var(--f-pixel); color: var(--text-mute); }
+  .facts small { font: 16px var(--f-pixel); color: var(--text-mute); }
+  .sum { max-width: 900px; margin: 18px 0 0; font-size: 14px; line-height: 1.7; color: #d0d0d0; }
+
+  .sec { display: flex; flex-direction: column; gap: 12px; }
+  .sec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .sec h2 { margin: 0; font: 700 18px var(--f-display); color: #fff; letter-spacing: .03em; }
+  .sec-h .pix { font-size: 17px; color: var(--text-mute); }
+
+  .diagram { overflow-x: auto; padding: 8px 0; }
+  .diagram svg { display: block; }
+  .diagram .row { fill: rgba(255,255,255,.018); }
+  .diagram .row.odd { fill: rgba(255,255,255,.035); }
+  .diagram .rowl { font: 17px var(--f-pixel); fill: #8d8d8d; }
+  .diagram .cn { fill: none; stroke: #8a8a8a; stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .diagram .cn.amp { stroke: var(--sig-hot); stroke-width: 2.2; stroke-dasharray: 7 5; animation: march 1.2s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .diagram .card rect { fill: #0d0d0d; stroke: #3a3a3a; stroke-width: 1; }
+  .diagram .card.amp rect { fill: #1d0806; stroke: var(--sig-hot); stroke-width: 1.6; filter: drop-shadow(0 0 6px rgba(224,32,27,.6)); }
+  .diagram a:hover .card rect, .diagram a:focus-visible .card rect { stroke: #fff; }
+  .diagram .cs { font: 9px var(--f-display); fill: #a5a5a5; letter-spacing: .04em; }
+  .diagram .card.amp .cs { fill: #ff8a80; }
+  .diagram .ampf { font: 13px var(--f-body); fill: var(--sig-hot); }
+  .diagram .ct { font: 500 12.5px/1.35 var(--f-body); color: #f0f0f0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pending { padding: 18px; font-size: 19px; color: var(--text-mute); }
+
+  .cols2 { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .stages { flex: 999 1 600px; min-width: 0; }
+  .side2 { flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px; }
+  .st-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .st { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 16px 0; border-top: 1px dashed var(--line-2); scroll-margin-top: 20px; }
+  .st:target { background: rgba(224,32,27,.06); }
+  .st-n { font-size: 34px; line-height: 1; color: #6a6a6a; }
+  .st.amp .st-n { color: var(--sig-hot); }
+  .st-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .tac { font: 10px var(--f-display); letter-spacing: .06em; color: #fff; background: #2a0b09; border: 1px solid var(--line-2); padding: 4px 7px; text-decoration: none; }
+  .lay, .when { font-size: 17px; color: var(--text-mute); }
+  .conf { font: 10px var(--f-display); letter-spacing: .05em; padding: 3px 6px; border: 1px solid #444; color: #bbb; }
+  .conf.c-confirmed { border-color: #6fbf73; color: #9ee0a1; }
+  .conf.c-reported { border-color: #c9a227; color: #e8cc6a; }
+  .conf.c-assessed { border-color: #777; color: #aaa; border-style: dashed; }
+  .st h3 { margin: 8px 0 6px; font: 600 16px var(--f-body); color: #fff; }
+  .st p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.65; color: #cfcfcf; }
+  .st .ampn { color: #ffb3ad; }
+  .st .ampn b { font: 10px var(--f-display); color: var(--sig-hot); letter-spacing: .06em; margin-right: 6px; }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch { font: 16px/1 var(--f-pixel); padding: 4px 7px; border: 1px solid #333; color: #ddd; text-decoration: none; background: rgba(13,13,13,.7); }
+  a.ch:hover { border-color: #fff; color: #fff; }
+  .ch.vuln { border-color: var(--sig); color: #ffb3ad; }
+  .ch.tech { border-style: dashed; color: #bdbdbd; }
+  .ch.ref { border-color: transparent; color: var(--text-mute); }
+  .combo { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .combo h3, .amps h3 { margin: 0; font: 600 14px var(--f-body); color: #fff; }
+  .combo-parts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .plus { font: 20px var(--f-pixel); color: var(--sig-hot); }
+  .combo p, .amps p { margin: 0; font-size: 13px; line-height: 1.6; color: #cfcfcf; }
+  .amps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .amps li { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border-left: 2px solid var(--sig-hot); }
+  .gaps { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #cfcfcf; }
+  .srcs { margin: 0; padding-left: 22px; font-size: 13px; line-height: 1.8; color: #bbb; }
+  .srcs li { scroll-margin-top: 20px; }
+  .srcs li:target { background: rgba(224,32,27,.08); }
+  .srcs em { font-style: normal; color: var(--text-mute); font-size: 15px; }
+</style>

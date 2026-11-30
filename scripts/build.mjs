@@ -83,6 +83,19 @@ for (const f of files) {
   (a.geography?.origin_countries || []).forEach((c) => iso(c, 'geography.origin_countries'));
   (a.geography?.target_countries || []).forEach((t) => iso(t.country, 'geography.target_countries'));
   if (actorRegistry) (a.attribution?.actors || []).forEach((x) => { if (!actorRegistry[x.id]) warnings.push(`${a.id}: actor "${x.id}" not in actors.json`); });
+  if (a.attack_chain) {
+    const toolIds = new Set([...(a.tooling?.malware || []).map((m) => m.id), ...(a.tooling?.vulnerabilities || []).map((v) => v.id)]);
+    const seqs = new Set();
+    a.attack_chain.stages.forEach((st, i) => {
+      if (!(st.tactic in vocab.chain_tactics)) errs.push(`${a.id}.attack_chain.stages[${i}].tactic: unknown "${st.tactic}"`);
+      if (!(st.layer in vocab.layers)) errs.push(`${a.id}.attack_chain.stages[${i}].layer: unknown "${st.layer}"`);
+      (st.uses || []).forEach((u) => { if (!toolIds.has(u)) errs.push(`${a.id}.attack_chain.stages[${i}].uses: "${u}" not in tooling`); });
+      (st.source_refs || []).forEach((r) => { if (r >= (a.sources || []).length) errs.push(`${a.id}.attack_chain.stages[${i}].source_refs: ${r} out of range`); });
+      if (seqs.has(st.seq)) errs.push(`${a.id}.attack_chain: duplicate seq ${st.seq}`); seqs.add(st.seq);
+    });
+    (a.attack_chain.exploit_combos || []).forEach((c, i) => c.components.forEach((u) => { if (!toolIds.has(u)) errs.push(`${a.id}.attack_chain.exploit_combos[${i}]: "${u}" not in tooling`); }));
+    (a.attack_chain.amplifiers || []).forEach((m, i) => (m.stages || []).forEach((q) => { if (!seqs.has(q)) errs.push(`${a.id}.attack_chain.amplifiers[${i}]: stage ${q} does not exist`); }));
+  } else warnings.push(`${a.id}: no attack_chain yet`);
   if ((a.sources || []).length < 3) warnings.push(`${a.id}: only ${(a.sources || []).length} sources`);
   errors.push(...errs.map((e) => `${f}: ${e}`));
   attacks.push(a);

@@ -21,6 +21,8 @@ const attacks = idx.map((x) => {
     sources: f.sources.slice(0, 6).map((z) => ({ t: z.title, u: z.url, p: z.publisher || '' })),
     ds: f.dates.start, de: f.dates.end || null,
     rel: (f.relations || []).map((r) => [r.target, r.type]),
+    // compact chain for the network drawer (full detail lives on /attack/<id>)
+    ch: f.attack_chain ? f.attack_chain.stages.map((st) => [st.seq, st.tactic, st.title, st.layer, !!st.amplifier, st.uses || []]) : [],
   };
 });
 const countries = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [v.name, v.development[0], v.lat, v.lon, v.subregion]]));
