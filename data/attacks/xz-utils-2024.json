@@ -1,7 +1,12 @@
 {
   "id": "xz-utils-2024",
   "name": "XZ Utils backdoor (CVE-2024-3094)",
-  "aliases": ["xz backdoor", "liblzma backdoor", "CVE-2024-3094", "Jia Tan backdoor"],
+  "aliases": [
+    "xz backdoor",
+    "liblzma backdoor",
+    "CVE-2024-3094",
+    "Jia Tan backdoor"
+  ],
   "summary": "Over roughly two and a half years a persona calling itself 'Jia Tan' (GitHub JiaT75) gained the trust of the sole maintainer of the XZ Utils compression library, aided by sockpuppet accounts that pressured him to share maintainership. In February-March 2024 the persona shipped release tarballs 5.6.0 and 5.6.1 containing an obfuscated build-time injection that backdoored liblzma and, via the systemd notification patch many distributions apply to OpenSSH, hooked sshd's RSA_public_decrypt to give a key-holder pre-authentication code execution. Microsoft engineer Andres Freund noticed ~0.5 s of extra SSH login latency and disclosed the backdoor on 29 March 2024, before it reached stable releases of major distributions.",
   "why_it_matters": "The clearest known case of a patient, multi-year social-engineering takeover of a critical open-source project to plant a near-universal SSH backdoor. It was caught by chance in pre-release channels, so real-world damage was close to nil, but it exposed how much internet infrastructure depends on unpaid single maintainers and reshaped the open-source supply-chain security debate.",
   "dates": {
@@ -11,19 +16,29 @@
     "disclosed": "2024-03-29",
     "precision": "day"
   },
-  "categories": ["supply-chain", "pre-positioning"],
+  "categories": [
+    "supply-chain",
+    "pre-positioning"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "jia-tan",
         "name": "Jia Tan (JiaT75) persona",
-        "aliases": ["JiaT75", "Jigar Kumar (sockpuppet)", "Dennis Ens (sockpuppet)"],
+        "aliases": [
+          "JiaT75",
+          "Jigar Kumar (sockpuppet)",
+          "Dennis Ens (sockpuppet)"
+        ],
         "type": "unknown"
       }
     ],
     "confidence": "unknown",
     "attributed_by": [],
-    "motive": ["espionage", "unknown"],
+    "motive": [
+      "espionage",
+      "unknown"
+    ],
     "notes": "No government or major vendor has publicly attributed the operation to a specific state or group. The persona's patience, operational security and the sophistication of the payload (Ed448-signed command execution reachable only by the key holder) lead many analysts to suspect a state service, but this is inference, not attribution. A dedicated persona id is used because the persona is the only identifiable actor."
   },
   "geography": {
@@ -33,15 +48,36 @@
     "global": false
   },
   "targets": {
-    "sectors": ["technology", "internet-services"],
+    "sectors": [
+      "technology",
+      "internet-services"
+    ],
     "organizations": [
-      {"name": "Tukaani Project (XZ Utils)", "sector": "technology", "impact": "Maintainership hijacked; malicious releases 5.6.0 and 5.6.1 published; project repo temporarily disabled by GitHub."},
-      {"name": "Debian", "sector": "technology", "impact": "Backdoored 5.6.0/5.6.1 packages in unstable (sid) and testing; not in stable."},
-      {"name": "Fedora Project / Red Hat", "country": "US", "sector": "technology", "impact": "Backdoored versions in Fedora Rawhide and Fedora 40 beta; Red Hat assigned CVE-2024-3094. RHEL unaffected."}
+      {
+        "name": "Tukaani Project (XZ Utils)",
+        "sector": "technology",
+        "impact": "Maintainership hijacked; malicious releases 5.6.0 and 5.6.1 published; project repo temporarily disabled by GitHub."
+      },
+      {
+        "name": "Debian",
+        "sector": "technology",
+        "impact": "Backdoored 5.6.0/5.6.1 packages in unstable (sid) and testing; not in stable."
+      },
+      {
+        "name": "Fedora Project / Red Hat",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Backdoored versions in Fedora Rawhide and Fedora 40 beta; Red Hat assigned CVE-2024-3094. RHEL unaffected."
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["software-supply-chain", "endpoint-os", "identity-auth", "human"],
+  "layers": [
+    "software-supply-chain",
+    "endpoint-os",
+    "identity-auth",
+    "human"
+  ],
   "kill_chain": {
     "initial_access": [
       "Long-term social engineering: persona contributed benign patches from Oct 2021, sockpuppets (Jigar Kumar, Dennis Ens) pressured the burned-out maintainer in 2022 to add a co-maintainer",
@@ -59,16 +95,285 @@
       "Pre-authentication remote command execution in sshd for the holder of the attacker's private key (no effect for anyone else)",
       "Only activated on x86-64 Linux glibc builds made via Debian or RPM packaging"
     ],
-    "mitre_techniques": ["T1195.002", "T1195.001", "T1027", "T1554", "T1556", "T1574.006"]
+    "mitre_techniques": [
+      "T1195.002",
+      "T1195.001",
+      "T1027",
+      "T1554",
+      "T1556",
+      "T1574.006"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "xz-backdoor", "name": "XZ / liblzma backdoor", "kind": "rat-backdoor", "role": "Build-time injected liblzma code hooking sshd authentication"}
+      {
+        "id": "xz-backdoor",
+        "name": "XZ / liblzma backdoor",
+        "kind": "rat-backdoor",
+        "role": "Build-time injected liblzma code hooking sshd authentication"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2024-3094", "name": "XZ Utils backdoor", "vendor": "Tukaani Project", "product": "XZ Utils / liblzma 5.6.0-5.6.1", "zero_day": true}
+      {
+        "id": "CVE-2024-3094",
+        "name": "XZ Utils backdoor",
+        "vendor": "Tukaani Project",
+        "product": "XZ Utils / liblzma 5.6.0-5.6.1",
+        "zero_day": true
+      },
+      {
+        "id": "tech-maintainer-social-engineering",
+        "name": "Takeover of a single burned-out maintainer's project via a long-con contributor persona and sockpuppet pressure",
+        "vendor": "Tukaani Project",
+        "product": "XZ Utils project governance",
+        "zero_day": false
+      },
+      {
+        "id": "tech-sshd-libsystemd-linkage",
+        "name": "Distribution OpenSSH patch linking sshd to libsystemd (sd_notify), which pulls liblzma into the sshd process",
+        "vendor": "Debian / Fedora and derivatives",
+        "product": "OpenSSH (distribution-patched)",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "Malicious build-to-host.m4 shipped only in release tarballs, which the persona controlled; payload hidden in test files bad-3-corrupt_lzma2.xz and good-large_compressed.lzma. No command-and-control infrastructure: the backdoor waited for inbound commands signed with the attacker's key."
+  },
+  "attack_chain": {
+    "summary": "The xz attack combined a two-year social-engineering campaign with a build-system trojan engineered to survive review. The 'Jia Tan' persona earned co-maintainership of XZ Utils while sockpuppets pressured its burned-out sole maintainer, then laid groundwork (IFUNC CRC resolvers, an oss-fuzz IFUNC opt-out) before committing an encrypted payload disguised as binary test fixtures. Only the release tarballs carried a modified m4/build-to-host.m4 that, during Debian/RPM builds on x86-64 glibc with GCC/GNU ld, decoded those fixtures and linked a malicious object into liblzma. Because distributions patch OpenSSH to call sd_notify through libsystemd, which depends on liblzma, the backdoor ran inside sshd: its IFUNC resolver hijacked dynamic linking to replace RSA_public_decrypt, giving only the holder of an Ed448 private key pre-authentication root command execution. Andres Freund caught it on 28-29 March 2024 from ~0.5 s of extra SSH login latency, before it reached stable distribution releases.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Jia Tan persona builds trust",
+        "description": "From 29 October 2021 the 'Jia Tan' (JiaT75) persona sent benign patches to xz-devel. In April-June 2022 sockpuppets 'Jigar Kumar' and 'Dennis Ens' complained about slow progress and pushed maintainer Lasse Collin to hand over maintainership, exploiting his publicly stated burnout.",
+        "techniques": [
+          "T1585.001",
+          "T1199"
+        ],
+        "uses": [
+          "tech-maintainer-social-engineering"
+        ],
+        "layer": "human",
+        "when": "2021-10-29 to 2022-06",
+        "amplifier": true,
+        "amplifier_note": "A ubiquitous dependency maintained by one unpaid, overstretched person had no second reviewer to resist the handover.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "privilege-escalation",
+        "title": "Commit and release rights obtained",
+        "description": "Jia Tan's commits were merged from June 2022; by 29 June Collin called the persona 'practically a co-maintainer'. Added to the Tukaani GitHub organisation (Oct 2022), merging directly by Dec 2022, and tagging and building release tarballs from v5.4.2 (18 Mar 2023).",
+        "techniques": [
+          "T1078"
+        ],
+        "uses": [
+          "tech-maintainer-social-engineering"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2022-06 to 2023-03-18",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "defense-evasion",
+        "title": "IFUNC groundwork and fuzzing blind spot",
+        "description": "GNU indirect-function (IFUNC) CRC patches from a 'Hans Jansen' persona were merged on 22 June 2023, providing the resolver hook later abused; on 7 July 2023 Jia Tan disabled IFUNC in oss-fuzz builds, keeping that code path out of continuous fuzzing.",
+        "techniques": [
+          "T1562"
+        ],
+        "uses": [
+          "tech-maintainer-social-engineering"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2023-06-22 to 2023-07-07",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "resource-development",
+        "title": "Payload hidden as binary test fixtures",
+        "description": "On 23 February 2024 the encrypted/obfuscated backdoor was committed inside tests/files/bad-3-corrupt_lzma2.xz and tests/files/good-large_compressed.lzma, files no test actually used; binary fixtures in a compression library look innocuous to reviewers.",
+        "techniques": [
+          "T1027.009",
+          "T1027"
+        ],
+        "uses": [
+          "xz-backdoor"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2024-02-23",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "initial-access",
+        "title": "Tarball-only build-time injection (5.6.0)",
+        "description": "The 5.6.0 release tarball (24 Feb 2024) shipped an m4/build-to-host.m4 not present in git. At the end of configure it ran an obfuscated script that decoded the test files (byte substitution plus an RC4-like decryption) into a second-stage script, which modified src/liblzma/Makefile to link a malicious object into liblzma, but only for x86-64 Linux, GCC with GNU ld, and builds run under dpkg or rpm packaging.",
+        "techniques": [
+          "T1195.002",
+          "T1195.001"
+        ],
+        "uses": [
+          "CVE-2024-3094",
+          "xz-backdoor"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2024-02-24",
+        "amplifier": true,
+        "amplifier_note": "Distributions build from upstream tarballs, not git, so the injection bypassed anyone reviewing the repository; gating on distro build environments hid it from developer builds and casual reproduction.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "propagation",
+        "title": "5.6.1 fix-up and push into distros",
+        "description": "After Red Hat reported Valgrind errors in _get_cpuid (4 Mar), a purported fix and new backdoor fixtures shipped as 5.6.1 (9 Mar). Jia Tan lobbied Fedora to take 5.6.x for Fedora 40 and 'Hans Jansen' filed a Debian bug (25 Mar) asking for 5.6.1. Backdoored builds reached Fedora Rawhide/40 beta, Debian testing/unstable, openSUSE Tumbleweed, Kali and others. Meanwhile systemd merged a change (5 Mar) to dlopen compression libraries, which would have cut the liblzma path into sshd, adding time pressure.",
+        "techniques": [
+          "T1195.002"
+        ],
+        "uses": [
+          "CVE-2024-3094",
+          "xz-backdoor"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2024-03-04 to 2024-03-28",
+        "amplifier": true,
+        "amplifier_note": "Social pressure on packagers aimed to land the backdoor in stable enterprise releases (Fedora 40, Debian) before discovery or the systemd change.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "persistence",
+        "title": "IFUNC/audit-hook hijack of RSA_public_decrypt",
+        "description": "Distro-patched sshd links libsystemd, which loads liblzma. Because sshd is linked with -z now, liblzma's crc32/crc64 IFUNC resolvers run at startup and call the injected _get_cpuid, which checks argv[0]=/usr/sbin/sshd, TERM unset, LANG set and no LD_DEBUG/LD_PROFILE, then installs a temporary rtld-audit (symbind64) hook and, while the GOT is still writable before RELRO, redirects RSA_public_decrypt (with EVP_PKEY_set1_RSA and RSA_get0_key also targeted) to backdoor code. String comparisons use a trie lookup to avoid revealing symbol names.",
+        "techniques": [
+          "T1574.006",
+          "T1556",
+          "T1554"
+        ],
+        "uses": [
+          "xz-backdoor",
+          "tech-sshd-libsystemd-linkage"
+        ],
+        "layer": "endpoint-os",
+        "when": "at every sshd start on affected hosts",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "execution",
+        "title": "Key-locked pre-auth command execution",
+        "description": "A client presents an SSH certificate whose CA RSA modulus N carries a ChaCha20-encrypted payload (key derived from the attacker's Ed448 public key). The hook decrypts it, verifies an Ed448 signature over the command bound to the server's host key, and for request type 2 passes the command to system() as root before authentication, leaving no normal sshd log entry; invalid payloads fall through to the real RSA_public_decrypt. No in-the-wild use is known.",
+        "techniques": [
+          "T1059.004",
+          "T1556"
+        ],
+        "uses": [
+          "xz-backdoor",
+          "CVE-2024-3094"
+        ],
+        "layer": "identity-auth",
+        "when": "capability; never observed used",
+        "amplifier": true,
+        "amplifier_note": "NOBUS design: only the key holder can trigger it, so internet scanning could not detect affected hosts and no rival could hijack it.",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          3
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Maintainer takeover + tarball-only build injection",
+        "components": [
+          "tech-maintainer-social-engineering",
+          "xz-backdoor",
+          "CVE-2024-3094"
+        ],
+        "why_it_worked": "Release-manager rights let the attacker ship tarballs that differ from git; distributions trust signed upstream tarballs and review git, so the payload (binary fixtures in git, the trigger only in the tarball) was invisible in both places individually."
+      },
+      {
+        "name": "Downstream sshd-libsystemd patch + IFUNC resolver hijack",
+        "components": [
+          "tech-sshd-libsystemd-linkage",
+          "xz-backdoor"
+        ],
+        "why_it_worked": "OpenSSH upstream never uses liblzma; a distro patch for systemd readiness notification made a compression library a dependency of the root-running SSH daemon, and IFUNC resolvers executing early under -z now gave the backdoor a window to rewrite the GOT before RELRO locked it."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Single-maintainer critical dependency",
+        "explanation": "XZ/liblzma is in nearly every Linux distribution, but one unpaid maintainer controlled releases, making social engineering the cheapest path into the OS supply chain.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Tarball/git divergence",
+        "explanation": "Autotools release tarballs legitimately contain generated files not in git, giving a hiding place for the malicious m4 that repository review would never see.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Distro patch transitively exposing sshd",
+        "explanation": "The systemd notification patch turned a library compromise into a remote, pre-auth, root-level foothold on internet-facing SSH servers.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Automated downstream packaging",
+        "explanation": "Rolling and pre-release distributions ingested 5.6.x within days, and packagers were lobbied to accelerate inclusion in stable releases.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Key-locked trigger",
+        "explanation": "Without the Ed448 private key the backdoor was dormant and undetectable by network scanning, maximising expected lifetime.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No reproducible-build check comparing release tarballs against the tagged git tree",
+      "No funding, co-maintainer vetting or succession process for critical single-maintainer projects",
+      "Binary test fixtures and build-system (m4/autotools) changes not treated as high-risk review targets",
+      "Fuzzing configuration changes (IFUNC disabled in oss-fuzz) accepted without scrutiny",
+      "Distribution patches widening sshd's library dependency surface (libsystemd -> liblzma)",
+      "Detection relied on one engineer noticing ~0.5 s latency and Valgrind errors rather than systematic integrity checks"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -94,7 +399,14 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 0, "physical": 0, "scale": 2, "societal": 0, "strategic": 3, "novelty": 4},
+    "dimensions": {
+      "economic": 0,
+      "physical": 0,
+      "scale": 2,
+      "societal": 0,
+      "strategic": 3,
+      "novelty": 4
+    },
     "rationale": "Scored on what happened, not what could have happened. Economic, physical and societal are 0: caught before stable releases, no confirmed exploitation. Scale 2: backdoored builds reached several distributions' development channels. Strategic 3: a landmark for open-source supply-chain policy debate and government advisories, but no attribution, sanctions or indictments. Novelty 4: a multi-year maintainer-takeover operation paired with an exceptionally engineered, key-locked sshd backdoor hidden in build artefacts is a first of its kind globally. Had it reached stable Debian/RHEL, it would plausibly have rated among the most severe supply-chain compromises ever."
   },
   "response": {
@@ -104,18 +416,47 @@
       "CISA alert of 29 March 2024 urging downgrade to 5.4.6",
       "Renewed government and foundation focus (e.g. OpenSSF/OpenJS warnings) on maintainer social-engineering and funding of critical open-source projects"
     ],
-    "takedowns": ["GitHub temporarily disabled the xz repository and the Jia Tan account"]
+    "takedowns": [
+      "GitHub temporarily disabled the xz repository and the Jia Tan account"
+    ]
   },
   "timeline": [
-    {"date": "2021-10-29", "event": "'Jia Tan' sends first innocuous patch to xz-devel mailing list"},
-    {"date": "2022-04-22", "event": "Sockpuppet 'Jigar Kumar' begins pressure emails about slow maintenance"},
-    {"date": "2022-06-29", "event": "Maintainer Lasse Collin says Jia Tan is 'practically a co-maintainer already'"},
-    {"date": "2023-03-18", "event": "Jia Tan tags first release, v5.4.2"},
-    {"date": "2024-02-23", "event": "Backdoor binaries committed disguised as test files"},
-    {"date": "2024-02-24", "event": "Backdoored v5.6.0 tarball released"},
-    {"date": "2024-03-09", "event": "v5.6.1 released with updated backdoor"},
-    {"date": "2024-03-28", "event": "Andres Freund privately notifies Debian and distros list; Red Hat assigns CVE-2024-3094"},
-    {"date": "2024-03-29", "event": "Public disclosure on oss-security; CISA alert"}
+    {
+      "date": "2021-10-29",
+      "event": "'Jia Tan' sends first innocuous patch to xz-devel mailing list"
+    },
+    {
+      "date": "2022-04-22",
+      "event": "Sockpuppet 'Jigar Kumar' begins pressure emails about slow maintenance"
+    },
+    {
+      "date": "2022-06-29",
+      "event": "Maintainer Lasse Collin says Jia Tan is 'practically a co-maintainer already'"
+    },
+    {
+      "date": "2023-03-18",
+      "event": "Jia Tan tags first release, v5.4.2"
+    },
+    {
+      "date": "2024-02-23",
+      "event": "Backdoor binaries committed disguised as test files"
+    },
+    {
+      "date": "2024-02-24",
+      "event": "Backdoored v5.6.0 tarball released"
+    },
+    {
+      "date": "2024-03-09",
+      "event": "v5.6.1 released with updated backdoor"
+    },
+    {
+      "date": "2024-03-28",
+      "event": "Andres Freund privately notifies Debian and distros list; Red Hat assigns CVE-2024-3094"
+    },
+    {
+      "date": "2024-03-29",
+      "event": "Public disclosure on oss-security; CISA alert"
+    }
   ],
   "relations": [],
   "notable_facts": [
@@ -129,17 +470,71 @@
     "Exact list of distributions that shipped exploitable builds varies by source; Arch shipped 5.6.x but does not link sshd to liblzma"
   ],
   "sources": [
-    {"title": "backdoor in upstream xz/liblzma leading to ssh server compromise", "publisher": "oss-security (Andres Freund)", "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4", "type": "other", "date": "2024-03-29", "supports": ["summary", "kill_chain", "tooling", "notable_facts"]},
-    {"title": "Reported Supply Chain Compromise Affecting XZ Utils Data Compression Library, CVE-2024-3094", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094", "type": "government", "date": "2024-03-29", "supports": ["tooling.vulnerabilities", "response.policy_changes"]},
-    {"title": "Timeline of the xz open source attack", "publisher": "Russ Cox (research.swtch.com)", "url": "https://research.swtch.com/xz-timeline", "type": "other", "date": "2024-04", "supports": ["timeline", "dates", "attribution"]},
-    {"title": "XZ backdoor story – Initial analysis", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/xz-backdoor-story-part-1/112354/", "type": "vendor-report", "date": "2024-04-12", "supports": ["kill_chain", "tooling.malware"]}
+    {
+      "title": "backdoor in upstream xz/liblzma leading to ssh server compromise",
+      "publisher": "oss-security (Andres Freund)",
+      "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+      "type": "other",
+      "date": "2024-03-29",
+      "supports": [
+        "summary",
+        "kill_chain",
+        "tooling",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Reported Supply Chain Compromise Affecting XZ Utils Data Compression Library, CVE-2024-3094",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094",
+      "type": "government",
+      "date": "2024-03-29",
+      "supports": [
+        "tooling.vulnerabilities",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Timeline of the xz open source attack",
+      "publisher": "Russ Cox (research.swtch.com)",
+      "url": "https://research.swtch.com/xz-timeline",
+      "type": "other",
+      "date": "2024-04",
+      "supports": [
+        "timeline",
+        "dates",
+        "attribution"
+      ]
+    },
+    {
+      "title": "XZ backdoor story – Initial analysis",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/xz-backdoor-story-part-1/112354/",
+      "type": "vendor-report",
+      "date": "2024-04-12",
+      "supports": [
+        "kill_chain",
+        "tooling.malware"
+      ]
+    },
+    {
+      "title": "xzbot: notes, honeypot, and exploit demo for the xz backdoor (CVE-2024-3094)",
+      "publisher": "Anthony Weems (GitHub)",
+      "url": "https://github.com/amlweems/xzbot",
+      "type": "other",
+      "date": "2024-04",
+      "supports": [
+        "attack_chain"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
       "Actor identity unknown",
       "No authoritative count of systems that ran the backdoored build",
-      "Ed448/key-locked command execution detail comes from community reverse engineering, not the cited initial post"
+      "Ed448/key-locked command execution detail comes from community reverse engineering, not the cited initial post",
+      "attack_chain: the backdoor was found before anyone is known to have triggered it, so stage 8 describes a capability reconstructed by community reverse engineering (xzbot, Kaspersky), not observed use; no victims of actual exploitation are documented."
     ],
     "last_reviewed": "2026-11-30"
   }

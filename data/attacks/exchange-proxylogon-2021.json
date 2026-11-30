@@ -193,7 +193,11 @@
         "name": "DearCry ransomware",
         "kind": "ransomware",
         "role": "Opportunistic secondary actors encrypted unpatched Exchange servers"
-      }
+      },
+      {"id": "simpleseesharp", "name": "SIMPLESEESHARP", "kind": "rat-backdoor", "role": "Minimal ASPX web shell used to drop SPORTSBALL (Volexity)"},
+      {"id": "sportsball", "name": "SPORTSBALL", "kind": "rat-backdoor", "role": "Larger ASPX web shell (Volexity)"},
+      {"id": "aspxspy", "name": "ASPXSPY", "kind": "rat-backdoor", "role": "Public ASPX web shell used post-exploitation"},
+      {"id": "7zip-winrar", "name": "7-Zip / WinRAR", "kind": "legit-tool-abused", "role": "Archiving stolen mailboxes for exfiltration"}
     ],
     "vulnerabilities": [
       {
@@ -322,6 +326,143 @@
     "Number of victims: estimates ranged from 30,000 US organisations to 250,000+ servers globally; no authoritative count.",
     "Source of the pre-patch exploit leak to multiple groups is unconfirmed."
   ],
+  "attack_chain": {
+    "summary": "HAFNIUM used the pre-authentication SSRF CVE-2021-26855 from 3 January 2021, first purely to read mailboxes through Exchange Web Services as the Exchange server itself, then chained it with the post-authentication file-write bugs CVE-2021-27065 (via Set-OabVirtualDirectory) and CVE-2021-26858 to drop ASPX web shells such as China Chopper variants, SIMPLESEESHARP/SPORTSBALL and ASPXSPY; CVE-2021-26857 (Unified Messaging deserialisation) gave SYSTEM code execution where needed. From the shells, operators dumped LSASS with ProcDump or comsvcs.dll, stole NTDS.dit, moved with PsExec, exported mailboxes with Exchange PowerShell snap-ins and exfiltrated 7-Zip/WinRAR archives, typically to MEGA. In late February the chain was in the hands of at least ten APT groups before Microsoft's 2 March patch, and after it became public, internet-wide automated exploitation left web shells on tens of thousands of servers that ransomware (DearCry, Black Kingdom) and cryptominer crews then reused.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Pre-auth SSRF CVE-2021-26855 to steal mail via EWS",
+        "description": "From 3 January 2021 HAFNIUM sent crafted unauthenticated requests to OWA static resource paths (e.g. /owa/auth/Current/themes/resources/) that the Exchange front end proxied to the back end as the server's own identity, combined with SOAP calls to Exchange Web Services, to download entire mailboxes. On single servers the target's SID was needed; in a DAG only the email address.",
+        "techniques": ["T1190", "T1114.002"],
+        "uses": ["CVE-2021-26855"],
+        "layer": "enterprise-application",
+        "when": "2021-01-03",
+        "confidence": "confirmed",
+        "source_refs": [6, 0]
+      },
+      {
+        "seq": 2,
+        "tactic": "execution",
+        "title": "Chain to file-write RCE (27065/26858) and 26857",
+        "description": "Authenticated as the server via the SSRF, the attacker abused CVE-2021-27065 in the ECP Set-OabVirtualDirectory path (and CVE-2021-26858) to write attacker-controlled content to an arbitrary path, i.e. an .aspx file in a web-accessible directory. CVE-2021-26857, an insecure deserialisation in the Unified Messaging service, gave code execution as SYSTEM when admin context was obtained.",
+        "techniques": ["T1190", "T1059.001"],
+        "uses": ["CVE-2021-26855", "CVE-2021-27065", "CVE-2021-26858", "CVE-2021-26857"],
+        "layer": "enterprise-application",
+        "when": "2021-01 to 2021-03",
+        "confidence": "confirmed",
+        "source_refs": [0, 6, 1]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "ASPX web shells in aspnet_client and OWA paths",
+        "description": "Web shells (China Chopper variants, SIMPLESEESHARP dropping SPORTSBALL, ASPXSPY) were written to C:\\inetpub\\wwwroot\\aspnet_client\\ (and system_web\\) and Exchange FrontEnd\\HttpProxy\\owa\\auth\\ with generic names such as web.aspx, help.aspx, shell.aspx, giving w3wp.exe-hosted command execution that survived patching.",
+        "techniques": ["T1505.003"],
+        "uses": ["china-chopper", "simpleseesharp", "sportsball", "aspxspy"],
+        "layer": "enterprise-application",
+        "when": "2021-01 onward",
+        "amplifier": true,
+        "amplifier_note": "Shells persisted after the 2 March patch, so patched-but-not-hunted servers stayed compromised (DOJ later removed shells under court order).",
+        "confidence": "confirmed",
+        "source_refs": [0, 6, 3]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "LSASS dumps, NTDS.dit theft, PsExec movement",
+        "description": "Operators dumped LSASS with ProcDump or rundll32 comsvcs.dll MiniDump, stole copies of NTDS.dit, added domain accounts and moved laterally with PsExec. Exchange servers hold high AD privileges, so this quickly reached domain-wide credentials.",
+        "techniques": ["T1003.001", "T1003.003", "T1136.002", "T1569.002", "T1021.002"],
+        "uses": ["procdump", "psexec"],
+        "layer": "identity-auth",
+        "when": "2021-01 to 2021-03",
+        "confidence": "confirmed",
+        "source_refs": [0, 6]
+      },
+      {
+        "seq": 5,
+        "tactic": "collection",
+        "title": "Mailbox export, OAB download, exfil to MEGA",
+        "description": "Exchange PowerShell snap-ins were loaded to export mailbox data, the offline address book was downloaded, data was compressed with 7-Zip/WinRAR and typically exfiltrated to file-sharing sites such as MEGA. Nishang Invoke-PowerShellTcpOneLine and PowerCat provided reverse shells.",
+        "techniques": ["T1114.002", "T1560.001", "T1567.002", "T1059.001"],
+        "uses": ["7zip-winrar", "nishang"],
+        "layer": "email-collaboration",
+        "when": "2021-01 to 2021-03",
+        "confidence": "confirmed",
+        "source_refs": [0, 6]
+      },
+      {
+        "seq": 6,
+        "tactic": "initial-access",
+        "title": "Exploit proliferates to ~10 APT groups pre-patch",
+        "description": "From roughly 26-28 February, days before the patch, exploitation shifted to automated mass targeting and ESET observed at least ten APT groups (e.g. Tick, LuckyMouse, Calypso, Winnti, Tonto Team, Mikroceen, Websiic) using the chain, several before 2 March.",
+        "techniques": ["T1190", "T1595.002"],
+        "uses": ["CVE-2021-26855", "CVE-2021-27065"],
+        "layer": "enterprise-application",
+        "when": "2021-02-26 to 2021-03-02",
+        "amplifier": true,
+        "amplifier_note": "Pre-patch spread to many independent actors turned a targeted espionage capability into a global free-for-all.",
+        "confidence": "confirmed",
+        "source_refs": [2]
+      },
+      {
+        "seq": 7,
+        "tactic": "initial-access",
+        "title": "Post-disclosure internet-wide mass exploitation",
+        "description": "After Microsoft's 2 March out-of-band patch and IOC release, actors reverse-engineered the fixes and scanned the whole IPv4 space for unpatched on-prem Exchange, dropping web shells on tens of thousands of servers within days; CISA issued ED 21-02 and AA21-062A.",
+        "techniques": ["T1190", "T1505.003"],
+        "uses": ["CVE-2021-26855", "CVE-2021-27065", "china-chopper"],
+        "layer": "enterprise-application",
+        "when": "2021-03-02 onward",
+        "amplifier": true,
+        "amplifier_note": "Tens of thousands of internet-facing servers, many at small organisations without IR capacity.",
+        "confidence": "confirmed",
+        "source_refs": [1, 2]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Secondary ransomware and cryptomining",
+        "description": "Opportunistic criminals reused access to deploy DearCry and Black Kingdom ransomware and cryptominers on unpatched or already-backdoored servers.",
+        "techniques": ["T1486", "T1496"],
+        "uses": ["dearcry"],
+        "layer": "enterprise-application",
+        "when": "2021-03-09 onward",
+        "confidence": "reported",
+        "source_refs": [1, 2]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Pre-auth SSRF supplies the auth the file-write bugs need",
+        "components": ["CVE-2021-26855", "CVE-2021-27065", "CVE-2021-26858"],
+        "why_it_worked": "CVE-2021-27065/26858 alone required an authenticated admin; CVE-2021-26855 let an anonymous attacker act as the Exchange server itself, turning two post-auth bugs into unauthenticated remote code execution."
+      },
+      {
+        "name": "Web shell + LSASS dump on a high-privilege server",
+        "components": ["china-chopper", "procdump", "psexec"],
+        "why_it_worked": "Exchange runs with extensive AD permissions and caches privileged logons; a shell in w3wp.exe plus an LSASS dump gave domain credentials, which PsExec then used to reach the rest of the network."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "On-prem Exchange is internet-facing by design",
+        "explanation": "OWA/ECP/EWS must be reachable from the internet, so a pre-auth bug was directly exploitable on every unpatched server worldwide.",
+        "stages": [1, 6, 7]
+      },
+      {
+        "factor": "Exploit spread to many actors before the patch",
+        "explanation": "At least ten groups had the chain around patch day, collapsing the usual gap between targeted use and mass exploitation.",
+        "stages": [6]
+      },
+      {
+        "factor": "Patching did not remove existing web shells",
+        "explanation": "Organisations that patched without hunting remained backdoored; secondary actors and ransomware reused shells left by others.",
+        "stages": [3, 7, 8]
+      }
+    ],
+    "defender_gaps": ["OWA/ECP exposed directly to the internet without pre-authentication reverse proxy or VPN", "No file-integrity monitoring of aspnet_client and Exchange web directories", "Patching without compromise assessment and web-shell hunting", "LSASS not protected (no Credential Guard/RunAsPPL); Exchange AD permissions not reduced", "Small organisations lacked capacity to patch within the days-wide window"]
+  },
   "sources": [
     {
       "title": "HAFNIUM targeting Exchange Servers with 0-day exploits",
@@ -387,13 +528,15 @@
         "response.indictments",
         "attribution"
       ]
-    }
+    },
+    {"title": "Operation Exchange Marauder: Active Exploitation of Multiple Zero-Day Microsoft Exchange Vulnerabilities", "publisher": "Volexity", "url": "https://www.volexity.com/blog/2021/03/02/active-exploitation-of-microsoft-exchange-zero-day-vulnerabilities/", "type": "vendor-report", "date": "2021-03-02", "supports": ["attack_chain", "timeline"]}
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
       "No reliable victim count or cost total",
-      "Non-US victim breakdown incomplete"
+      "Non-US victim breakdown incomplete",
+      "How multiple unrelated APT groups obtained the exploit chain before the 2 March patch remains unexplained (leak from MAPP or independent discovery)"
     ],
     "last_reviewed": "2026-11-30"
   }

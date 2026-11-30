@@ -166,6 +166,30 @@
         "name": "rsocx",
         "kind": "legit-tool-abused",
         "role": "Reverse SOCKS5 proxy to C2"
+      },
+      {
+        "id": "lazywiper",
+        "name": "LazyWiper",
+        "kind": "wiper",
+        "role": "PowerShell file-overwrite wiper pushed by Group Policy at the manufacturing company; CERT Polska assesses the overwrite routine was LLM-generated"
+      },
+      {
+        "id": "hmi-wiper",
+        "name": "Unnamed HMI wiper",
+        "kind": "wiper",
+        "role": "Wiper run on Windows hosts carrying substation HMI software at renewable sites; CERT Polska says it cannot be used for attribution"
+      },
+      {
+        "id": "corrupted-rtu-firmware",
+        "name": "Corrupted RTU firmware images",
+        "kind": "other",
+        "role": "Malicious/corrupted firmware uploaded to Hitachi Energy RTU560 controllers to brick them"
+      },
+      {
+        "id": "group-policy-objects",
+        "name": "Active Directory Group Policy",
+        "kind": "legit-tool-abused",
+        "role": "Distribution of DynoWiper (from a domain controller) and LazyWiper across Windows domains"
       }
     ],
     "vulnerabilities": [
@@ -173,9 +197,339 @@
         "id": "private-apn-flat-network",
         "name": "Private APN without device isolation",
         "zero_day": false
+      },
+      {
+        "id": "tech-fortigate-vpn-no-mfa-default-creds",
+        "name": "Internet-exposed FortiGate VPN with config-defined accounts, default credentials and no MFA",
+        "vendor": "Fortinet",
+        "product": "FortiGate (operator configuration)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-ics-default-credentials",
+        "name": "Default credentials / default FTP account on substation field devices and HMI hosts",
+        "vendor": "Hitachi Energy, Mikronika, Moxa",
+        "product": "RTU560, Relion 650, Mikronika RTU/HMI, Moxa NPort",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2024-2617",
+        "name": "Hitachi Energy RTU500 series unsigned firmware update acceptance",
+        "vendor": "Hitachi Energy",
+        "product": "RTU500 series (incl. RTU560)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-leaked-fortigate-config",
+        "name": "FortiGate configuration previously stolen and published on a criminal forum",
+        "vendor": "Fortinet",
+        "product": "FortiGate (manufacturing victim)",
+        "zero_day": false
       }
     ],
     "infrastructure_notes": "CERT Polska: compromised VPS servers and routers plus anonymisation infrastructure overlapping with the FSB Center 16 cluster. ESET: rsocx connected to a server likely compromised at a Vladivostok programming school. DynoWiper PDB path contains user 'vagrant'."
+  },
+  "attack_chain": {
+    "summary": "The operation had two tracks that converged on 29 December 2025. At a large CHP plant the actor sat from about March 2025, stealing operational data and privileged Active Directory credentials, then on 26 and 29 December tried three successive DynoWiper builds pushed by Group Policy from a domain controller and run from a network share, all stopped by EDR. At 30+ wind and solar grid-connection substations the actor came in through internet-exposed FortiGate VPN concentrators with MFA-less, default-credential accounts (and, per CERT Polska's follow-up, through a private APN that let any device reach any other), then ran a partially automated plan that used default credentials on Hitachi Energy RTU560s (uploading corrupted firmware), Relion 650 relays (via a default FTP account), Mikronika controllers and Moxa NPort serial servers (factory reset, password change, IP reassignment), and wiped the Windows HMI hosts. The combination of firmware destruction plus HMI wiping removed both remote and local visibility for the DSO, echoing Sandworm's 2015 Ukraine playbook, while generation itself continued.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Long-term foothold at large CHP plant",
+        "description": "From about March 2025 the actor had access to the CHP plant's IT network, conducting reconnaissance, unauthorised data access and credential harvesting (detected through July 2025) and stealing sensitive operational information. The entry vector is not given on CERT Polska's summary page; Help Net Security's summary groups it with internet-exposed FortiGate VPN access.",
+        "techniques": [
+          "T1133",
+          "T1078"
+        ],
+        "uses": [
+          "tech-fortigate-vpn-no-mfa-default-creds"
+        ],
+        "layer": "network-edge",
+        "when": "~2025-03",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "credential-access",
+        "title": "Privileged AD credentials; Rubeus, LSASS, rsocx",
+        "description": "The actor obtained privileged Active Directory accounts enabling lateral movement across servers and workstations. ESET saw an attempted download of Rubeus to the user Downloads folder, an attempted LSASS dump via Windows Task Manager (early Dec 2025), and an attempt to run the rsocx reverse SOCKS5 proxy to 31.172.71.5:8008, likely a compromised server at a Vladivostok programming school.",
+        "techniques": [
+          "T1003.001",
+          "T1558",
+          "T1090",
+          "T1021"
+        ],
+        "uses": [
+          "rubeus",
+          "rsocx"
+        ],
+        "layer": "identity-auth",
+        "when": "2025 to early 2025-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "FortiGate VPN logins at 30+ renewable substations",
+        "description": "Each affected wind/PV grid-connection site had an internet-exposed FortiGate acting as VPN concentrator and firewall; the VPN allowed authentication to accounts defined in the device configuration with default credentials and no MFA.",
+        "techniques": [
+          "T1133",
+          "T1078.001"
+        ],
+        "uses": [
+          "tech-fortigate-vpn-no-mfa-default-creds"
+        ],
+        "layer": "network-edge",
+        "when": "before 2025-12-29 (date not published)",
+        "amplifier": true,
+        "amplifier_note": "The same weak remote-access pattern repeated across 30+ independently operated sites allowed one coordinated strike",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Reach into OT via flat private APN",
+        "description": "CERT Polska's follow-up found the attacker reached OT through a private mobile APN that was misconfigured so arbitrary devices inside it could talk to one another - to its knowledge the first real-world observation of this vector; it identified the attacker's device and reconstructed the path. Which sites relied on this path is not public.",
+        "techniques": [
+          "T0886",
+          "T1021"
+        ],
+        "uses": [
+          "private-apn-flat-network"
+        ],
+        "layer": "telecom-core",
+        "when": "before 2025-12-29",
+        "amplifier": true,
+        "amplifier_note": "A carrier-provided private network with no device isolation meant one foothold could reach field equipment at other sites",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "discovery",
+        "title": "Substation OT reconnaissance and automation prep",
+        "description": "Inside the internal grid-connection networks the actor performed reconnaissance of RTUs, relays, serial servers, HMIs and network gear and prepared a partially automated destructive plan, triggered on the morning of 29 December.",
+        "techniques": [
+          "T0846",
+          "T0888"
+        ],
+        "uses": [],
+        "layer": "ics-supervisory",
+        "when": "before 2025-12-29",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "inhibit-response-function",
+        "title": "RTU, relay and serial-server sabotage",
+        "description": "Using default credentials the actor uploaded corrupted firmware to Hitachi Energy RTU560s (firmware-update protection not enabled; CVE-2024-2617 would have allowed unsigned firmware anyway), accessed Relion 650 relays through a default FTP account, made destructive changes on Mikronika RTUs, and reset every reachable Moxa NPort to factory settings, changed its password and assigned IPs that locked out legitimate users. Some devices were reportedly damaged beyond repair; RTUs were eventually recovered.",
+        "techniques": [
+          "T0857",
+          "T0812",
+          "T0816",
+          "T0809"
+        ],
+        "uses": [
+          "corrupted-rtu-firmware",
+          "tech-ics-default-credentials",
+          "CVE-2024-2617"
+        ],
+        "layer": "ics-field",
+        "when": "2025-12-29 morning",
+        "amplifier": true,
+        "amplifier_note": "Bricking the communication and control devices cut the DSO's monitoring and remote control at 30+ sites at once",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Wiper on Windows HMI hosts",
+        "description": "A custom wiper was run on Windows machines hosting HMI software (protected by default local admin credentials) and system files were deleted, removing local visibility on top of the loss of remote telemetry. CERT Polska says this wiper cannot be used for attribution.",
+        "techniques": [
+          "T1485",
+          "T0815",
+          "T0809"
+        ],
+        "uses": [
+          "hmi-wiper",
+          "tech-ics-default-credentials"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2025-12-29",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "DynoWiper via GPO at CHP plant, blocked by EDR",
+        "description": "Deployment script on a domain controller pushed DynoWiper through Group Policy, running it from a share (C:\\inetpub\\pub\\) rather than copying it to hosts. _update.exe (compiled 26 Dec) failed; schtask.exe and schtask2.exe were rebuilt on 29 Dec (wipe with 16-byte random buffer, then delete, then forced reboot). ESET PROTECT blocked all three; heat supply to ~500k customers continued.",
+        "techniques": [
+          "T1484.001",
+          "T1059.001",
+          "T1485",
+          "T1529"
+        ],
+        "uses": [
+          "dynowiper",
+          "group-policy-objects"
+        ],
+        "layer": "endpoint-os",
+        "when": "2025-12-26 and 2025-12-29",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "impair-process-control",
+        "title": "Turbine and water treatment shutdown at second CHP",
+        "description": "At a smaller CHP plant serving ~50,000 residents, an attack in parallel shut down a steam turbine and the process-water treatment system, briefly interrupting cogeneration; operators restored it quickly and heat supply was maintained. The technical mechanism is not described in the summary.",
+        "techniques": [
+          "T0831",
+          "T0826"
+        ],
+        "uses": [],
+        "layer": "physical-process",
+        "when": "2025-12-29",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "impact",
+        "title": "Opportunistic wiper at manufacturing firm",
+        "description": "The same day a private manufacturer was hit: access via a Fortinet perimeter device whose configuration had earlier been stolen and published on a criminal forum, device settings changed to survive credential rotation, domain-admin access, then a wiper distributed by Group Policy - reported by Help Net Security as LazyWiper (PowerShell, LLM-generated overwrite routine), while CERT Polska's summary calls it identical to the CHP wiper.",
+        "techniques": [
+          "T1133",
+          "T1098",
+          "T1484.001",
+          "T1059.001",
+          "T1485"
+        ],
+        "uses": [
+          "tech-leaked-fortigate-config",
+          "lazywiper",
+          "group-policy-objects"
+        ],
+        "layer": "endpoint-os",
+        "when": "2025-12-29",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Default-credential sweep from VPN to field devices",
+        "components": [
+          "tech-fortigate-vpn-no-mfa-default-creds",
+          "tech-ics-default-credentials",
+          "corrupted-rtu-firmware"
+        ],
+        "why_it_worked": "MFA-less VPN accounts gave network presence and vendor default credentials on RTUs, relays, serial servers and HMIs gave administrative control of each device type - no exploit was needed at any layer, so a scripted plan could run identically at 30+ sites."
+      },
+      {
+        "name": "Firmware bricking + HMI wipe",
+        "components": [
+          "corrupted-rtu-firmware",
+          "hmi-wiper"
+        ],
+        "why_it_worked": "Destroying RTUs and serial servers cut remote control and telemetry to the DSO; wiping HMIs removed the local fallback, the same loss-of-view/loss-of-control pairing Sandworm used in Ukraine in 2015."
+      },
+      {
+        "name": "Signed-firmware safeguard defeated twice",
+        "components": [
+          "CVE-2024-2617",
+          "corrupted-rtu-firmware"
+        ],
+        "why_it_worked": "RTU560 firmware-update protection was not enabled, and even if it had been, CVE-2024-2617 let the device accept unsigned images."
+      },
+      {
+        "name": "Domain takeover + GPO wiper",
+        "components": [
+          "dynowiper",
+          "group-policy-objects"
+        ],
+        "why_it_worked": "Privileged AD accounts plus a GPO executing a binary from a share would have reached every domain-joined host at once; it failed only because EDR on the endpoints killed each build."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Replicated weak remote access at many small operators",
+        "explanation": "Dozens of independently run renewable sites used the same FortiGate VPN pattern with default credentials and no MFA, letting one actor hit them all in one morning.",
+        "stages": [
+          3,
+          6
+        ]
+      },
+      {
+        "factor": "Flat private APN",
+        "explanation": "A private mobile network without device isolation turned a single foothold into reachability across OT endpoints.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Timing in a cold snap over the holidays",
+        "explanation": "Attack on 29 December during sub-zero weather and snowstorms, when staffing is thin and heat loss most dangerous.",
+        "stages": [
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "factor": "Nine-month undetected dwell at the CHP plant",
+        "explanation": "Long access gave operational data and privileged AD credentials needed for a domain-wide wipe attempt.",
+        "stages": [
+          1,
+          2
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "FortiGate VPN accounts with default credentials and no MFA exposed to the internet at substations",
+      "Vendor default credentials and default FTP accounts left on RTUs, relays, Moxa NPort servers and HMI hosts",
+      "RTU560 firmware-update protection not enabled and CVE-2024-2617 unpatched",
+      "Private APN without client isolation between devices",
+      "No detection of months-long credential harvesting and data theft at the CHP plant",
+      "Leaked perimeter-device configuration at the manufacturer not followed by full credential and config rotation"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -305,6 +659,28 @@
         "timeline",
         "disputed"
       ]
+    },
+    {
+      "title": "Default ICS Credentials Exploited in Destructive Attack on Polish Energy Facilities",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/default-ics-credentials-exploited-in-destructive-attack-on-polish-energy-facilities/",
+      "type": "journalism",
+      "date": "2026-02-02",
+      "supports": [
+        "attack_chain",
+        "tooling.vulnerabilities"
+      ]
+    },
+    {
+      "title": "Poland's energy control systems were breached through exposed VPN access",
+      "publisher": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/02/06/poland-cyberattacks-energy-sector-industrial-organizations/",
+      "type": "journalism",
+      "date": "2026-02-06",
+      "supports": [
+        "attack_chain",
+        "tooling.malware"
+      ]
     }
   ],
   "data_quality": {
@@ -314,7 +690,12 @@
       "Initial access to the CHP plant not published",
       "No cost figures",
       "Names of affected operators withheld",
-      "Polish government political statements not directly sourced"
+      "Polish government political statements not directly sourced",
+      "attack_chain: device-level details (Hitachi RTU560/Relion 650, Mikronika, Moxa NPort, CVE-2024-2617, FortiGate default credentials) come from SecurityWeek and Help Net Security summaries of the CERT Polska PDF, which could not be fetched (HTTP 522)",
+      "attack_chain: how the CHP plant was first entered is not stated on CERT Polska's summary page; Help Net Security's summary groups it with FortiGate VPN access",
+      "attack_chain: wiper at the manufacturer conflicts - CERT Polska summary page says identical to the CHP wiper (DynoWiper), Help Net Security reports LazyWiper (PowerShell)",
+      "attack_chain: which sites were reached via the private APN versus FortiGate VPN, and how the attacker entered the APN, are not public in reviewed sources",
+      "attack_chain: name of the HMI wiper and the mechanism of the turbine/water-treatment shutdown at the smaller CHP plant not published in reviewed sources"
     ],
     "last_reviewed": "2026-11-30"
   }

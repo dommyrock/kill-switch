@@ -1,7 +1,11 @@
 {
   "id": "operation-aurora-2009",
   "name": "Operation Aurora",
-  "aliases": ["Aurora", "Google China hack", "Hydraq attacks"],
+  "aliases": [
+    "Aurora",
+    "Google China hack",
+    "Hydraq attacks"
+  ],
   "summary": "A cyber-espionage campaign from mid-2009 to December 2009 in which attackers used spear-phishing links and a zero-day Internet Explorer use-after-free (CVE-2010-0249) to plant the Hydraq backdoor at Google and at least 20–34 other companies including Adobe, Juniper, Rackspace and reportedly Yahoo, Symantec, Northrop Grumman, Dow Chemical and Morgan Stanley. The intruders targeted source-code repositories and, at Google, the Gmail accounts of Chinese human-rights activists and reportedly a database of US surveillance orders. Google publicly disclosed the attack on 12 January 2010, said it originated in China, and announced it would stop censoring Google.cn.",
   "why_it_matters": "The first time a major corporation publicly accused China of a state-linked intrusion and changed its business in response; Aurora exposed source-code theft as a supply-chain risk, popularised the term APT in corporate boardrooms, and helped trigger Google's zero-trust BeyondCorp architecture.",
   "dates": {
@@ -11,56 +15,408 @@
     "disclosed": "2010-01-12",
     "precision": "approx"
   },
-  "categories": ["espionage", "supply-chain"],
+  "categories": [
+    "espionage",
+    "supply-chain"
+  ],
   "attribution": {
     "actors": [
-      {"id": "elderwood", "name": "Elderwood Group", "aliases": ["Elderwood Gang", "Beijing Group", "Sneaky Panda", "Aurora Panda", "APT17 (overlap)"], "type": "nation-state", "sponsor_country": "CN", "mitre_group": "G0066"}
+      {
+        "id": "elderwood",
+        "name": "Elderwood Group",
+        "aliases": [
+          "Elderwood Gang",
+          "Beijing Group",
+          "Sneaky Panda",
+          "Aurora Panda",
+          "APT17 (overlap)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "mitre_group": "G0066"
+      }
     ],
     "confidence": "high",
-    "attributed_by": ["Google (origin in China)", "McAfee", "Symantec (Elderwood Project, 2012)", "Dell SecureWorks ('Beijing Group')", "US State Department cable via WikiLeaks (Politburo-level direction, per a Chinese source)"],
-    "motive": ["espionage", "geopolitical"],
+    "attributed_by": [
+      "Google (origin in China)",
+      "McAfee",
+      "Symantec (Elderwood Project, 2012)",
+      "Dell SecureWorks ('Beijing Group')",
+      "US State Department cable via WikiLeaks (Politburo-level direction, per a Chinese source)"
+    ],
+    "motive": [
+      "espionage",
+      "geopolitical"
+    ],
     "notes": "Google said the attack originated in China but did not formally blame the government. A 2010 US diplomatic cable reported a Chinese contact's claim that the Politburo directed the intrusion. In 2013 US officials told the Washington Post the attackers accessed Google's database of US court-ordered surveillance targets, suggesting a counter-intelligence aim. China denied involvement."
   },
   "geography": {
-    "origin_countries": ["CN"],
+    "origin_countries": [
+      "CN"
+    ],
     "target_countries": [
-      {"country": "US", "role": "primary", "note": "Google, Adobe, Juniper, Rackspace and other US firms."},
-      {"country": "CN", "role": "secondary", "note": "Gmail accounts of Chinese human-rights activists."}
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Google, Adobe, Juniper, Rackspace and other US firms."
+      },
+      {
+        "country": "CN",
+        "role": "secondary",
+        "note": "Gmail accounts of Chinese human-rights activists."
+      }
     ],
     "countries_affected_count": null,
     "global": false
   },
   "targets": {
-    "sectors": ["technology", "internet-services", "cybersecurity-vendor", "military-defense", "chemicals", "finance-banking", "civil-society"],
+    "sectors": [
+      "technology",
+      "internet-services",
+      "cybersecurity-vendor",
+      "military-defense",
+      "chemicals",
+      "finance-banking",
+      "civil-society"
+    ],
     "organizations": [
-      {"name": "Google", "country": "US", "sector": "internet-services", "impact": "Intellectual property (source code incl. Gaia password system) stolen; two activist Gmail accounts accessed; surveillance-order database reportedly accessed."},
-      {"name": "Adobe Systems", "country": "US", "sector": "technology", "impact": "Confirmed being targeted."},
-      {"name": "Juniper Networks", "country": "US", "sector": "technology", "impact": "Investigated intrusion."},
-      {"name": "Rackspace", "country": "US", "sector": "internet-services", "impact": "Confirmed being targeted."},
-      {"name": "Yahoo, Symantec, Northrop Grumman, Dow Chemical, Morgan Stanley", "country": "US", "impact": "Reported as targets in press coverage."}
+      {
+        "name": "Google",
+        "country": "US",
+        "sector": "internet-services",
+        "impact": "Intellectual property (source code incl. Gaia password system) stolen; two activist Gmail accounts accessed; surveillance-order database reportedly accessed."
+      },
+      {
+        "name": "Adobe Systems",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Confirmed being targeted."
+      },
+      {
+        "name": "Juniper Networks",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Investigated intrusion."
+      },
+      {
+        "name": "Rackspace",
+        "country": "US",
+        "sector": "internet-services",
+        "impact": "Confirmed being targeted."
+      },
+      {
+        "name": "Yahoo, Symantec, Northrop Grumman, Dow Chemical, Morgan Stanley",
+        "country": "US",
+        "impact": "Reported as targets in press coverage."
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["email-collaboration", "human", "endpoint-os", "software-supply-chain", "identity-auth"],
+  "layers": [
+    "email-collaboration",
+    "human",
+    "endpoint-os",
+    "software-supply-chain",
+    "identity-auth"
+  ],
   "kill_chain": {
-    "initial_access": ["Targeted messages (email/IM) linking to a malicious website serving an Internet Explorer 6 zero-day (CVE-2010-0249)"],
-    "propagation": ["Lateral movement to source-code management systems (e.g., Perforce) and directory/identity systems"],
-    "persistence": ["Hydraq (Aurora) backdoor installed as a service DLL with custom encrypted C2"],
-    "payload_effect": ["Exfiltration of source code and intellectual property", "Access to activists' Gmail accounts", "Reported access to lawful-intercept/court-order records"],
-    "mitre_techniques": ["T1566.002", "T1189", "T1203", "T1543.003", "T1071.001", "T1213", "T1005", "T1041"]
+    "initial_access": [
+      "Targeted messages (email/IM) linking to a malicious website serving an Internet Explorer 6 zero-day (CVE-2010-0249)"
+    ],
+    "propagation": [
+      "Lateral movement to source-code management systems (e.g., Perforce) and directory/identity systems"
+    ],
+    "persistence": [
+      "Hydraq (Aurora) backdoor installed as a service DLL with custom encrypted C2"
+    ],
+    "payload_effect": [
+      "Exfiltration of source code and intellectual property",
+      "Access to activists' Gmail accounts",
+      "Reported access to lawful-intercept/court-order records"
+    ],
+    "mitre_techniques": [
+      "T1566.002",
+      "T1189",
+      "T1203",
+      "T1543.003",
+      "T1071.001",
+      "T1213",
+      "T1005",
+      "T1041"
+    ]
+  },
+  "attack_chain": {
+    "summary": "The operators (later tracked by Symantec as the Elderwood group) sent tailored links by email or instant message to selected employees at Google and 20-34 other firms. The landing page carried obfuscated JavaScript that triggered CVE-2010-0249, a use-after-free in MSHTML's event-object handling: createEventObject copied a pointer to a DOM node without taking a reference, the script deleted the node, heap-sprayed ~200 MB of 0x0C0D0C0D pointers and dereferenced the stale srcElement to run shellcode. The shellcode fetched an XOR-encoded second stage, decoded it and ran it, installing the Hydraq backdoor. Because the exploit was reliable only on IE6 without DEP, the corporate IE6/XP monoculture was the real enabler. From the implanted engineering and staff workstations the intruders used those users' existing access to reach source-code repositories, an activist-mail investigation and, at Google, reportedly a database of US surveillance orders.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Zero-day and staging infrastructure",
+        "description": "The group held an unpatched IE bug (CVE-2010-0249, latent in MSHTML since version 5.50) and built a weaponised exploit page plus a separate payload host (the analysed exploit pulled its second stage from demo1.ftpaccess.cc). Symantec later described an 'Elderwood platform' that let the same group field a series of zero-days in 2010-2012.",
+        "techniques": [
+          "T1587.004",
+          "T1583.001"
+        ],
+        "uses": [
+          "aurora-ie-exploit",
+          "CVE-2010-0249"
+        ],
+        "layer": "endpoint-os",
+        "when": "before mid-2009 (approx.)",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          6
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Targeted links to the exploit page",
+        "description": "Selected employees received contextually plausible emails or instant messages linking to the attacker-controlled page; the same toolkit was used against many companies at once (Google said at least 20; later reporting 34). Public detail on how individual targets were chosen is sparse.",
+        "techniques": [
+          "T1566.002",
+          "T1189"
+        ],
+        "uses": [
+          "aurora-ie-exploit"
+        ],
+        "layer": "human",
+        "when": "mid-2009 to Dec 2009",
+        "amplifier": true,
+        "amplifier_note": "One exploit kit fired at 20-34 companies in parallel turned a single zero-day into a cross-industry IP-theft campaign",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          3,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "IE use-after-free (CVE-2010-0249) via heap spray",
+        "description": "Obfuscated JavaScript (unescape/eval) created an event object for a DOM element, removed the element so MSHTML freed the tree node while EVENTPARAM still pointed to it, sprayed ~200 strings of ~1 MB filled with 0x0C0D0C0D, refilled the freed slot with COMMENT elements and then touched srcElement to pivot into shellcode. The spray was dependable on IE6's small-block heap; DEP on IE7/IE8 blocked the in-the-wild exploit. Microsoft published Advisory 979352 on 14 Jan 2010 and patched in MS10-002 on 21 Jan 2010.",
+        "techniques": [
+          "T1203",
+          "T1189",
+          "T1059.007"
+        ],
+        "uses": [
+          "aurora-ie-exploit",
+          "CVE-2010-0249"
+        ],
+        "layer": "endpoint-os",
+        "amplifier": true,
+        "amplifier_note": "Enterprise desktops were still standardised on IE6 on Windows XP without DEP, exactly the configuration the exploit needed",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          6
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "Encoded second-stage download",
+        "description": "Bootstrap shellcode downloaded a disguised file to %AppData%\\a.exe, XOR-decoded it with 0x95 into b.exe, deleted a.exe and executed b.exe, so the payload crossed web proxies as non-executable junk. It also patched MessageBeep to kill the process on error and tried to restart IE to hide the crash.",
+        "techniques": [
+          "T1105",
+          "T1140",
+          "T1027"
+        ],
+        "uses": [
+          "aurora-ie-exploit",
+          "hydraq"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          6
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "persistence",
+        "title": "Hydraq backdoor as svchost service",
+        "description": "The dropper installed Trojan.Hydraq as a service DLL loaded by svchost.exe, which beaconed to hard-coded command-and-control servers and gave the operators remote control of processes, services, files and privileges. Symantec noted it used no anti-debugging tricks: persistence and C2 were effective but not novel.",
+        "techniques": [
+          "T1543.003",
+          "T1071",
+          "T1219"
+        ],
+        "uses": [
+          "hydraq"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "lateral-movement",
+        "title": "Ride engineers' access into SCM",
+        "description": "The implants sat on engineering and technical staff machines that already had access to central source-code management. The intruders did not need to exploit the SCM servers themselves. At Google about 8,000 engineers could reach a Perforce server holding about 600 GB. McAfee later found Perforce sent passwords in clear text and allowed anonymous account creation, though Perforce said those findings had little to do with the actual intrusions.",
+        "techniques": [
+          "T1078",
+          "T1213"
+        ],
+        "uses": [
+          "hydraq",
+          "tech-engineer-scm-access"
+        ],
+        "layer": "software-supply-chain",
+        "amplifier": true,
+        "amplifier_note": "Flat, broad developer access to monolithic code repositories meant one workstation implant exposed crown-jewel source code",
+        "confidence": "reported",
+        "source_refs": [
+          7,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "exfiltration",
+        "title": "Source code / IP theft",
+        "description": "Google disclosed the theft of intellectual property, later reported to include code for its Gaia single-sign-on/password system; Adobe, Juniper and others investigated similar access to code. Exfiltration ran over the Hydraq C2 channel.",
+        "techniques": [
+          "T1213",
+          "T1005",
+          "T1041"
+        ],
+        "uses": [
+          "hydraq"
+        ],
+        "layer": "software-supply-chain",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "collection",
+        "title": "Activist Gmail and surveillance-order data",
+        "description": "Google said two Gmail accounts of Chinese human-rights activists appeared to have been accessed (metadata and subject lines, not content). Later reporting said the intruders also reached a Google database recording US law-enforcement and intelligence surveillance orders, which could have told Beijing which of its agents were under watch.",
+        "techniques": [
+          "T1213",
+          "T1114"
+        ],
+        "uses": [
+          "hydraq"
+        ],
+        "layer": "database-data-store",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Zero-day drive-by + small custom backdoor",
+        "components": [
+          "aurora-ie-exploit",
+          "CVE-2010-0249",
+          "hydraq"
+        ],
+        "why_it_worked": "The unpatched MSHTML bug needed only a click, and an encoded second stage carried the backdoor past signature-based web filtering. The plain service-DLL backdoor then made no noise worth noticing on unmonitored endpoints. A sophisticated delivery paired with unsophisticated but adequate persistence was enough, because detection that winter depended on AV signatures that did not exist yet."
+      },
+      {
+        "name": "Workstation implant + developer trust in SCM",
+        "components": [
+          "hydraq",
+          "tech-engineer-scm-access"
+        ],
+        "why_it_worked": "The exploit gave only user-level access on one PC, but that user was an engineer whose normal rights reached the source repository. The attackers used legitimate access paths instead of attacking the SCM, so there was no second exploit to detect."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "IE6/XP desktop monoculture without DEP",
+        "explanation": "The exploit depended on IE6's predictable heap and the absence of DEP. Large enterprises had kept IE6 for legacy intranet apps, so the most valuable employees ran the most exploitable browser.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Parallel targeting of many firms",
+        "explanation": "The same exploit and backdoor were used against 20-34 technology, defense, finance and chemical companies. Patching or detection at one victim did not protect the others until Google went public.",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Centralised source repositories with broad engineer access",
+        "explanation": "Thousands of engineers could reach a single SCM store, so compromising any one of them exposed core code (incl. authentication systems) that could also be studied for further vulnerabilities.",
+        "stages": [
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Sensitive government data held by a private provider",
+        "explanation": "Google's lawful-access request records gave a foreign intelligence service a counter-intelligence windfall it could not have obtained from US agencies directly.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "IE6 still deployed on Windows XP with DEP off on staff and engineering desktops",
+      "No browser/document isolation for users with source-code or sensitive-database access",
+      "Developer workstations with broad, standing access to central SCM; little monitoring of bulk repository reads",
+      "SCM protocol and authentication weaknesses (cleartext passwords, anonymous account creation) on Perforce deployments",
+      "Egress traffic to unknown hosts over custom-encrypted channels not inspected",
+      "Highly sensitive lawful-intercept request records reachable from the corporate network"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "hydraq", "name": "Hydraq (Trojan.Hydraq / Aurora backdoor)", "kind": "rat-backdoor", "role": "Primary implant", "mitre_software": "S0203"},
-      {"id": "aurora-ie-exploit", "name": "Aurora IE exploit", "kind": "exploit", "role": "Zero-day drive-by exploit for CVE-2010-0249"}
+      {
+        "id": "hydraq",
+        "name": "Hydraq (Trojan.Hydraq / Aurora backdoor)",
+        "kind": "rat-backdoor",
+        "role": "Primary implant",
+        "mitre_software": "S0203"
+      },
+      {
+        "id": "aurora-ie-exploit",
+        "name": "Aurora IE exploit",
+        "kind": "exploit",
+        "role": "Zero-day drive-by exploit for CVE-2010-0249"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2010-0249", "name": "Internet Explorer HTML Object Memory Corruption / use-after-free (Aurora; Advisory 979352, MS10-002)", "vendor": "Microsoft", "product": "Internet Explorer 6/7/8", "zero_day": true}
+      {
+        "id": "CVE-2010-0249",
+        "name": "Internet Explorer HTML Object Memory Corruption / use-after-free (Aurora; Advisory 979352, MS10-002)",
+        "vendor": "Microsoft",
+        "product": "Internet Explorer 6/7/8",
+        "zero_day": true
+      },
+      {
+        "id": "tech-engineer-scm-access",
+        "name": "Engineering workstations with broad, weakly monitored access to central source-code management (e.g. Perforce)",
+        "product": "Source-code management / SCM servers",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "McAfee named the operation after a file path ('Aurora') found in the attackers' binaries. Symantec later tied the group to a shared 'Elderwood platform' with an unusually large supply of zero-days (8 used 2010–2012) and watering-hole tactics."
   },
   "impact": {
-    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate; losses were primarily IP and strategic."},
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate; losses were primarily IP and strategic."
+    },
     "organizations_affected": 34,
     "physical_damage": false,
     "casualties": "None reported; exposure of activists' communications posed risk to dissidents.",
@@ -72,28 +428,72 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 2, "physical": 0, "scale": 2, "societal": 1, "strategic": 4, "novelty": 3},
+    "dimensions": {
+      "economic": 2,
+      "physical": 0,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 4,
+      "novelty": 3
+    },
     "rationale": "Economic loss unquantified but likely tens of millions in response and IP value (2). Dozens of major companies (scale 2). Limited public effect beyond activists. Strategic 4: a Fortune-500 firm publicly blamed China and exited its censored market, US–China diplomatic friction, and a shift in corporate security (zero trust). Novelty 3: first well-documented state campaign targeting source-code repositories of tech firms via a browser zero-day."
   },
   "response": {
     "indictments": [],
     "sanctions": [],
-    "policy_changes": ["Google ended censorship of google.cn and redirected to google.com.hk (22 March 2010)", "Google began BeyondCorp zero-trust redesign", "Microsoft Security Advisory 979352 and out-of-band MS10-002", "Google–NSA information-sharing arrangement reported (Feb 2010)"],
+    "policy_changes": [
+      "Google ended censorship of google.cn and redirected to google.com.hk (22 March 2010)",
+      "Google began BeyondCorp zero-trust redesign",
+      "Microsoft Security Advisory 979352 and out-of-band MS10-002",
+      "Google–NSA information-sharing arrangement reported (Feb 2010)"
+    ],
     "takedowns": []
   },
   "timeline": [
-    {"date": "2009-06", "event": "Approximate start of the campaign."},
-    {"date": "2009-12", "event": "Google detects the intrusion in mid-December."},
-    {"date": "2010-01-12", "event": "Google blog post 'A new approach to China' discloses the attack."},
-    {"date": "2010-01-14", "event": "McAfee links the attack to an IE zero-day and names it 'Operation Aurora'; Microsoft issues Advisory 979352."},
-    {"date": "2010-01-21", "event": "Microsoft releases MS10-002; Clinton delivers internet-freedom speech."},
-    {"date": "2010-03-22", "event": "Google redirects google.cn to Hong Kong."},
-    {"date": "2012-09-07", "event": "Symantec publishes 'The Elderwood Project'."},
-    {"date": "2013-05-20", "event": "Washington Post reports access to Google's surveillance-order database."}
+    {
+      "date": "2009-06",
+      "event": "Approximate start of the campaign."
+    },
+    {
+      "date": "2009-12",
+      "event": "Google detects the intrusion in mid-December."
+    },
+    {
+      "date": "2010-01-12",
+      "event": "Google blog post 'A new approach to China' discloses the attack."
+    },
+    {
+      "date": "2010-01-14",
+      "event": "McAfee links the attack to an IE zero-day and names it 'Operation Aurora'; Microsoft issues Advisory 979352."
+    },
+    {
+      "date": "2010-01-21",
+      "event": "Microsoft releases MS10-002; Clinton delivers internet-freedom speech."
+    },
+    {
+      "date": "2010-03-22",
+      "event": "Google redirects google.cn to Hong Kong."
+    },
+    {
+      "date": "2012-09-07",
+      "event": "Symantec publishes 'The Elderwood Project'."
+    },
+    {
+      "date": "2013-05-20",
+      "event": "Washington Post reports access to Google's surveillance-order database."
+    }
   ],
   "relations": [
-    {"target": "titan-rain-2003", "type": "successor", "note": "Suspected PRC espionage pivots from government to commercial IP and source code."},
-    {"target": "rsa-securid-2011", "type": "precursor", "note": "Aurora established targeting of security/tech vendors' crown jewels for downstream access, a pattern repeated against RSA SecurID in 2011."}
+    {
+      "target": "titan-rain-2003",
+      "type": "successor",
+      "note": "Suspected PRC espionage pivots from government to commercial IP and source code."
+    },
+    {
+      "target": "rsa-securid-2011",
+      "type": "precursor",
+      "note": "Aurora established targeting of security/tech vendors' crown jewels for downstream access, a pattern repeated against RSA SecurID in 2011."
+    }
   ],
   "notable_facts": [
     "Google said only two activist Gmail accounts appeared to have been accessed, and only account metadata/subject lines.",
@@ -105,16 +505,101 @@
     "Whether the surveillance-order database was a primary target or opportunistic access is debated."
   ],
   "sources": [
-    {"title": "A new approach to China", "publisher": "Google Official Blog (David Drummond)", "url": "https://googleblog.blogspot.com/2010/01/new-approach-to-china.html", "type": "company-disclosure", "date": "2010-01-12", "supports": ["summary", "dates.disclosed", "response.policy_changes"]},
-    {"title": "Microsoft Security Bulletin MS10-002 — Cumulative Security Update for Internet Explorer", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002", "type": "company-disclosure", "date": "2010-01-21", "supports": ["tooling.vulnerabilities"]},
-    {"title": "The Elderwood Project (O'Gorman, McDonald)", "publisher": "Symantec (course mirror, University of Maryland)", "url": "https://www.umiacs.umd.edu/~tudor/courses/ENEE759D/Fall13/papers/the-elderwood-project.pdf", "type": "vendor-report", "date": "2012-09-07", "supports": ["attribution", "tooling.malware"]},
-    {"title": "Google Hack Attack Was Ultra Sophisticated, New Details Show", "publisher": "Wired (Kim Zetter)", "url": "https://www.wired.com/2010/01/operation-aurora/", "type": "journalism", "date": "2010-01-14", "supports": ["kill_chain", "targets.organizations"]},
-    {"title": "Google Aurora hack: Chinese hackers targeted spy data", "publisher": "The Register", "url": "https://www.theregister.com/2013/05/22/google_aurora_hack_spy_data_nabbed/", "type": "journalism", "date": "2013-05-22", "supports": ["attribution.notes", "disputed"]},
-    {"title": "Elderwood (G0066)", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0066/", "type": "standards-body", "supports": ["attribution.actors"]}
+    {
+      "title": "A new approach to China",
+      "publisher": "Google Official Blog (David Drummond)",
+      "url": "https://googleblog.blogspot.com/2010/01/new-approach-to-china.html",
+      "type": "company-disclosure",
+      "date": "2010-01-12",
+      "supports": [
+        "summary",
+        "dates.disclosed",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Microsoft Security Bulletin MS10-002 — Cumulative Security Update for Internet Explorer",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002",
+      "type": "company-disclosure",
+      "date": "2010-01-21",
+      "supports": [
+        "tooling.vulnerabilities"
+      ]
+    },
+    {
+      "title": "The Elderwood Project (O'Gorman, McDonald)",
+      "publisher": "Symantec (course mirror, University of Maryland)",
+      "url": "https://www.umiacs.umd.edu/~tudor/courses/ENEE759D/Fall13/papers/the-elderwood-project.pdf",
+      "type": "vendor-report",
+      "date": "2012-09-07",
+      "supports": [
+        "attribution",
+        "tooling.malware"
+      ]
+    },
+    {
+      "title": "Google Hack Attack Was Ultra Sophisticated, New Details Show",
+      "publisher": "Wired (Kim Zetter)",
+      "url": "https://www.wired.com/2010/01/operation-aurora/",
+      "type": "journalism",
+      "date": "2010-01-14",
+      "supports": [
+        "kill_chain",
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Google Aurora hack: Chinese hackers targeted spy data",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2013/05/22/google_aurora_hack_spy_data_nabbed/",
+      "type": "journalism",
+      "date": "2013-05-22",
+      "supports": [
+        "attribution.notes",
+        "disputed"
+      ]
+    },
+    {
+      "title": "Elderwood (G0066)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0066/",
+      "type": "standards-body",
+      "supports": [
+        "attribution.actors"
+      ]
+    },
+    {
+      "title": "Operation Aurora (analysis of the CVE-2010-0249 exploit page)",
+      "publisher": "Geoff Chappell, Software Analyst",
+      "url": "https://geoffchappell.com/notes/security/aurora/index.htm",
+      "type": "other",
+      "date": "2010",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "Source code management a weak spot in Aurora attacks",
+      "publisher": "Computerworld (IDG News Service)",
+      "url": "https://www.computerworld.com/article/1444666/source-code-management-a-weak-spot-in-aurora-attacks.html",
+      "type": "journalism",
+      "date": "2010-03-03",
+      "supports": [
+        "attack_chain"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Google blog body not machine-parsed; quoted figures (at least 20 companies, two Gmail accounts) are from the widely reproduced post.", "Wired article reachable but not parsed by fetch tool.", "Gaia source-code detail from later NYT reporting, not re-fetched."],
+    "gaps": [
+      "Google blog body not machine-parsed; quoted figures (at least 20 companies, two Gmail accounts) are from the widely reproduced post.",
+      "Wired article reachable but not parsed by fetch tool.",
+      "Gaia source-code detail from later NYT reporting, not re-fetched.",
+      "attack_chain: Hydraq persistence/C2 specifics (service name, ports, protocol) not verified against Symantec's or McAfee's original technical write-ups (McAfee Labs blog timed out; Symantec Connect posts not opened).",
+      "attack_chain: initial lure (email vs IM) and which victims were compromised via the IE exploit vs an earlier PDF vector is not documented in sources opened.",
+      "attack_chain: Microsoft Security Advisory 979352 and the MSRC SRD 'assessing risk' post were not opened (redirected); IE6/DEP dependency taken from Geoff Chappell's exploit analysis."
+    ],
     "last_reviewed": "2026-11-30"
   }
 }

@@ -62,12 +62,16 @@
   "tooling": {
     "malware": [
       {"id": "revil", "name": "REvil / Sodinokibi ransomware", "kind": "ransomware", "role": "Encryption payload", "mitre_software": "S0496"},
-      {"id": "kaseya-vsa", "name": "Kaseya VSA agent", "kind": "legit-tool-abused", "role": "RMM channel used to distribute the payload"}
+      {"id": "kaseya-vsa", "name": "Kaseya VSA agent", "kind": "legit-tool-abused", "role": "RMM channel used to distribute the payload"},
+      {"id": "certutil", "name": "certutil.exe (renamed cert.exe)", "kind": "legit-tool-abused", "role": "Copied and modified Windows utility used to Base64-decode agent.crt into agent.exe"},
+      {"id": "msmpeng-mpsvc-sideload", "name": "Outdated MsMpEng.exe + malicious mpsvc.dll", "kind": "loader-dropper", "role": "Microsoft-signed Defender binary v4.5.218.0 side-loading the REvil DLL"}
     ],
     "vulnerabilities": [
       {"id": "CVE-2021-30116", "name": "Kaseya VSA credential leak / business-logic flaw", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true},
       {"id": "CVE-2021-30119", "name": "Kaseya VSA cross-site scripting", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true},
-      {"id": "CVE-2021-30120", "name": "Kaseya VSA 2FA bypass", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true}
+      {"id": "CVE-2021-30120", "name": "Kaseya VSA 2FA bypass", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true},
+      {"id": "tech-kaseya-vsa-kupload-csrf-upload", "name": "Kaseya VSA KUpload.dll unauthenticated-session file upload with CSRF-token bypass (CWE-434/CWE-352)", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true},
+      {"id": "tech-kaseya-vsa-userfiltertablerpt-code-injection", "name": "Kaseya VSA userFilterTableRpt.asp code injection via pageFilterSQLFile (CWE-94)", "vendor": "Kaseya", "product": "VSA (on-premises)", "zero_day": true}
     ],
     "infrastructure_notes": "DIVD had reported seven VSA vulnerabilities to Kaseya in April 2021 and was coordinating disclosure when the attack occurred; exactly which subset REvil used is not fully public."
   },
@@ -130,17 +134,152 @@
     "Whether CVE-2021-30116 was the specific bug exploited has not been definitively confirmed by Kaseya.",
     "Victim count: Kaseya said 'fewer than 1,500'; other estimates were lower; REvil claimed over a million endpoints."
   ],
+  "attack_chain": {
+    "summary": "On 2 July 2021 a REvil affiliate attacked internet-facing on-premises Kaseya VSA servers with a three-step web exploit: an authentication bypass in /dl.asp (CVE-2021-30116) that issued a valid session for a VSA-local agent GUID, an upload to /cgi-bin/KUpload.dll that accepted a dummy CSRF token, and code injection in userFilterTableRpt.asp whose pageFilterSQLFile parameter was passed to eval, executing an uploaded ASP file. With code running on each VSA server, the attacker created a 'Kaseya VSA Agent Hot-fix' procedure that pushed to every managed endpoint of every MSP client, then cleaned logs. On endpoints, the Kaseya agent wrote agent.crt to C:\\kworking, waited via a ping loop, disabled Defender with Set-MpPreference, decoded the payload with a renamed certutil copy, and launched agent.exe, which dropped an outdated Microsoft-signed MsMpEng.exe to side-load the REvil mpsvc.dll and encrypt. One exploit per MSP fanned out to roughly 1,500 downstream businesses.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "Target internet-facing on-prem VSA servers",
+        "description": "The attacker targeted on-premises VSA servers exposed to the internet, exploiting bugs DIVD had reported to Kaseya in April 2021 but that were not yet fully patched; DIVD had been scanning ~2,200 exposed servers to warn owners.",
+        "techniques": ["T1595.002"],
+        "uses": ["CVE-2021-30116"],
+        "layer": "managed-service-provider",
+        "when": "2021-04 to 2021-07-02",
+        "confidence": "reported",
+        "source_refs": [2]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Auth bypass in /dl.asp (CVE-2021-30116)",
+        "description": "A POST to /dl.asp with the userAgentGuid of the agent installed on the VSA server itself and no password hit a logic flaw whose final else-branch set login OK, returning a valid session cookie.",
+        "techniques": ["T1190"],
+        "uses": ["CVE-2021-30116"],
+        "layer": "web-application",
+        "when": "2021-07-02",
+        "confidence": "confirmed",
+        "source_refs": [6, 2]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Upload via KUpload.dll + eval injection",
+        "description": "With that session, the attacker fetched a loadKey from /done.asp and uploaded agent.crt (encoded REvil dropper) and Screenshot.jpg (actually ASP code) to /cgi-bin/KUpload.dll, which accepted a dummy CSRF token. A request to userFilterTableRpt.asp with pageFilterSQLFile pointing at Screenshot.jpg caused its contents to be passed to eval, executing attacker code on the VSA server.",
+        "techniques": ["T1190", "T1105", "T1059"],
+        "uses": ["tech-kaseya-vsa-kupload-csrf-upload", "tech-kaseya-vsa-userfiltertablerpt-code-injection"],
+        "layer": "web-application",
+        "when": "2021-07-02",
+        "confidence": "confirmed",
+        "source_refs": [6]
+      },
+      {
+        "seq": 4,
+        "tactic": "propagation",
+        "title": "Malicious 'VSA Agent Hot-fix' procedure pushed",
+        "description": "Server-side code created and ran Kaseya agent procedures that copied the payload to and executed it on all managed endpoints, then removed logs. This used VSA's legitimate software-deployment function, so the payload ran as SYSTEM via the trusted agent on every client of each MSP.",
+        "techniques": ["T1072", "T1199", "T1070"],
+        "uses": ["kaseya-vsa"],
+        "layer": "managed-service-provider",
+        "when": "2021-07-02 ~16:00-18:00 UTC",
+        "amplifier": true,
+        "amplifier_note": "One compromised VSA server per MSP reached all of that MSP's customers: ~50-60 direct victims became up to ~1,500 businesses in 17+ countries.",
+        "confidence": "confirmed",
+        "source_refs": [6, 7, 3]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "Agent disables Defender and decodes payload",
+        "description": "AGENTMON.EXE wrote Base64 agent.crt into C:\\kworking\\ and ran a command line that delayed with ping (count varied per victim, e.g. -n 5693 ~94 min), ran Set-MpPreference to disable Defender real-time, network, script and ransomware protections and sample submission, copied certutil.exe to C:\\Windows\\cert.exe with appended bytes to change its hash, decoded agent.crt to agent.exe, deleted artifacts and launched agent.exe.",
+        "techniques": ["T1562.001", "T1140", "T1036.003", "T1070.004"],
+        "uses": ["kaseya-vsa", "certutil"],
+        "layer": "endpoint-os",
+        "when": "2021-07-02",
+        "confidence": "confirmed",
+        "source_refs": [7]
+      },
+      {
+        "seq": 6,
+        "tactic": "defense-evasion",
+        "title": "Side-load REvil via old signed MsMpEng.exe",
+        "description": "agent.exe (Authenticode-signed by \"PB03 TRANSPORT LTD.\", compiled 1 July 2021) dropped an outdated Microsoft-signed MsMpEng.exe (v4.5.218.0) and a malicious mpsvc.dll into C:\\Windows; MsMpEng.exe loaded the DLL, which hijacked execution and deleted itself.",
+        "techniques": ["T1574.002", "T1553.002"],
+        "uses": ["msmpeng-mpsvc-sideload", "revil"],
+        "layer": "endpoint-os",
+        "when": "2021-07-02",
+        "confidence": "confirmed",
+        "source_refs": [7]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Encryption of local, removable and mapped drives",
+        "description": "The REvil payload enabled network discovery via netsh and encrypted local, removable and mapped drives. Sophos saw no data exfiltration and no shadow-copy deletion.",
+        "techniques": ["T1486"],
+        "uses": ["revil"],
+        "layer": "endpoint-os",
+        "when": "2021-07-02",
+        "confidence": "confirmed",
+        "source_refs": [7]
+      },
+      {
+        "seq": 8,
+        "tactic": "monetization",
+        "title": "$70M universal decryptor demand",
+        "description": "REvil demanded per-victim ransoms and on 4 July $70M for a universal decryptor. REvil infrastructure went offline on 13 July and Kaseya obtained a universal decryptor from a \"trusted third party\" on 22 July.",
+        "techniques": ["T1657"],
+        "uses": ["revil"],
+        "layer": "financial-messaging",
+        "when": "2021-07-04 to 2021-07-22",
+        "confidence": "confirmed",
+        "source_refs": [0, 5]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Auth bypass + upload + eval = unauthenticated RCE",
+        "components": ["CVE-2021-30116", "tech-kaseya-vsa-kupload-csrf-upload", "tech-kaseya-vsa-userfiltertablerpt-code-injection"],
+        "why_it_worked": "Each bug was limited alone: the bypass gave only a session, the upload only placed a file, the eval required a file path. Chained, they produced code execution on the VSA server from the internet without credentials."
+      },
+      {
+        "name": "RMM procedure + LOLBins + signed side-loading",
+        "components": ["kaseya-vsa", "certutil", "msmpeng-mpsvc-sideload", "revil"],
+        "why_it_worked": "The payload arrived through the MSP's trusted agent as SYSTEM, defences were switched off by the same channel, and the encryptor ran inside a Microsoft-signed process, so endpoint tools had little to distinguish from routine administration."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "MSP trust relationship / RMM fan-out",
+        "explanation": "VSA is designed to execute code on every managed machine; compromising it multiplied victims by the number of MSP clients.",
+        "stages": [4]
+      },
+      {
+        "factor": "Holiday timing",
+        "explanation": "Launched the Friday afternoon before US Independence Day, when MSP and customer staff were thin.",
+        "stages": [4, 7]
+      },
+      {
+        "factor": "Disclosure-to-patch window",
+        "explanation": "Bugs were already reported by DIVD but not patched for on-prem VSA, and servers remained internet-exposed.",
+        "stages": [1, 2]
+      }
+    ],
+    "defender_gaps": ["On-prem VSA web interface exposed to the internet rather than behind VPN/allow-list", "RMM agent permitted to run arbitrary procedures with SYSTEM on all endpoints without approval or signing of procedures", "Defender tamper protection not enforced (Set-MpPreference could disable it)", "AV exclusions for Kaseya working directories", "Slow patching of privately disclosed vulnerabilities in a high-privilege product"]
+  },
   "sources": [
     {"title": "Ukrainian Arrested and Charged with Ransomware Attack on Kaseya", "publisher": "US DOJ", "url": "https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya", "type": "court-indictment", "date": "2021-11-08", "supports": ["attribution", "response.indictments"]},
     {"title": "Sodinokibi/REvil Affiliate Sentenced for Role in $700M Ransomware Scheme", "publisher": "US DOJ (ND Texas)", "url": "https://www.justice.gov/usao-ndtx/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme", "type": "court-indictment", "date": "2024-05-01", "supports": ["response.indictments", "impact.organizations_affected"]},
     {"title": "Kaseya Case Update 2", "publisher": "DIVD CSIRT", "url": "https://csirt.divd.nl/2021/07/04/Kaseya-Case-Update-2/", "type": "vendor-report", "date": "2021-07-04", "supports": ["tooling.vulnerabilities", "timeline"]},
     {"title": "Important Notice July 2nd, 2021", "publisher": "Kaseya", "url": "https://helpdesk.kaseya.com/hc/en-gb/articles/4403440684689-Important-Notice-July-2nd-2021", "type": "company-disclosure", "date": "2021-07-02", "supports": ["timeline", "impact"]},
     {"title": "Coop supermarket closes hundreds of stores after Kaseya supply chain ransomware attack", "publisher": "Security Affairs", "url": "https://securityaffairs.com/119663/cyber-crime/coop-supermarket-kaseya-ransomware-attack.html", "type": "journalism", "date": "2021-07-03", "supports": ["targets.organizations"]},
-    {"title": "REvil hacker behind Kaseya ransomware attack gets 13 years in prison", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/legal/revil-hacker-behind-kaseya-ransomware-attack-gets-13-years-in-prison/", "type": "journalism", "date": "2024-05-01", "supports": ["response.indictments"]}
+    {"title": "REvil hacker behind Kaseya ransomware attack gets 13 years in prison", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/legal/revil-hacker-behind-kaseya-ransomware-attack-gets-13-years-in-prison/", "type": "journalism", "date": "2024-05-01", "supports": ["response.indictments"]},
+    {"title": "How the Kaseya VSA Zero Day Exploit Worked", "publisher": "Truesec", "url": "https://www.truesec.com/hub/blog/kaseya-vsa-zero-day-exploit", "type": "vendor-report", "date": "2021-07-06", "supports": ["attack_chain", "tooling.vulnerabilities"]},
+    {"title": "Independence Day: REvil uses supply chain exploit to attack hundreds of businesses", "publisher": "Sophos", "url": "https://www.sophos.com/en-us/blog/independence-day-revil-uses-supply-chain-exploit-to-attack-hundreds-of-businesses/", "type": "vendor-report", "date": "2021-07-04", "supports": ["attack_chain", "tooling.malware"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Exact exploited CVE subset", "Aggregate financial loss"],
+    "gaps": ["Exact exploited CVE subset", "Aggregate financial loss", "Mapping of the upload and code-injection steps to specific DIVD CVE numbers not confirmed by Kaseya; only CVE-2021-30116 (dl.asp) is widely tied to the attack"],
     "last_reviewed": "2026-11-30"
   }
 }

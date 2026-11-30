@@ -138,6 +138,24 @@
         "kind": "ransomware",
         "role": "Encrypted MGM ESXi hypervisors",
         "mitre_software": "S1068"
+      },
+      {
+        "id": "okta-admin-plane",
+        "name": "Okta super-administrator console / inbound federation",
+        "kind": "management-plane-abused",
+        "role": "Hijacked identity-provider admin plane: MFA factor resets, policy changes, rogue IdP (cross-tenant impersonation) and Okta AD agent access"
+      },
+      {
+        "id": "azure-global-admin",
+        "name": "Microsoft Azure / Entra ID tenant (Global Administrator)",
+        "kind": "management-plane-abused",
+        "role": "Cloud tenant control claimed by ALPHV at MGM"
+      },
+      {
+        "id": "rmm-remote-access-tools",
+        "name": "Legitimate remote-access / RMM tools (e.g. AnyDesk, ScreenConnect, Splashtop, TeamViewer per CISA)",
+        "kind": "legit-tool-abused",
+        "role": "Persistent interactive access typical of Scattered Spider intrusions"
       }
     ],
     "vulnerabilities": [
@@ -145,9 +163,262 @@
         "id": "help-desk-social-engineering",
         "name": "Help-desk identity verification bypass (non-technical)",
         "zero_day": false
+      },
+      {
+        "id": "tech-ntds-hash-dump",
+        "name": "Domain controller credential database (NTDS.dit) hash dumping",
+        "vendor": "Microsoft",
+        "product": "Active Directory"
       }
     ],
     "infrastructure_notes": "Okta reported in late August-early September 2023 a campaign of help-desk social engineering against its customers to obtain super-administrator access; the MGM intrusion followed this pattern."
+  },
+  "attack_chain": {
+    "summary": "Scattered Spider, as an ALPHV/BlackCat affiliate, turned a few phone calls into control of the identity plane. Using LinkedIn-style OSINT they called service desks (MGM's own; Caesars' outsourced IT vendor), impersonated staff and had passwords/MFA reset on privileged accounts; per Okta's contemporaneous advisory the playbook then used Okta Super Admin to reset other admins' factors, loosen policies and add an attacker-controlled IdP for cross-tenant impersonation. At MGM the crew claimed to sit on the Okta AD agent servers sniffing passwords they could not crack from DC hash dumps, to hold Azure Global Admin, and, when MGM cut the Okta sync servers and would not negotiate, to encrypt 100+ ESXi hypervisors on 11 September 2023 with ALPHV's Linux/ESXi locker. Encrypting the hypervisor layer took down whole fleets of VMs at once; MGM's precautionary shutdown then stopped room keys, slot floors, bookings and payments for ~10 days. Caesars, hit earlier with only data theft, reportedly paid ~$15M.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "OSINT on staff and help-desk process",
+        "description": "Operators identified employees (LinkedIn) and their details to answer help-desk verification questions, a standard Scattered Spider technique per CISA/FBI.",
+        "techniques": [
+          "T1589",
+          "T1593.001"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2023-08",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Help-desk vishing for password/MFA reset",
+        "description": "Callers impersonating employees persuaded the service desk (MGM in-house; Caesars an outsourced IT support vendor) to reset credentials and enrol new MFA factors for accounts with high privilege, bypassing MFA without any technical exploit.",
+        "techniques": [
+          "T1566.004",
+          "T1656",
+          "T1078",
+          "T1556.006"
+        ],
+        "uses": [
+          "help-desk-social-engineering"
+        ],
+        "layer": "human",
+        "when": "Caesars mid/late Aug 2023; MGM early Sept 2023",
+        "amplifier": true,
+        "amplifier_note": "Reset of privileged accounts handed over the identity provider itself, not just one user.",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "privilege-escalation",
+        "title": "Okta Super Admin takeover",
+        "description": "Okta documented the campaign against its customers: after the help-desk reset, attackers signed in via anonymising proxies as Super Admin, elevated other accounts, reset authenticators on existing admins, removed second-factor requirements from policies, and configured a second attacker-controlled IdP as an inbound-federation 'impersonation app' to SSO into apps as any user. ALPHV claimed it retained Okta super-admin at MGM.",
+        "techniques": [
+          "T1098",
+          "T1556.007",
+          "T1484.002",
+          "T1090.003"
+        ],
+        "uses": [
+          "okta-admin-plane"
+        ],
+        "layer": "identity-auth",
+        "amplifier": true,
+        "amplifier_note": "Control of the IdP gave SSO into every federated application.",
+        "confidence": "reported",
+        "source_refs": [
+          7,
+          8,
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "persistence",
+        "title": "Attacker MFA factors, accounts and remote tools",
+        "description": "Scattered Spider's documented practice is to register its own MFA devices, create identities and install legitimate remote-access/RMM tools for durable access; ALPHV also claimed Azure tenant Global Administrator at MGM.",
+        "techniques": [
+          "T1136",
+          "T1098.005",
+          "T1219"
+        ],
+        "uses": [
+          "rmm-remote-access-tools",
+          "azure-global-admin"
+        ],
+        "layer": "cloud-saas",
+        "confidence": "assessed",
+        "source_refs": [
+          1,
+          8
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "credential-access",
+        "title": "DC hash dumps and password sniffing on Okta agents",
+        "description": "ALPHV stated it dumped domain controller hashes and, for passwords it could not crack, sat on MGM's Okta Agent (AD sync) servers capturing cleartext passwords as users authenticated through the delegated-auth flow. MGM's only observed response, per the group, was to disconnect the Okta Sync servers.",
+        "techniques": [
+          "T1003.003",
+          "T1556",
+          "T1040"
+        ],
+        "uses": [
+          "tech-ntds-hash-dump",
+          "okta-admin-plane"
+        ],
+        "layer": "identity-auth",
+        "confidence": "reported",
+        "source_refs": [
+          8
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "Customer data exfiltration",
+        "description": "Caesars' loyalty-program database (incl. SSNs and driver's licence numbers) was copied (confirmed by Caesars 8-K/state notices); at MGM customer PII was also stolen per MGM's October 2023 8-K.",
+        "techniques": [
+          "T1567",
+          "T1213"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "Caesars by 2023-09-07; MGM Sept 2023",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "ALPHV encrypts 100+ ESXi hypervisors at MGM",
+        "description": "After MGM began shutting systems down and did not engage, the affiliate deployed ALPHV/BlackCat's Linux/ESXi encryptor against more than 100 ESXi hosts on 11 September 2023 (group claim), encrypting VM disk files at the hypervisor level.",
+        "techniques": [
+          "T1486",
+          "T1489"
+        ],
+        "uses": [
+          "alphv-blackcat"
+        ],
+        "layer": "endpoint-os",
+        "when": "2023-09-11",
+        "amplifier": true,
+        "amplifier_note": "Hypervisor-level encryption takes out every guest VM at once and bypasses Windows EDR.",
+        "confidence": "reported",
+        "source_refs": [
+          8,
+          2
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Property-wide outage after containment shutdown",
+        "description": "MGM took systems offline; hotel check-in, digital room keys, slot machines, restaurant/retail payments and websites were disrupted across Las Vegas and other properties for roughly ten days, costing ~$100M in Adjusted Property EBITDAR.",
+        "techniques": [
+          "T1489"
+        ],
+        "uses": [],
+        "layer": "enterprise-application",
+        "when": "2023-09-10 to ~2023-09-20",
+        "amplifier": true,
+        "amplifier_note": "Tightly coupled IT ran guest-facing physical operations, so IT containment became an operational shutdown.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Double extortion: Caesars pays, MGM refuses",
+        "description": "Caesars reportedly paid about $15M (half a $30M demand) to suppress the stolen data; MGM refused and absorbed the outage. ALPHV published a taunting statement about MGM's response.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [],
+        "layer": "human",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Help-desk reset + IdP super admin",
+        "components": [
+          "help-desk-social-engineering",
+          "okta-admin-plane"
+        ],
+        "why_it_worked": "MFA was strong against phishing a user but the recovery path (a phone call to the service desk) could reset it for privileged accounts; once that account was an Okta Super Admin, the attacker could rewrite authentication policy and federate a rogue IdP, so every downstream SaaS and VPN trusted them."
+      },
+      {
+        "name": "Identity plane + hypervisor encryptor",
+        "components": [
+          "okta-admin-plane",
+          "tech-ntds-hash-dump",
+          "alphv-blackcat"
+        ],
+        "why_it_worked": "Directory and IdP control yielded the vCenter/ESXi credentials; encrypting at the hypervisor skips per-host EDR and destroys hundreds of VMs in one action."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Weak service-desk identity verification for privileged accounts",
+        "explanation": "Knowledge-based verification answerable from OSINT allowed resets of the highest-privilege identities.",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Centralised identity provider with delegated AD auth",
+        "explanation": "Okta held the keys to everything and its AD agents saw cleartext passwords; compromising it was equivalent to compromising the enterprise.",
+        "stages": [
+          3,
+          5
+        ]
+      },
+      {
+        "factor": "Virtualised estate on ESXi",
+        "explanation": "Concentrating workloads on >100 hypervisors made one locker run sufficient to disable most of MGM's server estate.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "IT-dependent physical guest operations",
+        "explanation": "Room keys, slots, check-in and payments depended on the same IT estate, turning a cyber incident into a casino-floor outage.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Help-desk MFA/password resets for privileged accounts without strong out-of-band verification (e.g. manager approval, in-person, video ID).",
+      "Okta Super Admin accounts not protected by phishing-resistant MFA, Protected Actions, or alerting on IdP creation and factor resets.",
+      "No detection of admin sign-ins from anonymising proxies and new devices.",
+      "Okta AD agent servers not treated as Tier 0 assets.",
+      "ESXi management reachable from the general domain with directory-backed credentials; no immutable/offline backups of VM estate.",
+      "Outsourced IT support vendor (Caesars) with authority to reset credentials but weaker controls."
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -337,6 +608,26 @@
         "response.indictments",
         "kill_chain.initial_access"
       ]
+    },
+    {
+      "title": "Cross-Tenant Impersonation: Prevention and Detection",
+      "publisher": "Okta Security",
+      "url": "https://sec.okta.com/articles/2023/08/cross-tenant-impersonation-prevention-and-detection/",
+      "type": "vendor-report",
+      "date": "2023-08-31",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "MGM casino's ESXi servers allegedly encrypted in ransomware attack",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mgm-casinos-esxi-servers-allegedly-encrypted-in-ransomware-attack/",
+      "type": "journalism",
+      "date": "2023-09-14",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -345,7 +636,10 @@
       "Number of individuals affected at MGM and Caesars not reliably public (state AG filings vary).",
       "Caesars' own remediation costs undisclosed.",
       "Okta-tenant detail and LinkedIn-impersonation detail come from vendor/press reporting, not court records.",
-      "Exact intrusion start dates for MGM are not public."
+      "Exact intrusion start dates for MGM are not public.",
+      "attack_chain: MGM-internal steps (Okta agent server compromise, DC hash dump, Azure Global Admin, >100 ESXi hosts encrypted on 11 Sept) rest mainly on ALPHV's own statement as relayed by press; MGM has never published a technical post-mortem.",
+      "attack_chain: Okta's August 2023 advisory describes the help-desk/super-admin pattern across several customers without naming MGM; linking it to MGM is an inference.",
+      "attack_chain: Caesars-specific chain beyond 'outsourced IT support vendor social-engineered' and loyalty database exfiltration is not public."
     ],
     "last_reviewed": "2026-11-30"
   }

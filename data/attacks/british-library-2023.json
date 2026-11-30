@@ -108,10 +108,257 @@
         "name": "Rhysida ransomware",
         "kind": "ransomware",
         "role": "Encryption of the server estate; double extortion"
+      },
+      {
+        "id": "native-db-backup-utilities",
+        "name": "Native administration / database backup utilities",
+        "kind": "legit-tool-abused",
+        "role": "Used to force backups of 22 databases for exfiltration (British Library review)"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-terminal-server-no-mfa",
+        "name": "Terminal Services server for partners and IT admins with domain logon outside MFA scope",
+        "vendor": "Microsoft",
+        "product": "Windows Remote Desktop Services"
+      },
+      {
+        "id": "tech-flat-legacy-network",
+        "name": "Historically complex, weakly segmented network with legacy servers",
+        "vendor": "British Library"
+      }
+    ],
     "infrastructure_notes": "Jisc (the Library's network provider) identified an unusually large data transfer that the review links to the exfiltration. Data auctioned on Rhysida's Tor leak site (20 BTC opening bid), then dumped."
+  },
+  "attack_chain": {
+    "summary": "Rhysida most likely logged in with a compromised privileged credential to a Terminal Services server installed in 2020 for partner and IT-admin remote access, where domain logon had been deliberately left outside MFA scope. From 23:29 on 25 October 2023 they moved through a flat, legacy-heavy network; an alert just after midnight led only to a password reset and the account being unblocked. Over the next two days they took ~600GB by three routes: targeted copying of Finance, Technology and People team shares, a keyword sweep of network drives for sensitive terms, and forced backups of 22 databases using native admin tools, with Jisc later spotting the unusually large outbound transfer. On 28 October they encrypted the server estate (endpoint protection stopped encryption on desktops) and destroyed servers to block recovery and erase evidence. With legacy systems that could not be rebuilt, refusal to pay meant months of degraded service and a full data dump after a failed 20 BTC auction.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "credential-access",
+        "title": "Privileged credential obtained",
+        "description": "A privileged account's credentials were most likely compromised beforehand, possibly through phishing, spear-phishing or brute force; the precise method could not be established.",
+        "techniques": [
+          "T1078.002",
+          "T1110",
+          "T1566"
+        ],
+        "uses": [],
+        "layer": "identity-auth",
+        "when": "before 2023-10-25",
+        "confidence": "assessed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Login to partner/admin Terminal Services server",
+        "description": "The attackers authenticated to a Terminal Services (RDS) server installed in 2020 to give trusted partners and IT admins remote access. MFA covered cloud apps but domain/on-premise logon was out of scope, so the password alone sufficed. First external presence recorded 23:29 on 25 October.",
+        "techniques": [
+          "T1133",
+          "T1021.001",
+          "T1078.002"
+        ],
+        "uses": [
+          "tech-terminal-server-no-mfa"
+        ],
+        "layer": "network-edge",
+        "when": "2023-10-25 23:29",
+        "amplifier": true,
+        "amplifier_note": "A privileged, MFA-less remote entry point landed the attacker straight on the internal domain.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "discovery",
+        "title": "Hostile reconnaissance across a flat network",
+        "description": "Movement around the network began at 23:32; an alert at 00:21 on 26 October led to the suspect account being blocked, then unblocked after a password reset, treated as routine. In hindsight this was reconnaissance. The 'historically complex' network gave broad reach from one foothold.",
+        "techniques": [
+          "T1087",
+          "T1135",
+          "T1021.001"
+        ],
+        "uses": [
+          "tech-flat-legacy-network"
+        ],
+        "layer": "endpoint-os",
+        "when": "2023-10-25 to 2023-10-27",
+        "amplifier": true,
+        "amplifier_note": "A missed early alert gave the attackers two more days; flat topology let them reach almost all servers.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "collection",
+        "title": "Targeted copying and keyword sweep",
+        "description": "About 60% of stolen content was targeted copying of Finance, Technology and People team data, including whole network drives; about 40% came from a keyword search across network drives for sensitive terms, which also swept up personal folders.",
+        "techniques": [
+          "T1039",
+          "T1083",
+          "T1119"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "collection",
+        "title": "Forced backups of 22 databases",
+        "description": "Native administrative utilities were used to force backups of 22 databases (including CRM marketing extracts) which were then exfiltrated alongside file shares.",
+        "techniques": [
+          "T1005",
+          "T1213"
+        ],
+        "uses": [
+          "native-db-backup-utilities"
+        ],
+        "layer": "database-data-store",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "~600GB exfiltrated",
+        "description": "Roughly 600GB was transferred out; Jisc, the Library's network provider, observed an unusually large data transfer that the review links to the exfiltration.",
+        "techniques": [
+          "T1041",
+          "T1048"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "2023-10-26 to 2023-10-28",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Encryption of server estate",
+        "description": "Rhysida ransomware encrypted servers on 28 October. Modern endpoint protection blocked encryption on laptops and desktops, but older server-side defences did not.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "rhysida-ransomware"
+        ],
+        "layer": "endpoint-os",
+        "when": "2023-10-28",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "inhibit-response-function",
+        "title": "Server destruction to block recovery",
+        "description": "Servers were destroyed to prevent recovery and remove forensic traces. Several legacy applications could not be restored because they ran on unsupported software and hardware.",
+        "techniques": [
+          "T1485",
+          "T1490",
+          "T1070"
+        ],
+        "uses": [
+          "tech-flat-legacy-network"
+        ],
+        "layer": "endpoint-os",
+        "when": "2023-10-28",
+        "amplifier": true,
+        "amplifier_note": "Legacy systems with no rebuild path turned a ransomware event into a months-long loss of core library services.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Data auction, then full leak",
+        "description": "Rhysida claimed the attack on 20 November 2023 and auctioned the data from 20 BTC; with no buyer and no ransom paid, ~573GB / ~490,000 files were dumped on its leak site.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "rhysida-ransomware"
+        ],
+        "layer": "human",
+        "when": "2023-11-20 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "MFA-less remote desktop + flat legacy network",
+        "components": [
+          "tech-terminal-server-no-mfa",
+          "tech-flat-legacy-network"
+        ],
+        "why_it_worked": "A single stolen privileged password gave interactive domain access, and the lack of segmentation meant that one session could reach file shares, databases and the whole server estate."
+      },
+      {
+        "name": "Native backup tools + ransomware + destruction",
+        "components": [
+          "native-db-backup-utilities",
+          "rhysida-ransomware"
+        ],
+        "why_it_worked": "Exfiltrating database backups secured extortion leverage before encryption; encrypting and then destroying servers removed both the service and the evidence, so refusing to pay meant long recovery."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Legacy, unsupported applications",
+        "explanation": "Systems that could not be rebuilt on modern platforms were effectively lost, prolonging outage for months.",
+        "stages": [
+          8
+        ]
+      },
+      {
+        "factor": "Missed early alert",
+        "explanation": "The 00:21 alert was handled as an account issue; the account was unblocked after a password reset, leaving the attackers active for two more days.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "MFA scope excluded on-prem domain logon",
+        "explanation": "MFA covered only cloud apps; the remote-access server accepted password-only domain logons.",
+        "stages": [
+          2
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No MFA on domain logon to the externally reachable Terminal Services server.",
+      "Flat network with legacy servers and no segmentation of critical systems.",
+      "Server-side endpoint protection older than desktop EDR; no blocking of encryption on servers.",
+      "Security alert closed with password reset rather than investigation.",
+      "No data-loss detection on 600GB outbound transfer until the network provider flagged it.",
+      "Insufficient isolated/immutable backups and rebuild plans for legacy applications."
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -268,7 +515,9 @@
     "gaps": [
       "No official cost figure. The £6–7m comes from press reports.",
       "Number of individuals whose data was leaked has not been published.",
-      "ICO findings not reviewed."
+      "ICO findings not reviewed.",
+      "attack_chain: how the privileged credential was obtained (phishing, brute force or purchase) is not known; the Library says certainty is impossible because forensic evidence was destroyed.",
+      "attack_chain: the specific tooling used inside the network (e.g. Cobalt Strike, PsExec, which CISA AA23-319A lists for Rhysida generally) is not stated in the Library's review."
     ],
     "last_reviewed": "2026-11-30"
   }

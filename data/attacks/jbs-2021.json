@@ -106,6 +106,74 @@
   "disputed": [
     "Timing of payment relative to recovery, and whether decryption keys were needed, was never fully clarified."
   ],
+  "attack_chain": {
+    "summary": "Little technical detail of the JBS intrusion has been published. A REvil (Sodinokibi) affiliate gained access by an undisclosed route, encrypted servers supporting JBS's North American and Australian IT on 30 May 2021, and the dependence of plant operations on those systems forced beef and pork plants in the US, Canada and Australia to halt. JBS restored most operations from its own systems within days, then paid an $11M bitcoin ransom to forestall data leakage and further disruption.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Undisclosed initial access",
+        "description": "The access vector was never disclosed. REvil affiliates in 2021 typically used compromised RDP/VPN credentials, phishing or exploited edge devices; any of these is possible here.",
+        "techniques": ["T1078"],
+        "uses": [],
+        "layer": "network-edge",
+        "when": "before 2021-05-30",
+        "confidence": "assessed",
+        "source_refs": []
+      },
+      {
+        "seq": 2,
+        "tactic": "impact",
+        "title": "REvil encrypts North American and Australian servers",
+        "description": "REvil ransomware encrypted servers supporting JBS's North American and Australian IT systems on 30 May 2021; the FBI attributed the attack to REvil on 2 June.",
+        "techniques": ["T1486"],
+        "uses": ["revil"],
+        "layer": "endpoint-os",
+        "when": "2021-05-30",
+        "confidence": "confirmed",
+        "source_refs": [0, 1, 2]
+      },
+      {
+        "seq": 3,
+        "tactic": "impact",
+        "title": "Plants halt in US, Canada and Australia",
+        "description": "Production facilities depending on the affected IT systems stopped beef and pork processing for at least a day; livestock deliveries were cancelled.",
+        "techniques": ["T1489"],
+        "uses": [],
+        "layer": "enterprise-application",
+        "when": "2021-05-31 to 2021-06-03",
+        "amplifier": true,
+        "amplifier_note": "Concentrated meat-processing market: JBS outage removed a large share of US beef capacity in one stroke.",
+        "confidence": "confirmed",
+        "source_refs": [0, 1]
+      },
+      {
+        "seq": 4,
+        "tactic": "monetization",
+        "title": "$11M bitcoin ransom paid after restart",
+        "description": "JBS USA paid about $11M in bitcoin, stating most facilities were already operational at the time of payment and that it paid to ensure no data was exfiltrated and to prevent further disruption.",
+        "techniques": ["T1657"],
+        "uses": ["revil"],
+        "layer": "financial-messaging",
+        "when": "2021-06",
+        "confidence": "confirmed",
+        "source_refs": [0, 1, 2]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Industry concentration",
+        "explanation": "A handful of processors control most US beef capacity, so one company's IT outage moved national supply and prices.",
+        "stages": [3]
+      },
+      {
+        "factor": "Production dependent on central IT",
+        "explanation": "Plants could not run without centrally hosted business systems, converting an IT incident into a production stop across three countries.",
+        "stages": [2, 3]
+      }
+    ],
+    "defender_gaps": ["Intrusion not detected before encryption", "Plant operations not able to run in degraded mode without central IT"]
+  },
   "sources": [
     {"title": "JBS Paid An $11 Million Ransom To Cyberattackers", "publisher": "NPR", "url": "https://www.npr.org/2021/06/09/1004964822/jbs-paid-an-11-million-ransom-to-cyberattackers", "type": "journalism", "date": "2021-06-09", "supports": ["impact.ransom_paid_usd"]},
     {"title": "Meat supplier JBS paid ransomware hackers $11 million", "publisher": "NBC News", "url": "https://www.nbcnews.com/tech/security/meat-supplier-jbs-paid-ransomware-hackers-11-million-n1270271", "type": "journalism", "date": "2021-06-09", "supports": ["impact", "attribution"]},
@@ -113,7 +181,7 @@
   ],
   "data_quality": {
     "confidence": "medium",
-    "gaps": ["Initial access vector never disclosed", "No primary FBI statement retrievable (fbi.gov blocked automated access)", "Total cost unknown"],
+    "gaps": ["Initial access vector never disclosed", "No primary FBI statement retrievable (fbi.gov blocked automated access)", "Total cost unknown", "No technical report: intrusion path, dwell time, exfiltration and REvil affiliate tooling all undisclosed"],
     "last_reviewed": "2026-11-30"
   }
 }

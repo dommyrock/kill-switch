@@ -69,6 +69,33 @@
     ]
   },
   {
+    "id": "CVE-2013-3900",
+    "name": "WinVerifyTrust Authenticode signature padding (opt-in fix)",
+    "vendor": "Microsoft",
+    "product": "Windows Authenticode",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "CVE-2022-0609",
+    "name": "Chrome Animation use-after-free",
+    "vendor": "Google",
+    "product": "Chrome",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "tech-build-env-reachable-from-employee-host",
+    "name": "Signing/build servers reachable with credentials harvested from an employee workstation",
+    "vendor": "3CX",
+    "product": "Windows and macOS build environment",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
     "id": "CVE-2019-0604",
     "name": "SharePoint remote code execution",
     "vendor": "Microsoft",
@@ -96,12 +123,61 @@
     ]
   },
   {
+    "id": "tech-terminal-server-no-mfa",
+    "name": "Terminal Services server for partners and IT admins with domain logon outside MFA scope",
+    "vendor": "Microsoft",
+    "product": "Windows Remote Desktop Services",
+    "attacks": [
+      "british-library-2023"
+    ]
+  },
+  {
+    "id": "tech-flat-legacy-network",
+    "name": "Historically complex, weakly segmented network with legacy servers",
+    "vendor": "British Library",
+    "attacks": [
+      "british-library-2023"
+    ]
+  },
+  {
     "id": "windows-autorun-abuse",
     "name": "Windows AutoRun on removable media (design weakness)",
     "vendor": "Microsoft",
     "product": "Windows",
     "attacks": [
       "buckshot-yankee-2008"
+    ]
+  },
+  {
+    "id": "tech-aws-session-token-hijack",
+    "name": "Reusable AWS STS session tokens on a developer workstation with write access to production S3 front-end",
+    "attacks": [
+      "bybit-2025"
+    ]
+  },
+  {
+    "id": "tech-blind-signing-multisig",
+    "name": "Blind signing: hardware wallets/UI could not show decoded Safe transaction (operation=1 delegatecall) to signers",
+    "attacks": [
+      "bybit-2025"
+    ]
+  },
+  {
+    "id": "tech-incomplete-eviction",
+    "name": "Systems restored before the intruder was fully evicted (re-compromise during recovery)",
+    "vendor": "CDK Global (operational condition)",
+    "product": "CDK DMS hosting environment",
+    "attacks": [
+      "cdk-global-2024"
+    ]
+  },
+  {
+    "id": "tech-remote-access-without-mfa",
+    "name": "Compromised credentials on a Citrix remote-desktop access portal with no MFA",
+    "vendor": "Citrix (configuration, not a product flaw)",
+    "product": "Change Healthcare Citrix remote-access portal",
+    "attacks": [
+      "change-healthcare-2024"
     ]
   },
   {
@@ -204,6 +280,15 @@
     ]
   },
   {
+    "id": "tech-hse-redacted-cvss10-exploit",
+    "name": "Unpatched, widely publicised CVSS 10 vulnerability (name redacted in PwC report) used against two hospitals",
+    "vendor": "unknown",
+    "product": "unknown",
+    "attacks": [
+      "hse-ireland-2021"
+    ]
+  },
+  {
     "id": "CVE-2015-5374",
     "name": "Siemens SIPROTEC 4 / Compact EN100 DoS",
     "vendor": "Siemens",
@@ -226,6 +311,20 @@
     "name": "SAP NetWeaver Visual Composer deserialization (suspected, unconfirmed)",
     "vendor": "SAP",
     "product": "NetWeaver",
+    "attacks": [
+      "jaguar-land-rover-2025"
+    ]
+  },
+  {
+    "id": "tech-social-engineering-valid-credentials",
+    "name": "Credential theft / help-desk or MFA social engineering yielding valid accounts (suspected, unconfirmed)",
+    "attacks": [
+      "jaguar-land-rover-2025"
+    ]
+  },
+  {
+    "id": "tech-it-ot-production-coupling",
+    "name": "Just-in-time manufacturing and logistics dependent on central IT/ERP with no isolated fallback",
     "attacks": [
       "jaguar-land-rover-2025"
     ]
@@ -255,6 +354,40 @@
     "product": "VSA (on-premises)",
     "attacks": [
       "kaseya-2021"
+    ]
+  },
+  {
+    "id": "tech-kaseya-vsa-kupload-csrf-upload",
+    "name": "Kaseya VSA KUpload.dll unauthenticated-session file upload with CSRF-token bypass (CWE-434/CWE-352)",
+    "vendor": "Kaseya",
+    "product": "VSA (on-premises)",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "tech-kaseya-vsa-userfiltertablerpt-code-injection",
+    "name": "Kaseya VSA userFilterTableRpt.asp code injection via pageFilterSQLFile (CWE-94)",
+    "vendor": "Kaseya",
+    "product": "VSA (on-premises)",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "tech-compromised-employee-account",
+    "name": "Compromised Kyivstar employee account (per Kyivstar); method of compromise undisclosed",
+    "vendor": "Kyivstar",
+    "attacks": [
+      "kyivstar-2023"
+    ]
+  },
+  {
+    "id": "tech-virtualisation-and-backups-reachable",
+    "name": "Virtualisation management and backup systems reachable and destructible with the same privileged access",
+    "vendor": "Kyivstar",
+    "attacks": [
+      "kyivstar-2023"
     ]
   },
   {
@@ -294,12 +427,35 @@
     ]
   },
   {
+    "id": "tech-ntds-dit-offline-cracking",
+    "name": "Theft of the AD domain database (NTDS.dit) and offline password-hash cracking",
+    "attacks": [
+      "marks-spencer-2025"
+    ]
+  },
+  {
+    "id": "tech-esxi-hypervisor-concentration",
+    "name": "Business-critical VMs concentrated on VMware ESXi hosts reachable with domain credentials",
+    "attacks": [
+      "marks-spencer-2025"
+    ]
+  },
+  {
     "id": "medibank-vpn-no-mfa",
     "name": "VPN without multi-factor authentication (misconfiguration, no CVE)",
     "vendor": "Medibank",
     "product": "Palo Alto GlobalProtect VPN deployment",
     "attacks": [
       "medibank-2022"
+    ]
+  },
+  {
+    "id": "tech-ntds-hash-dump",
+    "name": "Domain controller credential database (NTDS.dit) hash dumping",
+    "vendor": "Microsoft",
+    "product": "Active Directory",
+    "attacks": [
+      "mgm-caesars-2023"
     ]
   },
   {
@@ -357,10 +513,28 @@
     ]
   },
   {
+    "id": "tech-internet-exposed-mft",
+    "name": "MOVEit Transfer web interface exposed directly to the internet",
+    "vendor": "Progress Software",
+    "product": "MOVEit Transfer",
+    "attacks": [
+      "moveit-2023"
+    ]
+  },
+  {
     "id": "medoc-update-server-compromise",
     "name": "Compromised M.E.Doc update infrastructure (unpatched, outdated server software reported)",
     "vendor": "Intellect Service / Linkos Group",
     "product": "M.E.Doc",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "tech-flat-network-vpn-trust",
+    "name": "Flat VPN/MPLS trust links and shared admin credentials between Ukrainian subsidiaries and global corporate networks",
+    "vendor": "Victim organisations",
+    "product": "Corporate WAN / Active Directory",
     "attacks": [
       "notpetya-2017"
     ]
@@ -375,8 +549,52 @@
     ]
   },
   {
+    "id": "tech-engineer-scm-access",
+    "name": "Engineering workstations with broad, weakly monitored access to central source-code management (e.g. Perforce)",
+    "product": "Source-code management / SCM servers",
+    "attacks": [
+      "operation-aurora-2009"
+    ]
+  },
+  {
     "id": "private-apn-flat-network",
     "name": "Private APN without device isolation",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "tech-fortigate-vpn-no-mfa-default-creds",
+    "name": "Internet-exposed FortiGate VPN with config-defined accounts, default credentials and no MFA",
+    "vendor": "Fortinet",
+    "product": "FortiGate (operator configuration)",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "tech-ics-default-credentials",
+    "name": "Default credentials / default FTP account on substation field devices and HMI hosts",
+    "vendor": "Hitachi Energy, Mikronika, Moxa",
+    "product": "RTU560, Relion 650, Mikronika RTU/HMI, Moxa NPort",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "CVE-2024-2617",
+    "name": "Hitachi Energy RTU500 series unsigned firmware update acceptance",
+    "vendor": "Hitachi Energy",
+    "product": "RTU500 series (incl. RTU560)",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "tech-leaked-fortigate-config",
+    "name": "FortiGate configuration previously stolen and published on a criminal forum",
+    "vendor": "Fortinet",
+    "product": "FortiGate (manufacturing victim)",
     "attacks": [
       "poland-energy-2025"
     ]
@@ -397,6 +615,42 @@
     "product": "Flash Player",
     "attacks": [
       "rsa-securid-2011"
+    ]
+  },
+  {
+    "id": "tech-github-account-compromise",
+    "name": "Compromised Salesloft GitHub account (vector unpublished)",
+    "vendor": "Salesloft",
+    "product": "GitHub organisation",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
+    "id": "tech-oauth-tokens-stored-in-drift-aws",
+    "name": "Long-lived customer OAuth access/refresh tokens held in Drift's AWS environment",
+    "vendor": "Salesloft",
+    "product": "Drift",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
+    "id": "tech-connected-app-no-ip-restriction",
+    "name": "Drift Connected App tokens usable from any IP with broad API scopes",
+    "vendor": "Salesforce",
+    "product": "Connected Apps (customer configuration)",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
+    "id": "tech-secrets-in-support-cases",
+    "name": "Credentials and API keys pasted into CRM support cases",
+    "vendor": "Salesforce",
+    "product": "Case object (customer data hygiene)",
+    "attacks": [
+      "salesloft-drift-2025"
     ]
   },
   {
@@ -444,6 +698,20 @@
     "name": "Cisco Smart Install RCE",
     "vendor": "Cisco",
     "product": "IOS / IOS XE Smart Install",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "tech-weak-network-device-credentials",
+    "name": "Reversible/weak router credential storage (Cisco Type 7/Type 5, default creds, 'public'/'private' SNMP communities, Type 7 TACACS+ key)",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "tech-trusted-interprovider-links",
+    "name": "Unfiltered provider-to-provider and provider-to-customer trust/peering links",
     "attacks": [
       "salt-typhoon-2024"
     ]
@@ -530,6 +798,22 @@
     ]
   },
   {
+    "id": "tech-machinekey-viewstate-forgery",
+    "name": "Stolen ASP.NET MachineKey (ValidationKey/DecryptionKey) enabling forged signed __VIEWSTATE deserialization RCE",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "tech-single-factor-saas-accounts",
+    "name": "Snowflake customer accounts with password-only auth, no network policies and long-unrotated credentials",
+    "vendor": "Snowflake (customer configuration; platform allowed single-factor logins by default)",
+    "product": "Snowflake customer tenants",
+    "attacks": [
+      "snowflake-2024"
+    ]
+  },
+  {
     "id": "CVE-1999-0018",
     "name": "rpc.statd arbitrary file / buffer overflow (Solaris)",
     "vendor": "Sun Microsystems",
@@ -602,6 +886,33 @@
     ]
   },
   {
+    "id": "tech-stolen-code-signing-certificates",
+    "name": "Stolen Realtek and JMicron Authenticode code-signing certificates",
+    "vendor": "Realtek Semiconductor / JMicron Technology",
+    "product": "Windows kernel driver signing",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "tech-step7-dll-replacement",
+    "name": "Step 7 loads s7otbxdx.dll with no integrity check (DLL replacement/proxying)",
+    "vendor": "Siemens",
+    "product": "SIMATIC Step 7",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "tech-unauthenticated-plc-and-profibus-writes",
+    "name": "S7-300/400 PLCs accept code downloads and Profibus drives accept parameter writes without authentication",
+    "vendor": "Siemens / Vacon / Fararo Paya",
+    "product": "S7-315-2, S7-417, CP 342-5, frequency converters",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
     "id": "triconex-tricon-3008-firmware-zero-day",
     "name": "Tricon MP 3008 firmware privilege escalation (v10.0-10.4)",
     "vendor": "Schneider Electric",
@@ -646,10 +957,45 @@
     ]
   },
   {
+    "id": "tech-eol-soho-routers",
+    "name": "End-of-life SOHO routers/firewalls (Cisco RV320/325, DrayTek Vigor, NETGEAR ProSAFE) and Axis cameras with no further patches",
+    "vendor": "Cisco / DrayTek / NETGEAR / Axis",
+    "attacks": [
+      "volt-typhoon-2023"
+    ]
+  },
+  {
+    "id": "tech-admin-creds-on-edge-device",
+    "name": "Domain admin credentials stored insecurely on a perimeter appliance",
+    "vendor": "Fortinet",
+    "product": "FortiGate (configuration)",
+    "attacks": [
+      "volt-typhoon-2023"
+    ]
+  },
+  {
     "id": "CVE-2024-3094",
     "name": "XZ Utils backdoor",
     "vendor": "Tukaani Project",
     "product": "XZ Utils / liblzma 5.6.0-5.6.1",
+    "attacks": [
+      "xz-utils-2024"
+    ]
+  },
+  {
+    "id": "tech-maintainer-social-engineering",
+    "name": "Takeover of a single burned-out maintainer's project via a long-con contributor persona and sockpuppet pressure",
+    "vendor": "Tukaani Project",
+    "product": "XZ Utils project governance",
+    "attacks": [
+      "xz-utils-2024"
+    ]
+  },
+  {
+    "id": "tech-sshd-libsystemd-linkage",
+    "name": "Distribution OpenSSH patch linking sshd to libsystemd (sd_notify), which pulls liblzma into the sshd process",
+    "vendor": "Debian / Fedora and derivatives",
+    "product": "OpenSSH (distribution-patched)",
     "attacks": [
       "xz-utils-2024"
     ]

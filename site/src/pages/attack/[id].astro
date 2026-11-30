@@ -32,7 +32,7 @@ const toolLabel = (u: string) => tools[u]?.cve && tools[u].name !== u ? `${tools
 const stages = chain ? [...chain.stages].sort((x: any, y: any) => x.seq - y.seq) : [];
 const rows = STACK.filter((l) => stages.some((s: any) => s.layer === l));
 stages.forEach((s: any) => { if (!rows.includes(s.layer)) rows.push(s.layer); });
-const COLW = 188, ROWH = 104, LABW = 170, CARDW = 164, CARDH = 84, PAD = 18;
+const COLW = 188, ROWH = 86, LABW = 170, CARDW = 164, CARDH = 72, PAD = 18;
 const W = LABW + stages.length * COLW + PAD, H = rows.length * ROWH + PAD;
 const cx = (i: number) => LABW + i * COLW + COLW / 2;
 const cy = (layer: string) => rows.indexOf(layer) * ROWH + ROWH / 2;
@@ -44,7 +44,9 @@ const connectors = stages.slice(1).map((s: any, i: number) => {
   const dir = y2 > y1 ? 1 : -1;
   return { d: `M${x1},${y1} H${mx - r} Q${mx},${y1} ${mx},${y1 + dir * r} V${y2 - dir * r} Q${mx},${y2} ${mx + r},${y2} H${x2}`, amp: s.amplifier };
 });
+const SHORT: Record<string, string> = { 'command-and-control': 'C2', 'resource-development': 'RESOURCE DEV', 'privilege-escalation': 'PRIV-ESC', 'credential-access': 'CREDENTIALS', 'lateral-movement': 'LATERAL MOVE', 'defense-evasion': 'EVASION', 'inhibit-response-function': 'INHIBIT RESPONSE', 'impair-process-control': 'IMPAIR PROCESS', 'reconnaissance': 'RECON' };
 const tacticName = (t: string) => t.replace(/-/g, ' ').toUpperCase();
+const tacticShort = (t: string) => SHORT[t] || tacticName(t);
 const tacticId = (t: string) => vocab.chain_tactics[t] || '';
 const mitreUrl = (t: string) => `https://attack.mitre.org/techniques/${t.replace('.', '/')}/`;
 const tacticUrl = (t: string) => { const id = tacticId(t); return /^TA\d+$/.test(id) ? `https://attack.mitre.org/tactics/${id}/` : null; };
@@ -86,8 +88,8 @@ const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 1e9 ? `$${(n 
               <a href={`#stage-${s.seq}`}>
                 <g class={s.amplifier ? 'card amp' : 'card'} transform={`translate(${cx(i) - CARDW / 2},${cy(s.layer) - CARDH / 2})`}>
                   <rect width={CARDW} height={CARDH} rx="3" />
-                  <text x="10" y="18" class="cs">{String(s.seq).padStart(2, '0')} · {tacticName(s.tactic)}</text>
-                  <foreignObject x="8" y="24" width={CARDW - 16} height={CARDH - 28}>
+                  <text x="10" y="18" class="cs">{String(s.seq).padStart(2, '0')} · {tacticShort(s.tactic)}</text>
+                  <foreignObject x="8" y="23" width={CARDW - 16} height={CARDH - 26}>
                     <div class="ct">{s.title}</div>
                   </foreignObject>
                   {s.amplifier ? <text x={CARDW - 10} y="18" text-anchor="end" class="ampf">▲</text> : null}

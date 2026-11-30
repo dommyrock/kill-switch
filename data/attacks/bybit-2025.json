@@ -124,10 +124,281 @@
         "name": "Malicious Safe{Wallet} JavaScript",
         "kind": "other",
         "role": "Front-end implant that swapped the transaction presented to Bybit signers"
+      },
+      {
+        "id": "trojanized-docker-project",
+        "name": "Trojanized Docker project 'MC-Based-Stock-Invest-Simulator-main'",
+        "kind": "loader-dropper",
+        "role": "Social-engineering lure run on the Safe{Wallet} developer's macOS workstation; contacted getstockprice[.]com and is assessed to have delivered the implant that stole AWS session tokens"
+      },
+      {
+        "id": "malicious-safe-mastercopy",
+        "name": "Attacker transfer() contract (0x9622...7242) and malicious Safe implementation (0xbDd0...9516)",
+        "kind": "other",
+        "role": "Pre-deployed contracts: delegatecall target that overwrote the proxy's masterCopy at storage slot 0, and replacement implementation exposing sweepETH/sweepERC20 without signature checks"
+      },
+      {
+        "id": "thorchain",
+        "name": "THORChain (and eXch)",
+        "kind": "legit-tool-abused",
+        "role": "Cross-chain swap services used to convert stolen ETH to BTC"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-aws-session-token-hijack",
+        "name": "Reusable AWS STS session tokens on a developer workstation with write access to production S3 front-end",
+        "zero_day": false
+      },
+      {
+        "id": "tech-blind-signing-multisig",
+        "name": "Blind signing: hardware wallets/UI could not show decoded Safe transaction (operation=1 delegatecall) to signers",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "Attacker infrastructure included getstockprice[.]com (registered 2 Feb 2025 via Namecheap) plus further UNC4899 domains seen in AWS and workstation logs; AWS access used a 'distrib#kali.2024' user-agent. Safe smart contracts themselves were not vulnerable."
+  },
+  "attack_chain": {
+    "summary": "DPRK TraderTraitor (UNC4899) never touched Bybit's keys or Safe's smart contracts; it compromised the web front-end Bybit's signers trusted. A Safe{Wallet} developer ran a trojanized Docker project on 4 February 2025, the attackers lifted the developer's live AWS STS session tokens to get around MFA, and after two weeks of reconnaissance they altered Safe's S3-hosted JavaScript so that, only for Bybit's cold-wallet address, the UI displayed a routine transfer while the payload actually being signed was an execTransaction with operation=1 (delegatecall) into a pre-deployed attacker contract. When three Bybit signers approved on 21 February, that delegatecall ran in the proxy's storage context and overwrote masterCopy at slot 0 with a malicious implementation exposing sweepETH/sweepERC20, which drained ~401k ETH plus stETH/mETH/cmETH in five transactions. The JS was reverted about two minutes later and the haul was laundered to BTC via THORChain and eXch within roughly ten days.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Lure infrastructure and attacker contracts",
+        "description": "getstockprice[.]com was registered via Namecheap on 2 Feb 2025 to support a trojanized Docker project ('MC-Based-Stock-Invest-Simulator-main') matching earlier DPRK developer-lure campaigns. The attacker transfer() contract (0x9622...7242) and malicious Safe implementation (0xbDd0...9516) with sweepETH/sweepERC20 were deployed on-chain before the theft.",
+        "techniques": [
+          "T1583.001",
+          "T1587.001"
+        ],
+        "uses": [
+          "trojanized-docker-project",
+          "malicious-safe-mastercopy"
+        ],
+        "layer": "human",
+        "when": "2025-02-02 onwards",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Safe{Wallet} developer Mac compromised",
+        "description": "A Safe developer ('Developer1'), likely socially engineered, ran the Docker project from ~/Downloads on a macOS workstation on 4 Feb 2025; it contacted getstockprice[.]com. Sygnia noted similarities to prior Lazarus tooling (Mythic agents). Safe's own preliminary investigation (with Mandiant) confirmed the developer-machine compromise.",
+        "techniques": [
+          "T1566",
+          "T1204.002"
+        ],
+        "uses": [
+          "trojanized-docker-project"
+        ],
+        "layer": "endpoint-os",
+        "when": "2025-02-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "AWS STS session tokens hijacked, MFA sidestepped",
+        "description": "From 5 Feb the developer's AWS access was used against Safe's AWS account from ExpressVPN IPs with a 'distrib#kali.2024' user-agent. An attempt to register the attackers' own MFA device failed, so they reused the developer's active STS session tokens (likely lifted by the workstation implant) and worked within the 12-hour MFA re-authentication window, timing activity to the developer's working hours.",
+        "techniques": [
+          "T1550.001",
+          "T1528"
+        ],
+        "uses": [
+          "tech-aws-session-token-hijack"
+        ],
+        "layer": "cloud-saas",
+        "when": "2025-02-05",
+        "amplifier": true,
+        "amplifier_note": "One developer's session had write access to the production front-end used by every Safe{Wallet} customer",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "discovery",
+        "title": "Reconnaissance in Safe's AWS account",
+        "description": "Roughly 5-17 Feb the actors explored Safe's AWS environment, including the S3 bucket serving app.safe.global; specific actions are largely undisclosed.",
+        "techniques": [
+          "T1580",
+          "T1619"
+        ],
+        "uses": [
+          "tech-aws-session-token-hijack"
+        ],
+        "layer": "cloud-saas",
+        "when": "2025-02-05 to 2025-02-17",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "initial-access",
+        "title": "Targeted JavaScript implant in Safe UI on S3",
+        "description": "Front-end bundles served from S3 (e.g. _app-52c9031bfa03da47.js, 6514.b556851795a4cbaa.js) were modified to rewrite transaction content with hardcoded parameters and to tamper with validation checks, but only when the source Safe matched Bybit's cold-wallet address (or one other address). Copies were later found in all three Bybit signers' browser caches and in web-archive snapshots.",
+        "techniques": [
+          "T1195.002",
+          "T1565.003"
+        ],
+        "uses": [
+          "safe-wallet-js-implant"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2025-02-19",
+        "amplifier": true,
+        "amplifier_note": "Address-gated activation kept the implant invisible to every other Safe user, avoiding early detection",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "execution",
+        "title": "Signers approve masked delegatecall",
+        "description": "On 21 Feb Bybit started a routine cold-to-warm transfer in the Safe{Wallet} UI. The UI showed the expected transfer, but the payload three signers approved (threshold 3) was execTransaction with operation=1, a delegatecall to the attacker transfer() contract. Signers' hardware wallets reportedly displayed only opaque calldata (blind signing; assessed from industry analyses, not the cited forensic reports), so the substitution went unnoticed (tx 0x46deef0f...7882).",
+        "techniques": [
+          "T1565.003",
+          "T1204"
+        ],
+        "uses": [
+          "safe-wallet-js-implant",
+          "tech-blind-signing-multisig",
+          "malicious-safe-mastercopy"
+        ],
+        "layer": "financial-messaging",
+        "when": "2025-02-21 ~14:13 UTC",
+        "amplifier": true,
+        "amplifier_note": "A single cold wallet held ~400k ETH; one approved signature set handed over all of it",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "masterCopy overwrite and sweep",
+        "description": "The delegatecall executed in the proxy's storage context and overwrote slot 0 (masterCopy) with the malicious implementation, permanently routing all calls to attacker code and voiding the multisig check. The attackers then called sweepETH/sweepERC20 directly: 401,346 ETH, 90,375 stETH, 15,000 cmETH, 8,000 mETH and 90 USDT left in five transactions.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "malicious-safe-mastercopy"
+        ],
+        "layer": "financial-messaging",
+        "when": "2025-02-21",
+        "confidence": "confirmed",
+        "source_refs": [
+          5,
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "defense-evasion",
+        "title": "Implant removed two minutes later",
+        "description": "The tampered JS resources were restored around 14:15 UTC on 21 Feb, about two minutes after the malicious transaction, to erase evidence from the live site.",
+        "techniques": [
+          "T1070"
+        ],
+        "uses": [
+          "safe-wallet-js-implant"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2025-02-21 14:15 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          1
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Rapid laundering to BTC",
+        "description": "Funds were dispersed across thousands of addresses (FBI listed 51 Ethereum addresses) and swapped to bitcoin mainly via THORChain and partly via eXch; Bybit said ~20% had 'gone dark' and ~3% been frozen by 4 Mar.",
+        "techniques": [],
+        "uses": [
+          "thorchain"
+        ],
+        "layer": "financial-messaging",
+        "when": "2025-02-21 to ~2025-03-03",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Developer token theft + front-end supply chain",
+        "components": [
+          "trojanized-docker-project",
+          "tech-aws-session-token-hijack",
+          "safe-wallet-js-implant"
+        ],
+        "why_it_worked": "MFA stopped the attackers from enrolling their own device, but a stolen live STS session already carried S3 write rights; that turned one developer laptop into control over the code every Safe signer executes in the browser."
+      },
+      {
+        "name": "UI deception + blind signing + delegatecall proxy upgrade",
+        "components": [
+          "safe-wallet-js-implant",
+          "tech-blind-signing-multisig",
+          "malicious-safe-mastercopy"
+        ],
+        "why_it_worked": "Multisig only protects against key theft if signers verify what they sign; with the UI lying and hardware wallets showing opaque calldata, a valid 3-of-n approval authorized a delegatecall that rewrote the proxy's implementation pointer, so the contract's own security model was used against it."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Shared front-end as single point of trust",
+        "explanation": "Bybit's custody relied on a third party's web UI; compromising Safe's S3 bucket bypassed all of Bybit's own controls.",
+        "stages": [
+          3,
+          5
+        ]
+      },
+      {
+        "factor": "Concentration of funds in one cold wallet",
+        "explanation": "~400k ETH sat behind one Safe proxy, so a single malicious upgrade transaction exposed everything.",
+        "stages": [
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Fast cross-chain laundering",
+        "explanation": "Permissionless swap services converted most proceeds to BTC within about ten days, limiting freezes.",
+        "stages": [
+          9
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Developer workstation could run untrusted Docker projects and held long-lived cloud sessions with production write access",
+      "No integrity controls (SRI, signed builds, change alerting) on the S3-hosted wallet front-end",
+      "Signing process accepted delegatecall (operation=1) transactions without independent decoding/simulation",
+      "Hardware wallets used in blind-signing mode",
+      "Single high-value cold wallet without per-transaction limits or time-locks on implementation changes"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -269,6 +540,28 @@
         "impact.effects",
         "response.takedowns"
       ]
+    },
+    {
+      "title": "Sygnia Investigation: Bybit Hack",
+      "publisher": "Sygnia",
+      "url": "https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/",
+      "type": "vendor-report",
+      "date": "2025-02",
+      "supports": [
+        "attack_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Bybit Incident: A Web2 Breach Enables the Largest Crypto Hack in History",
+      "publisher": "BlockSec",
+      "url": "https://blocksec.com/blog/bybit-incident-a-web2-breach-enables-the-largest-crypto-hack-in-history",
+      "type": "vendor-report",
+      "date": "2026-02-09",
+      "supports": [
+        "attack_chain",
+        "tooling"
+      ]
     }
   ],
   "data_quality": {
@@ -277,7 +570,10 @@
       "Safe/Mandiant preliminary report cited via secondary reporting, not opened directly",
       "Bybit's own incident announcement could not be fetched",
       "Final recovered/frozen total after March 2025 not established",
-      "Exact token breakdown and USD valuation differ across sources"
+      "Exact token breakdown and USD valuation differ across sources",
+      "attack_chain: the malware on the Safe developer's Mac is unnamed in public reporting; its role in stealing AWS session tokens is inferred (Sygnia: 'likely extracted').",
+      "attack_chain: Sygnia gives both 19 Feb (last-modified) and 21 Feb 14:15 UTC (modification ~2 min after theft) timestamps for the JS files; Sygnia did not forensically examine Safe's AWS environment itself.",
+      "attack_chain: Verichains' 24 Feb report was not opened directly; on-chain mechanics taken from BlockSec and Sygnia."
     ],
     "last_reviewed": "2026-11-30"
   }

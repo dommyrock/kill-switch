@@ -122,9 +122,12 @@
         "kind": "framework",
         "role": "Post-exploitation and lateral movement",
         "mitre_software": "S0154"
-      }
+      },
+      {"id": "mimikatz", "name": "Mimikatz", "kind": "credential-stealer", "role": "Credential dumping on Patient Zero workstation (31 March 2021)", "mitre_software": "S0002"}
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {"id": "tech-hse-redacted-cvss10-exploit", "name": "Unpatched, widely publicised CVSS 10 vulnerability (name redacted in PwC report) used against two hospitals", "vendor": "unknown", "product": "unknown", "zero_day": false}
+    ],
     "infrastructure_notes": "On 20 May 2021 Conti posted a free decryptor; the HSE took months to verify and restore systems. The High Court granted an injunction against publication of stolen data."
   },
   "impact": {
@@ -217,6 +220,153 @@
   "disputed": [
     "Ransom demand reported as ~$20M; never officially confirmed by the HSE."
   ],
+  "attack_chain": {
+    "summary": "A phishing email sent on 16 March 2021 carried a malicious Excel file that an HSE user opened on 18 March, infecting the 'Patient Zero' workstation; persistence followed on 23 March and on 31 March Cobalt Strike and Mimikatz ran there, detected but not blocked because the antivirus was in monitor mode. After a quiet month, on 7 May the attacker (Mandiant's UNC2633, deploying Conti) began using highly privileged accounts, compromised HSE servers and between 8 and 12 May used the National Healthcare Network and bidirectional AD trusts, plus a CVSS-10 exploit against two hospitals, to reach six voluntary and one statutory hospital, compromising 180 systems and dozens of domain/enterprise admin accounts. The attacker browsed and archived files and accessed a file-sharing site, and at 01:00 on 14 May executed Conti across the HSE and six hospitals. The HSE's decision to shut all IT and NHN access nationally turned an encryption event into weeks of paper-based healthcare.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Malicious Excel attachment opened (Patient Zero)",
+        "description": "A phishing email with a malicious Microsoft Excel attachment was sent to an HSE user on 16 March 2021; the user opened it on 18 March, infecting the Patient Zero workstation (a loader-type malware infection; family not named publicly).",
+        "techniques": ["T1566.001", "T1204.002"],
+        "uses": [],
+        "layer": "email-collaboration",
+        "when": "2021-03-18",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Persistence on Patient Zero workstation",
+        "description": "On 23 March the attacker created a persistence mechanism on the workstation so access survived reboot.",
+        "techniques": ["T1547"],
+        "uses": [],
+        "layer": "endpoint-os",
+        "when": "2021-03-23",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Cobalt Strike + Mimikatz; AV in monitor mode",
+        "description": "On 31 March the HSE antivirus detected Cobalt Strike and Mimikatz executing on Patient Zero but was set to monitor mode and did not block them; no incident was opened. Little activity followed until 6 May.",
+        "techniques": ["T1003.001", "T1059.001"],
+        "uses": ["cobalt-strike", "mimikatz"],
+        "layer": "endpoint-os",
+        "when": "2021-03-31",
+        "confidence": "confirmed",
+        "source_refs": [0, 3]
+      },
+      {
+        "seq": 4,
+        "tactic": "privilege-escalation",
+        "title": "Privileged accounts, AD recon, server compromise",
+        "description": "On 7 May the attacker installed further persistent malware, ran AD and domain reconnaissance, used highly privileged accounts for the first time and compromised HSE servers (Cobalt Strike detected on six servers; alerts unhandled). Ultimately two enterprise admins and 26 domain admins among others were compromised.",
+        "techniques": ["T1078.002", "T1087.002", "T1482"],
+        "uses": ["cobalt-strike"],
+        "layer": "identity-auth",
+        "when": "2021-05-07",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Spread via NHN and AD trusts to 7 hospitals",
+        "description": "From 8 to 12 May the attacker used the network connectivity of the National Healthcare Network and bidirectional trusts between AD domains to move into six voluntary hospitals and one statutory hospital (180 systems compromised in total), using RDP among other tools. At Hospitals A and B, after failed logons, it used a widely publicised, unpatched CVSS 10 vulnerability to gain domain access.",
+        "techniques": ["T1021.001", "T1199", "T1210"],
+        "uses": ["cobalt-strike", "tech-hse-redacted-cvss10-exploit"],
+        "layer": "identity-auth",
+        "when": "2021-05-08 to 2021-05-12",
+        "amplifier": true,
+        "amplifier_note": "Shared national network and inter-domain trusts let one workstation compromise reach independent hospitals' domains.",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 6,
+        "tactic": "collection",
+        "title": "Browsing, archiving and file-sharing site access",
+        "description": "On 12-13 May the attacker browsed folders, opened files (including over RDP), created .zip/.rar archives and accessed a file-sharing website from HSE and hospital systems; malware with an Outlook module harvesting contacts and mail was also found. PwC found no conclusive proof of exfiltration, but Conti shared HSE and hospital data samples and some data was published.",
+        "techniques": ["T1560.001", "T1039", "T1114.001", "T1567"],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "2021-05-12 to 2021-05-13",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Conti executed across HSE and six hospitals",
+        "description": "At about 01:00 on 14 May Conti was executed within the HSE and Hospitals B, C, D, J, K and L; hospitals reported encrypted systems from 02:50. The Department of Health and Hospital A acted on detections the day before and largely prevented encryption.",
+        "techniques": ["T1486"],
+        "uses": ["conti"],
+        "layer": "endpoint-os",
+        "when": "2021-05-14 01:00",
+        "confidence": "confirmed",
+        "source_refs": [0, 1]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "National shutdown of all HSE IT and NHN access",
+        "description": "The HSE shut down all its IT systems and access to the NHN to contain the attack, forcing hospitals nationwide to paper; ~47% of servers were decrypted by 14 June and 100% by 21 September.",
+        "techniques": ["T1489"],
+        "uses": [],
+        "layer": "enterprise-application",
+        "when": "2021-05-14",
+        "amplifier": true,
+        "amplifier_note": "Containment by total disconnection, on a fragile estate with no tested recovery, multiplied clinical disruption into months.",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Extortion, free decryptor, leak threats",
+        "description": "Conti demanded a ransom (reported ~$20M), handed over a decryptor on 20 May (received 21 May per PwC) but continued to threaten publication; the HSE obtained a High Court order restraining sharing of its data.",
+        "techniques": ["T1657"],
+        "uses": ["conti"],
+        "layer": "human",
+        "when": "2021-05-20",
+        "confidence": "confirmed",
+        "source_refs": [0]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Commodity phishing loader + Cobalt Strike + Mimikatz",
+        "components": ["cobalt-strike", "mimikatz"],
+        "why_it_worked": "Ordinary tooling sufficed because detections were not acted on: monitor-mode AV logged Cobalt Strike and Mimikatz in March and multiple \"Threat Not Handled\" alerts in May without an incident being opened."
+      },
+      {
+        "name": "Domain admin credentials + inter-domain trusts + unpatched hospital servers",
+        "components": ["cobalt-strike", "tech-hse-redacted-cvss10-exploit"],
+        "why_it_worked": "Stolen admin credentials carried across bidirectional trusts, and where they did not work the attacker used a known critical exploit, so independent hospital domains fell within days."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Flat national healthcare network with bidirectional AD trusts",
+        "explanation": "The NHN connected HSE and voluntary hospitals with trusts that let credentials and movement cross organisational boundaries.",
+        "stages": [5]
+      },
+      {
+        "factor": "Eight-week dwell with ignored alerts",
+        "explanation": "Detections on 31 March, 7, 10, 12 and 13 May were not escalated to an incident, leaving time to compromise 180 systems.",
+        "stages": [3, 4, 5, 6]
+      },
+      {
+        "factor": "All-or-nothing containment on fragile legacy estate",
+        "explanation": "Widespread Windows 7, no tested recovery capability and no segmentation meant the only containment was disconnecting everything nationally.",
+        "stages": [8]
+      }
+    ],
+    "defender_gaps": ["Antivirus in monitor mode; no 24x7 SOC or escalation of \"Threat Not Handled\" alerts", "No EDR; detections of Cobalt Strike on servers not investigated", "Single-factor remote access and widespread privileged accounts (26 domain admins compromised)", "Bidirectional AD trusts and flat NHN connectivity between HSE and hospitals", "Unpatched critical vulnerability on hospital systems; end-of-life Windows 7 widespread", "No tested ransomware recovery plan or offline backups strategy at national scale"]
+  },
   "sources": [
     {
       "title": "Conti cyber attack on the HSE – Independent Post Incident Review",
@@ -278,7 +428,8 @@
     "confidence": "high",
     "gaps": [
       "Exact number of patients whose data was published",
-      "Patient-harm outcomes not systematically studied"
+      "Patient-harm outcomes not systematically studied",
+      "PwC redacted the CVSS-10 exploit used against Hospitals A and B and the Outlook-harvesting malware family; the report found no conclusive evidence of exfiltration despite Conti's ~700 GB claim"
     ],
     "last_reviewed": "2026-11-30"
   }

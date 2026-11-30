@@ -118,6 +118,117 @@
   "disputed": [
     "Ransom value is quoted as $4.4M (at payment) versus ~$5M in some reports; recovered amount quoted as $2.3M because bitcoin had fallen."
   ],
+  "attack_chain": {
+    "summary": "A DarkSide ransomware-as-a-service affiliate logged into Colonial Pipeline on 29 April 2021 with a valid password for a legacy VPN profile that Colonial believed inactive and that had no multi-factor authentication. Over about a week the affiliate moved through the IT network, staged and exfiltrated roughly 100 GB on 6 May, and on 7 May executed DarkSide against IT systems including billing. The decisive amplifier was not the malware: unable to bill or to be sure the infection had not crossed into OT, Colonial took systems offline and halted all 5,500 miles of pipeline for five days, producing regional fuel shortages from an IT-only intrusion. Colonial paid 75 BTC on 8 May; the FBI later recovered 63.7 BTC.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Obtain password for legacy VPN profile",
+        "description": "The affiliate acquired valid credentials for a legacy VPN profile that Colonial no longer used. How the (complex) password was obtained was never established; credential reuse from an unrelated breach or infostealer logs is the common assessment.",
+        "techniques": ["T1589.001", "T1078"],
+        "uses": [],
+        "layer": "identity-auth",
+        "when": "before 2021-04-29",
+        "confidence": "assessed",
+        "source_refs": [2]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Single-factor login to legacy VPN",
+        "description": "On 29 April 2021 the attacker authenticated to Colonial's remote-access VPN with that password; the legacy profile was still active and did not require MFA (CEO Senate testimony).",
+        "techniques": ["T1133", "T1078"],
+        "uses": ["colonial-legacy-vpn-no-mfa"],
+        "layer": "network-edge",
+        "when": "2021-04-29",
+        "confidence": "confirmed",
+        "source_refs": [2]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "Lateral movement and staging in IT network",
+        "description": "The affiliate moved through the corporate IT network for about a week. Colonial did not publish specifics; CISA/FBI describe DarkSide affiliates typically using RDP, Cobalt Strike-style tooling and credential dumping before encryption.",
+        "techniques": ["T1021.001", "T1078.002"],
+        "uses": [],
+        "layer": "endpoint-os",
+        "when": "2021-04-29 to 2021-05-06",
+        "confidence": "assessed",
+        "source_refs": [0]
+      },
+      {
+        "seq": 4,
+        "tactic": "exfiltration",
+        "title": "Exfiltration of ~100 GB",
+        "description": "About 100 GB of corporate data was stolen the day before encryption, giving the double-extortion lever typical of DarkSide.",
+        "techniques": ["T1567"],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "2021-05-06",
+        "confidence": "reported",
+        "source_refs": []
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "DarkSide encrypts IT systems incl. billing",
+        "description": "DarkSide ransomware was executed across IT systems on 7 May; the ransom note was found early that morning. Billing and other business systems were encrypted; OT/pipeline control systems were not reported encrypted.",
+        "techniques": ["T1486", "T1490"],
+        "uses": ["darkside"],
+        "layer": "endpoint-os",
+        "when": "2021-05-07",
+        "confidence": "confirmed",
+        "source_refs": [0, 2]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Precautionary shutdown of entire pipeline",
+        "description": "Colonial took systems offline to contain the threat, which halted all pipeline operations: it could not bill/track product custody and could not be certain the intrusion had not crossed IT/OT boundaries. Restart began 12 May.",
+        "techniques": ["T1489"],
+        "uses": [],
+        "layer": "physical-process",
+        "when": "2021-05-07 to 2021-05-12",
+        "amplifier": true,
+        "amplifier_note": "An IT-only ransomware event became a five-day halt of ~45% of US East Coast fuel supply, causing panic buying and shortages.",
+        "confidence": "reported",
+        "source_refs": [2, 0]
+      },
+      {
+        "seq": 7,
+        "tactic": "monetization",
+        "title": "75 BTC ransom paid; 63.7 BTC later seized",
+        "description": "Colonial paid 75 BTC (~$4.4M) on 8 May for a decryptor (restoration relied largely on its own backups). The FBI traced 63.7 BTC to an address whose private key it obtained and seized it in June.",
+        "techniques": ["T1657"],
+        "uses": ["darkside"],
+        "layer": "financial-messaging",
+        "when": "2021-05-08",
+        "confidence": "confirmed",
+        "source_refs": [1, 2]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Orphaned VPN account without MFA + RaaS payload",
+        "components": ["colonial-legacy-vpn-no-mfa", "darkside"],
+        "why_it_worked": "A single valid password was enough because the forgotten profile had no second factor and no owner watching it; the affiliate then needed no exploit at all to deploy an off-the-shelf RaaS encryptor."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Uncertain IT/OT dependency and segmentation",
+        "explanation": "Operations depended on IT (billing, scheduling), and the operator could not quickly prove OT was clean, so it shut down the physical pipeline itself.",
+        "stages": [5, 6]
+      },
+      {
+        "factor": "Single point of failure in regional fuel supply",
+        "explanation": "One pipeline carried ~45% of East Coast fuel; any halt translated directly into public shortages.",
+        "stages": [6]
+      }
+    ],
+    "defender_gaps": ["Legacy VPN profile not decommissioned", "No MFA on remote access", "No detection of a week of hands-on intrusion and 100 GB exfiltration", "IT/OT dependency not mapped; no tested plan to keep operating OT while IT was compromised"]
+  },
   "sources": [
     {"title": "DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks (AA21-131A)", "publisher": "CISA / FBI", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a", "type": "government", "date": "2021-05-11", "supports": ["attribution", "tooling"]},
     {"title": "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside", "publisher": "US DOJ", "url": "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside", "type": "court-indictment", "date": "2021-06-07", "supports": ["impact.ransom_paid_usd", "response.takedowns"]},
@@ -126,7 +237,7 @@
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Total cost to Colonial not disclosed", "Affiliate identity unknown", "Exact credential-theft path unknown"],
+    "gaps": ["Total cost to Colonial not disclosed", "Affiliate identity unknown", "Exact credential-theft path unknown", "Post-access lateral movement, tooling and the precise exfiltration channel were never published by Colonial or Mandiant"],
     "last_reviewed": "2026-11-30"
   }
 }

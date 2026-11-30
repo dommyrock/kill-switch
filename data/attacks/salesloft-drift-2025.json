@@ -165,10 +165,314 @@
         "name": "Salesforce CLI / Bulk API scripts",
         "kind": "legit-tool-abused",
         "role": "Bulk data export (custom User-Agents e.g. Salesforce-Multi-Org-Fetcher/1.0)"
+      },
+      {
+        "id": "github-workflows",
+        "name": "GitHub Actions workflows / guest collaborator",
+        "kind": "legit-tool-abused",
+        "role": "Workflows established and a guest user added in Salesloft's GitHub account during March-June 2025 access"
+      },
+      {
+        "id": "tor-network",
+        "name": "Tor anonymity network",
+        "kind": "legit-tool-abused",
+        "role": "Source of much Salesforce API traffic (19 Tor exit nodes listed by GTIG) alongside AWS and DigitalOcean IPs"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-github-account-compromise",
+        "name": "Compromised Salesloft GitHub account (vector unpublished)",
+        "vendor": "Salesloft",
+        "product": "GitHub organisation",
+        "zero_day": false
+      },
+      {
+        "id": "tech-oauth-tokens-stored-in-drift-aws",
+        "name": "Long-lived customer OAuth access/refresh tokens held in Drift's AWS environment",
+        "vendor": "Salesloft",
+        "product": "Drift",
+        "zero_day": false
+      },
+      {
+        "id": "tech-connected-app-no-ip-restriction",
+        "name": "Drift Connected App tokens usable from any IP with broad API scopes",
+        "vendor": "Salesforce",
+        "product": "Connected Apps (customer configuration)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-secrets-in-support-cases",
+        "name": "Credentials and API keys pasted into CRM support cases",
+        "vendor": "Salesforce",
+        "product": "Case object (customer data hygiene)",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "Tor exit nodes, DigitalOcean and AWS IPs; Python requests/aiohttp clients. No Salesforce platform vulnerability involved."
+  },
+  "attack_chain": {
+    "summary": "UNC6395/GRUB1 held a Salesloft GitHub account from March to June 2025, downloading repositories, adding a guest user and creating workflows, then reached the AWS environment behind Salesloft's Drift chatbot and took the OAuth access/refresh tokens Drift customers had granted to their Salesforce orgs and Google Workspace mailboxes. From 8 August the actor replayed those tokens against hundreds of Salesforce tenants from Tor, AWS and DigitalOcean IPs, enumerated objects and API limits, and pulled Case, Account, User and Opportunity data with Bulk API 2.0 jobs that it then deleted. No Salesforce flaw was involved: the combination of a vendor-held token store, Connected Apps without IP restrictions, and customers who paste secrets into support tickets turned one SaaS integration into a credential-harvesting pipeline that TruffleHog-style scanning converted into AWS keys, Snowflake tokens and VPN/SSO details for follow-on intrusions.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Salesloft GitHub account compromised",
+        "description": "The actor gained access to Salesloft's GitHub account in March 2025 and kept it until June. How the account was compromised (phished credentials, token leak, etc.) has not been disclosed by Salesloft or Mandiant.",
+        "techniques": [
+          "T1078.004"
+        ],
+        "uses": [
+          "tech-github-account-compromise"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2025-03 to 2025-06",
+        "amplifier": true,
+        "amplifier_note": "Roughly three months of undetected access to source code and build automation gave the actor time to map Drift's architecture",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Repos downloaded, guest user and workflows added",
+        "description": "Per Salesloft's Mandiant-backed update, the actor downloaded content from multiple repositories, added a guest user and established workflows in GitHub, and performed reconnaissance of the Salesloft and Drift environments between March and June; Mandiant found only limited reconnaissance of the Salesloft application environment itself.",
+        "techniques": [
+          "T1098",
+          "T1213.003",
+          "T1593"
+        ],
+        "uses": [
+          "github-workflows"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2025-03 to 2025-06",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Pivot to Drift AWS; customer OAuth tokens stolen",
+        "description": "The actor accessed Drift's AWS environment and obtained the OAuth access and refresh tokens Drift stored for customers' technology integrations: Salesforce Connected App grants and 'Drift Email' Google Workspace grants. The pivot path from GitHub into AWS is not public.",
+        "techniques": [
+          "T1528",
+          "T1552"
+        ],
+        "uses": [
+          "tech-oauth-tokens-stored-in-drift-aws"
+        ],
+        "layer": "cloud-saas",
+        "when": "by 2025-08-08",
+        "amplifier": true,
+        "amplifier_note": "One vendor's token store held pre-authorised API access to hundreds of customer tenants, bypassing each victim's SSO and MFA",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "initial-access",
+        "title": "Token replay into victim Salesforce and Workspace",
+        "description": "From 8 August the stolen tokens were used to authenticate as the Drift integration user to customers' Salesforce APIs (e.g. Cloudflare first login 12 Aug 22:14 UTC from 44.215.108.109), and on 9 August Drift Email tokens were used to read mail in a very small number of Google Workspace accounts. Traffic came from Tor exit nodes plus AWS and DigitalOcean hosts using python-requests and aiohttp clients.",
+        "techniques": [
+          "T1550.001",
+          "T1199",
+          "T1090.003"
+        ],
+        "uses": [
+          "tech-connected-app-no-ip-restriction",
+          "tor-network"
+        ],
+        "layer": "identity-auth",
+        "when": "2025-08-08 to 2025-08-18",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "discovery",
+        "title": "Object, schema and API-limit reconnaissance",
+        "description": "In each org the actor listed sObjects (/services/data/v58.0/sobjects/), described the Case schema, ran SELECT COUNT() on Account, Opportunity, User and Case, pulled the 20 most recently logged-in active Users, queried Organization to confirm production, and read /limits/ to stay under API thresholds.",
+        "techniques": [
+          "T1087.004",
+          "T1526",
+          "T1580"
+        ],
+        "uses": [
+          "salesforce-cli"
+        ],
+        "layer": "cloud-saas",
+        "when": "2025-08-12 to 2025-08-16 (Cloudflare tenant)",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "Bulk API 2.0 export of Cases and CRM objects",
+        "description": "Data was pulled with Bulk API 2.0 jobs and SOQL (e.g. Case LIMIT 10000); at Cloudflare the full Case object text was exported in just over three minutes on 17 Aug. Malicious tooling identified itself as Salesforce-Multi-Org-Fetcher/1.0 or Salesforce-CLI/1.0, i.e. scripted to iterate across many orgs.",
+        "techniques": [
+          "T1213",
+          "T1530",
+          "T1567"
+        ],
+        "uses": [
+          "salesforce-cli"
+        ],
+        "layer": "database-data-store",
+        "when": "2025-08-08 to 2025-08-18",
+        "amplifier": true,
+        "amplifier_note": "Multi-org automation let one operator drain hundreds of tenants within ten days",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "Bulk query jobs deleted",
+        "description": "After export the actor deleted the Bulk API query jobs (Cloudflare: 17 Aug 11:15:42 UTC). Salesforce Event Monitoring logs (UniqueQuery, API events) were not affected, which is how victims reconstructed the activity.",
+        "techniques": [
+          "T1070"
+        ],
+        "uses": [
+          "salesforce-cli"
+        ],
+        "layer": "cloud-saas",
+        "when": "2025-08-17 (Cloudflare)",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "credential-access",
+        "title": "Secret mining of stolen case data",
+        "description": "Exfiltrated records were searched for AWS long-term keys (AKIA prefix), snowflakecomputing.com tokens, passwords, generic secrets and internal VPN/SSO login URLs; TruffleHog was also used to validate harvested tokens (Cloudflare saw a TruffleHog verify attempt on 9 Aug). Cloudflare alone found 104 of its API tokens in its cases.",
+        "techniques": [
+          "T1552",
+          "T1552.001"
+        ],
+        "uses": [
+          "trufflehog",
+          "tech-secrets-in-support-cases"
+        ],
+        "layer": "identity-auth",
+        "when": "2025-08-09 onward",
+        "amplifier": true,
+        "amplifier_note": "Turned CRM theft into keys for victims' (and their customers') cloud estates, especially at security vendors whose tickets carry customer secrets",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Private extortion of victims (reported)",
+        "description": "Press reporting tied the campaign to ShinyHunters-linked actors who privately extorted some victims; GTIG and Cloudflare describe the intent as credential harvesting and do not confirm extortion.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2025-08 to 2025-09",
+        "confidence": "reported",
+        "source_refs": [
+          3
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Vendor-held refresh tokens + unrestricted Connected App",
+        "components": [
+          "tech-oauth-tokens-stored-in-drift-aws",
+          "tech-connected-app-no-ip-restriction"
+        ],
+        "why_it_worked": "Refresh tokens are already-consented, MFA-free API credentials; because most Drift Connected Apps had no IP restriction or narrow scope, tokens stolen from Drift's AWS worked from Tor and cloud VPS IPs exactly as if Drift's own servers were calling."
+      },
+      {
+        "name": "Code-repo foothold leading to the token store",
+        "components": [
+          "tech-github-account-compromise",
+          "tech-oauth-tokens-stored-in-drift-aws"
+        ],
+        "why_it_worked": "Months of quiet access to source and automation gave the actor a route into the production AWS environment where the integration secrets lived; neither the GitHub guest user nor new workflows triggered a response."
+      },
+      {
+        "name": "Bulk export + secret scanning",
+        "components": [
+          "salesforce-cli",
+          "trufflehog",
+          "tech-secrets-in-support-cases"
+        ],
+        "why_it_worked": "Bulk API 2.0 pulls an entire object in minutes and TruffleHog-style scanning finds and validates credentials in free-text case bodies, so the CRM breach became a scalable source of secondary access."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "One integration, ~700 tenants",
+        "explanation": "Drift's token store concentrated pre-authorised access to hundreds of customer Salesforce orgs and some Workspace mailboxes; compromising the integrator compromised all of them without touching their identity controls.",
+        "stages": [
+          3,
+          4
+        ]
+      },
+      {
+        "factor": "Undetected dwell in source control",
+        "explanation": "Access from March to June with repo downloads, a guest user and new workflows went unnoticed, allowing preparation months before the August theft.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Support cases as credential vaults",
+        "explanation": "Customers, including security vendors, routinely paste API tokens, keys and passwords into support tickets; harvesting Cases yielded secrets for downstream intrusions.",
+        "stages": [
+          6,
+          8
+        ]
+      },
+      {
+        "factor": "Automation across orgs",
+        "explanation": "Custom multi-org fetcher tooling and async Python clients let the actor enumerate, size and export many tenants in parallel within ten days.",
+        "stages": [
+          5,
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No detection of guest-user additions and new workflows in the vendor's GitHub organisation over three months",
+      "Customer integration tokens stored in the vendor cloud without evident segmentation from the code/CI path",
+      "Connected Apps without IP restrictions ('Enforce IP restrictions' off) and with broad scopes; 'API Enabled' broadly granted",
+      "No alerting on Bulk API exports or anomalous integration-user logins from Tor/VPS IPs",
+      "Secrets left in free-text support cases instead of being redacted or rotated",
+      "Long-lived refresh tokens with no short session timeouts"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -308,6 +612,16 @@
         "attribution",
         "timeline"
       ]
+    },
+    {
+      "title": "Salesloft Drift data breach: Investigation reveals how attackers got in",
+      "publisher": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2025/09/08/salesloft-drift-data-breach-investigation-results/",
+      "type": "journalism",
+      "date": "2025-09-08",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -316,7 +630,10 @@
       "Salesloft trust-center advisory not directly reviewed",
       "How the GitHub account was compromised is not public",
       "No aggregate count of confirmed victims or records",
-      "Attribution unresolved"
+      "Attribution unresolved",
+      "attack_chain: how the actor got from the Salesloft GitHub account into Drift's AWS environment (stolen secrets in repos, CI credentials, or something else) has not been published",
+      "attack_chain: the extortion/monetization stage rests on press reports (DataBreaches.net/BleepingComputer) not in the sources list",
+      "attack_chain: per-victim query sequence is generalised from Cloudflare's single-tenant timeline and GTIG's query samples"
     ],
     "last_reviewed": "2026-11-30"
   }

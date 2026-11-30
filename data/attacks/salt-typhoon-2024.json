@@ -199,6 +199,36 @@
         "name": "GHOSTSPIDER",
         "kind": "rat-backdoor",
         "role": "Backdoor attributed by Trend Micro to Earth Estries telecom intrusions"
+      },
+      {
+        "id": "siet",
+        "name": "SIET (Smart Install Exploitation Tool, siet.py)",
+        "kind": "exploit",
+        "role": "Open-source Python tool run from Guest Shell/staging hosts to abuse Cisco Smart Install (CVE-2018-0171) for config theft and RCE"
+      },
+      {
+        "id": "cisco-guest-shell",
+        "name": "Cisco Guest Shell (IOS XE / NX-OS Linux container)",
+        "kind": "legit-tool-abused",
+        "role": "On-box Linux container used to stage tools (JumbledPath, siet.py, Python), process data and hide from device-level logging"
+      },
+      {
+        "id": "cisco-epc",
+        "name": "Embedded Packet Capture / tcpdump / tpacap",
+        "kind": "legit-tool-abused",
+        "role": "Native router packet capture used to record TACACS+ (TCP/49), RADIUS and SNMP traffic carrying credentials"
+      },
+      {
+        "id": "stowaway",
+        "name": "STOWAWAY",
+        "kind": "framework",
+        "role": "Open-source multi-hop proxy used to chain relays for C2 across compromised devices"
+      },
+      {
+        "id": "salt-sftp-clients",
+        "name": "cmd1 / cmd3 / new2 / sft custom SFTP clients",
+        "kind": "other",
+        "role": "Go/Linux SFTP clients (cmd1 build V20240816) for collecting packet captures and exfiltrating data; cmd1 and new2 have YARA rules in AA25-239A"
       }
     ],
     "vulnerabilities": [
@@ -238,9 +268,288 @@
         "vendor": "Cisco",
         "product": "IOS / IOS XE Smart Install",
         "zero_day": false
+      },
+      {
+        "id": "tech-weak-network-device-credentials",
+        "name": "Reversible/weak router credential storage (Cisco Type 7/Type 5, default creds, 'public'/'private' SNMP communities, Type 7 TACACS+ key)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-trusted-interprovider-links",
+        "name": "Unfiltered provider-to-provider and provider-to-customer trust/peering links",
+        "zero_day": false
       }
     ],
     "infrastructure_notes": "Primarily Cisco IOS/IOS XE/IOS XR/NX-OS backbone, PE and CE routers; suspected targeting of Fortinet, Juniper, Nokia, Sierra Wireless and SonicWall devices and Microsoft Exchange. Leased VPS and compromised routers used as relays."
+  },
+  "attack_chain": {
+    "summary": "Salt Typhoon treated the carrier backbone itself as the operating environment. Entry came through stolen valid credentials and n-day exploits in edge gear (Ivanti Connect Secure CVE-2023-46805/CVE-2024-21887, PAN-OS CVE-2024-3400, Cisco IOS XE CVE-2023-20198 + CVE-2023-20273, Smart Install CVE-2018-0171). On the routers the operators lived off the land: they added their own IPs to ACLs, opened SSH on high ports, ran tools inside Cisco Guest Shell, and used native Embedded Packet Capture to record TACACS+/RADIUS/SNMP exchanges, whose weakly protected shared secrets and Type 7 passwords yielded credentials for the next hop. Changing loopback addresses, redirecting AAA, and abusing trusted provider-to-provider and provider-to-customer links let them pivot carrier to carrier, while GRE/IPsec tunnels, STOWAWAY relays and the JumbledPath jump-chain hid collection. With that position they bulk-copied call-detail records, intercepted the communications of a limited set of political and government targets, and copied information tied to US court-ordered lawful-intercept requests, staying in at least one network for more than three years.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Valid credentials into carrier network devices",
+        "description": "Most intrusions Cisco Talos examined began with legitimate, stolen login credentials for network devices; how they were obtained is unknown. In one case Talos assessed likely exploitation of the Cisco Smart Install RCE (CVE-2018-0171), for which the advisory notes the public siet.py tool was used.",
+        "techniques": [
+          "T1078",
+          "T1190"
+        ],
+        "uses": [
+          "CVE-2018-0171",
+          "siet"
+        ],
+        "layer": "telecom-core",
+        "when": "from ~2019-2021",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "N-day exploitation of edge appliances",
+        "description": "AA25-239A lists exploitation of Ivanti Connect Secure (CVE-2023-46805 auth bypass chained with CVE-2024-21887 command injection), PAN-OS GlobalProtect CVE-2024-3400, and Cisco IOS XE CVE-2023-20198 (auth bypass on /webui_wsma_Http(s) to create a privilege-15 account, sometimes with double-encoded requests) chained with CVE-2023-20273 (command injection to root). No zero-days were observed; all were known, patchable bugs on internet-facing management planes. Talos did not confirm the IOS XE CVEs in its own cases.",
+        "techniques": [
+          "T1190",
+          "T1136.001"
+        ],
+        "uses": [
+          "CVE-2023-46805",
+          "CVE-2024-21887",
+          "CVE-2024-3400",
+          "CVE-2023-20198",
+          "CVE-2023-20273"
+        ],
+        "layer": "network-edge",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "Router-native footholds: ACLs, high-port SSH, Guest Shell",
+        "description": "Actors added their own IPs to ACLs (often 'access-list 20', else 50/10), enabled SSH on high ports ('22x22'/'xxx22' patterns, e.g. 57722), moved HTTP/HTTPS management servers to 18xxx ports, created local and Linux-level users with SSH authorized_keys, edited /etc/passwd and /etc/shadow, and used SNMP SET to change configs. On IOS XE/NX-OS they enabled Guest Shell containers to stage tooling and later ran 'guestshell disable' to return to a clean-looking state; on IOS XR they enabled sshd_operns on TCP/57722 for a host Linux root shell. One intrusion persisted over three years.",
+        "techniques": [
+          "T1098.004",
+          "T1136.001",
+          "T1562.004",
+          "T1610"
+        ],
+        "uses": [
+          "cisco-guest-shell"
+        ],
+        "layer": "telecom-core",
+        "amplifier": true,
+        "amplifier_note": "Living off router features with little or no conventional malware left carriers without EDR-style telemetry, enabling multi-year dwell",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Config theft and TACACS+/RADIUS capture",
+        "description": "Device configurations were pulled over TFTP/FTP; Type 5 (MD5) and reversible Type 7 passwords and SNMP community strings were cracked offline, and defaults like cisco/cisco tried. Native Embedded Packet Capture (e.g. capture 'mycap' filtered on TCP/49) recorded TACACS+ traffic, exported as tac.pcap; where the TACACS+ shared key was stored as Type 7 the captured authentication traffic could be decrypted. AAA/TACACS+ server settings were also pointed at actor-controlled servers and downgraded to weaker methods.",
+        "techniques": [
+          "T1040",
+          "T1602.002",
+          "T1110.002",
+          "T1556"
+        ],
+        "uses": [
+          "cisco-epc",
+          "tech-weak-network-device-credentials"
+        ],
+        "layer": "identity-auth",
+        "amplifier": true,
+        "amplifier_note": "Each device's captured AAA traffic yielded credentials for many more devices, turning one foothold into fleet-wide access",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Hop across devices, carriers and customers",
+        "description": "Using harvested credentials, MIB/SNMP data, BGP routes and RANCID-style config archives, actors jumped machine to machine across multi-vendor gear, repeatedly changing a compromised switch's loopback address and using it as the SSH source to slip past ACLs. Trusted provider-to-provider and provider-to-customer interconnects were used to pivot into other telcos and customer networks; devices of non-target entities were used purely as hop points.",
+        "techniques": [
+          "T1021.004",
+          "T1199",
+          "T1599"
+        ],
+        "uses": [
+          "tech-trusted-interprovider-links",
+          "tech-weak-network-device-credentials"
+        ],
+        "layer": "telecom-core",
+        "amplifier": true,
+        "amplifier_note": "Inter-carrier trust links turned a compromise of one carrier into a path to many, across 80+ countries",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "command-and-control",
+        "title": "Tunnels, relay chains and JumbledPath",
+        "description": "GRE/mGRE and IPsec tunnels were built on routers (sometimes logged with local IPs to hide the source) and multi-hop relays chained with the open-source STOWAWAY tool. JumbledPath, a Go x86-64 ELF found in Guest Shell on Nexus devices, ran remote packet captures through actor-defined jump hosts, returned compressed, encrypted captures over a separate jump chain, and tried to clear logs along the path. .bash_history, auth.log, lastlog, wtmp and btmp were wiped.",
+        "techniques": [
+          "T1572",
+          "T1090.003",
+          "T1070"
+        ],
+        "uses": [
+          "jumbledpath",
+          "stowaway",
+          "cisco-guest-shell"
+        ],
+        "layer": "telecom-core",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "collection",
+        "title": "Bulk CDRs and targeted interception",
+        "description": "From inside carrier cores the actors stole customer call-detail records in bulk and compromised the private communications of a limited number of people mainly in government or political activity (reportedly including figures around the 2024 US presidential campaigns). Talos-described packet captures and AA25-239A's list of stolen data (subscriber info, user content, customer records and metadata, network diagrams, configs, passwords) show collection directly on routing infrastructure.",
+        "techniques": [
+          "T1040",
+          "T1119"
+        ],
+        "uses": [
+          "cisco-epc",
+          "jumbledpath"
+        ],
+        "layer": "telecom-core",
+        "when": "2024 (disclosed Oct-Nov 2024)",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "collection",
+        "title": "Lawful-intercept request data copied",
+        "description": "FBI/CISA confirmed the copying of 'certain information that was subject to U.S. law enforcement requests pursuant to court orders', i.e. data from the systems carriers use to fulfil CALEA wiretap orders, revealing whom US authorities were surveilling. The technical path into those systems has not been published; it is assessed to have followed from core-network access and harvested credentials.",
+        "techniques": [
+          "T1213"
+        ],
+        "uses": [],
+        "layer": "telecom-core",
+        "amplifier": true,
+        "amplifier_note": "Lawful-intercept systems concentrate the highest-value targets and expose US counter-intelligence interest",
+        "confidence": "confirmed",
+        "source_refs": [
+          6
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "exfiltration",
+        "title": "Exfil through peering, tunnels and SFTP clients",
+        "description": "Data left via IPsec/GRE tunnels and, in at least one case, GRE and MPLS tunnels to China, sometimes hidden in high-traffic nodes (proxies, NAT pools) or sent over peering connections to other ISPs without policy limits. Custom SFTP clients (cmd1 build V20240816, cmd3, new2 with 3DES-encrypted archives, sft) moved packet captures and collected files.",
+        "techniques": [
+          "T1048.003",
+          "T1041"
+        ],
+        "uses": [
+          "salt-sftp-clients"
+        ],
+        "layer": "telecom-core",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Packet capture + reversible device secrets",
+        "components": [
+          "cisco-epc",
+          "tech-weak-network-device-credentials"
+        ],
+        "why_it_worked": "Capturing TACACS+/RADIUS/SNMP is only useful if the traffic can be read; Type 7 shared keys and weak password hashes made the captures decryptable, so every router became a credential pump for its neighbours without any malware."
+      },
+      {
+        "name": "Edge CVE chains + stolen credentials",
+        "components": [
+          "CVE-2023-20198",
+          "CVE-2023-20273",
+          "CVE-2024-21887",
+          "CVE-2018-0171"
+        ],
+        "why_it_worked": "Unpatched management-plane bugs gave root on exposed devices where no credentials were held, while valid logins covered patched devices; together they covered whole carrier fleets regardless of patch state."
+      },
+      {
+        "name": "Guest Shell + JumbledPath + STOWAWAY",
+        "components": [
+          "cisco-guest-shell",
+          "jumbledpath",
+          "stowaway"
+        ],
+        "why_it_worked": "Running tooling inside an on-box Linux container few carriers monitor, and routing captures through chained jump hosts with log wiping, made both the collection and its origin nearly invisible."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Living off the router",
+        "explanation": "Reliance on native features (EPC, Guest Shell, ACL/AAA edits, tunnels) left almost no malware for defenders to find and enabled multi-year persistence.",
+        "stages": [
+          3,
+          6
+        ]
+      },
+      {
+        "factor": "Trusted inter-carrier and customer links",
+        "explanation": "Provider-to-provider and provider-to-customer connections let one compromise cascade across carriers and countries, and peering links provided unmonitored exfil paths.",
+        "stages": [
+          5,
+          9
+        ]
+      },
+      {
+        "factor": "Credential reuse across AAA infrastructure",
+        "explanation": "Centralized TACACS+/RADIUS with weakly protected shared secrets meant captured authentication from one device opened many others.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Concentration of intercept capability",
+        "explanation": "CALEA lawful-intercept systems aggregate exactly the targets and surveillance requests an intelligence service wants.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Internet-exposed management interfaces on IOS XE, Ivanti and PAN-OS left unpatched for known KEV CVEs",
+      "Smart Install (vstack) left enabled on legacy Cisco devices",
+      "Type 7/Type 5 password and TACACS+ key storage instead of Type 8/Type 6; default credentials and 'public'/'private' SNMP communities",
+      "No MFA or out-of-band management segregation for network-device administration",
+      "Guest Shell enabled but unmonitored; no centralized config-drift detection for ACL, AAA, loopback and tunnel changes",
+      "Unrestricted peering/interconnect policies allowing transit of exfiltrated data",
+      "Router logs stored locally where the attacker could wipe them"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -397,6 +706,17 @@
         "targets.organizations",
         "impact.effects"
       ]
+    },
+    {
+      "title": "Joint Statement from FBI and CISA on the People's Republic of China (PRC) Targeting of Commercial Telecommunications Infrastructure",
+      "publisher": "FBI / CISA",
+      "url": "https://cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications",
+      "type": "government",
+      "date": "2024-11-13",
+      "supports": [
+        "attack_chain",
+        "impact.effects"
+      ]
     }
   ],
   "data_quality": {
@@ -407,7 +727,10 @@
       "Country list beyond Five Eyes not published; 80+ is an FBI statement",
       "End date unclear; activity reported as ongoing in 2025",
       "Demodex/GHOSTSPIDER linkage relies on vendor cluster overlap, not the government advisory",
-      "13 Nov 2024 statement content taken from secondary reporting; primary page not opened"
+      "13 Nov 2024 statement content taken from secondary reporting; primary page not opened",
+      "attack_chain: the 13 Nov 2024 FBI/CISA statement has since been opened and appended as a source; it confirms call-record theft, copying of court-ordered law-enforcement request data and limited targeted interception, but gives no technical detail on how lawful-intercept (CALEA) systems were reached.",
+      "attack_chain: Cisco Talos found no evidence of IOS XE CVE-2023-20198/20273 use in its cases (stolen credentials dominated), while AA25-239A lists them; which CVE was used against which carrier is not public.",
+      "attack_chain: how the initial valid credentials were obtained is unknown (Talos)."
     ],
     "last_reviewed": "2026-11-30"
   }

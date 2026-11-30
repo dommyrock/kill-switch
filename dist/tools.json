@@ -10,11 +10,13 @@
       "cloud-hopper-2016",
       "costa-rica-2022",
       "dnc-hack-2016",
+      "hse-ireland-2021",
       "log4shell-2021",
       "marriott-starwood-2018",
       "notpetya-2017",
       "sharepoint-toolshell-2025",
-      "triton-2017"
+      "triton-2017",
+      "volt-typhoon-2023"
     ]
   },
   {
@@ -57,6 +59,16 @@
     "id": "eternalblue",
     "name": "EternalBlue",
     "kind": "exploit",
+    "attacks": [
+      "notpetya-2017",
+      "shadow-brokers-2016",
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "doublepulsar",
+    "name": "DoublePulsar (modified)",
+    "kind": "rat-backdoor",
     "attacks": [
       "notpetya-2017",
       "shadow-brokers-2016",
@@ -133,15 +145,6 @@
     ]
   },
   {
-    "id": "doublepulsar",
-    "name": "DoublePulsar",
-    "kind": "rat-backdoor",
-    "attacks": [
-      "shadow-brokers-2016",
-      "wannacry-2017"
-    ]
-  },
-  {
     "id": "rawdisk",
     "name": "EldoS RawDisk driver",
     "kind": "legit-tool-abused",
@@ -149,6 +152,16 @@
     "attacks": [
       "shamoon-2012",
       "sony-pictures-2014"
+    ]
+  },
+  {
+    "id": "impacket",
+    "name": "Impacket",
+    "kind": "legit-tool-abused",
+    "mitre_software": "S0357",
+    "attacks": [
+      "sharepoint-toolshell-2025",
+      "volt-typhoon-2023"
     ]
   },
   {
@@ -203,6 +216,22 @@
   {
     "id": "poolrat",
     "name": "POOLRAT (SIMPLESEA)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "sigflip-daveshell",
+    "name": "SIGFLIP / DAVESHELL",
+    "kind": "loader-dropper",
+    "attacks": [
+      "3cx-2023"
+    ]
+  },
+  {
+    "id": "gopuram",
+    "name": "Gopuram",
     "kind": "rat-backdoor",
     "attacks": [
       "3cx-2023"
@@ -290,6 +319,14 @@
     ]
   },
   {
+    "id": "native-db-backup-utilities",
+    "name": "Native administration / database backup utilities",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "british-library-2023"
+    ]
+  },
+  {
     "id": "agent-btz",
     "name": "agent.btz",
     "kind": "worm",
@@ -311,6 +348,30 @@
     "id": "safe-wallet-js-implant",
     "name": "Malicious Safe{Wallet} JavaScript",
     "kind": "other",
+    "attacks": [
+      "bybit-2025"
+    ]
+  },
+  {
+    "id": "trojanized-docker-project",
+    "name": "Trojanized Docker project 'MC-Based-Stock-Invest-Simulator-main'",
+    "kind": "loader-dropper",
+    "attacks": [
+      "bybit-2025"
+    ]
+  },
+  {
+    "id": "malicious-safe-mastercopy",
+    "name": "Attacker transfer() contract (0x9622...7242) and malicious Safe implementation (0xbDd0...9516)",
+    "kind": "other",
+    "attacks": [
+      "bybit-2025"
+    ]
+  },
+  {
+    "id": "thorchain",
+    "name": "THORChain (and eXch)",
+    "kind": "legit-tool-abused",
     "attacks": [
       "bybit-2025"
     ]
@@ -516,6 +577,38 @@
     ]
   },
   {
+    "id": "simpleseesharp",
+    "name": "SIMPLESEESHARP",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "sportsball",
+    "name": "SPORTSBALL",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "aspxspy",
+    "name": "ASPXSPY",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
+    "id": "7zip-winrar",
+    "name": "7-Zip / WinRAR",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "exchange-proxylogon-2021"
+    ]
+  },
+  {
     "id": "flame",
     "name": "Flame (sKyWIper)",
     "kind": "framework",
@@ -656,9 +749,33 @@
     ]
   },
   {
+    "id": "jlr-unnamed-ransomware",
+    "name": "Unnamed 'novel' ransomware (reported)",
+    "kind": "ransomware",
+    "attacks": [
+      "jaguar-land-rover-2025"
+    ]
+  },
+  {
     "id": "kaseya-vsa",
     "name": "Kaseya VSA agent",
     "kind": "legit-tool-abused",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "certutil",
+    "name": "certutil.exe (renamed cert.exe)",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "kaseya-2021"
+    ]
+  },
+  {
+    "id": "msmpeng-mpsvc-sideload",
+    "name": "Outdated MsMpEng.exe + malicious mpsvc.dll",
+    "kind": "loader-dropper",
     "attacks": [
       "kaseya-2021"
     ]
@@ -670,6 +787,14 @@
     "mitre_software": "S0567",
     "attacks": [
       "kudankulam-2019"
+    ]
+  },
+  {
+    "id": "kyivstar-wiper-unidentified",
+    "name": "Unidentified Sandworm wiper/destructor tooling",
+    "kind": "wiper",
+    "attacks": [
+      "kyivstar-2023"
     ]
   },
   {
@@ -709,6 +834,30 @@
     "name": "ALPHV/BlackCat ransomware (ESXi variant)",
     "kind": "ransomware",
     "mitre_software": "S1068",
+    "attacks": [
+      "mgm-caesars-2023"
+    ]
+  },
+  {
+    "id": "okta-admin-plane",
+    "name": "Okta super-administrator console / inbound federation",
+    "kind": "management-plane-abused",
+    "attacks": [
+      "mgm-caesars-2023"
+    ]
+  },
+  {
+    "id": "azure-global-admin",
+    "name": "Microsoft Azure / Entra ID tenant (Global Administrator)",
+    "kind": "management-plane-abused",
+    "attacks": [
+      "mgm-caesars-2023"
+    ]
+  },
+  {
+    "id": "rmm-remote-access-tools",
+    "name": "Legitimate remote-access / RMM tools (e.g. AnyDesk, ScreenConnect, Splashtop, TeamViewer per CISA)",
+    "kind": "legit-tool-abused",
     "attacks": [
       "mgm-caesars-2023"
     ]
@@ -812,6 +961,38 @@
     ]
   },
   {
+    "id": "rundll32",
+    "name": "rundll32.exe",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "schtasks",
+    "name": "schtasks.exe / shutdown.exe",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "wevtutil",
+    "name": "wevtutil.exe",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
+    "id": "fsutil",
+    "name": "fsutil.exe",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "notpetya-2017"
+    ]
+  },
+  {
     "id": "olympic-destroyer",
     "name": "Olympic Destroyer",
     "kind": "wiper",
@@ -905,6 +1086,38 @@
     ]
   },
   {
+    "id": "lazywiper",
+    "name": "LazyWiper",
+    "kind": "wiper",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "hmi-wiper",
+    "name": "Unnamed HMI wiper",
+    "kind": "wiper",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "corrupted-rtu-firmware",
+    "name": "Corrupted RTU firmware images",
+    "kind": "other",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
+    "id": "group-policy-objects",
+    "name": "Active Directory Group Policy",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "poland-energy-2025"
+    ]
+  },
+  {
     "id": "chaplin",
     "name": "Chaplin",
     "kind": "other",
@@ -938,6 +1151,22 @@
     ]
   },
   {
+    "id": "github-workflows",
+    "name": "GitHub Actions workflows / guest collaborator",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
+    "id": "tor-network",
+    "name": "Tor anonymity network",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "salesloft-drift-2025"
+    ]
+  },
+  {
     "id": "jumbledpath",
     "name": "JumbledPath",
     "kind": "other",
@@ -957,6 +1186,46 @@
     "id": "ghostspider",
     "name": "GHOSTSPIDER",
     "kind": "rat-backdoor",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "siet",
+    "name": "SIET (Smart Install Exploitation Tool, siet.py)",
+    "kind": "exploit",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "cisco-guest-shell",
+    "name": "Cisco Guest Shell (IOS XE / NX-OS Linux container)",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "cisco-epc",
+    "name": "Embedded Packet Capture / tcpdump / tpacap",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "stowaway",
+    "name": "STOWAWAY",
+    "kind": "framework",
+    "attacks": [
+      "salt-typhoon-2024"
+    ]
+  },
+  {
+    "id": "salt-sftp-clients",
+    "name": "cmd1 / cmd3 / new2 / sft custom SFTP clients",
+    "kind": "other",
     "attacks": [
       "salt-typhoon-2024"
     ]
@@ -1019,10 +1288,25 @@
     ]
   },
   {
-    "id": "impacket",
-    "name": "Impacket",
+    "id": "sharphostinfo",
+    "name": "SharpHostInfo",
     "kind": "legit-tool-abused",
-    "mitre_software": "S0357",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "xd-reverse-proxy",
+    "name": "xd.exe reverse proxy",
+    "kind": "other",
+    "attacks": [
+      "sharepoint-toolshell-2025"
+    ]
+  },
+  {
+    "id": "iis-backdoor-module",
+    "name": "Malicious IIS components / .NET assemblies loaded in w3wp.exe",
+    "kind": "rat-backdoor",
     "attacks": [
       "sharepoint-toolshell-2025"
     ]
@@ -1173,6 +1457,14 @@
     "name": "Stuxnet",
     "kind": "ics-malware",
     "mitre_software": "S0603",
+    "attacks": [
+      "stuxnet-2010"
+    ]
+  },
+  {
+    "id": "stuxnet-0-5",
+    "name": "Stuxnet 0.5 (S7-417 overpressure variant)",
+    "kind": "ics-malware",
     "attacks": [
       "stuxnet-2010"
     ]

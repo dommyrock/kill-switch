@@ -1,7 +1,12 @@
 {
   "id": "snowflake-2024",
   "name": "Snowflake customer data theft campaign (UNC5537)",
-  "aliases": ["UNC5537", "Snowflake breaches", "AT&T call records breach", "Ticketmaster breach"],
+  "aliases": [
+    "UNC5537",
+    "Snowflake breaches",
+    "AT&T call records breach",
+    "Ticketmaster breach"
+  ],
   "summary": "In April–May 2024, a financially motivated crew tracked by Mandiant as UNC5537 logged into Snowflake cloud data warehouse tenants. They used credentials harvested by infostealer malware, some dating back to 2020, from accounts with no MFA and no network allow-lists. They bulk-exported data from about 165 organisations, including AT&T, Ticketmaster, Advance Auto Parts, LendingTree and Neiman Marcus, then extorted victims or sold the data. Mandiant found no breach of Snowflake's own platform. US prosecutors charged Canadian Connor Moucka and US citizen John Binns. Moucka pleaded guilty in August 2026.",
   "why_it_matters": "This was the defining SaaS-tenant mass breach. No vulnerability was exploited: years-old infostealer logs plus optional MFA were enough to take terabytes from many large enterprises through one shared cloud platform. It pushed the industry toward mandatory MFA in SaaS. Snowflake moved to make MFA the default and phase out password-only sign-in. The AT&T theft exposed call and text metadata for nearly all its wireless customers.",
   "dates": {
@@ -11,66 +16,370 @@
     "disclosed": "2024-05-30",
     "precision": "approx"
   },
-  "categories": ["extortion-data-theft", "data-breach", "supply-chain"],
+  "categories": [
+    "extortion-data-theft",
+    "data-breach",
+    "supply-chain"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "shinyhunters",
         "name": "ShinyHunters / UNC5537",
-        "aliases": ["UNC5537", "Judische", "Waifu"],
+        "aliases": [
+          "UNC5537",
+          "Judische",
+          "Waifu"
+        ],
         "type": "criminal"
       }
     ],
     "confidence": "confirmed",
-    "attributed_by": ["Mandiant / Google Threat Intelligence", "US DOJ (W.D. Washington indictment, unsealed Nov 2024)", "US DOJ (guilty plea, Aug 2026)"],
-    "motive": ["financial"],
+    "attributed_by": [
+      "Mandiant / Google Threat Intelligence",
+      "US DOJ (W.D. Washington indictment, unsealed Nov 2024)",
+      "US DOJ (guilty plea, Aug 2026)"
+    ],
+    "motive": [
+      "financial"
+    ],
     "notes": "Mandiant assesses with moderate confidence that UNC5537 has members in North America and works with a member in Turkey. The indictment charges Connor Riley Moucka ('Judische'/'Waifu', Kitchener, Ontario), arrested in Canada on 30 Oct 2024, and John Erin Binns, detained in Turkey. Moucka pleaded guilty in Aug 2026 to four counts. Binns was reportedly released in Turkey and has obtained Turkish citizenship. US soldier Cameron Wagenius ('Kiberphant0m') separately pleaded guilty to extorting AT&T and Verizon with related data. The ShinyHunters brand was used to sell Ticketmaster and other data. The overlap between UNC5537 and ShinyHunters is a working label, not a formal designation."
   },
   "geography": {
-    "origin_countries": ["CA", "US", "TR"],
+    "origin_countries": [
+      "CA",
+      "US",
+      "TR"
+    ],
     "target_countries": [
-      {"country": "US", "role": "primary", "note": "Most named victims are US companies (AT&T, Ticketmaster/Live Nation, Advance Auto Parts, LendingTree, Neiman Marcus)."}
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Most named victims are US companies (AT&T, Ticketmaster/Live Nation, Advance Auto Parts, LendingTree, Neiman Marcus)."
+      }
     ],
     "countries_affected_count": null,
     "global": false
   },
   "targets": {
-    "sectors": ["telecom", "retail", "finance-banking", "media-entertainment", "technology", "consumer"],
+    "sectors": [
+      "telecom",
+      "retail",
+      "finance-banking",
+      "media-entertainment",
+      "technology",
+      "consumer"
+    ],
     "organizations": [
-      {"name": "AT&T", "country": "US", "sector": "telecom", "impact": "Call and text records (numbers, counts, durations; some cell-site IDs) for nearly all wireless customers, covering May–Oct 2022 and 2 Jan 2023. Exfiltrated 14–25 Apr 2024. About 110M people."},
-      {"name": "Ticketmaster (Live Nation)", "country": "US", "sector": "media-entertainment", "impact": "Customer data stolen and offered for sale."},
-      {"name": "Advance Auto Parts", "country": "US", "sector": "retail", "impact": "Customer and employee data stolen."},
-      {"name": "LendingTree", "country": "US", "sector": "finance-banking", "impact": "Data stolen."},
-      {"name": "Neiman Marcus", "country": "US", "sector": "retail", "impact": "Customer data stolen."},
-      {"name": "Snowflake", "country": "US", "sector": "technology", "impact": "Platform not breached (per Mandiant). Abused as the shared access point."}
+      {
+        "name": "AT&T",
+        "country": "US",
+        "sector": "telecom",
+        "impact": "Call and text records (numbers, counts, durations; some cell-site IDs) for nearly all wireless customers, covering May–Oct 2022 and 2 Jan 2023. Exfiltrated 14–25 Apr 2024. About 110M people."
+      },
+      {
+        "name": "Ticketmaster (Live Nation)",
+        "country": "US",
+        "sector": "media-entertainment",
+        "impact": "Customer data stolen and offered for sale."
+      },
+      {
+        "name": "Advance Auto Parts",
+        "country": "US",
+        "sector": "retail",
+        "impact": "Customer and employee data stolen."
+      },
+      {
+        "name": "LendingTree",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "Data stolen."
+      },
+      {
+        "name": "Neiman Marcus",
+        "country": "US",
+        "sector": "retail",
+        "impact": "Customer data stolen."
+      },
+      {
+        "name": "Snowflake",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Platform not breached (per Mandiant). Abused as the shared access point."
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["cloud-saas", "identity-auth", "database-data-store", "human"],
+  "layers": [
+    "cloud-saas",
+    "identity-auth",
+    "database-data-store",
+    "human"
+  ],
   "kill_chain": {
-    "initial_access": ["Valid customer credentials harvested by infostealers (VIDAR, RISEPRO, REDLINE, RACCOON STEALER, LUMMA, METASTEALER), often from contractor or personal machines, used against Snowflake accounts with no MFA or network allow-lists. At least 79.7% of the accounts used had prior credential exposure."],
-    "propagation": ["Reuse of the same credential corpus across many tenants. Mullvad and PIA VPN egress."],
+    "initial_access": [
+      "Valid customer credentials harvested by infostealers (VIDAR, RISEPRO, REDLINE, RACCOON STEALER, LUMMA, METASTEALER), often from contractor or personal machines, used against Snowflake accounts with no MFA or network allow-lists. At least 79.7% of the accounts used had prior credential exposure."
+    ],
+    "propagation": [
+      "Reuse of the same credential corpus across many tenants. Mullvad and PIA VPN egress."
+    ],
     "persistence": [],
     "payload_effect": [
       "Reconnaissance with FROSTBITE and DBeaver Ultimate.",
       "Bulk export via SHOW TABLES / SELECT * / CREATE TEMPORARY STAGE / COPY INTO / GET to ALEXHOST VPS and MEGA.",
       "Extortion of victims and sale of data on cybercrime forums."
     ],
-    "mitre_techniques": ["T1078.004", "T1589.001", "T1213", "T1074.002", "T1560", "T1090", "T1657"]
+    "mitre_techniques": [
+      "T1078.004",
+      "T1589.001",
+      "T1213",
+      "T1074.002",
+      "T1560",
+      "T1090",
+      "T1657"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "frostbite", "name": "FROSTBITE (rapeflake)", "kind": "other", "role": "Snowflake reconnaissance utility (.NET and Java variants)"},
-      {"id": "dbeaver", "name": "DBeaver Ultimate", "kind": "legit-tool-abused", "role": "Database client used for reconnaissance and export"},
-      {"id": "vidar", "name": "Vidar", "kind": "infostealer", "role": "Upstream credential theft"},
-      {"id": "redline", "name": "RedLine Stealer", "kind": "infostealer", "role": "Upstream credential theft"},
-      {"id": "lumma", "name": "Lumma Stealer", "kind": "infostealer", "role": "Upstream credential theft"},
-      {"id": "raccoon-stealer", "name": "Raccoon Stealer", "kind": "infostealer", "role": "Upstream credential theft"},
-      {"id": "risepro", "name": "RisePro", "kind": "infostealer", "role": "Upstream credential theft"},
-      {"id": "metastealer", "name": "MetaStealer", "kind": "infostealer", "role": "Upstream credential theft"}
+      {
+        "id": "frostbite",
+        "name": "FROSTBITE (rapeflake)",
+        "kind": "other",
+        "role": "Snowflake reconnaissance utility (.NET and Java variants)"
+      },
+      {
+        "id": "dbeaver",
+        "name": "DBeaver Ultimate",
+        "kind": "legit-tool-abused",
+        "role": "Database client used for reconnaissance and export"
+      },
+      {
+        "id": "vidar",
+        "name": "Vidar",
+        "kind": "infostealer",
+        "role": "Upstream credential theft"
+      },
+      {
+        "id": "redline",
+        "name": "RedLine Stealer",
+        "kind": "infostealer",
+        "role": "Upstream credential theft"
+      },
+      {
+        "id": "lumma",
+        "name": "Lumma Stealer",
+        "kind": "infostealer",
+        "role": "Upstream credential theft"
+      },
+      {
+        "id": "raccoon-stealer",
+        "name": "Raccoon Stealer",
+        "kind": "infostealer",
+        "role": "Upstream credential theft"
+      },
+      {
+        "id": "risepro",
+        "name": "RisePro",
+        "kind": "infostealer",
+        "role": "Upstream credential theft"
+      },
+      {
+        "id": "metastealer",
+        "name": "MetaStealer",
+        "kind": "infostealer",
+        "role": "Upstream credential theft"
+      }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-single-factor-saas-accounts",
+        "name": "Snowflake customer accounts with password-only auth, no network policies and long-unrotated credentials",
+        "vendor": "Snowflake (customer configuration; platform allowed single-factor logins by default)",
+        "product": "Snowflake customer tenants",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "Access via Mullvad and Private Internet Access VPNs. Exfiltration to ALEXHOST SRL (AS200019, Moldova) VPS. Storage on MEGA and other VPS providers. The earliest infostealer infection of a credential later used dates to Nov 2020."
+  },
+  "attack_chain": {
+    "summary": "UNC5537 used no exploit. Infostealer malware (Vidar, RisePro, RedLine, Raccoon, Lumma, MetaStealer) on contractor and personal machines had, since as early as November 2020, harvested Snowflake customer credentials; in April-May 2024 the crew replayed them through Mullvad/PIA VPN exits against every tenant they could, succeeding wherever the account had no MFA, no network allow-list and a password that had never been rotated. Inside each tenant they ran FROSTBITE (a custom .NET/Java Snowflake client) and DBeaver Ultimate to enumerate users, roles and tables, then used Snowflake's own bulk-unload features (CREATE TEMPORARY STAGE, COPY INTO with gzip, GET) to pull entire tables to ALEXHOST VPS and MEGA. The same credential corpus unlocked about 165 organisations, and the stolen datasets were monetised by direct extortion and forum sales.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Infostealer harvesting of Snowflake creds",
+        "description": "Commodity infostealers on employee, contractor and personal machines (often also used for gaming or pirated software) captured saved Snowflake usernames/passwords; the earliest infection of a credential later used dates to November 2020. UNC5537 obtained these logs from stealer-log markets and its own collection.",
+        "techniques": [
+          "T1589.001",
+          "T1555.003",
+          "T1597.002"
+        ],
+        "uses": [
+          "vidar",
+          "redline",
+          "lumma",
+          "raccoon-stealer",
+          "risepro",
+          "metastealer"
+        ],
+        "layer": "endpoint-os",
+        "when": "2020-11 to 2024",
+        "amplifier": true,
+        "amplifier_note": "One contractor laptop could hold credentials for several client organisations' Snowflake tenants.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Credential replay against no-MFA tenants",
+        "description": "From Mullvad and Private Internet Access VPN egress, the actor logged into Snowflake customer accounts with the stolen credentials. Every successful login was to an account without MFA; at least 79.7% of the accounts used had prior credential exposure, many credentials were years old, and no network policy restricted logins to trusted IPs.",
+        "techniques": [
+          "T1078.004",
+          "T1090.002"
+        ],
+        "uses": [
+          "tech-single-factor-saas-accounts"
+        ],
+        "layer": "cloud-saas",
+        "when": "2024-04 to 2024-06",
+        "amplifier": true,
+        "amplifier_note": "Credential replay scaled across ~165 tenants because the same defaults (no MFA, no allow-lists) existed in all of them.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "discovery",
+        "title": "FROSTBITE and DBeaver reconnaissance",
+        "description": "FROSTBITE ('rapeflake'), in .NET and Java variants using Snowflake's drivers, ran recon queries listing users, current roles, client IPs, session IDs and organisation names; DBeaver Ultimate was used interactively; SHOW TABLES enumerated data.",
+        "techniques": [
+          "T1087.004",
+          "T1213",
+          "T1526"
+        ],
+        "uses": [
+          "frostbite",
+          "dbeaver"
+        ],
+        "layer": "database-data-store",
+        "when": "2024-04 to 2024-06",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "collection",
+        "title": "Staging via Snowflake bulk-unload",
+        "description": "The actor ran SELECT * on target tables, then CREATE TEMPORARY STAGE and COPY INTO <stage> with gzip-compressed output, abusing the warehouse's native high-throughput unload path instead of row-by-row reads.",
+        "techniques": [
+          "T1074.002",
+          "T1560"
+        ],
+        "uses": [
+          "dbeaver",
+          "frostbite"
+        ],
+        "layer": "database-data-store",
+        "when": "2024-04 to 2024-06",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "exfiltration",
+        "title": "GET to ALEXHOST VPS and MEGA",
+        "description": "Staged files were downloaded with the GET command to actor-controlled VPS at ALEXHOST SRL (AS200019, Moldova) and stored on MEGA and other hosts; e.g. AT&T call/text metadata was taken 14-25 April 2024.",
+        "techniques": [
+          "T1567.002",
+          "T1048"
+        ],
+        "uses": [],
+        "layer": "cloud-saas",
+        "when": "2024-04-14 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "monetization",
+        "title": "Extortion and data sales",
+        "description": "Victims were extorted directly and datasets (e.g. Ticketmaster, Advance Auto Parts) were advertised for sale on cybercrime forums under the ShinyHunters brand; AT&T reportedly paid ~$370k for deletion (unconfirmed). DOJ charged Moucka and Binns; Moucka pleaded guilty in August 2026.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2024-05 to 2024-10",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Years-old stealer logs + password-only SaaS logins",
+        "components": [
+          "vidar",
+          "lumma",
+          "redline",
+          "tech-single-factor-saas-accounts"
+        ],
+        "why_it_worked": "Stealer logs alone are stale noise and a no-MFA tenant alone needs a password; combined, credentials that had never been rotated since 2020 still opened production data warehouses with nothing but a VPN IP between the attacker and the data."
+      },
+      {
+        "name": "Custom recon client + native bulk unload",
+        "components": [
+          "frostbite",
+          "dbeaver"
+        ],
+        "why_it_worked": "FROSTBITE quickly mapped what each hijacked account could read, and Snowflake's own COPY INTO/GET staging moved whole tables as compressed files, so terabytes left each tenant through legitimate API calls rather than malware."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Platform defaults allowed single-factor logins",
+        "explanation": "MFA was optional and not enforced by default; one replayable password per tenant sufficed across ~165 organisations.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Contractor and personal-device credential exposure",
+        "explanation": "Infections on shared contractor machines exposed multiple clients at once and sat outside customers' own endpoint controls.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Data concentration in cloud warehouses",
+        "explanation": "Each tenant held entire customer datasets (e.g. call records of nearly all AT&T wireless customers), so each login yielded a mass breach.",
+        "stages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No MFA on Snowflake user accounts (including service-style human accounts)",
+      "No network policies / IP allow-lists restricting tenant logins",
+      "Credentials not rotated for up to ~4 years; no stealer-log monitoring",
+      "No alerting on bulk COPY INTO/GET unloads or logins from commercial VPN exits",
+      "Contractor endpoints holding customer cloud credentials without managed security"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -119,19 +428,53 @@
     "takedowns": []
   },
   "timeline": [
-    {"date": "2020-11", "event": "Earliest infostealer infection of a credential later used by UNC5537."},
-    {"date": "2024-04-14", "event": "AT&T data exfiltration begins (through 25 Apr). AT&T learns of the claim on 19 Apr."},
-    {"date": "2024-04", "event": "Mandiant receives intelligence on stolen records traced to a victim's Snowflake instance."},
-    {"date": "2024-05-22", "event": "Mandiant notifies Snowflake and begins notifying victims."},
-    {"date": "2024-05-30", "event": "Snowflake publishes detection and hardening guidance. Live Nation discloses unauthorised access to a third-party cloud database (8-K, 31 May)."},
-    {"date": "2024-06-10", "event": "Mandiant publishes the UNC5537 report (about 165 potentially exposed organisations)."},
-    {"date": "2024-07-12", "event": "AT&T discloses theft of call and text records of nearly all wireless customers."},
-    {"date": "2024-10-30", "event": "Connor Moucka arrested in Canada."},
-    {"date": "2024-11", "event": "Indictment against Moucka and Binns unsealed."},
-    {"date": "2026-08-05", "event": "Moucka pleads guilty to four counts."}
+    {
+      "date": "2020-11",
+      "event": "Earliest infostealer infection of a credential later used by UNC5537."
+    },
+    {
+      "date": "2024-04-14",
+      "event": "AT&T data exfiltration begins (through 25 Apr). AT&T learns of the claim on 19 Apr."
+    },
+    {
+      "date": "2024-04",
+      "event": "Mandiant receives intelligence on stolen records traced to a victim's Snowflake instance."
+    },
+    {
+      "date": "2024-05-22",
+      "event": "Mandiant notifies Snowflake and begins notifying victims."
+    },
+    {
+      "date": "2024-05-30",
+      "event": "Snowflake publishes detection and hardening guidance. Live Nation discloses unauthorised access to a third-party cloud database (8-K, 31 May)."
+    },
+    {
+      "date": "2024-06-10",
+      "event": "Mandiant publishes the UNC5537 report (about 165 potentially exposed organisations)."
+    },
+    {
+      "date": "2024-07-12",
+      "event": "AT&T discloses theft of call and text records of nearly all wireless customers."
+    },
+    {
+      "date": "2024-10-30",
+      "event": "Connor Moucka arrested in Canada."
+    },
+    {
+      "date": "2024-11",
+      "event": "Indictment against Moucka and Binns unsealed."
+    },
+    {
+      "date": "2026-08-05",
+      "event": "Moucka pleads guilty to four counts."
+    }
   ],
   "relations": [
-    {"target": "salt-typhoon-2024", "type": "same-target", "note": "Both 2024 incidents compromised AT&T call-detail/metadata for very large numbers of US subscribers, one criminal (via Snowflake) and one PRC state (via telecom core)."}
+    {
+      "target": "salt-typhoon-2024",
+      "type": "same-target",
+      "note": "Both 2024 incidents compromised AT&T call-detail/metadata for very large numbers of US subscribers, one criminal (via Snowflake) and one PRC state (via telecom core)."
+    }
   ],
   "notable_facts": [
     "No zero-day or platform vulnerability was involved. Mandiant found three root causes: no MFA, credentials never rotated (some valid for about four years), and no network allow-lists.",
@@ -146,10 +489,55 @@
     "Treating UNC5537 as the same actor as ShinyHunters is a simplification. UNC5537 is Mandiant's cluster, and ShinyHunters is a brand used to sell the data."
   ],
   "sources": [
-    {"title": "UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion", "publisher": "Mandiant / Google Cloud", "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion", "type": "vendor-report", "date": "2024-06-10", "supports": ["kill_chain", "tooling", "attribution", "impact.organizations_affected", "timeline"]},
-    {"title": "Canadian man pleads guilty to hacking U.S. cloud storage provider and extorting its customers", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers", "type": "court-indictment", "date": "2026-08-05", "supports": ["response.indictments", "impact.economic_loss_usd", "impact.ransom_paid_usd", "impact.people_affected"]},
-    {"title": "Canadian man pleads guilty in Snowflake extortions", "publisher": "KrebsOnSecurity", "url": "https://krebsonsecurity.com/2026/08/canadian-man-pleads-guilty-in-snowflake-extortions/", "type": "journalism", "date": "2026-08-06", "supports": ["targets.organizations", "attribution.notes", "response.indictments"]},
-    {"title": "\"Nearly all\" AT&T customers had phone records stolen in new data breach disclosure", "publisher": "Malwarebytes", "url": "https://www.malwarebytes.com/blog/news/2024/07/nearly-all-att-customers-had-phone-records-stolen-in-new-data-breach-disclosure", "type": "journalism", "date": "2024-07-12", "supports": ["targets.organizations"]}
+    {
+      "title": "UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion",
+      "publisher": "Mandiant / Google Cloud",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
+      "type": "vendor-report",
+      "date": "2024-06-10",
+      "supports": [
+        "kill_chain",
+        "tooling",
+        "attribution",
+        "impact.organizations_affected",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Canadian man pleads guilty to hacking U.S. cloud storage provider and extorting its customers",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers",
+      "type": "court-indictment",
+      "date": "2026-08-05",
+      "supports": [
+        "response.indictments",
+        "impact.economic_loss_usd",
+        "impact.ransom_paid_usd",
+        "impact.people_affected"
+      ]
+    },
+    {
+      "title": "Canadian man pleads guilty in Snowflake extortions",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2026/08/canadian-man-pleads-guilty-in-snowflake-extortions/",
+      "type": "journalism",
+      "date": "2026-08-06",
+      "supports": [
+        "targets.organizations",
+        "attribution.notes",
+        "response.indictments"
+      ]
+    },
+    {
+      "title": "\"Nearly all\" AT&T customers had phone records stolen in new data breach disclosure",
+      "publisher": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/news/2024/07/nearly-all-att-customers-had-phone-records-stolen-in-new-data-breach-disclosure",
+      "type": "journalism",
+      "date": "2024-07-12",
+      "supports": [
+        "targets.organizations"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
@@ -158,7 +546,8 @@
       "No complete public list of victim organisations, and non-US victims are under-documented.",
       "The AT&T 8-K and Live Nation 8-K were not opened directly. AT&T details come via Malwarebytes and secondary reporting.",
       "Snowflake's own incident post could not be retrieved in full.",
-      "Binns's case status is unresolved."
+      "Binns's case status is unresolved.",
+      "attack_chain: tenant-by-tenant intrusion dates, the full list of stealer-log sources UNC5537 bought from, and per-victim exfiltration volumes are not public; the AT&T payment in stage 6 is reported only."
     ],
     "last_reviewed": "2026-11-30"
   }

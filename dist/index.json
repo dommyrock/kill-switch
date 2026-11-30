@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-11-30T23:45:44.658Z",
+    "generated": "2026-11-30T23:54:34.253Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -198,12 +198,18 @@
         "psexec",
         "wmic",
         "medoc-backdoor",
-        "petya"
+        "petya",
+        "doublepulsar",
+        "rundll32",
+        "schtasks",
+        "wevtutil",
+        "fsutil"
       ],
       "vulnerabilities": [
         "CVE-2017-0144",
         "CVE-2017-0145",
-        "medoc-update-server-compromise"
+        "medoc-update-server-compromise",
+        "tech-flat-network-vpn-trust"
       ],
       "economic_loss_usd": 10000000000,
       "physical_damage": false,
@@ -470,7 +476,8 @@
       ],
       "global": true,
       "tools": [
-        "stuxnet"
+        "stuxnet",
+        "stuxnet-0-5"
       ],
       "vulnerabilities": [
         "CVE-2010-2568",
@@ -478,7 +485,10 @@
         "CVE-2010-2743",
         "CVE-2010-3338",
         "CVE-2008-4250",
-        "CVE-2010-2772"
+        "CVE-2010-2772",
+        "tech-stolen-code-signing-certificates",
+        "tech-step7-dll-replacement",
+        "tech-unauthenticated-plc-and-profibus-writes"
       ],
       "economic_loss_usd": null,
       "physical_damage": true,
@@ -662,7 +672,9 @@
       "tools": [
         "blackcat"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-remote-access-without-mfa"
+      ],
       "economic_loss_usd": 3090000000,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -1850,9 +1862,12 @@
       "global": false,
       "tools": [
         "conti",
-        "cobalt-strike"
+        "cobalt-strike",
+        "mimikatz"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-hse-redacted-cvss10-exploit"
+      ],
       "economic_loss_usd": 110000000,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -1916,8 +1931,13 @@
         "emerging-developing"
       ],
       "global": false,
-      "tools": [],
-      "vulnerabilities": [],
+      "tools": [
+        "kyivstar-wiper-unidentified"
+      ],
+      "vulnerabilities": [
+        "tech-compromised-employee-account",
+        "tech-virtualisation-and-backups-reachable"
+      ],
       "economic_loss_usd": 95000000,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -2042,7 +2062,8 @@
       "vulnerabilities": [
         "CVE-2023-34362",
         "CVE-2023-35036",
-        "CVE-2023-35708"
+        "CVE-2023-35708",
+        "tech-internet-exposed-mft"
       ],
       "economic_loss_usd": 15800000000,
       "physical_damage": false,
@@ -2619,10 +2640,14 @@
         "advanced"
       ],
       "global": false,
-      "tools": [],
+      "tools": [
+        "jlr-unnamed-ransomware"
+      ],
       "vulnerabilities": [
         "CVE-2025-31324",
-        "CVE-2025-42999"
+        "CVE-2025-42999",
+        "tech-social-engineering-valid-credentials",
+        "tech-it-ot-production-coupling"
       ],
       "economic_loss_usd": 2550000000,
       "physical_damage": false,
@@ -2725,7 +2750,12 @@
       "tools": [
         "jumbledpath",
         "demodex",
-        "ghostspider"
+        "ghostspider",
+        "siet",
+        "cisco-guest-shell",
+        "cisco-epc",
+        "stowaway",
+        "salt-sftp-clients"
       ],
       "vulnerabilities": [
         "CVE-2024-21887",
@@ -2733,7 +2763,9 @@
         "CVE-2024-3400",
         "CVE-2023-20198",
         "CVE-2023-20273",
-        "CVE-2018-0171"
+        "CVE-2018-0171",
+        "tech-weak-network-device-credentials",
+        "tech-trusted-interprovider-links"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -2890,10 +2922,18 @@
       "tools": [
         "dynowiper",
         "rubeus",
-        "rsocx"
+        "rsocx",
+        "lazywiper",
+        "hmi-wiper",
+        "corrupted-rtu-firmware",
+        "group-policy-objects"
       ],
       "vulnerabilities": [
-        "private-apn-flat-network"
+        "private-apn-flat-network",
+        "tech-fortigate-vpn-no-mfa-default-creds",
+        "tech-ics-default-credentials",
+        "CVE-2024-2617",
+        "tech-leaked-fortigate-config"
       ],
       "economic_loss_usd": null,
       "physical_damage": true,
@@ -3018,7 +3058,11 @@
         "procdump",
         "psexec",
         "nishang",
-        "dearcry"
+        "dearcry",
+        "simpleseesharp",
+        "sportsball",
+        "aspxspy",
+        "7zip-winrar"
       ],
       "vulnerabilities": [
         "CVE-2021-26855",
@@ -3366,12 +3410,16 @@
       "global": true,
       "tools": [
         "revil",
-        "kaseya-vsa"
+        "kaseya-vsa",
+        "certutil",
+        "msmpeng-mpsvc-sideload"
       ],
       "vulnerabilities": [
         "CVE-2021-30116",
         "CVE-2021-30119",
-        "CVE-2021-30120"
+        "CVE-2021-30120",
+        "tech-kaseya-vsa-kupload-csrf-upload",
+        "tech-kaseya-vsa-userfiltertablerpt-code-injection"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -4230,7 +4278,8 @@
         "aurora-ie-exploit"
       ],
       "vulnerabilities": [
-        "CVE-2010-0249"
+        "CVE-2010-0249",
+        "tech-engineer-scm-access"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -4372,10 +4421,14 @@
       ],
       "global": false,
       "tools": [
-        "alphv-blackcat"
+        "alphv-blackcat",
+        "okta-admin-plane",
+        "azure-global-admin",
+        "rmm-remote-access-tools"
       ],
       "vulnerabilities": [
-        "help-desk-social-engineering"
+        "help-desk-social-engineering",
+        "tech-ntds-hash-dump"
       ],
       "economic_loss_usd": 125000000,
       "physical_damage": false,
@@ -4662,10 +4715,14 @@
       "tools": [
         "kv-botnet",
         "frp",
-        "living-off-the-land-binaries"
+        "living-off-the-land-binaries",
+        "mimikatz",
+        "impacket"
       ],
       "vulnerabilities": [
-        "CVE-2022-42475"
+        "CVE-2022-42475",
+        "tech-eol-soho-routers",
+        "tech-admin-creds-on-edge-device"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -4831,13 +4888,17 @@
         "warlock-ransomware",
         "mimikatz",
         "psexec",
-        "impacket"
+        "impacket",
+        "sharphostinfo",
+        "xd-reverse-proxy",
+        "iis-backdoor-module"
       ],
       "vulnerabilities": [
         "CVE-2025-49706",
         "CVE-2025-49704",
         "CVE-2025-53770",
-        "CVE-2025-53771"
+        "CVE-2025-53771",
+        "tech-machinekey-viewstate-forgery"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -5084,10 +5145,15 @@
         "taxhaul",
         "coldcat",
         "poolrat",
-        "frp"
+        "frp",
+        "sigflip-daveshell",
+        "gopuram"
       ],
       "vulnerabilities": [
-        "x-trader-installer-trojanized"
+        "x-trader-installer-trojanized",
+        "CVE-2013-3900",
+        "CVE-2022-0609",
+        "tech-build-env-reachable-from-employee-host"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -5156,9 +5222,15 @@
       ],
       "global": false,
       "tools": [
-        "safe-wallet-js-implant"
+        "safe-wallet-js-implant",
+        "trojanized-docker-project",
+        "malicious-safe-mastercopy",
+        "thorchain"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-aws-session-token-hijack",
+        "tech-blind-signing-multisig"
+      ],
       "economic_loss_usd": 1460000000,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -5404,7 +5476,9 @@
         "risepro",
         "metastealer"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-single-factor-saas-accounts"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -6096,7 +6170,9 @@
       "tools": [
         "blacksuit-ransomware"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-incomplete-eviction"
+      ],
       "economic_loss_usd": 1020000000,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -6166,7 +6242,9 @@
         "dragonforce-ransomware"
       ],
       "vulnerabilities": [
-        "help-desk-social-engineering"
+        "help-desk-social-engineering",
+        "tech-ntds-dit-offline-cracking",
+        "tech-esxi-hypervisor-concentration"
       ],
       "economic_loss_usd": 590000000,
       "physical_damage": false,
@@ -6459,9 +6537,16 @@
       "global": true,
       "tools": [
         "trufflehog",
-        "salesforce-cli"
+        "salesforce-cli",
+        "github-workflows",
+        "tor-network"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-github-account-compromise",
+        "tech-oauth-tokens-stored-in-drift-aws",
+        "tech-connected-app-no-ip-restriction",
+        "tech-secrets-in-support-cases"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -6579,7 +6664,9 @@
         "xz-backdoor"
       ],
       "vulnerabilities": [
-        "CVE-2024-3094"
+        "CVE-2024-3094",
+        "tech-maintainer-social-engineering",
+        "tech-sshd-libsystemd-linkage"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -7390,9 +7477,13 @@
       ],
       "global": false,
       "tools": [
-        "rhysida-ransomware"
+        "rhysida-ransomware",
+        "native-db-backup-utilities"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-terminal-server-no-mfa",
+        "tech-flat-legacy-network"
+      ],
       "economic_loss_usd": 8900000,
       "physical_damage": false,
       "critical_infrastructure": false,

@@ -117,9 +117,208 @@
     ]
   },
   "tooling": {
-    "malware": [],
-    "vulnerabilities": [],
+    "malware": [
+      {
+        "id": "kyivstar-wiper-unidentified",
+        "name": "Unidentified Sandworm wiper/destructor tooling",
+        "kind": "wiper",
+        "role": "Wiped thousands of virtual servers and PCs and core-network systems on 12 Dec 2023; no public sample or family name"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "tech-compromised-employee-account",
+        "name": "Compromised Kyivstar employee account (per Kyivstar); method of compromise undisclosed",
+        "vendor": "Kyivstar"
+      },
+      {
+        "id": "tech-virtualisation-and-backups-reachable",
+        "name": "Virtualisation management and backup systems reachable and destructible with the same privileged access",
+        "vendor": "Kyivstar"
+      }
+    ],
     "infrastructure_notes": "No public technical report naming the wiper used against Kyivstar. CERT-UA reported that Sandworm had breached 11 Ukrainian telecom providers between May and September 2023, in some cases wiping Mikrotik equipment and backups."
+  },
+  "attack_chain": {
+    "summary": "The public record supports only a skeletal chain. Sandworm entered via a compromised Kyivstar employee account no later than May 2023 (SBU: possibly March), spent months escalating to what the SBU called full access by November, and on 12 December 2023 triggered mass destruction: core-network systems were 'completely' wiped along with thousands of virtual servers and PCs, and the Solntsepek persona claimed cloud storage and backups were destroyed. Taking out the mobile core and the virtualisation layer together, rather than individual endpoints, is what silenced voice, data and home internet for ~24 million subscribers and dragged in dependent air-raid alerts, ATMs and POS terminals. CERT-UA's contemporaneous description of Sandworm against 11 smaller Ukrainian telcos (Masscan recon, MFA-less VPN accounts, POEMGATE admin-credential capture, POSEIDON Linux backdoor, log wiping, then destructor scripts against MikroTik gear and backups) is the closest technical analogue, and the intermediate stages below lean on it as assessed rather than confirmed.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Entry via compromised employee account",
+        "description": "Kyivstar stated the attack started from a compromised employee account; the SBU dated the intrusion to at least May 2023. How the account was obtained (phishing, credential reuse, insider) is undisclosed. In the parallel telecom campaign CERT-UA documented abuse of VPN accounts without MFA after Masscan/nmap reconnaissance, traffic proxied through compromised Ukrainian hosts.",
+        "techniques": [
+          "T1078",
+          "T1133"
+        ],
+        "uses": [
+          "tech-compromised-employee-account"
+        ],
+        "layer": "identity-auth",
+        "when": "by 2023-05 (possibly 2023-03)",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "credential-access",
+        "title": "Privileged credential harvesting",
+        "description": "To reach 'full access' the operators had to collect administrator credentials across IT and core-network domains. In sister intrusions Sandworm used POEMGATE, a malicious PAM component that records credentials of administrators authenticating to a compromised Linux host; its use at Kyivstar is not confirmed.",
+        "techniques": [
+          "T1556.003",
+          "T1078.002"
+        ],
+        "uses": [],
+        "layer": "identity-auth",
+        "when": "2023-05 to 2023-11",
+        "confidence": "assessed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "Months of expansion to full network access",
+        "description": "SBU's Vitiuk said the attackers likely had full access from around November 2023 and that the attack was 'carefully prepared for many months', implying hands-on movement into virtualisation management, IT systems and the mobile core. The SBU warned subscriber data and SMS may have been accessible.",
+        "techniques": [
+          "T1021",
+          "T1078.002"
+        ],
+        "uses": [],
+        "layer": "telecom-core",
+        "when": "2023-05 to 2023-11",
+        "amplifier": true,
+        "amplifier_note": "Reaching core-network and hypervisor control, not just office IT, is what made the later wipe national in scale.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "Undetected dwell; log removal",
+        "description": "The intrusion went unnoticed for at least seven months. CERT-UA observed Sandworm using a tool (Whitecat) to delete access logs and traces in the parallel campaign; equivalent cleanup at Kyivstar is assumed, not confirmed.",
+        "techniques": [
+          "T1070"
+        ],
+        "uses": [],
+        "layer": "endpoint-os",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Mass wipe of core network and virtual servers",
+        "description": "On 12 December 2023 the core network was 'completely' destroyed and thousands of virtual servers and PCs wiped (SBU). Solntsepek claimed 10,000 computers, 4,000+ servers and all cloud storage and backup systems; Kyivstar disputed some destruction claims. Mobile voice/data and home internet failed nationwide.",
+        "techniques": [
+          "T1485",
+          "T1561",
+          "T1529"
+        ],
+        "uses": [
+          "kyivstar-wiper-unidentified"
+        ],
+        "layer": "telecom-core",
+        "when": "2023-12-12",
+        "amplifier": true,
+        "amplifier_note": "Single operator serving ~24M subscribers; dependent air-raid alert systems, banks, ATMs and POS terminals also failed.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "inhibit-response-function",
+        "title": "Backups and recovery infrastructure targeted",
+        "description": "Solntsepek claimed destruction of cloud storage and backups; CERT-UA documented Sandworm wiping backups and MikroTik network equipment in its final stage against other telcos specifically to hinder recovery. Kyivstar nonetheless restored most services within ~2 days and fully by 20 December.",
+        "techniques": [
+          "T1490"
+        ],
+        "uses": [
+          "kyivstar-wiper-unidentified",
+          "tech-virtualisation-and-backups-reachable"
+        ],
+        "layer": "database-data-store",
+        "when": "2023-12-12",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Psychological/informational claim by Solntsepek",
+        "description": "The Sandworm-linked Solntsepek persona claimed the attack on Telegram, citing Kyivstar's service to Ukraine's armed forces and government, amplifying the disruption's informational effect during an air-raid-heavy period.",
+        "techniques": [],
+        "uses": [],
+        "layer": "human",
+        "when": "2023-12-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Valid account + destructor with reach into virtualisation and backups",
+        "components": [
+          "tech-compromised-employee-account",
+          "kyivstar-wiper-unidentified",
+          "tech-virtualisation-and-backups-reachable"
+        ],
+        "why_it_worked": "A single valid identity gave a patient actor time to work up to administrative control of the virtualised estate and core network; destroying the virtual infrastructure and its backups in one action removed thousands of servers simultaneously, which per-host wiping would not have achieved before responders cut access."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Market concentration in one mobile operator",
+        "explanation": "Kyivstar served roughly half of Ukraine's mobile users; air-raid alert systems, card payments and ATMs depended on it.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Long undetected dwell",
+        "explanation": "Seven-plus months of access let the attackers map and gain control of core and IT systems before acting.",
+        "stages": [
+          3,
+          4
+        ]
+      },
+      {
+        "factor": "Virtualised core and IT estate",
+        "explanation": "Thousands of virtual servers could be destroyed together, turning one privileged position into a nationwide outage.",
+        "stages": [
+          5,
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Employee account usable for remote access without strong, phishing-resistant MFA (as CERT-UA found at sister operators).",
+      "Insufficient detection of months-long privileged-account abuse and lateral movement into the mobile core.",
+      "Virtualisation management and backup systems not isolated from the compromised administrative domain.",
+      "Limited segmentation between enterprise IT and telecom core network management."
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -270,6 +469,16 @@
         "disputed",
         "notable_facts"
       ]
+    },
+    {
+      "title": "Russian Sandworm hackers breached 11 Ukrainian telcos since May",
+      "publisher": "BleepingComputer (reporting CERT-UA)",
+      "url": "https://www.bleepingcomputer.com/news/security/russian-sandworm-hackers-breached-11-ukrainian-telcos-since-may/",
+      "type": "journalism",
+      "date": "2023-10-16",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -278,7 +487,9 @@
       "No public technical malware analysis of the wiper(s) used.",
       "SBU/primary Ukrainian government statements cited via journalism rather than original documents.",
       "Bank names affected are from contemporaneous press, not cited sources.",
-      "No quantification of wider economic losses to Ukrainian businesses."
+      "No quantification of wider economic losses to Ukrainian businesses.",
+      "attack_chain: there is no public forensic report on Kyivstar; the initial-access, credential-access and lateral-movement stages are inferred from Kyivstar's 'compromised employee account' statement, SBU interviews, and CERT-UA's description of the parallel Sandworm campaign against 11 smaller Ukrainian telecoms (VPN accounts without MFA, POEMGATE credential capture, POSEIDON, MikroTik/backup wiping). Whether those exact tools were used at Kyivstar is unknown.",
+      "attack_chain: the wiper family, the virtualisation platform hit, and whether destruction was triggered via hypervisor management or per-host are not public."
     ],
     "last_reviewed": "2026-11-30"
   }

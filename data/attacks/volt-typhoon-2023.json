@@ -179,6 +179,20 @@
         "name": "Native Windows tools (PowerShell, wmic, ntdsutil, vssadmin, netsh)",
         "kind": "legit-tool-abused",
         "role": "LOTL discovery, credential dumping and proxying"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential harvesting observed in some Volt Typhoon intrusions (AA24-038A)",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "impacket",
+        "name": "Impacket",
+        "kind": "legit-tool-abused",
+        "role": "Python toolkit for remote execution, Kerberos manipulation and credential dumping observed by industry partners",
+        "mitre_software": "S0357"
       }
     ],
     "vulnerabilities": [
@@ -188,9 +202,289 @@
         "vendor": "Fortinet",
         "product": "FortiOS SSL-VPN",
         "zero_day": false
+      },
+      {
+        "id": "tech-eol-soho-routers",
+        "name": "End-of-life SOHO routers/firewalls (Cisco RV320/325, DrayTek Vigor, NETGEAR ProSAFE) and Axis cameras with no further patches",
+        "vendor": "Cisco / DrayTek / NETGEAR / Axis"
+      },
+      {
+        "id": "tech-admin-creds-on-edge-device",
+        "name": "Domain admin credentials stored insecurely on a perimeter appliance",
+        "vendor": "Fortinet",
+        "product": "FortiGate (configuration)"
       }
     ],
     "infrastructure_notes": "Traffic proxied through compromised SOHO routers (ASUS, Cisco, D-Link, NETGEAR, Zyxel) to appear as US residential traffic. Lumen Black Lotus Labs assessed the KV botnet was a separate operation used by Volt Typhoon among others. The DOJ/FBI operation (court order Dec 2023, announced 31 Jan 2024) deleted the malware and severed C2 on hundreds of routers; mitigation is reversible by reboot."
+  },
+  "attack_chain": {
+    "summary": "Volt Typhoon's chain is a composite of quiet, mostly malware-free steps. It hides behind a relay network of hijacked end-of-life SOHO routers and firewalls (the KV-botnet: Cisco RV320/325, DrayTek Vigor, NETGEAR ProSAFE, later Axis cameras) so its sessions appear to originate from US residential/ISP space. It enters through internet-facing edge appliances (an unpatched FortiGate 300D via CVE-2022-42475 in one case; Ivanti, Citrix, Cisco and NETGEAR devices generally), harvests credentials stored on or passing through them, and then lives entirely off the land: VPN sessions with valid accounts, RDP to domain controllers, vssadmin shadow copies plus ntdsutil (via WMIC) to steal NTDS.dit, comsvcs.dll MiniDump of LSASS, wevtutil/Get-EventLog to study logons, and netsh portproxy or renamed FRP clients for internal tunnelling. The point is not theft for its own sake: the actors collected SCADA, relay and switchgear documentation, tested default vendor credentials on OT assets, and in at least one case reached a control system, which the Five Eyes assessed as pre-positioning for disruptive attacks in a crisis.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "KV-botnet relay network of EOL SOHO devices",
+        "description": "From at least February 2022, a botnet of end-of-life routers/firewalls was built: a bash script killed security tools and rival malware, fetched an architecture-specific binary into /tmp, which hid as a system process, bind-mounted over /proc, deleted itself from disk, opened a high port with firewall rules and beaconed to C2 over a custom protocol. The 'KV' cluster chained ProSAFE firewalls to DrayTek routers for manual operations; the 'JDY' cluster (Cisco RV320/325) scanned. Lumen assessed Volt Typhoon as at least one user.",
+        "techniques": [
+          "T1584.005",
+          "T1584.008",
+          "T1090.003",
+          "T1564",
+          "T1070.004"
+        ],
+        "uses": [
+          "kv-botnet",
+          "tech-eol-soho-routers"
+        ],
+        "layer": "iot-embedded",
+        "when": "2022-02 onward",
+        "amplifier": true,
+        "amplifier_note": "Traffic from US residential/ISP IP space defeated geo-blocking and IP reputation, and the devices could not be patched.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "reconnaissance",
+        "title": "Pre-intrusion recon of victims and staff",
+        "description": "Extensive pre-compromise reconnaissance of network architecture, security tooling, user behaviour and key personnel, including use of FOFA/Shodan-style search and victim-owned sites, to select edge devices and accounts.",
+        "techniques": [
+          "T1590",
+          "T1591",
+          "T1593",
+          "T1596.005"
+        ],
+        "uses": [],
+        "layer": "network-edge",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "Edge appliance exploitation (e.g. FortiOS SSL-VPN)",
+        "description": "In one victim, an unpatched FortiGate 300D was likely exploited via CVE-2022-42475 (FortiOS SSL-VPN heap overflow; buffer-overflow crash logs observed). Generally the group targets Fortinet, Ivanti Connect Secure, NETGEAR, Citrix and Cisco perimeter devices, often with n-day or zero-day exploits, and Microsoft noted it extracts credentials from FortiGuard devices.",
+        "techniques": [
+          "T1190",
+          "T1133"
+        ],
+        "uses": [
+          "CVE-2022-42475"
+        ],
+        "layer": "network-edge",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Admin credentials lifted from the appliance",
+        "description": "A domain administrator account stored insecurely on the compromised Fortinet device was recovered and used to authenticate onward; valid accounts and VPN sessions then became the primary persistence mechanism.",
+        "techniques": [
+          "T1552.001",
+          "T1078.002"
+        ],
+        "uses": [
+          "tech-admin-creds-on-edge-device"
+        ],
+        "layer": "identity-auth",
+        "amplifier": true,
+        "amplifier_note": "Turned an edge-device bug directly into domain-admin access without touching endpoints.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "RDP to domain controllers with valid accounts",
+        "description": "Interactive RDP using the compromised admin credentials to reach the domain controller and other hosts; Impacket was also observed by industry partners for remote execution.",
+        "techniques": [
+          "T1021.001",
+          "T1078.002"
+        ],
+        "uses": [
+          "impacket"
+        ],
+        "layer": "identity-auth",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "credential-access",
+        "title": "NTDS.dit theft via vssadmin + ntdsutil; LSASS dump",
+        "description": "vssadmin created a volume shadow copy and WMIC ran ntdsutil to copy NTDS.dit and the SYSTEM hive, archived with a renamed rar.exe (ronf.exe) and exfiltrated for offline cracking. An outdated comsvcs.dll was dropped to a non-standard folder on the DC and called with MiniDump against the LSASS PID; Mimikatz and Magnet RAM Capture were also seen. Browser-saved credentials were harvested.",
+        "techniques": [
+          "T1003.003",
+          "T1003.001",
+          "T1006",
+          "T1047",
+          "T1560.001",
+          "T1555.003"
+        ],
+        "uses": [
+          "living-off-the-land-binaries",
+          "mimikatz"
+        ],
+        "layer": "identity-auth",
+        "amplifier": true,
+        "amplifier_note": "Every domain credential, including those reused on OT systems, became available offline; repeated NTDS theft kept access current despite password changes.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "Living off the land; log study and clearing",
+        "description": "Hands-on-keyboard discovery with native tools (PowerShell, wmic, netsh, wevtutil, ipconfig, net), including Get-EventLog security -instanceid 4624 queries to learn user logon patterns, and selective event-log clearing, so activity blended with administrator behaviour and left little malware to detect.",
+        "techniques": [
+          "T1059.001",
+          "T1654",
+          "T1070.001",
+          "T1082",
+          "T1018"
+        ],
+        "uses": [
+          "living-off-the-land-binaries"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "command-and-control",
+        "title": "Internal tunnelling via netsh portproxy and FRP",
+        "description": "netsh interface portproxy rules on a Paessler PRTG server turned it into a C2 relay; UPX-packed FRP clients renamed SMSvcService.exe and Brightmetricagent.exe were launched via PowerShell, with external traffic exiting through KV-botnet nodes.",
+        "techniques": [
+          "T1090.001",
+          "T1572",
+          "T1036.005"
+        ],
+        "uses": [
+          "frp",
+          "living-off-the-land-binaries",
+          "kv-botnet"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "collection",
+        "title": "OT documentation and OT access testing",
+        "description": "Collected diagrams and documentation for SCADA, relays and switchgear from file servers; tested default OT vendor credentials on domain-joined OT assets; enumerated PuTTY sessions on a vCenter server adjacent to OT that could expose water-treatment/well profiles; accessed camera systems; in one confirmed case moved laterally to a control system and was positioned for a second. No OT disruption was observed.",
+        "techniques": [
+          "T1005",
+          "T1039",
+          "T1078.001",
+          "T1021"
+        ],
+        "uses": [
+          "living-off-the-land-binaries"
+        ],
+        "layer": "ics-supervisory",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "persistence",
+        "title": "Multi-year dormant pre-positioning",
+        "description": "Footholds were maintained for up to five years in some victims, with periodic re-validation of credentials and access, consistent with the Five Eyes assessment that the objective is disruptive or destructive capability against communications, energy, water and transport in a future crisis (e.g. over Taiwan).",
+        "techniques": [
+          "T1078"
+        ],
+        "uses": [],
+        "layer": "identity-auth",
+        "when": "~2019 to 2024+",
+        "amplifier": true,
+        "amplifier_note": "Sustained, low-noise access across many small, under-resourced utilities and ports (incl. Guam) creates options for simultaneous disruption.",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Edge exploit + stored credentials + LOTL",
+        "components": [
+          "CVE-2022-42475",
+          "tech-admin-creds-on-edge-device",
+          "living-off-the-land-binaries"
+        ],
+        "why_it_worked": "The appliance exploit alone only yields the firewall; credentials stored on it gave domain admin, after which native tools (ntdsutil, vssadmin, netsh) did everything else, leaving no malware for EDR and no unusual binaries."
+      },
+      {
+        "name": "Residential relay botnet + valid-account VPN sessions",
+        "components": [
+          "kv-botnet",
+          "tech-eol-soho-routers",
+          "frp"
+        ],
+        "why_it_worked": "Logins from valid accounts arriving from US ISP IP space on unpatched EOL routers looked like ordinary remote work, and FRP/portproxy extended that tunnel inside, defeating IP-reputation and geolocation detections."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Unpatchable end-of-life SOHO devices",
+        "explanation": "Thousands of EOL routers and firewalls gave the actor a renewable, domestic-looking proxy layer; even the FBI's January 2024 removal was reversible by re-infection.",
+        "stages": [
+          1,
+          8
+        ]
+      },
+      {
+        "factor": "IT/OT credential reuse and domain-joined OT",
+        "explanation": "OT assets joined to the IT domain or using default vendor credentials meant NTDS.dit theft translated into potential control-system access.",
+        "stages": [
+          6,
+          9
+        ]
+      },
+      {
+        "factor": "Small utilities with limited logging",
+        "explanation": "Insufficient logging and monitoring in many victims (as CISA noted) allowed multi-year dwell and made forensic scoping hard.",
+        "stages": [
+          7,
+          10
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Internet-facing FortiGate/Ivanti/Citrix appliances unpatched against known CVEs and not monitored for crash logs or config extraction.",
+      "Privileged domain credentials stored on perimeter devices.",
+      "OT assets domain-joined or left with default vendor credentials; weak IT/OT segmentation.",
+      "No alerting on vssadmin shadow-copy creation, ntdsutil IFM, comsvcs.dll MiniDump or netsh portproxy changes.",
+      "Insufficient log retention and centralisation to detect valid-account abuse over years.",
+      "Continued use of end-of-life SOHO routers by small businesses and ISPs' customers."
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -362,6 +656,17 @@
         "disputed",
         "timeline"
       ]
+    },
+    {
+      "title": "Routers Roasting on an Open Firewall: the KV-botnet Investigation",
+      "publisher": "Lumen Black Lotus Labs",
+      "url": "https://www.lumen.com/blog/en-us/kv-botnet-investigation",
+      "type": "vendor-report",
+      "date": "2023-12",
+      "supports": [
+        "attack_chain",
+        "tooling"
+      ]
     }
   ],
   "data_quality": {
@@ -370,7 +675,10 @@
       "Number of victim organizations never published.",
       "KV botnet takedown details from DOJ press release could not be opened directly; based on corroborating search excerpts and CISA advisory.",
       "Non-US victims (if any) not publicly confirmed; partner-country entries reflect advisory warnings.",
-      "Later Volt Typhoon activity (e.g. Versa Director exploitation 2024) not covered here."
+      "Later Volt Typhoon activity (e.g. Versa Director exploitation 2024) not covered here.",
+      "attack_chain: AA24-038A names CVE-2022-42475 as the only specific initial-access CVE ('likely'); Ivanti, Citrix, Cisco and NETGEAR exploitation is described by vendor only, without CVE mapping, so per-victim entry vectors are mostly unknown.",
+      "attack_chain: the KV-botnet's own router exploitation vector is not established by Lumen (payload recovered, initial infection exploit not identified).",
+      "attack_chain: stages are a composite across multiple victims described in AA24-038A, not a single intrusion timeline."
     ],
     "last_reviewed": "2026-11-30"
   }

@@ -193,6 +193,18 @@
         "kind": "legit-tool-abused",
         "role": "Tunnelling for lateral movement",
         "mitre_software": "S1144"
+      },
+      {
+        "id": "sigflip-daveshell",
+        "name": "SIGFLIP / DAVESHELL",
+        "kind": "loader-dropper",
+        "role": "SIGFLIP RC4-decrypts a payload appended to a signed PE (FEEDFACE marker); DAVESHELL is an sRDI-style reflective loader. Used in trojanized X_TRADER; same RC4 key reused in the 3CX payloads."
+      },
+      {
+        "id": "gopuram",
+        "name": "Gopuram",
+        "kind": "rat-backdoor",
+        "role": "Modular backdoor (guard64.dll main module, wlbsctrl.dll loader via IKEEXT hijack) deployed on fewer than ten hand-picked 3CX victims, mainly cryptocurrency companies"
       }
     ],
     "vulnerabilities": [
@@ -202,9 +214,312 @@
         "vendor": "Trading Technologies",
         "product": "X_TRADER",
         "zero_day": false
+      },
+      {
+        "id": "CVE-2013-3900",
+        "name": "WinVerifyTrust Authenticode signature padding (opt-in fix)",
+        "vendor": "Microsoft",
+        "product": "Windows Authenticode",
+        "zero_day": false
+      },
+      {
+        "id": "CVE-2022-0609",
+        "name": "Chrome Animation use-after-free",
+        "vendor": "Google",
+        "product": "Chrome",
+        "zero_day": true
+      },
+      {
+        "id": "tech-build-env-reachable-from-employee-host",
+        "name": "Signing/build servers reachable with credentials harvested from an employee workstation",
+        "vendor": "3CX",
+        "product": "Windows and macOS build environment"
       }
     ],
     "infrastructure_notes": "C2 domains were stored AES-encrypted and base64-encoded in the tail of .ico files in a GitHub repository (dead-drop resolver); the repo was taken down after disclosure. Google TAG reported tradingtechnologies[.]com hosting a hidden exploit iframe in Feb 2022. SentinelOne telemetry placed the earliest 3CX infection attempt at 8 March 2023; Huntress saw binaries signed 13 March 2023."
+  },
+  "attack_chain": {
+    "summary": "A double supply-chain attack. UNC4736/Labyrinth Chollima first compromised Trading Technologies (watering-hole on tradingtechnologies.com in early 2022 using Chrome 0-day CVE-2022-0609) and shipped a signed, trojanized X_TRADER installer that side-loaded SIGFLIP/DAVESHELL to run the VEILEDSIGNAL backdoor. A 3CX employee installed that package; the attackers harvested credentials, tunnelled with an FRP binary disguised as MsMpEng.exe, and reached 3CX's Windows and macOS build servers, where TAXHAUL/COLDCAT (IKEEXT DLL hijack) and POOLRAT (LaunchDaemon) persisted. They tampered with 3CX DesktopApp so that the shipped, 3CX-signed Electron app side-loaded a malicious ffmpeg.dll, which decrypted shellcode hidden in a still-validly-signed d3dcompiler_47.dll; after a ~7-day sleep the SUDDENICON loader resolved C2 from AES-encrypted strings appended to .ico files on GitHub and pulled ICONICSTEALER for triage, with Gopuram reserved for a handful of crypto firms. Each layer of trust (vendor signature, update channel, Microsoft signature, GitHub hosting) hid the next.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Trading Technologies site compromised",
+        "description": "Google TAG observed www.tradingtechnologies.com serving a hidden iframe exploiting Chrome CVE-2022-0609 in February 2022, roughly two months before trojanized X_TRADER was distributed from the same site. X_TRADER had been discontinued in 2020 but remained downloadable.",
+        "techniques": [
+          "T1189",
+          "T1203"
+        ],
+        "uses": [
+          "CVE-2022-0609"
+        ],
+        "layer": "web-application",
+        "when": "2022-02",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "resource-development",
+        "title": "Trojanized, validly signed X_TRADER installer",
+        "description": "X_TRADER_r7.17.90p608.exe and its Setup.exe were signed with Trading Technologies' genuine code-signing certificate (valid until October 2022). Setup.exe dropped a benign EXE plus two trojanized DLLs; the EXE side-loaded one DLL, whose SIGFLIP routine RC4-decrypted a payload from the other and DAVESHELL reflectively loaded VEILEDSIGNAL, which injects its C2 module into Chrome/Firefox/Edge and talks to C2 over AES-256-GCM.",
+        "techniques": [
+          "T1195.002",
+          "T1553.002",
+          "T1574.002",
+          "T1620",
+          "T1055"
+        ],
+        "uses": [
+          "x-trader-installer-trojanized",
+          "sigflip-daveshell",
+          "veiledsignal"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2022",
+        "amplifier": true,
+        "amplifier_note": "A valid vendor signature on discontinued software let it pass as legitimate; it also hit at least two energy critical-infrastructure operators (Symantec).",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "3CX employee installs X_TRADER",
+        "description": "A 3CX employee downloaded and installed the trojanized X_TRADER package on a computer used for work, giving the attackers a VEILEDSIGNAL foothold inside 3CX.",
+        "techniques": [
+          "T1204.002"
+        ],
+        "uses": [
+          "veiledsignal"
+        ],
+        "layer": "human",
+        "when": "2022 (exact date not public)",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Credential harvest and FRP tunnelling to build hosts",
+        "description": "The attacker harvested the employee's credentials and dropped a compiled Fast Reverse Proxy binary as C:\\Windows\\System32\\MsMpEng.exe (masquerading as Defender) to tunnel into the network, then moved laterally until both the Windows and macOS build environments were compromised.",
+        "techniques": [
+          "T1078",
+          "T1090",
+          "T1036.005",
+          "T1021"
+        ],
+        "uses": [
+          "frp",
+          "tech-build-env-reachable-from-employee-host"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "persistence",
+        "title": "Implants on Windows and macOS build servers",
+        "description": "Windows build server: TAXHAUL launcher DLL loaded by the LocalSystem IKEEXT service via DLL search-order hijack, decrypting shellcode stored at C:\\Windows\\System32\\config\\TxR\\<GUID>.TxR.0.regtrans-ms (host-bound decryption), plus the COLDCAT downloader. macOS build server: POOLRAT (aka SIMPLESEA) persisted as a LaunchDaemon, C2 journalide[.]org.",
+        "techniques": [
+          "T1574.001",
+          "T1543.004",
+          "T1027"
+        ],
+        "uses": [
+          "taxhaul",
+          "coldcat",
+          "poolrat"
+        ],
+        "layer": "software-supply-chain",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "resource-development",
+        "title": "Poisoned, 3CX-signed DesktopApp builds",
+        "description": "The build pipeline produced 3CX DesktopApp Windows 18.12.407/18.12.416 and several macOS builds, signed with 3CX's certificate, that bundled a malicious ffmpeg.dll (side-loaded by 3CXDesktopApp.exe) and a d3dcompiler_47.dll that still carried a valid Microsoft signature but had RC4-encrypted shellcode appended after a FEEDFACE marker, abusing the opt-in-only fix for CVE-2013-3900 so the padded file still verified. Windows binaries were signed 13 March 2023.",
+        "techniques": [
+          "T1195.002",
+          "T1553.002",
+          "T1574.002",
+          "T1027.009"
+        ],
+        "uses": [
+          "suddenicon",
+          "CVE-2013-3900"
+        ],
+        "layer": "software-supply-chain",
+        "when": "~2023-03-13",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "initial-access",
+        "title": "Distribution via 3CX installers and auto-update",
+        "description": "Customers received the trojanized build through 3CX's official download and update mechanism. Early EDR detections were dismissed on 3CX forums as false positives until CrowdStrike, SentinelOne and Sophos went public on 29 March 2023.",
+        "techniques": [
+          "T1195.002"
+        ],
+        "uses": [
+          "suddenicon"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2023-03-08 to 2023-03-29",
+        "amplifier": true,
+        "amplifier_note": "Trusted update channel to a customer base 3CX described as 600,000 companies; signed binaries made EDR alerts look like false positives.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "command-and-control",
+        "title": "Delayed beacon; C2 from GitHub icon files",
+        "description": "SUDDENICON slept roughly seven days, then downloaded .ico files from raw.githubusercontent.com/IconStorages/images; AES-encrypted, base64-encoded C2 URLs appended to each icon were decrypted and used to fetch the next stage over HTTPS (shared __tutma cookie and AES-GCM traits with the X_TRADER chain).",
+        "techniques": [
+          "T1102.001",
+          "T1027.003",
+          "T1071.001",
+          "T1573.001",
+          "T1497.003"
+        ],
+        "uses": [
+          "suddenicon"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "collection",
+        "title": "ICONICSTEALER triage of all victims",
+        "description": "ICONICSTEALER collected application configuration data and browser history from infected hosts, letting the operators choose which victims merited hands-on follow-up.",
+        "techniques": [
+          "T1217",
+          "T1005"
+        ],
+        "uses": [
+          "iconicstealer"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "persistence",
+        "title": "Gopuram on hand-picked crypto targets",
+        "description": "On fewer than ten machines, chiefly at cryptocurrency companies, Kaspersky found the Gopuram backdoor: guard64.dll loaded into 3CXDesktopApp.exe, a wlbsctrl.dll loader hijacking the IKEEXT service, and an encrypted payload in config\\TxR, with modules including a KDU-based driver-signature-enforcement bypass.",
+        "techniques": [
+          "T1574.001",
+          "T1014"
+        ],
+        "uses": [
+          "gopuram"
+        ],
+        "layer": "endpoint-os",
+        "when": "March 2023",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Supply chain feeding supply chain",
+        "components": [
+          "x-trader-installer-trojanized",
+          "veiledsignal",
+          "frp",
+          "suddenicon"
+        ],
+        "why_it_worked": "The first compromise only needed one employee at a software vendor to run trusted-looking signed software; that foothold yielded access to the vendor's build servers, converting one victim into a distribution channel to hundreds of thousands of customer endpoints."
+      },
+      {
+        "name": "Layered signatures hiding the payload",
+        "components": [
+          "suddenicon",
+          "CVE-2013-3900"
+        ],
+        "why_it_worked": "3CX's signature covered the app and ffmpeg.dll; the shellcode sat in Authenticode padding of a Microsoft-signed DLL, which Windows still validates unless the opt-in CVE-2013-3900 hardening is enabled. Nothing on disk looked unsigned."
+      },
+      {
+        "name": "Broad triage then surgical backdoor",
+        "components": [
+          "iconicstealer",
+          "gopuram"
+        ],
+        "why_it_worked": "A light infostealer on every victim identified the few crypto firms worth exposing a valuable modular backdoor to, limiting detection of the high-value tooling."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Trusted vendor update channel",
+        "explanation": "3CX's own signed installer and auto-update pushed the implant to its customer base without any user action beyond normal updating.",
+        "stages": [
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Discontinued software still distributed and signed",
+        "explanation": "X_TRADER remained downloadable with a valid certificate two years after end-of-life, giving the actor a credible lure into trading and software firms.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Alert fatigue and false-positive culture",
+        "explanation": "Users and forum moderators initially treated EDR blocks of the signed app as false positives, extending the distribution window.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Sandbox-evading delay and legitimate-cloud C2",
+        "explanation": "The ~7-day sleep and GitHub-hosted dead-drop resolver beat dynamic analysis and blended with normal developer traffic.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Build and signing servers reachable from ordinary employee workstations with harvested credentials; no isolated, hardened build environment.",
+      "Employees able to install third-party trading software on work machines.",
+      "No reproducible-build or binary-diff verification of release artefacts before signing.",
+      "CVE-2013-3900 strict Authenticode verification (EnableCertPaddingCheck) left at Microsoft's opt-in default.",
+      "Vendor and customers dismissed EDR detections of a signed binary instead of escalating.",
+      "Trading Technologies kept serving end-of-life software signed with a live certificate."
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -358,6 +673,17 @@
         "kill_chain.mitre_techniques",
         "attribution"
       ]
+    },
+    {
+      "title": "Not just an infostealer: Gopuram backdoor deployed through 3CX supply chain attack",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/gopuram-backdoor-deployed-through-3cx-supply-chain-attack/109344/",
+      "type": "vendor-report",
+      "date": "2023-04-03",
+      "supports": [
+        "attack_chain",
+        "tooling"
+      ]
     }
   ],
   "data_quality": {
@@ -365,7 +691,10 @@
     "gaps": [
       "No count of organizations that installed trojanized builds or received second-stage payloads.",
       "No disclosed financial losses for 3CX, customers, or crypto victims.",
-      "Target-country list beyond US is illustrative of the customer base rather than confirmed victims."
+      "Target-country list beyond US is illustrative of the customer base rather than confirmed victims.",
+      "attack_chain: when exactly the 3CX employee installed X_TRADER, and the dwell time before the build servers were reached, are not public.",
+      "attack_chain: the method by which source/builds were tampered with (source-code change vs. post-compile injection into the Electron package) has not been published in detail.",
+      "attack_chain: use of CVE-2013-3900 (padding a Microsoft-signed d3dcompiler_47.dll with encrypted shellcode) comes from early vendor teardowns, not from the cited Mandiant root-cause report."
     ],
     "last_reviewed": "2026-11-30"
   }

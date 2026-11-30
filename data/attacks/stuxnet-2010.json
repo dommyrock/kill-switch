@@ -211,6 +211,12 @@
         "kind": "ics-malware",
         "role": "Worm, Windows rootkit and PLC rootkit sabotage payload",
         "mitre_software": "S0603"
+      },
+      {
+        "id": "stuxnet-0-5",
+        "name": "Stuxnet 0.5 (S7-417 overpressure variant)",
+        "kind": "ics-malware",
+        "role": "Earlier variant carried inside an infected Step 7 project; attacked the Cascade Protection System on S7-417 controllers (valve/overpressure sequence, later dormant as Symantec \"sequence C\")"
       }
     ],
     "vulnerabilities": [
@@ -255,9 +261,432 @@
         "vendor": "Siemens",
         "product": "SIMATIC WinCC / PCS 7",
         "zero_day": true
+      },
+      {
+        "id": "tech-stolen-code-signing-certificates",
+        "name": "Stolen Realtek and JMicron Authenticode code-signing certificates",
+        "vendor": "Realtek Semiconductor / JMicron Technology",
+        "product": "Windows kernel driver signing",
+        "zero_day": false
+      },
+      {
+        "id": "tech-step7-dll-replacement",
+        "name": "Step 7 loads s7otbxdx.dll with no integrity check (DLL replacement/proxying)",
+        "vendor": "Siemens",
+        "product": "SIMATIC Step 7",
+        "zero_day": true
+      },
+      {
+        "id": "tech-unauthenticated-plc-and-profibus-writes",
+        "name": "S7-300/400 PLCs accept code downloads and Profibus drives accept parameter writes without authentication",
+        "vendor": "Siemens / Vacon / Fararo Paya",
+        "product": "S7-315-2, S7-417, CP 342-5, frequency converters",
+        "zero_day": false
       }
     ],
     "infrastructure_notes": "C2 domains mypremierfutbol.com and todaysfutbol.com (registered 2005 per later reporting); Symantec observed C2 traffic from July 20, 2010. Driver signing certificates stolen from Realtek Semiconductor and JMicron Technology (both Taiwan), revoked by VeriSign July 16 and July 22, 2010. Symantec gathered 3,280 unique samples representing three variants (June 2009, March 2010, April 2010)."
+  },
+  "attack_chain": {
+    "summary": "Stuxnet was two weapons sharing one delivery problem: getting code onto the Siemens controllers of an air-gapped plant. The 2007-era 0.5 variant rode inside an infected Step 7 project carried in by someone with engineering access and attacked the S7-417 Cascade Protection System, closing isolation valves and de-calibrating stage pressure control while replaying 21 seconds of recorded sensor input. From June 2009 the S7-315 rotor-speed variant was seeded at five Iranian ICS contractors and given self-propagation (USB via the LNK zero-day CVE-2010-2568, LAN via MS10-061, MS08-067, shares and the WinCC hard-coded SQL password), two local privilege-escalation zero-days, and kernel drivers signed with stolen Realtek/JMicron certificates. On engineering stations it replaced Step 7's s7otbxdx.dll so it could inject blocks into OB1/OB35 and hide them, and once it fingerprinted a CP 342-5 Profibus cascade of Vacon or Fararo Paya drives running at 807-1,210 Hz it periodically pushed rotors to 1,410 Hz and then down to 2 Hz and back to 1,064 Hz. The propagation that solved the air gap also caused the 2010 escape to ~100,000 hosts and its discovery.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Target intel and stolen driver-signing certs",
+        "description": "Attackers built detailed knowledge of the Natanz cascade layout (164-centrifuge cascades, 15 stages, Cascade Protection System, per-cascade S7-315 drive controllers on six Profibus segments) needed to write process-specific PLC code, and obtained the private keys of Realtek Semiconductor and JMicron Technology so kernel drivers would load on Windows without warnings. A driver was signed with the Realtek certificate on 2010-01-25; a JMicron-signed driver was found on 2010-07-17.",
+        "techniques": [
+          "T1588.003",
+          "T1592"
+        ],
+        "uses": [
+          "tech-stolen-code-signing-certificates"
+        ],
+        "layer": "pki-trust",
+        "when": "2005-2010",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          9
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Stuxnet 0.5 carried in as an infected Step 7 project",
+        "description": "The early variant had no exploit-based self-spreading: it looked like a (license-less) Step 7 project and only infected a machine when that project was opened in the Siemens engineering software, so it had to be physically installed on an engineering system or carried on a USB stick by someone with access. 2019 reporting says a mole recruited by the Dutch AIVD provided access for an early version.",
+        "techniques": [
+          "T1091",
+          "T0847",
+          "T0873"
+        ],
+        "uses": [
+          "stuxnet-0-5"
+        ],
+        "layer": "removable-media",
+        "when": "2007 (first VirusTotal submission 2007-11)",
+        "confidence": "reported",
+        "source_refs": [
+          9,
+          7,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "impair-process-control",
+        "title": "S7-417 overpressure attack on cascade protection",
+        "description": "Code on the S7-417 controllers watched for a highly specific process state, then recorded 21 seconds of process inputs and replayed them in a loop so SCADA screens and alarm logic saw normal values while the legitimate logic ran on fake inputs. It closed the isolation valves of the first two and last two enrichment stages (blocking product and tails outflow) and isolated further centrifuges, so UF6 kept entering through the feed and pressure rose; stage exhaust valves stayed shut because the pressure-controller linearisation was overwritten, making real overpressure read as normal. The attack was aborted based on centrifuge status, apparently to increase rotor stress rather than cause catastrophic, easily diagnosed failure. In the 2009/2010 builds this code (Symantec \"sequence C\") was present but no longer executed.",
+        "techniques": [
+          "T0832",
+          "T0856",
+          "T0836",
+          "T0831",
+          "T0878"
+        ],
+        "uses": [
+          "stuxnet-0-5",
+          "tech-unauthenticated-plc-and-profibus-writes"
+        ],
+        "layer": "ics-field",
+        "when": "~2007-2008",
+        "confidence": "confirmed",
+        "source_refs": [
+          9,
+          0,
+          6
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "initial-access",
+        "title": "Seeding Iranian ICS contractors",
+        "description": "The rotor-speed variant was introduced at five organisations Symantec identified from domain names recorded in each sample's infection log, later named by Kaspersky as Foolad Technic (June 2009, April 2010), Behpajooh (2009 and 2010-03-23, origin of the global epidemic), Neda Industrial Group and Control-Gostar Jahed (2009-07-07) and probably Kalaye Electric (2010-05-11). These integrators' engineers and laptops were the bridge into Natanz.",
+        "techniques": [
+          "T1199",
+          "T1091"
+        ],
+        "uses": [
+          "stuxnet"
+        ],
+        "layer": "human",
+        "when": "2009-06 to 2010-05",
+        "amplifier": true,
+        "amplifier_note": "Contractors served several plants and moved laptops and USB media between them and Natanz, giving one infection many paths to the target and to the outside world",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "propagation",
+        "title": "USB spread via LNK zero-day and autorun polyglot",
+        "description": "From March 2010 removable drives carried crafted .LNK files exploiting CVE-2010-2568 (MS10-046), so simply viewing the drive in Explorer loaded the Stuxnet DLL; the June 2009 build instead used an autorun.inf that was simultaneously a valid PE file followed by hidden autorun commands. A drive deleted its payload after infecting three computers, and USB infection stopped after 2012-06-24.",
+        "techniques": [
+          "T1091",
+          "T1203",
+          "T0847"
+        ],
+        "uses": [
+          "stuxnet",
+          "CVE-2010-2568"
+        ],
+        "layer": "removable-media",
+        "when": "2009-06 onward (LNK from 2010-03)",
+        "amplifier": true,
+        "amplifier_note": "Zero-click USB infection is what crossed the air gap and later carried the worm worldwide",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "privilege-escalation",
+        "title": "Two EoP zero-days, then injection",
+        "description": "If not already admin, Stuxnet escalated with the Win32k keyboard-layout bug CVE-2010-2743 (MS10-073) on Windows 2000/XP or the Task Scheduler bug CVE-2010-3338 (MS10-092) on Vista/7/Server 2008, then injected into trusted processes including services.exe, s7tgtopx.exe (SIMATIC Manager) and CCProjectMgr.exe (WinCC project manager), choosing the injection target according to the installed antivirus.",
+        "techniques": [
+          "T1068",
+          "T1055"
+        ],
+        "uses": [
+          "stuxnet",
+          "CVE-2010-2743",
+          "CVE-2010-3338"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "Signed kernel rootkit drivers",
+        "description": "Installed MrxCls.sys (load-point driver that re-injects Stuxnet into processes at boot) and MrxNet.sys (file-system filter hiding the .LNK and ~WTR*.tmp files on removable drives), both Authenticode-signed with the stolen Realtek and later JMicron certificates so Windows loaded them silently. VeriSign revoked the certificates on 2010-07-16 and 2010-07-22.",
+        "techniques": [
+          "T1014",
+          "T1553.002",
+          "T1547"
+        ],
+        "uses": [
+          "stuxnet",
+          "tech-stolen-code-signing-certificates"
+        ],
+        "layer": "os-kernel",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "propagation",
+        "title": "LAN spread: spooler, MS08-067, shares, WinCC SQL",
+        "description": "Inside a network Stuxnet copied itself through the Print Spooler zero-day CVE-2010-2729 (MS10-061, only before 2011-06-01), the Server Service flaw CVE-2008-4250 (MS08-067), network shares, and WinCC servers: using the hard-coded WinCC database password (CVE-2010-2772) it connected to the MS SQL back end, created table sysbinlog holding its DLL, wrote it to disk via OLE Automation stored procedures, registered and ran it with sp_addextendedproc, and modified a WinCC view so it re-executed. It also infected Step 7 project folders so any engineer opening them was infected, and peers updated each other over RPC.",
+        "techniques": [
+          "T1210",
+          "T1080",
+          "T1021.002",
+          "T0866",
+          "T0873"
+        ],
+        "uses": [
+          "stuxnet",
+          "CVE-2010-2729",
+          "CVE-2008-4250",
+          "CVE-2010-2772"
+        ],
+        "layer": "ics-supervisory",
+        "amplifier": true,
+        "amplifier_note": "Multiple independent spreading routes meant the worm reached Step 7 engineering stations even on segmented, partly patched networks",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "command-and-control",
+        "title": "HTTP C2 plus P2P updates",
+        "description": "Infected hosts with internet access reported IP, OS version and whether Step 7/WinCC was installed to www.mypremierfutbol.com and www.todaysfutbol.com over HTTP and could receive new code; air-gapped hosts were updated from peers on the LAN via an RPC peer-to-peer mechanism. The infection log embedded in each sample recorded the chain of infected machines, which later let researchers trace patient zero.",
+        "techniques": [
+          "T1071.001",
+          "T1105"
+        ],
+        "uses": [
+          "stuxnet"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "execution",
+        "title": "Step 7 DLL hijack and PLC code injection",
+        "description": "On engineering stations Stuxnet renamed s7otbxdx.dll to s7otbxsx.dll and dropped its own s7otbxdx.dll exporting all 109 functions: 93 were forwarded, 16 (block read/write/enumerate, etc.) were intercepted. Through this proxy it fingerprinted attached PLCs (S7-315-2 CPU with CP 342-5 Profibus modules, drives with vendor IDs 7050h Fararo Paya or 9500h Vacon, at least 33 drives) and downloaded malicious blocks, prepending code to OB1 (main cycle) and OB35 (100 ms watchdog) plus a DP_RECV replacement that monitored Profibus traffic; one infected 315 could signal others on the bus via DB890.",
+        "techniques": [
+          "T1574",
+          "T0843",
+          "T0889",
+          "T0874",
+          "T0861"
+        ],
+        "uses": [
+          "stuxnet",
+          "tech-step7-dll-replacement",
+          "tech-unauthenticated-plc-and-profibus-writes"
+        ],
+        "layer": "ics-field",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          9
+        ]
+      },
+      {
+        "seq": 11,
+        "tactic": "defense-evasion",
+        "title": "PLC rootkit hides the injected code",
+        "description": "Because every Step 7 read of the PLC went through the trojanised DLL, engineers who uploaded blocks saw the original OB1/OB35 and no extra blocks, and attempts to overwrite infected blocks were intercepted. The 2009/2010 rotor-speed attack did not replay sensor data (Langner: that trick belonged only to the 417 overpressure attack); during an attack run it simply suspended the legitimate drive-control logic with a conditional block end, relying on rotor speed normally being a static value nobody watched.",
+        "techniques": [
+          "T0851",
+          "T0874",
+          "T0832"
+        ],
+        "uses": [
+          "stuxnet",
+          "tech-step7-dll-replacement"
+        ],
+        "layer": "ics-supervisory",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          9
+        ]
+      },
+      {
+        "seq": 12,
+        "tactic": "impair-process-control",
+        "title": "Frequency-converter over/under-speed runs",
+        "description": "The DP_RECV monitor counted Profibus records showing drives at 807-1,210 Hz (normal IR-1 range); after roughly 12.8 days of normal operation and a further 2 hours it sent crafted Profibus frames through each CP 342-5 to all 31 drives on its segment. Sequence 1 raised maximum frequency to 1,410 Hz (Langner: ~84,600 rpm vs 63,000 rpm normal) for about 15 minutes; the next run dropped drives to 2 Hz and then back to 1,064 Hz over about 50 minutes, driving rotors repeatedly through their critical (resonance) speeds. The cycle repeated roughly monthly; the Cascade Protection System was left working, so broken rotors were isolated and looked like ordinary failures.",
+        "techniques": [
+          "T0836",
+          "T0831",
+          "T0855"
+        ],
+        "uses": [
+          "stuxnet",
+          "tech-unauthenticated-plc-and-profibus-writes"
+        ],
+        "layer": "physical-process",
+        "when": "2009-06 to 2010",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          9
+        ]
+      },
+      {
+        "seq": 13,
+        "tactic": "impact",
+        "title": "Centrifuge failures at Natanz",
+        "description": "IAEA safeguards data analysed by ISIS show about 1,000 IR-1 centrifuges decommissioned and replaced at Natanz in late 2009 to early 2010, consistent with but not proven to be caused by Stuxnet; the attack aimed at attrition that engineers would attribute to their own quality problems.",
+        "techniques": [
+          "T0879",
+          "T0828"
+        ],
+        "uses": [
+          "stuxnet"
+        ],
+        "layer": "physical-process",
+        "when": "2009-11 to 2010-01",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          5
+        ]
+      },
+      {
+        "seq": 14,
+        "tactic": "propagation",
+        "title": "Escape into the wild and discovery",
+        "description": "The aggressive 2010 builds, seeded via Behpajooh on 2010-03-23, spread through contractor networks and beyond to about 100,000 hosts (around 60% in Iran) by late September 2010; VirusBlokAda reported it on 2010-06-17 after crashes on Iranian client machines. The payload stayed inert on hosts not matching the PLC fingerprint, but disclosure exposed all four Windows zero-days and the Siemens weaknesses.",
+        "techniques": [
+          "T1091",
+          "T1210"
+        ],
+        "uses": [
+          "stuxnet",
+          "CVE-2010-2568",
+          "CVE-2010-2729"
+        ],
+        "layer": "endpoint-os",
+        "when": "2010-03 to 2010-09",
+        "amplifier": true,
+        "amplifier_note": "Collateral spread to ~100,000 machines in many countries turned a covert operation into a public blueprint for ICS attacks",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Zero-click USB + EoP zero-days + stolen signing certs",
+        "components": [
+          "CVE-2010-2568",
+          "CVE-2010-2743",
+          "CVE-2010-3338",
+          "tech-stolen-code-signing-certificates"
+        ],
+        "why_it_worked": "The LNK flaw executed code merely by browsing a drive, the two kernel/Task Scheduler bugs turned a normal engineer account into SYSTEM on every Windows version then in use, and the validly signed drivers loaded silently and hid the USB artefacts. Each alone fails on an air-gapped, least-privilege, driver-signing-enforced engineering PC; together they gave silent kernel persistence from a USB stick."
+      },
+      {
+        "name": "Redundant LAN spreading routes",
+        "components": [
+          "CVE-2010-2729",
+          "CVE-2008-4250",
+          "CVE-2010-2772",
+          "stuxnet"
+        ],
+        "why_it_worked": "Patched hosts could still be reached via the spooler zero-day, unpatched ones via MS08-067, file shares and Step 7 project folders reached hosts with no exposed service at all, and the WinCC hard-coded SQL password reached the SCADA servers that the target engineers used, so the worm found the one machine that could program the PLCs."
+      },
+      {
+        "name": "Step 7 DLL proxy + unauthenticated PLC/Profibus writes",
+        "components": [
+          "tech-step7-dll-replacement",
+          "tech-unauthenticated-plc-and-profibus-writes",
+          "stuxnet"
+        ],
+        "why_it_worked": "The proxy DLL let the malware download code with the engineers' own toolchain and show them clean code on upload, and the PLCs and drives accepted code and parameter writes without authentication or integrity checks, so physical manipulation and its concealment came from the same trusted channel."
+      },
+      {
+        "name": "Overpressure attack: valve control + replayed sensor inputs",
+        "components": [
+          "stuxnet-0-5",
+          "tech-unauthenticated-plc-and-profibus-writes"
+        ],
+        "why_it_worked": "Closing isolation valves alone would trigger operator and protection responses; combining it with 21-second input replay and de-calibrated pressure controllers kept both humans and automated logic blind while pressure rose."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Trusted contractors bridging the air gap",
+        "explanation": "Seeding integrators who serviced Natanz exploited the human logistics of an isolated plant; the same mobility carried the worm to their other clients and worldwide.",
+        "stages": [
+          4,
+          5,
+          14
+        ]
+      },
+      {
+        "factor": "Aggressive multi-vector self-propagation in the 2010 builds",
+        "explanation": "Self-replication was added because the attackers apparently could no longer deliver directly; it guaranteed reach but made the weapon noisy and led to its discovery and global collateral infection.",
+        "stages": [
+          5,
+          8,
+          14
+        ]
+      },
+      {
+        "factor": "Process-aware stealth",
+        "explanation": "Fingerprinting, long dormancy (about 12.8 days of normal-operation counting), monthly attack runs and code hiding made damage look like centrifuge quality problems and prolonged the campaign.",
+        "stages": [
+          3,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "factor": "Insecure-by-design ICS stack",
+        "explanation": "Hard-coded WinCC credentials, unauthenticated PLC downloads and Profibus parameter writes, and an engineering DLL loaded without integrity checks meant no further exploits were needed once an engineering station was owned.",
+        "stages": [
+          8,
+          10,
+          12
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Removable media used freely on engineering stations of an air-gapped plant; no USB control or scanning kiosks",
+      "No effective control over contractor laptops and media entering the facility",
+      "Windows hosts vulnerable to MS08-067 two years after its patch",
+      "Hard-coded, unchangeable WinCC database password (CVE-2010-2772)",
+      "PLCs accepted code downloads and drives accepted parameter changes without authentication or signing",
+      "Step 7 loaded its PLC communication DLL without integrity verification",
+      "No independent (out-of-band) monitoring of rotor speed, vibration or pressure that the PLC could not spoof",
+      "Code-signing trust relied on vendors' private keys with no hardware protection, allowing their theft"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -511,6 +940,18 @@
         "kill_chain.mitre_techniques",
         "tooling.malware"
       ]
+    },
+    {
+      "title": "To Kill a Centrifuge: A Technical Analysis of What Stuxnet's Creators Tried to Achieve",
+      "publisher": "The Langner Group (Ralph Langner), copy hosted by ICS-CSI library",
+      "url": "https://icscsi.org/library/Documents/Cyber_Events/Langner%20-%20To%20Kill%20a%20Centrifuge.pdf",
+      "type": "vendor-report",
+      "date": "2013-11",
+      "supports": [
+        "attack_chain",
+        "kill_chain.payload_effect",
+        "disputed"
+      ]
     }
   ],
   "data_quality": {
@@ -518,7 +959,9 @@
     "gaps": [
       "No official US/Israeli acknowledgement; attribution relies on leaks and investigative reporting",
       "Exact number of centrifuges destroyed and duration of program setback are estimates",
-      "Country-by-country infection breakdown only from vendor telemetry (Symantec ~60% Iran); precise collateral country count not published"
+      "Country-by-country infection breakdown only from vendor telemetry (Symantec ~60% Iran); precise collateral country count not published",
+      "Attack chain: Langner (2013) states the rotor-speed (S7-315) attack did not record/replay process values, contradicting many secondary accounts; chain follows Langner and the Symantec dossier",
+      "Attack chain: delivery of Stuxnet 0.5 (insider vs contractor) and how Realtek/JMicron keys were stolen are not documented by technical primary sources"
     ],
     "last_reviewed": "2026-11-30"
   }

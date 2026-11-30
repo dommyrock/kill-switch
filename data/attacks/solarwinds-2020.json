@@ -148,6 +148,187 @@
     "Initial access vector into SolarWinds itself was never publicly established (password spraying, third-party compromise and a JetBrains TeamCity theory were all reported; JetBrains denied involvement).",
     "Whether the operation was 'espionage within norms' or an unacceptable indiscriminate supply-chain attack was debated among states and scholars."
   ],
+  "attack_chain": {
+    "summary": "SVR operators entered SolarWinds' network by September 2019 (vector never established), ran a test injection in October 2019, then planted SUNSPOT on the Orion build server, which watched for MsBuild.exe compiling Orion and swapped InventoryManager.cs for a backdoored version only for the duration of the build. The resulting SolarWinds.Orion.Core.BusinessLayer.dll was signed by SolarWinds' own pipeline and shipped in Orion 2019.4 HF5 through 2020.2.1 HF1 to about 18,000 customers. SUNBURST slept roughly two weeks, checked for analysis and security tooling, and beaconed over DNS to DGA subdomains of avsvmcloud[.]com that encoded the victim's AD domain, letting operators triage victims and hand only chosen ones a CNAME to HTTP C2 disguised as Orion Improvement Program traffic. On selected networks SUNBURST used an IFEO/dllhost trick to launch TEARDROP or Raindrop loaders running per-host Cobalt Strike Beacons in a process tree detached from Orion; operators then moved to AD FS, stole the token-signing certificate and forged SAML tokens (Golden SAML), added credentials to OAuth applications and service principals, and read Microsoft 365 mail through Graph.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Intrusion into SolarWinds corporate network",
+        "description": "Attackers gained access to SolarWinds' environment by September 2019. The vector was never publicly established (password spraying, third-party compromise and a TeamCity theory were all reported; none confirmed).",
+        "techniques": ["T1078"],
+        "uses": [],
+        "layer": "software-supply-chain",
+        "when": "2019-09",
+        "confidence": "assessed",
+        "source_refs": [5]
+      },
+      {
+        "seq": 2,
+        "tactic": "resource-development",
+        "title": "Test injection into Orion build (Oct 2019)",
+        "description": "Benign test code was compiled into an Orion 2019.4 release to verify that source modifications would survive the build and signing pipeline undetected, months before the real payload.",
+        "techniques": ["T1195.002"],
+        "uses": ["solarwinds-orion-build-compromise"],
+        "layer": "software-supply-chain",
+        "when": "2019-10",
+        "confidence": "confirmed",
+        "source_refs": [5]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "SUNSPOT swaps source during compilation",
+        "description": "SUNSPOT (taskhostsvc.exe) ran on the build server, polled for MsBuild.exe processes building the Orion solution, read the build arguments to locate InventoryManager.cs, verified MD5 hashes of the original and backdoored source to avoid breaking the build, substituted the backdoored file for the duration of compilation and then restored the original, so the source repository stayed clean.",
+        "techniques": ["T1195.002", "T1036"],
+        "uses": ["sunspot", "solarwinds-orion-build-compromise"],
+        "layer": "software-supply-chain",
+        "when": "2020-02-20",
+        "confidence": "confirmed",
+        "source_refs": [5]
+      },
+      {
+        "seq": 4,
+        "tactic": "initial-access",
+        "title": "Signed trojanized Orion updates shipped",
+        "description": "The build produced SolarWinds.Orion.Core.BusinessLayer.dll containing SUNBURST, digitally signed with SolarWinds' legitimate code-signing certificate and distributed through the normal update channel in Orion 2019.4 HF5 to 2020.2.1 HF1 (March-June 2020). About 18,000 customers installed it.",
+        "techniques": ["T1195.002", "T1553.002"],
+        "uses": ["sunburst", "solarwinds-orion-build-compromise"],
+        "layer": "software-supply-chain",
+        "when": "2020-03 to 2020-06",
+        "amplifier": true,
+        "amplifier_note": "A single build compromise yielded a validly signed implant inside ~18,000 networks, including most of the US federal civilian estate, via a trusted update channel.",
+        "confidence": "confirmed",
+        "source_refs": [0, 2, 5]
+      },
+      {
+        "seq": 5,
+        "tactic": "command-and-control",
+        "title": "SUNBURST dormancy, sandbox checks, DNS DGA C2",
+        "description": "Loaded by SolarWinds.BusinessLayerHost.exe, SUNBURST stayed dormant ~12-14 days, required a domain-joined host, and checked hashed blocklists of processes, services and drivers (AV/EDR, analysis tools), attempting to disable some services via registry. It then resolved DGA-generated subdomains of avsvmcloud[.]com that encoded a victim GUID and the AD domain name; DNS A/CNAME responses told the implant whether to keep waiting, stop, or switch to HTTP C2, whose traffic mimicked the Orion Improvement Program protocol.",
+        "techniques": ["T1071.004", "T1568.002", "T1497", "T1562.001", "T1071.001", "T1027"],
+        "uses": ["sunburst"],
+        "layer": "endpoint-os",
+        "when": "2020-03 onward",
+        "confidence": "confirmed",
+        "source_refs": [2, 3, 4]
+      },
+      {
+        "seq": 6,
+        "tactic": "discovery",
+        "title": "Victim triage from DNS-leaked AD domains",
+        "description": "Because the DGA subdomains leaked each victim's AD domain name, operators could decide remotely which of the ~18,000 installs merited follow-up; only a small set (about 9 US federal agencies and ~100 companies) received a CNAME to second-stage C2. All others stayed in a passive DNS-only state.",
+        "techniques": ["T1016", "T1071.004"],
+        "uses": ["sunburst"],
+        "layer": "endpoint-os",
+        "when": "2020-04 to 2020-06",
+        "confidence": "confirmed",
+        "source_refs": [2, 3]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "IFEO/dllhost handoff to TEARDROP and Raindrop",
+        "description": "On selected victims SUNBURST dropped a VBScript and a Cobalt Strike loader DLL into a legitimate-looking %WinDir% subfolder, set an Image File Execution Options Debugger value for dllhost.exe so the next dllhost.exe launch ran wscript.exe with the VBScript, which ran rundll32.exe to load the DLL and then deleted the IFEO value. This disconnected the Cobalt Strike process tree from Orion. TEARDROP decoded an Artifact-Kit-based loader; Raindrop (AES-256 + LZMA + XOR) carried a reflective loader. Each Beacon had a unique per-host configuration (C2 domain, sleep, spawnto).",
+        "techniques": ["T1546.012", "T1059.005", "T1218.011", "T1140", "T1070.004"],
+        "uses": ["sunburst", "teardrop", "raindrop", "cobalt-strike"],
+        "layer": "endpoint-os",
+        "when": "2020-05 onward",
+        "confidence": "confirmed",
+        "source_refs": [12, 2]
+      },
+      {
+        "seq": 8,
+        "tactic": "lateral-movement",
+        "title": "Hands-on lateral movement with stolen credentials",
+        "description": "Operators used per-host Cobalt Strike infrastructure whose hostnames matched the victim's own naming and C2 IPs in the victim's country, moved laterally with legitimate credentials and WMI, temporarily replaced legitimate utilities and scheduled tasks to run tools and restored them afterwards, and worked toward identity infrastructure (AD FS servers, privileged cloud accounts).",
+        "techniques": ["T1078", "T1047", "T1053.005", "T1036.005"],
+        "uses": ["cobalt-strike", "raindrop"],
+        "layer": "identity-auth",
+        "when": "2020-05 to 2020-12",
+        "confidence": "confirmed",
+        "source_refs": [2, 12, 0]
+      },
+      {
+        "seq": 9,
+        "tactic": "credential-access",
+        "title": "Golden SAML: AD FS token-signing cert theft",
+        "description": "With administrative access to on-prem AD FS, operators extracted the token-signing certificate private key and forged SAML assertions for arbitrary users and claims, authenticating to Azure AD / Microsoft 365 without the user's password or MFA. Forged tokens remain valid across password resets until the signing certificate is rotated (twice).",
+        "techniques": ["T1552.004", "T1606.002", "T1550"],
+        "uses": ["golden-saml"],
+        "layer": "identity-auth",
+        "when": "2020",
+        "amplifier": true,
+        "amplifier_note": "Converted on-prem foothold into durable, MFA-bypassing access to the cloud tenant; eviction required rebuilding identity trust.",
+        "confidence": "confirmed",
+        "source_refs": [0, 6]
+      },
+      {
+        "seq": 10,
+        "tactic": "persistence",
+        "title": "Credentials added to OAuth apps / service principals",
+        "description": "Using forged or stolen privileged identities, operators added new credentials (keys/secrets) to existing Azure AD applications and service principals that held application permissions such as Mail.Read, giving app-only API access that did not depend on any user account.",
+        "techniques": ["T1098.001", "T1078.004", "T1550.001"],
+        "uses": ["golden-saml"],
+        "layer": "cloud-saas",
+        "when": "2020",
+        "confidence": "confirmed",
+        "source_refs": [6, 0]
+      },
+      {
+        "seq": 11,
+        "tactic": "collection",
+        "title": "Mailbox theft via Microsoft Graph",
+        "description": "Operators read and exfiltrated email from Microsoft 365 tenants via the Microsoft Graph API (e.g. Treasury, DOJ ~3% of mailboxes, DHS senior officials), and at FireEye and Microsoft accessed red-team tools and source-code repositories.",
+        "techniques": ["T1114.002", "T1213"],
+        "uses": [],
+        "layer": "email-collaboration",
+        "when": "2020 to 2020-12",
+        "confidence": "confirmed",
+        "source_refs": [0, 6]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Build-time source swap + legitimate code signing",
+        "components": ["sunspot", "solarwinds-orion-build-compromise", "sunburst"],
+        "why_it_worked": "SUNSPOT modified source only inside the build process and restored it afterwards, so code review of the repository saw nothing, while the official pipeline signed the output. Customers verifying signatures got exactly the assurance the attacker wanted."
+      },
+      {
+        "name": "DNS triage + detached second stage",
+        "components": ["sunburst", "teardrop", "raindrop", "cobalt-strike"],
+        "why_it_worked": "DNS beacons leaked victim identity cheaply across 18,000 installs, so noisy hands-on activity was spent only on ~100 targets; the IFEO/dllhost handoff meant Beacon processes did not descend from Orion, so investigators finding Cobalt Strike would not trace it back to the supply chain."
+      },
+      {
+        "name": "On-prem foothold + Golden SAML + OAuth credentials",
+        "components": ["cobalt-strike", "golden-saml"],
+        "why_it_worked": "Hybrid identity let on-prem admin access to AD FS mint cloud tokens; adding app credentials then gave password-independent persistence, so resetting user passwords or MFA did not evict the actor."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Trusted, signed vendor update channel",
+        "explanation": "Customers deployed the update automatically or by policy because it came from a trusted vendor with a valid signature, putting the implant on ~18,000 networks without any per-victim intrusion.",
+        "stages": [3, 4]
+      },
+      {
+        "factor": "Privileged position of network-management software",
+        "explanation": "Orion servers typically hold broad network credentials and are often excluded from EDR scrutiny, so a backdoor there starts with high privilege and low visibility (analyst assessment).",
+        "stages": [4, 5, 8]
+      },
+      {
+        "factor": "Hybrid identity trust (AD FS federation)",
+        "explanation": "Theft of one signing key compromised every federated cloud identity, bypassing MFA and surviving password resets.",
+        "stages": [9, 10]
+      },
+      {
+        "factor": "Deliberate restraint and blending",
+        "explanation": "Dormancy, security-tool checks, OIP-mimicking traffic, victim-named infrastructure and selective activation kept the campaign undetected for ~9 months until FireEye noticed an anomalous MFA device registration.",
+        "stages": [5, 6, 7, 8]
+      }
+    ],
+    "defender_gaps": ["No build-integrity controls at the vendor (no reproducible builds or independent verification of compiled output against source)", "Orion servers allowed unrestricted outbound DNS/HTTP to the internet", "AD FS token-signing keys stored on servers reachable by compromised domain admins; no HSM protection or monitoring of key export", "No alerting on new credentials added to OAuth applications/service principals or on Graph mail access by apps", "Government sensors (EINSTEIN) relied on known signatures and could not see trusted, signed, encrypted vendor traffic"]
+  },
   "sources": [
     {"title": "Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations (AA20-352A)", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a", "type": "government", "date": "2020-12-17", "supports": ["kill_chain", "tooling", "targets"]},
     {"title": "ED 21-01: Mitigate SolarWinds Orion Code Compromise", "publisher": "CISA", "url": "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise", "type": "government", "date": "2020-12-13", "supports": ["response.policy_changes"]},
@@ -160,11 +341,12 @@
     {"title": "Treasury Sanctions Russia with Sweeping New Sanctions Authority", "publisher": "US Treasury", "url": "https://home.treasury.gov/news/press-releases/jy0127", "type": "government", "date": "2021-04-15", "supports": ["response.sanctions", "attribution"]},
     {"title": "UK and US call out Russia for SolarWinds compromise", "publisher": "UK NCSC", "url": "https://www.ncsc.gov.uk/news/uk-and-us-call-out-russia-for-solarwinds-compromise", "type": "government", "date": "2021-04-15", "supports": ["attribution"]},
     {"title": "Executive Order on Improving the Nation's Cybersecurity", "publisher": "The White House", "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/", "type": "government", "date": "2021-05-12", "supports": ["response.policy_changes"]},
-    {"title": "SolarWinds (2020)", "publisher": "NATO CCDCOE Cyber Law Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/SolarWinds_(2020)", "type": "academic", "supports": ["disputed"]}
+    {"title": "SolarWinds (2020)", "publisher": "NATO CCDCOE Cyber Law Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/SolarWinds_(2020)", "type": "academic", "supports": ["disputed"]},
+    {"title": "Deep dive into the Solorigate second-stage activation: From SUNBURST to TEARDROP and Raindrop", "publisher": "Microsoft", "url": "https://www.microsoft.com/en-us/security/blog/2021/01/20/deep-dive-into-the-solorigate-second-stage-activation-from-sunburst-to-teardrop-and-raindrop/", "type": "vendor-report", "date": "2021-01-20", "supports": ["attack_chain"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Initial access into SolarWinds never publicly confirmed", "No authoritative aggregate cost", "Full non-US victim list not public"],
+    "gaps": ["Initial access into SolarWinds never publicly confirmed", "No authoritative aggregate cost", "Full non-US victim list not public", "Second-stage handoff (IFEO/dllhost trick) documented by Microsoft for a subset of victims; per-victim post-exploitation paths into AD FS mostly not public"],
     "last_reviewed": "2026-11-30"
   }
 }

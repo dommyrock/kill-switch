@@ -197,9 +197,232 @@
         "vendor": "Progress Software",
         "product": "MOVEit Transfer",
         "zero_day": false
+      },
+      {
+        "id": "tech-internet-exposed-mft",
+        "name": "MOVEit Transfer web interface exposed directly to the internet",
+        "vendor": "Progress Software",
+        "product": "MOVEit Transfer"
       }
     ],
     "infrastructure_notes": "Mandiant: scanning/exploitation mostly from 5.252.188.0/22; data theft from separate second-stage hosts with RDP certificates generated 19-22 May 2023; one exploitation IP had been used by FIN11 in January 2023. Kroll found MOVEit exploitation testing in client IIS logs as early as July 2021 and April 2022."
+  },
+  "attack_chain": {
+    "summary": "Cl0p (FIN11/TA505) held a pre-authentication SQL-injection zero-day in MOVEit Transfer (CVE-2023-34362) and, after apparent testing going back to 2021-22, fired it at scale over the 2023 US Memorial Day weekend. The SQLi was used to tamper with the MOVEit database and session state so the attacker could act as a sysadmin and drop LEMURLOOT, a C# ASP.NET web shell named human2.aspx, gated by an X-siLock-Comment header password. LEMURLOOT then enumerated folders, files and users, created a rogue 'Health Check Service' admin account, pulled Azure Blob storage settings where configured, and streamed files out via HTTPS from separate second-stage hosts. Because MOVEit is itself a store of other organisations' sensitive files, a single unauthenticated exploit per host was enough: there was no lateral movement, no encryption, and the monetisation was leak-site extortion of each data owner, cascading to the payroll and pension clients of the hosting providers.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Zero-day stockpiled and tested",
+        "description": "Kroll log analysis found MOVEit request patterns consistent with Cl0p exploitation testing in client IIS logs from July 2021 and April 2022, and automated reconnaissance increased from ~15 May 2023. Cl0p ran its GoAnywhere MFT (CVE-2023-0669) campaign in January 2023 first, keeping MOVEit in reserve. Mandiant tied one exploitation IP to January 2023 FIN11 activity; second-stage RDP hosts had certificates generated 19-22 May 2023.",
+        "techniques": [
+          "T1587.004",
+          "T1583.003",
+          "T1595.002"
+        ],
+        "uses": [
+          "CVE-2023-34362"
+        ],
+        "layer": "web-application",
+        "when": "2021-07 to 2023-05-26",
+        "confidence": "assessed",
+        "source_refs": [
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Mass pre-auth SQLi against MOVEit web tier",
+        "description": "Automated exploitation, mostly from 5.252.188.0/22, of internet-facing MOVEit Transfer servers via CVE-2023-34362: crafted HTTP requests to the moveitisapi.dll and guestaccess.aspx endpoints injected SQL into the backing MySQL/MSSQL database, allowing the attacker to manipulate session and user records and obtain sysadmin-level access without credentials. Launched over the US Memorial Day holiday weekend.",
+        "techniques": [
+          "T1190"
+        ],
+        "uses": [
+          "CVE-2023-34362",
+          "tech-internet-exposed-mft"
+        ],
+        "layer": "web-application",
+        "when": "2023-05-27 onward",
+        "amplifier": true,
+        "amplifier_note": "Fully automated: thousands of exposed instances exploited within days, during a holiday weekend before any patch or advisory existed.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "LEMURLOOT web shell dropped as human2.aspx",
+        "description": "The forged admin context was used to write LEMURLOOT, a C# ASP.NET web shell, into the MOVEit wwwroot as human2.aspx (mimicking the legitimate human.aspx). It only responds to requests carrying a hard-coded password in the X-siLock-Comment header; otherwise it returns 404. Compiled App_Web_*.dll artefacts appear under Temporary ASP.NET Files.",
+        "techniques": [
+          "T1505.003",
+          "T1036.005"
+        ],
+        "uses": [
+          "lemurloot"
+        ],
+        "layer": "web-application",
+        "when": "2023-05-27 onward, minutes after exploitation",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "persistence",
+        "title": "Rogue 'Health Check Service' admin account",
+        "description": "LEMURLOOT, when sent the right X-siLock-Step headers, creates (or deletes) a MOVEit user named 'Health Check Service' with sysadmin rights and an active session, giving the operator an in-application identity to drive bulk downloads and a fallback if the shell is removed.",
+        "techniques": [
+          "T1136.001",
+          "T1098"
+        ],
+        "uses": [
+          "lemurloot"
+        ],
+        "layer": "identity-auth",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "credential-access",
+        "title": "Azure Blob storage settings harvested",
+        "description": "Where MOVEit was configured to use Azure Blob Storage, LEMURLOOT queried the MOVEit database for the storage account name, key and container, letting Cl0p read data directly from the customer's Azure storage rather than only from the server's local disk.",
+        "techniques": [
+          "T1552.001",
+          "T1530"
+        ],
+        "uses": [
+          "lemurloot"
+        ],
+        "layer": "cloud-saas",
+        "amplifier": true,
+        "amplifier_note": "Extended theft from the appliance to the victim's cloud storage back end.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "discovery",
+        "title": "Enumeration of folders, files and users",
+        "description": "LEMURLOOT returned a listing of MOVEit folders, files, institutions and users from the database, letting the operator decide what to pull per victim without touching anything else in the network.",
+        "techniques": [
+          "T1083",
+          "T1087"
+        ],
+        "uses": [
+          "lemurloot"
+        ],
+        "layer": "database-data-store",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "exfiltration",
+        "title": "Bulk file download over HTTPS",
+        "description": "Files were retrieved through the web shell (decrypting MOVEit's at-rest encryption via the application itself) to separate second-stage infrastructure. Mandiant saw theft within minutes of shell deployment in some cases. No ransomware or lateral movement into the wider victim network was generally observed.",
+        "techniques": [
+          "T1041",
+          "T1005",
+          "T1213"
+        ],
+        "uses": [
+          "lemurloot"
+        ],
+        "layer": "database-data-store",
+        "when": "2023-05-27 to early June 2023",
+        "amplifier": true,
+        "amplifier_note": "MOVEit servers were concentration points for third parties' payroll, pension, benefits and government records, so one theft exposed many downstream organisations.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "monetization",
+        "title": "Leak-site ultimatum and staged naming",
+        "description": "On 6 June 2023 Cl0p posted a notice on CL0P^_-LEAKS telling affected organisations to make contact by 14 June or be named, then published victims in batches over months; it did not individually contact victims at first. Data was later leaked via the site and torrents.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2023-06-06 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Pre-auth SQLi + in-application web shell",
+        "components": [
+          "CVE-2023-34362",
+          "lemurloot"
+        ],
+        "why_it_worked": "The SQLi alone gave database tampering; LEMURLOOT turned it into a durable, password-gated interface that used MOVEit's own code paths to decrypt and serve files and to read cloud storage keys. Together they made each compromise a scripted, minutes-long theft with no need for malware on Windows endpoints or lateral movement."
+      },
+      {
+        "name": "Exposed MFT appliance + exploit automation",
+        "components": [
+          "tech-internet-exposed-mft",
+          "CVE-2023-34362"
+        ],
+        "why_it_worked": "MOVEit is meant to be internet-reachable, so the vulnerable endpoint was on the open internet by design; a single scanner/exploiter could sweep every instance before Progress knew the bug existed."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "File-transfer servers as data concentration points",
+        "explanation": "MFT servers hold the most sensitive files organisations exchange with partners (payroll, benefits, IDs). Service providers such as Zellis and pension/benefit administrators ran MOVEit on behalf of many clients, producing a fourth-party cascade to ~2,700 organisations.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Holiday-weekend timing and zero-day held in reserve",
+        "explanation": "Exploitation began on a US holiday weekend, four days before the patch; most theft was done before defenders had an IOC to hunt for.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Cloud storage keys in the application database",
+        "explanation": "Azure Blob credentials stored in MOVEit let the web shell reach data beyond the server itself.",
+        "stages": [
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MOVEit Transfer web interface exposed to the whole internet instead of restricted to partner IP ranges or fronted by a VPN/WAF.",
+      "No file-integrity monitoring on the MOVEit wwwroot (new .aspx files such as human2.aspx went unnoticed).",
+      "No alerting on new sysadmin accounts or anomalous bulk-download volumes from the MFT application.",
+      "Long retention of sensitive files on the transfer server rather than deletion after transfer.",
+      "Third-party risk programmes that did not inventory which suppliers held staff data on MFT platforms."
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -373,7 +596,9 @@
       "No authoritative aggregate economic loss; only per-record models.",
       "Cl0p ransom revenue and number of paying victims unknown.",
       "Named-victim details (Maximus, state DMVs, Zellis clients) are from victim disclosures widely reported in the press, not from the cited sources.",
-      "Countries-affected count not reliably tallied; target list is illustrative."
+      "Countries-affected count not reliably tallied; target list is illustrative.",
+      "attack_chain: the exact pre-auth request sequence (moveitisapi.dll / guestaccess.aspx session manipulation leading to SQLi and admin-session forgery) is reconstructed from CISA/Mandiant IOC descriptions and public researcher write-ups, not from Progress's own root-cause analysis.",
+      "attack_chain: how Cl0p selected which of the exploited hosts to actually exfiltrate from, and how much data per victim, is not public."
     ],
     "last_reviewed": "2026-11-30"
   }

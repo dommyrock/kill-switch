@@ -1,7 +1,10 @@
 {
   "id": "cdk-global-2024",
   "name": "CDK Global ransomware attack",
-  "aliases": ["CDK dealer management system outage", "BlackSuit attack on CDK Global"],
+  "aliases": [
+    "CDK dealer management system outage",
+    "BlackSuit attack on CDK Global"
+  ],
   "summary": "On 18–19 June 2024 the BlackSuit ransomware group hit CDK Global, whose SaaS dealer management system (DMS) runs about 15,000 car dealerships across North America. CDK shut down most systems, and a second incident hit during recovery. For about two to three weeks, dealers reverted to pen and paper for sales, financing, service and payroll. Blockchain analysis suggests a ransom of about $25M (387 BTC) was paid on 21 June. CDK has not confirmed this. Anderson Economic Group estimated that dealers lost $1.02B in direct revenue.",
   "why_it_matters": "This showed the concentration risk of a vertical-SaaS monoculture: one vendor's outage stalled a large share of North American auto retail. Several listed dealer groups filed material-impact 8-Ks under the SEC's then-new cyber disclosure rules. The reported ~$25M ransom was among the largest ever recorded.",
   "dates": {
@@ -11,57 +14,301 @@
     "disclosed": "2024-06-19",
     "precision": "day"
   },
-  "categories": ["ransomware", "supply-chain"],
+  "categories": [
+    "ransomware",
+    "supply-chain"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "blacksuit",
         "name": "BlackSuit",
-        "aliases": ["Royal successor"],
+        "aliases": [
+          "Royal successor"
+        ],
         "type": "criminal"
       }
     ],
     "confidence": "medium",
-    "attributed_by": ["Bloomberg / CNN reporting citing sources", "TRM Labs (blockchain analysis)"],
-    "motive": ["financial"],
+    "attributed_by": [
+      "Bloomberg / CNN reporting citing sources",
+      "TRM Labs (blockchain analysis)"
+    ],
+    "motive": [
+      "financial"
+    ],
     "notes": "Attribution rests on media reporting and blockchain tracing, not on any statement from CDK or a government. BlackSuit is widely assessed as a rebrand of Royal, which itself descended from Conti. TRM found that a receiving wallet had also taken payments from Wizard Spider-linked victims. 'blacksuit' is a new actor id proposed here."
   },
   "geography": {
     "origin_countries": [],
     "target_countries": [
-      {"country": "US", "role": "primary", "note": "Most of the roughly 15,000 dealer locations."},
-      {"country": "CA", "role": "secondary", "note": "Canadian dealers also run on CDK."}
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Most of the roughly 15,000 dealer locations."
+      },
+      {
+        "country": "CA",
+        "role": "secondary",
+        "note": "Canadian dealers also run on CDK."
+      }
     ],
     "countries_affected_count": 2,
     "global": false
   },
   "targets": {
-    "sectors": ["automotive", "retail", "technology"],
+    "sectors": [
+      "automotive",
+      "retail",
+      "technology"
+    ],
     "organizations": [
-      {"name": "CDK Global (Brookfield Business Partners)", "country": "US", "sector": "technology", "impact": "Most systems shut down for about two to three weeks. Phased restoration."},
-      {"name": "Sonic Automotive", "country": "US", "sector": "automotive", "impact": "Lost DMS and CRM. Material Q2 impact disclosed. About $30M pretax hit to Q2 2024."},
-      {"name": "Lithia Motors, Group 1 Automotive, Penske Automotive Group, AutoNation", "country": "US", "sector": "automotive", "impact": "SEC disclosures of operational disruption."}
+      {
+        "name": "CDK Global (Brookfield Business Partners)",
+        "country": "US",
+        "sector": "technology",
+        "impact": "Most systems shut down for about two to three weeks. Phased restoration."
+      },
+      {
+        "name": "Sonic Automotive",
+        "country": "US",
+        "sector": "automotive",
+        "impact": "Lost DMS and CRM. Material Q2 impact disclosed. About $30M pretax hit to Q2 2024."
+      },
+      {
+        "name": "Lithia Motors, Group 1 Automotive, Penske Automotive Group, AutoNation",
+        "country": "US",
+        "sector": "automotive",
+        "impact": "SEC disclosures of operational disruption."
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["cloud-saas", "enterprise-application", "software-supply-chain", "managed-service-provider"],
+  "layers": [
+    "cloud-saas",
+    "enterprise-application",
+    "software-supply-chain",
+    "managed-service-provider"
+  ],
   "kill_chain": {
-    "initial_access": ["Not publicly disclosed."],
+    "initial_access": [
+      "Not publicly disclosed."
+    ],
     "propagation": [],
-    "persistence": ["A second incident occurred on 19 June while recovery was under way, suggesting the attacker still had access."],
+    "persistence": [
+      "A second incident occurred on 19 June while recovery was under way, suggesting the attacker still had access."
+    ],
     "payload_effect": [
       "Encryption of CDK systems.",
       "Precautionary shutdown of the DMS used by about 15,000 dealer locations.",
       "Downstream outage of dealer sales, F&I, parts, service and payroll functions."
     ],
-    "mitre_techniques": ["T1486", "T1657"]
+    "mitre_techniques": [
+      "T1486",
+      "T1657"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "blacksuit-ransomware", "name": "BlackSuit ransomware", "kind": "ransomware", "role": "Encryption of CDK systems"}
+      {
+        "id": "blacksuit-ransomware",
+        "name": "BlackSuit ransomware",
+        "kind": "ransomware",
+        "role": "Encryption of CDK systems"
+      }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-incomplete-eviction",
+        "name": "Systems restored before the intruder was fully evicted (re-compromise during recovery)",
+        "vendor": "CDK Global (operational condition)",
+        "product": "CDK DMS hosting environment",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "TRM Labs traced about 387 BTC (~$25M) on 21 June 2024 to a wallet it links to BlackSuit. The funds reportedly came via a ransom-negotiation firm, not directly from CDK."
+  },
+  "attack_chain": {
+    "summary": "BlackSuit (the rebranded Royal operation) encrypted systems in CDK Global's hosted environment on 18-19 June 2024. The entry route was never disclosed; BlackSuit's documented playbook is phishing, RDP compromise or stealer-log VPN credentials, followed by PsExec/RDP lateral movement, RMM-tool persistence and partial-file encryption including VMware hosts. What made it a sector-wide event was architecture: CDK's dealer management system is a centrally hosted SaaS used by ~15,000 North American dealer locations for sales, F&I, parts, service and payroll, so CDK's precautionary shutdown took all of them offline at once. A second incident hit during the first restoration attempt, forcing a second shutdown and stretching the outage to about three weeks, while a ~$25M bitcoin payment was traced to a BlackSuit wallet.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Undisclosed entry (likely credentials/phishing)",
+        "description": "CDK has not said how BlackSuit got in. BlackSuit/Royal initial access is most often phishing (malicious PDFs, malvertising), then RDP compromise (~13%), exploitation of public-facing apps, or VPN credentials bought from initial-access brokers' stealer logs; eSentire found many CDK domains in sold credential logs.",
+        "techniques": [
+          "T1566",
+          "T1133",
+          "T1078"
+        ],
+        "uses": [],
+        "layer": "identity-auth",
+        "when": "before 2024-06-18",
+        "confidence": "assessed",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "lateral-movement",
+        "title": "Spread through hosting environment",
+        "description": "To encrypt central DMS infrastructure the actor needed broad administrative reach. BlackSuit's documented methods: PsExec over SMB and RDP, Mimikatz/Nirsoft credential dumping, Kerberoasting (Rubeus), RMM tools (AnyDesk, Atera, LogMeIn) for persistence, SystemBC/Cobalt Strike for C2, and GPO edits to disable antivirus. Not confirmed for CDK.",
+        "techniques": [
+          "T1021.002",
+          "T1003",
+          "T1558.003",
+          "T1219"
+        ],
+        "uses": [],
+        "layer": "endpoint-os",
+        "when": "before 2024-06-18",
+        "confidence": "assessed",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "impact",
+        "title": "BlackSuit encrypts CDK systems",
+        "description": "BlackSuit ransomware encrypted CDK systems supporting the hosted DMS. The encryptor deletes shadow copies (vssadmin), uses partial encryption to speed through large files, and has an ESXi variant for virtualised estates.",
+        "techniques": [
+          "T1486",
+          "T1490"
+        ],
+        "uses": [
+          "blacksuit-ransomware"
+        ],
+        "layer": "cloud-saas",
+        "when": "2024-06-18/19",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          2,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Precautionary shutdown of the DMS",
+        "description": "CDK shut down most of its systems, cutting ~15,000 dealer locations off from the DMS used for deal structuring, lender submissions, vehicle registration, parts, service orders and payroll. Dealers reverted to paper and spreadsheets; listed dealer groups filed 8-K disclosures of material impact.",
+        "techniques": [
+          "T1489"
+        ],
+        "uses": [
+          "blacksuit-ransomware"
+        ],
+        "layer": "cloud-saas",
+        "when": "2024-06-19",
+        "amplifier": true,
+        "amplifier_note": "A single multi-tenant SaaS platform ran core operations for most North American franchised dealers, so one vendor's shutdown hit the whole retail channel.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Second incident during restoration",
+        "description": "Late on 19 June, as CDK began bringing systems back, a second cyber incident struck and CDK shut systems down again, implying the attacker retained access or re-entered before eviction was complete.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "tech-incomplete-eviction",
+          "blacksuit-ransomware"
+        ],
+        "layer": "cloud-saas",
+        "when": "2024-06-19 evening",
+        "amplifier": true,
+        "amplifier_note": "Restoring before full eviction reset the recovery clock and extended the outage from days to weeks.",
+        "confidence": "reported",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "monetization",
+        "title": "~$25M ransom traced to BlackSuit",
+        "description": "About 387 BTC (~$25M) moved on 21 June 2024, reportedly via a ransom-negotiation firm, to a wallet TRM Labs links to BlackSuit; phased restoration began the next day. CDK has not confirmed payment.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "blacksuit-ransomware"
+        ],
+        "layer": "human",
+        "when": "2024-06-21",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Phased restoration over three weeks",
+        "description": "CDK restored the DMS in phases, with basic DMS functions back for large groups by early July and all major applications available by 12 July 2024; Anderson Economic Group estimated $1.02B in lost dealer revenue.",
+        "techniques": [],
+        "uses": [],
+        "layer": "cloud-saas",
+        "when": "2024-06-22 to 2024-07-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3,
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Encryption + premature restoration",
+        "components": [
+          "blacksuit-ransomware",
+          "tech-incomplete-eviction"
+        ],
+        "why_it_worked": "The first encryption forced a shutdown; bringing systems back while the actor still had access let a second strike land mid-recovery, turning a short outage into a multi-week one and strengthening the extortion position just before the reported 21 June payment."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "SaaS concentration",
+        "explanation": "CDK's hosted DMS served ~15,000 dealer locations; vendor-side encryption and shutdown were instantly a sector-wide outage without the attacker touching any dealer network.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Re-compromise during recovery",
+        "explanation": "The second incident on 19 June showed eviction was incomplete and doubled the restoration effort.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "No dealer-side fallback",
+        "explanation": "Dealers had no offline DMS or alternate provider and fell back to paper for sales, F&I and payroll for up to three weeks.",
+        "stages": [
+          4,
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Initial access path not prevented or detected (vector undisclosed; corporate credentials present in criminal stealer logs)",
+      "Incomplete containment and eviction before restoration attempts",
+      "Insufficient isolation between the multi-tenant DMS hosting estate and whatever segment was first compromised",
+      "No customer-side business-continuity mode for a hosted DMS outage"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -100,16 +347,38 @@
   "response": {
     "indictments": [],
     "sanctions": [],
-    "policy_changes": ["Several listed dealer groups (Sonic, Lithia, Group 1, Penske, AutoNation) filed 8-Ks under the SEC's 2023 cyber incident disclosure rules."],
-    "takedowns": ["International law enforcement (Operation Checkmate) seized BlackSuit's leak and negotiation sites in July 2025."]
+    "policy_changes": [
+      "Several listed dealer groups (Sonic, Lithia, Group 1, Penske, AutoNation) filed 8-Ks under the SEC's 2023 cyber incident disclosure rules."
+    ],
+    "takedowns": [
+      "International law enforcement (Operation Checkmate) seized BlackSuit's leak and negotiation sites in July 2025."
+    ]
   },
   "timeline": [
-    {"date": "2024-06-18", "event": "Ransomware attack on CDK Global."},
-    {"date": "2024-06-19", "event": "CDK shuts down most systems as a precaution. A second incident hits the same day."},
-    {"date": "2024-06-21", "event": "About 387 BTC (~$25M) sent to a BlackSuit-linked wallet (TRM Labs). Sonic files an 8-K."},
-    {"date": "2024-06-22", "event": "CDK begins phased restoration. Bloomberg reports ransom negotiations."},
-    {"date": "2024-07-05", "event": "Sonic 8-K update: basic DMS restored; impact reasonably likely to be material."},
-    {"date": "2024-07-12", "event": "CDK says all major applications are available. CNN reports the $25M payment."}
+    {
+      "date": "2024-06-18",
+      "event": "Ransomware attack on CDK Global."
+    },
+    {
+      "date": "2024-06-19",
+      "event": "CDK shuts down most systems as a precaution. A second incident hits the same day."
+    },
+    {
+      "date": "2024-06-21",
+      "event": "About 387 BTC (~$25M) sent to a BlackSuit-linked wallet (TRM Labs). Sonic files an 8-K."
+    },
+    {
+      "date": "2024-06-22",
+      "event": "CDK begins phased restoration. Bloomberg reports ransom negotiations."
+    },
+    {
+      "date": "2024-07-05",
+      "event": "Sonic 8-K update: basic DMS restored; impact reasonably likely to be material."
+    },
+    {
+      "date": "2024-07-12",
+      "event": "CDK says all major applications are available. CNN reports the $25M payment."
+    }
   ],
   "relations": [],
   "notable_facts": [
@@ -123,11 +392,84 @@
     "Economic loss: AEG measures lost dealer revenue, not net economic loss."
   ],
   "sources": [
-    {"title": "Sonic Automotive Form 8-K (Item 1.05 update, 5 July 2024)", "publisher": "Sonic Automotive / SEC", "url": "https://www.sec.gov/Archives/edgar/data/1043509/000104350924000060/sah-20240705.htm", "type": "company-disclosure", "date": "2024-07-05", "supports": ["targets.organizations", "impact.downtime", "timeline"]},
-    {"title": "The CDK Global outage: Explaining how it happened", "publisher": "TechTarget", "url": "https://www.techtarget.com/whatis/feature/The-CDK-Global-outage-Explaining-how-it-happened", "type": "journalism", "supports": ["attribution", "timeline", "impact.economic_loss_usd", "disputed"]},
-    {"title": "CDK Global likely paid $25M ransom to BlackSuit (TRM Labs analysis)", "publisher": "CyberScoop", "url": "https://cyberscoop.com/cdk-ransom-blacksuit-25-million/", "type": "journalism", "date": "2024-07", "supports": ["impact.ransom_paid_usd", "tooling.infrastructure_notes", "attribution.notes"]},
-    {"title": "CDK almost certainly paid $25M ransom", "publisher": "The Register", "url": "https://www.theregister.com/2024/07/12/cdk_ransom_payout/", "type": "journalism", "date": "2024-07-12", "supports": ["impact.ransom_paid_usd", "disputed"]},
-    {"title": "CDK cyberattack expected to cost car dealers more than $1 billion, Michigan study says", "publisher": "ArentFox Schiff (news digest)", "url": "https://www.afslaw.com/perspectives/news/cdk-cyberattack-expected-cost-car-dealers-more-1-billion-michigan-study-says", "type": "journalism", "date": "2024-07-16", "supports": ["impact.economic_loss_usd"]}
+    {
+      "title": "Sonic Automotive Form 8-K (Item 1.05 update, 5 July 2024)",
+      "publisher": "Sonic Automotive / SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1043509/000104350924000060/sah-20240705.htm",
+      "type": "company-disclosure",
+      "date": "2024-07-05",
+      "supports": [
+        "targets.organizations",
+        "impact.downtime",
+        "timeline"
+      ]
+    },
+    {
+      "title": "The CDK Global outage: Explaining how it happened",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/whatis/feature/The-CDK-Global-outage-Explaining-how-it-happened",
+      "type": "journalism",
+      "supports": [
+        "attribution",
+        "timeline",
+        "impact.economic_loss_usd",
+        "disputed"
+      ]
+    },
+    {
+      "title": "CDK Global likely paid $25M ransom to BlackSuit (TRM Labs analysis)",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/cdk-ransom-blacksuit-25-million/",
+      "type": "journalism",
+      "date": "2024-07",
+      "supports": [
+        "impact.ransom_paid_usd",
+        "tooling.infrastructure_notes",
+        "attribution.notes"
+      ]
+    },
+    {
+      "title": "CDK almost certainly paid $25M ransom",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2024/07/12/cdk_ransom_payout/",
+      "type": "journalism",
+      "date": "2024-07-12",
+      "supports": [
+        "impact.ransom_paid_usd",
+        "disputed"
+      ]
+    },
+    {
+      "title": "CDK cyberattack expected to cost car dealers more than $1 billion, Michigan study says",
+      "publisher": "ArentFox Schiff (news digest)",
+      "url": "https://www.afslaw.com/perspectives/news/cdk-cyberattack-expected-cost-car-dealers-more-1-billion-michigan-study-says",
+      "type": "journalism",
+      "date": "2024-07-16",
+      "supports": [
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "#StopRansomware: Blacksuit (Royal) Ransomware (AA23-061A, updated 7 Aug 2024)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-061a",
+      "type": "government",
+      "date": "2024-08-07",
+      "supports": [
+        "attack_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "BlackSuit Ransomware Impacts CDK Global",
+      "publisher": "eSentire",
+      "url": "https://www.esentire.com/security-advisories/blacksuit-ransomware-impacts-cdk-global",
+      "type": "vendor-report",
+      "date": "2024-06-25",
+      "supports": [
+        "attack_chain"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "medium",
@@ -136,7 +478,8 @@
       "Whether customer data was exfiltrated is not confirmed.",
       "CDK's own costs are not disclosed. Brookfield described them as immaterial.",
       "The original Anderson Economic Group study was not opened directly. The figure comes from secondary reporting.",
-      "Canadian impact is not quantified separately."
+      "Canadian impact is not quantified separately.",
+      "attack_chain: CDK never disclosed the initial access vector, intrusion dwell time, tooling, or whether data was exfiltrated; stages 1-2 are assessed from BlackSuit's general TTPs (AA23-061A) and eSentire's observation that many CDK domains appeared in sold stealer logs, which is not evidence that those logs were used. The cause of the 19 June second incident (persistent access vs. re-entry) is unconfirmed."
     ],
     "last_reviewed": "2026-11-30"
   }
