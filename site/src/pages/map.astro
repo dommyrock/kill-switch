@@ -10,7 +10,7 @@ import Base from '../layouts/Base.astro';
         <div class="tmap" id="tmap">
           <svg class="tflows" id="tflows" aria-hidden="true">
             <defs><filter id="mglow"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <g id="flows" filter="url(#mglow)"></g>
+            <g id="flows"></g>
           </svg>
           <div id="tiles"></div>
         </div>
@@ -18,6 +18,7 @@ import Base from '../layouts/Base.astro';
           <span><i class="lg lg-adv"></i>advanced economy</span>
           <span><i class="lg lg-dev"></i>emerging / developing</span>
           <span><i class="lg lg-org"></i>attacker origin</span>
+          <span><i class="lg-ln out"></i>attacked</span><span><i class="lg-ln in"></i>attacked by</span>
           <span class="ramp" aria-hidden="true"><i style="background:rgba(224,32,27,.15)"></i><i style="background:rgba(224,32,27,.4)"></i><i style="background:rgba(224,32,27,.7)"></i><i style="background:rgba(224,32,27,1)"></i></span><span>more attacks</span>
           <span class="hint" id="hint"></span>
         </div>
@@ -46,10 +47,12 @@ import Base from '../layouts/Base.astro';
 
   .tmap-box { padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-x: auto; }
   .tmap { position: relative; min-width: 900px; }
-  .tflows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
-  .flow { fill: none; stroke: var(--sig); stroke-linecap: round; stroke-dasharray: 9 6; animation: march 1.4s linear infinite; }
-  @keyframes march { to { stroke-dashoffset: -15 } }
-  #tiles { position: relative; display: grid; gap: 3px; }
+  .tflows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  .flow { fill: none; stroke-linecap: round; stroke-dasharray: 1 5; animation: march 2.4s linear infinite; }
+  .flow.out { stroke: #ff5a50; opacity: .55; }
+  .flow.in { stroke: #d8d8d8; opacity: .45; }
+  @keyframes march { to { stroke-dashoffset: -12 } }
+  #tiles { position: relative; z-index: 1; display: grid; gap: 3px; }
   .tile { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font: 13px/1 var(--f-pixel); color: #6d6d6d; background: rgba(255,255,255,.035); border: 1px solid transparent; position: relative; z-index: 1; }
   .tile.hit { color: #fff; cursor: pointer; }
   .tile.adv { border-color: #d8d8d8; }
@@ -65,6 +68,8 @@ import Base from '../layouts/Base.astro';
   .lg-adv { border: 1px solid #d8d8d8; background: rgba(224,32,27,.4); }
   .lg-dev { border: 1px dashed #ff3b30; background: rgba(224,32,27,.4); }
   .lg-org { border: 2px solid #ff3b30; box-shadow: 0 0 6px #e0201b; }
+  .lg-ln { width: 22px; height: 0; border-top: 2px dotted; display: inline-block; }
+  .lg-ln.out { border-color: #ff5a50; } .lg-ln.in { border-color: #d8d8d8; }
   .ramp i { width: 14px; height: 14px; display: inline-block; }
   .ramp { gap: 2px !important; }
   .hint { margin-left: auto; color: var(--text-mute); }
@@ -94,7 +99,7 @@ import Base from '../layouts/Base.astro';
   .side h1 { margin: 6px 0 0; font: 700 28px/1.1 var(--f-display); color: #fff; }
   .side .sub { margin: 6px 0 0; font-size: 12px; color: var(--text-dim); }
   .side .kicker.hot { color: var(--sig-hot); }
-  .alist { border-top: 1px dashed var(--line-2); padding-top: 8px; max-height: 420px; overflow-y: auto; }
+  .alist { border-top: 1px dashed var(--line-2); padding-top: 8px; max-height: 300px; overflow-y: auto; }
   .ali { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 6px 8px; min-height: 34px; color: inherit; text-decoration: none; }
   .ali:hover { background: #140808; }
   .ali .nm { font-size: 13px; color: #ececec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -186,6 +191,9 @@ import Base from '../layouts/Base.astro';
     P.forEach((a: any) => a.oc.forEach((o: string) => origins.add(o)));
     const selAttackers = new Set<string>();
     if (st.sel && per[st.sel]) per[st.sel].list.forEach(([a]) => a.oc.forEach((o: string) => selAttackers.add(o)));
+    // countries the selected one attacked (across all attacks) stay lit too
+    const launched = st.sel ? A.filter((a: any) => a.oc.includes(st.sel)) : [];
+    launched.forEach((a: any) => a.tc.filter((t: string[]) => t[1] !== 'c').forEach((t: string[]) => selAttackers.add(t[0])));
 
     tilesEl.innerHTML = Object.entries(pos).map(([iso, [c, r]]) => {
       const h = per[iso];
@@ -232,8 +240,10 @@ import Base from '../layouts/Base.astro';
     const s = st.sel && per[st.sel] ? st.sel : null;
     $('hint').textContent = s ? '' : st.origin ? 'click a tile for its attacks' : 'pick an attacker or a tile to draw links';
     $('sel').innerHTML = s
-      ? `<span class="kicker hot">${s.toLowerCase()}.target</span><h1>${esc(C[s][0])}</h1>
-        <p class="sub">${C[s][1] === 'a' ? 'Advanced economy' : 'Emerging / developing economy'} · ${per[s].all} attacks · ${per[s].prim} as primary target</p>
+      ? `<span class="kicker hot">${s.toLowerCase()}${launched.length ? '.origin' : '.target'}</span><h1>${esc(C[s][0])}</h1>
+        <p class="sub">${C[s][1] === 'a' ? 'Advanced economy' : 'Emerging / developing economy'} · ${launched.length ? `launched ${launched.length} · ` : ''}hit by ${per[s].all} · ${per[s].prim} as primary target</p>
+        ${launched.length ? `<span class="kicker hot" style="margin-top:6px">LAUNCHED · ${launched.length}</span><div class="alist">${[...launched].sort((p: any, q: any) => q.s - p.s).map((a: any) => `<a class="ali" href="/#${a.id}"><span class="nm">${esc(a.n)} (${a.y})</span><span class="pix" style="font-size:16px;color:var(--text-mute)">${a.tc.filter((t: string[]) => t[1] === 'p').map((t: string[]) => t[0]).slice(0, 3).join(' ') || 'global'}</span><span class="tier t-${a.t}">${a.t}</span></a>`).join('')}</div>` : ''}
+        <span class="kicker" style="margin-top:6px">HIT BY · ${per[s].all}</span>
         <div class="alist">${per[s].list.sort((p, q) => q[0].s - p[0].s).map(([a, r]) => `<a class="ali" href="/#${a.id}"><span class="nm">${esc(a.n)} (${a.y})</span><span class="pix" style="font-size:16px;color:var(--text-mute)">${RL[r]}</span><span class="tier t-${a.t}">${a.t}</span></a>`).join('')}</div>`
       : `<span class="kicker hot">${st.origin ? (st.origin === 'NONE' ? 'unattributed' : st.origin.toLowerCase() + '.origin') : 'world'}</span><h1>${st.origin ? esc(ORIGINS.find(([k]) => k === st.origin)![1]) : 'All attacks'}</h1>
         <p class="sub">${P.length} attacks · ${nC} countries hit. Select a tile to list its attacks.</p>`;
@@ -243,25 +253,33 @@ import Base from '../layouts/Base.astro';
   function drawFlows(P: any[]) {
     const g = $('flows');
     if (!st.origin && !st.sel) { g.innerHTML = ''; return; }
-    const box = $('tmap').getBoundingClientRect();
+    const box = $("tmap").getBoundingClientRect();
     const center = (iso: string) => {
       const el = tilesEl.querySelector(`[data-iso="${iso}"]`) as HTMLElement | null;
       if (!el) return null;
       const r = el.getBoundingClientRect();
       return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
     };
-    const pairs: Record<string, number> = {};
-    P.forEach((a: any) => {
-      const tg = a.tc.filter((t: string[]) => t[1] !== 'c' && (!st.sel || t[0] === st.sel)).map((t: string[]) => t[0]);
-      a.oc.forEach((o: string) => tg.forEach((t: string) => { if (t !== o && C[o] && C[t]) pairs[`${o}>${t}`] = (pairs[`${o}>${t}`] || 0) + 1; }));
-    });
+    // st.sel: incoming (who hit it) + outgoing (whom it hit, across ALL attacks). origin filter: that attacker's targets.
+    const pairs: Record<string, { n: number; dir: 'in' | 'out' }> = {};
+    const addPair = (o: string, t: string, dir: 'in' | 'out') => {
+      if (o === t || !C[o] || !C[t]) return;
+      const k = `${o}>${t}`;
+      pairs[k] ??= { n: 0, dir }; pairs[k].n++;
+    };
+    if (st.sel) {
+      P.forEach((a: any) => { if (a.tc.some((t: string[]) => t[0] === st.sel && t[1] !== 'c')) a.oc.forEach((o: string) => addPair(o, st.sel!, 'in')); });
+      A.forEach((a: any) => { if (a.oc.includes(st.sel)) a.tc.filter((t: string[]) => t[1] !== 'c').forEach((t: string[]) => addPair(st.sel!, t[0], 'out')); });
+    } else {
+      P.forEach((a: any) => { const tg = a.tc.filter((t: string[]) => t[1] !== 'c').map((t: string[]) => t[0]); a.oc.forEach((o: string) => tg.forEach((t: string) => addPair(o, t, 'out'))); });
+    }
     $('tflows').setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    g.innerHTML = Object.entries(pairs).map(([k, n]) => {
+    g.innerHTML = Object.entries(pairs).map(([k, { n, dir }]) => {
       const [o, t] = k.split('>');
       const p1 = center(o), p2 = center(t);
       if (!p1 || !p2) return '';
-      const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - Math.min(120, Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 0.25);
-      return `<path class="flow" stroke-width="${Math.min(7, 1.5 + n * 0.9)}" opacity="${Math.min(1, 0.45 + n * 0.12)}" d="M${p1[0].toFixed(1)},${p1[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}"><title>${esc(C[o][0])} → ${esc(C[t][0])}: ${n}</title></path>`;
+      const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - Math.min(110, Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 0.25);
+      return `<path class="flow ${dir}" stroke-width="${Math.min(2, 0.8 + n * 0.25).toFixed(2)}" d="M${p1[0].toFixed(1)},${p1[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}"><title>${esc(C[o][0])} → ${esc(C[t][0])}: ${n}</title></path>`;
     }).join('');
   }
 
