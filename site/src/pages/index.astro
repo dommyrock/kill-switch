@@ -64,9 +64,10 @@ import Base from '../layouts/Base.astro';
   .nd .halo { fill: none; stroke: var(--sig-hot); stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .8; animation: rot 18s linear infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes rot { to { transform: rotate(360deg); } }
   .nd .lbl { font: 17px var(--f-pixel); fill: #9a9a9a; paint-order: stroke; stroke: #050505; stroke-width: 4px; opacity: 0; pointer-events: none; }
-  .nd.hub .lbl { opacity: 1; fill: #e6e6e6; font-size: 19px; }
+  .nd.hub .lbl { fill: #e6e6e6; font-size: 19px; }
+  .nd.named .lbl { opacity: 1; }
+  .nd:hover .lbl, .nd:focus-visible .lbl, .nd.me .lbl { opacity: 1; fill: #fff; }
   .nd.t-S .lbl { fill: #fff; font-family: var(--f-display); font-size: 14px; letter-spacing: .04em; }
-  .zoomed .nd .lbl { opacity: 1; }
   .nd .score { font: 15px var(--f-pixel); fill: #fff; pointer-events: none; }
   .nd:hover .dot, .nd:focus-visible .dot, .nd.me .dot { stroke: #fff; stroke-width: 2; }
   .focusing .nd { opacity: .14; }
