@@ -23,7 +23,7 @@ const attacks = idx.map((x) => {
     rel: (f.relations || []).map((r) => [r.target, r.type]),
   };
 });
-const countries = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [v.name, v.development[0], v.lat, v.lon]]));
+const countries = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [v.name, v.development[0], v.lat, v.lon, v.subregion]]));
 const out = { attacks, countries, matrix: rd('dist/layer-category-matrix.json') };
 fs.writeFileSync(path.join(here, '../public/data.json'), JSON.stringify(out));
 console.log(`public/data.json: ${attacks.length} attacks`);

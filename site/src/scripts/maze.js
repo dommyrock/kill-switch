@@ -1,164 +1,253 @@
+// The Maze — force-directed network of all attacks.
+// Critical attacks (tier S/A) are hubs pulled to the centre; every other attack clusters around
+// the hub it is most strongly related to. Links = explicit relation, shared actor, shared tool/exploit.
+import { forceSimulation, forceLink, forceManyBody, forceCollide, forceRadial, forceX, forceY } from 'd3-force';
+import { select } from 'd3-selection';
+import { zoom, zoomIdentity } from 'd3-zoom';
+import { drag } from 'd3-drag';
+import 'd3-transition';
 import { loadData, esc, fmtUsd, setStats, TIER_LABEL, DIMS } from './data.js';
 
-const W = 1000, H = 720, CX = 500, CY = 360;
-const KINDS = { actor: 'ACTOR', tool: 'TOOL', vuln: 'EXPLOIT', target: 'TARGET', layer: 'LAYER' };
-const pct = (x, y) => `left:${(x / W * 100).toFixed(3)}%;top:${(y / H * 100).toFixed(3)}%`;
-const line = (x1, y1, x2, y2, cls) => `<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const COMMON_TOOLS = new Set(['mimikatz', 'psexec', 'cobalt-strike', 'powershell', 'wmi', 'wmic', 'rdp', 'remote-desktop', 'anydesk', 'teamviewer', 'rclone', 'adfind', 'ngrok', 'impacket']);
+const HUB_TIERS = new Set(['S', 'A']);
+const W_EXPLICIT = 5, W_ACTOR = 3, W_VULN = 2, W_TOOL = 2, W_TOOL_COMMON = 0.5;
 
 export async function initMaze() {
   const d = await loadData();
   const A = d.attacks;
-  const byId = Object.fromEntries(A.map((a) => [a.id, a]));
   setStats(A);
-
-  const st = {
-    focus: byId[location.hash.slice(1)] ? location.hash.slice(1) : 'notpetya-2017',
-    q: '',
-    tiers: { S: true, A: true, B: true, C: true },
-    kinds: { actor: true, tool: true, vuln: true, target: true, layer: true },
-  };
   const $ = (id) => document.getElementById(id);
+  const byId = new Map(A.map((a) => [a.id, a]));
 
-  // decorative rays — the thumbnail's radial burst, bent at a ring
-  const rays = [];
-  for (let i = 0; i < 44; i++) {
-    const a = (i / 44) * Math.PI * 2 + 0.05;
-    const b = a + (i % 2 ? 0.1 : -0.1);
-    const c = b + (i % 2 ? 0.04 : -0.04);
-    const p1 = [CX + 300 * Math.cos(b), CY + 215 * Math.sin(b)];
-    rays.push(line(CX + 80 * Math.cos(a), CY + 58 * Math.sin(a), p1[0], p1[1], 'ray'), line(p1[0], p1[1], CX + 620 * Math.cos(c), CY + 450 * Math.sin(c), 'ray'));
-  }
-  $('rays').innerHTML = rays.join('');
-  const svgStyle = document.createElementNS('http://www.w3.org/2000/svg', 'style');
-  svgStyle.textContent = `
-    .ray{stroke:rgba(224,32,27,.14);stroke-width:2;stroke-dasharray:9 7}
-    .s1{stroke:var(--sig);stroke-width:3;stroke-dasharray:11 7}
-    .s2{stroke:var(--sig);stroke-width:2;stroke-dasharray:6 6;opacity:.5}
-    .s1{stroke-dashoffset:0;animation:march 1.2s linear infinite}
-    @keyframes march{to{stroke-dashoffset:-18}}`;
-  $('wires').prepend(svgStyle);
-
-  const K = (k, v) => `${k}:${v}`;
-  const keysOf = (a) => [...a.ac.filter((x) => x !== 'unknown').map((v) => K('actor', v)), ...a.tl.map((v) => K('tool', v)), ...a.v.map((v) => K('vuln', v))];
-
-  const chips = (el, obj, labels, onToggle) => {
-    el.innerHTML = Object.keys(labels).map((k) => `<button class="chip" data-k="${k}" aria-pressed="${obj[k]}">${labels[k]}</button>`).join('');
-    el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; obj[b.dataset.k] = !obj[b.dataset.k]; onToggle(); };
+  // ---------- relations ----------
+  const pairs = new Map(); // "a|b" -> { w, why: [] }
+  const add = (a, b, w, why) => {
+    if (a === b) return;
+    const k = a < b ? `${a}|${b}` : `${b}|${a}`;
+    const p = pairs.get(k) ?? { w: 0, why: [], kinds: new Set() };
+    p.w += w; p.why.push(why.text); p.kinds.add(why.kind);
+    pairs.set(k, p);
   };
-  const tierLabels = Object.fromEntries(Object.entries(TIER_LABEL).map(([t, l]) => [t, `${t} · ${l}`]));
-  const renderChips = () => {
-    chips($('tier-chips'), st.tiers, tierLabels, renderAll);
-    chips($('kind-chips'), st.kinds, KINDS, renderAll);
+  const index = (getter, kind, weight, label) => {
+    const inv = new Map();
+    A.forEach((a) => getter(a).forEach((x) => { if (!inv.has(x)) inv.set(x, []); inv.get(x).push(a.id); }));
+    inv.forEach((ids, x) => {
+      if (ids.length > 14) return; // too generic to mean anything
+      const w = typeof weight === 'function' ? weight(x) : weight;
+      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) add(ids[i], ids[j], w, { kind, text: label(x) });
+    });
   };
+  index((a) => a.ac.filter((x) => x !== 'unknown'), 'actor', W_ACTOR, (x) => `same actor · ${x}`);
+  index((a) => a.v, 'vuln', W_VULN, (x) => `same exploit · ${x.toLowerCase()}`);
+  index((a) => a.tl, 'tool', (x) => (COMMON_TOOLS.has(x) ? W_TOOL_COMMON : W_TOOL), (x) => `shared tool · ${x}`);
+  A.forEach((a) => a.rel.forEach(([t, type]) => { if (byId.has(t)) add(a.id, t, W_EXPLICIT, { kind: 'explicit', text: `${type.replace(/-/g, ' ')}` }); }));
 
-  function renderList() {
-    const q = st.q.trim().toLowerCase();
-    const shown = A.filter((a) => st.tiers[a.t] && (!q || a.n.toLowerCase().includes(q) || a.id.includes(q) || a.ac.some((x) => x.includes(q)) || a.tl.some((x) => x.includes(q))));
-    $('list-count').textContent = `${shown.length} of ${A.length} attacks`;
-    $('list').innerHTML = shown.map((a) => `<button class="li" data-id="${a.id}" aria-current="${a.id === st.focus}"><span class="tier t-${a.t}">${a.t}</span><span class="nm">${esc(a.n)}</span><span class="yr">${a.y}</span></button>`).join('');
-  }
+  // keep each node's 3 strongest links + every explicit one → readable, still connected
+  const perNode = new Map(A.map((a) => [a.id, []]));
+  pairs.forEach((p, k) => { const [a, b] = k.split('|'); perNode.get(a).push([k, p.w]); perNode.get(b).push([k, p.w]); });
+  const keep = new Set();
+  perNode.forEach((list) => list.sort((x, y) => y[1] - x[1]).slice(0, 3).forEach(([k]) => keep.add(k)));
+  pairs.forEach((p, k) => { if (p.kinds.has('explicit')) keep.add(k); });
 
-  function renderStage() {
-    const F = byId[st.focus];
-    const cnt = {};
-    A.forEach((a) => { if (a.id !== F.id) keysOf(a).forEach((k) => { cnt[k] = (cnt[k] || 0) + 1; }); });
-    const byCnt = (kind) => (x, y) => (cnt[K(kind, y)] || 0) - (cnt[K(kind, x)] || 0);
+  const kindOf = (p) => (p.kinds.has('explicit') ? 'explicit' : p.kinds.has('actor') ? 'actor' : 'tool');
+  const links = [...keep].map((k) => { const [s, t] = k.split('|'); const p = pairs.get(k); return { source: s, target: t, w: p.w, why: [...new Set(p.why)], kind: kindOf(p) }; });
 
-    let ents = [];
-    if (st.kinds.actor) F.ac.filter((x) => x !== 'unknown').forEach((v) => ents.push({ key: K('actor', v), label: `${v}.actor` }));
-    if (st.kinds.tool) [...F.tl].sort(byCnt('tool')).slice(0, 6).forEach((v) => ents.push({ key: K('tool', v), label: `${v}.tool` }));
-    if (st.kinds.vuln) [...F.v].sort(byCnt('vuln')).slice(0, 4).forEach((v) => ents.push({ key: K('vuln', v), label: `${v.toLowerCase()}.exploit` }));
-    if (st.kinds.target) F.tc.filter((t) => t[1] !== 'c').slice(0, 6).forEach((t) => ents.push({ key: K('target', t[0]), label: `${t[0].toLowerCase()}.target` }));
-    if (st.kinds.layer) F.ly.slice(0, 4).forEach((v) => ents.push({ key: K('layer', v), label: `${v}.layer` }));
-    ents = ents.slice(0, 22);
-
-    const n = ents.length || 1;
-    const segs = [], nodes = [];
-    ents.forEach((e, i) => {
-      const a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / n;
-      const ae = a + (i % 2 ? 0.12 : -0.12);
-      const x = CX + 265 * Math.cos(a), y = CY + 190 * Math.sin(a);
-      const ex = CX + 150 * Math.cos(ae), ey = CY + 108 * Math.sin(ae);
-      segs.push(line(CX + 46 * Math.cos(ae), CY + 46 * Math.sin(ae), ex, ey, 's1'), line(ex, ey, x, y, 's1'));
-      const c = Math.cos(a), s = Math.sin(a);
-      const tf = c > 0.2 ? 'translate(10px,-50%)' : c < -0.2 ? 'translate(calc(-100% - 10px),-50%)' : s > 0 ? 'translate(-50%,10px)' : 'translate(-50%,calc(-100% - 10px))';
-      Object.assign(e, { x, y, a });
-      nodes.push(`<i class="r1dot" style="${pct(x, y)}"></i><span class="r1" style="${pct(x, y)};transform:${tf}">${esc(e.label)}</span>`);
+  // ---------- nodes + cluster parent ----------
+  const nodes = A.map((a) => ({ id: a.id, a, hub: HUB_TIERS.has(a.t), r: 4 + Math.pow(a.s / 100, 2) * 26 }));
+  const N = new Map(nodes.map((n) => [n.id, n]));
+  nodes.forEach((n) => {
+    if (n.hub) return;
+    let best = null, bw = 0;
+    pairs.forEach((p, k) => {
+      const [x, y] = k.split('|'); const other = x === n.id ? y : y === n.id ? x : null;
+      if (other && N.get(other).hub && p.w > bw) { bw = p.w; best = other; }
     });
-    const entByKey = Object.fromEntries(ents.map((e) => [e.key, e]));
+    n.parent = best;
+  });
+  const parentLinks = nodes.filter((n) => n.parent).map((n) => ({ source: n.id, target: n.parent, parent: true }));
+  const neighbors = new Map(A.map((a) => [a.id, new Set()]));
+  links.forEach((l) => { neighbors.get(l.source).add(l.target); neighbors.get(l.target).add(l.source); });
 
-    const ex = {};
-    F.rel.forEach(([t, ty]) => { ex[t] = ty; });
-    A.forEach((o) => o.rel.forEach(([t, ty]) => { if (t === F.id && !ex[o.id]) ex[o.id] = ty; }));
-    const fset = new Set(keysOf(F));
-    const rel = A.filter((o) => o.id !== F.id).map((o) => {
-      const sh = keysOf(o).filter((k) => fset.has(k));
-      return { o, sh, ex: ex[o.id], score: sh.length * 2 + (ex[o.id] ? 3 : 0) };
-    }).filter((r) => r.score > 0 && st.tiers[r.o.t]).sort((p, q) => q.score - p.score || q.o.s - p.o.s).slice(0, 12);
-    const norm = (a) => (a + Math.PI / 2 + 4 * Math.PI) % (2 * Math.PI);
-    rel.forEach((r) => { const k = r.sh.find((k2) => entByKey[k2]); r.anchor = k ? entByKey[k] : null; r.aa = r.anchor ? r.anchor.a : -Math.PI / 2; });
-    rel.sort((p, q) => norm(p.aa) - norm(q.aa));
+  // ---------- svg ----------
+  const host = $('net');
+  const svg = select(host).append('svg').attr('class', 'net-svg').attr('role', 'img').attr('aria-label', 'Network of cyber attacks linked by shared actors, tools and exploits');
+  const defs = svg.append('defs');
+  defs.append('filter').attr('id', 'nglow').attr('x', '-50%').attr('y', '-50%').attr('width', '200%').attr('height', '200%')
+    .call((f) => { f.append('feGaussianBlur').attr('stdDeviation', 4).attr('result', 'b'); const m = f.append('feMerge'); m.append('feMergeNode').attr('in', 'b'); m.append('feMergeNode').attr('in', 'SourceGraphic'); });
+  const root = svg.append('g');
+  const gLinks = root.append('g').attr('class', 'links');
+  const gNodes = root.append('g').attr('class', 'nodes');
 
-    const m = rel.length || 1;
-    const segs2 = [];
-    rel.forEach((r, j) => {
-      const a = -Math.PI / 2 + (j + 0.5) * 2 * Math.PI / m + 0.14;
-      const x = CX + 392 * Math.cos(a), y = CY + 298 * Math.sin(a);
-      segs2.push(r.anchor ? line(r.anchor.x, r.anchor.y, x, y, 's2') : line(CX + 46 * Math.cos(a), CY + 46 * Math.sin(a), x, y, 's2'));
-      const c = Math.cos(a), s = Math.sin(a);
-      const right = c > 0.2, left = c < -0.2;
-      const tf = right ? 'translate(4px,-50%)' : left ? 'translate(calc(-100% - 4px),-50%)' : s > 0 ? 'translate(-50%,2px)' : 'translate(-50%,calc(-100% - 2px))';
-      const why = r.ex || `via ${r.sh[0].split(':')[1].toLowerCase()}`;
-      nodes.push(`<button class="r2" data-id="${r.o.id}" aria-label="Focus ${esc(r.o.n)} (${r.o.y})" style="${pct(x, y)};transform:${tf};text-align:${right ? 'left' : left ? 'right' : 'center'}"><b>${esc(r.o.id.replace(/-(\d{4})$/, '.$1'))}</b><small>${esc(why)}</small></button>`);
-    });
+  const linkSel = gLinks.selectAll('path').data(links).join('path').attr('class', (l) => `lk lk-${l.kind}`);
+  const nodeSel = gNodes.selectAll('g').data(nodes).join('g')
+    .attr('class', (n) => `nd t-${n.a.t}${n.hub ? ' hub' : ''}`)
+    .attr('tabindex', 0).attr('role', 'button')
+    .attr('aria-label', (n) => `${n.a.n}, ${n.a.y}, tier ${n.a.t}, severity ${n.a.s}`);
+  nodeSel.filter((n) => n.a.t === 'S').append('circle').attr('class', 'halo').attr('r', (n) => n.r + 7);
+  nodeSel.append('circle').attr('class', 'dot').attr('r', (n) => n.r);
+  nodeSel.append('text').attr('class', 'lbl').attr('x', (n) => n.r + 6).attr('dy', '0.35em').text((n) => n.a.n);
+  nodeSel.filter((n) => n.hub).append('text').attr('class', 'score').attr('text-anchor', 'middle').attr('dy', '0.36em').text((n) => n.a.s);
 
-    $('segs').innerHTML = segs.join('');
-    $('segs2').innerHTML = segs2.join('');
-    $('nodes').innerHTML = nodes.join('');
-    $('core-label').textContent = F.n.toUpperCase();
+  // ---------- simulation ----------
+  let mode = 'clusters';
+  let width = host.clientWidth, height = host.clientHeight;
+  const R = () => Math.min(width, height) * 0.46;
+  const sim = forceSimulation(nodes)
+    .force('link', forceLink(links).id((n) => n.id).distance((l) => 60 + 140 / (1 + l.w)).strength((l) => Math.min(0.25, 0.04 * l.w)))
+    .force('parent', forceLink(parentLinks).id((n) => n.id).distance((l) => l.target.r + 26 + l.source.r).strength(0.55))
+    .force('charge', forceManyBody().strength((n) => (n.hub ? -520 : -60)))
+    .force('collide', forceCollide((n) => n.r + (n.hub ? 18 : 5)).iterations(2))
+    .on('tick', ticked);
+
+  function applyMode() {
+    if (mode === 'clusters') {
+      sim.force('radial', forceRadial((n) => (n.hub ? (1 - n.a.s / 100) * R() * 1.25 : R() * 0.95), width / 2, height / 2).strength((n) => (n.hub ? 0.35 : 0.04)));
+      sim.force('x', forceX(width / 2).strength(0.015)).force('y', forceY(height / 2).strength(0.02));
+      sim.force('parent').strength(0.55);
+    } else {
+      const x0 = 70, x1 = width - 70;
+      const yr = (y) => x0 + ((y - 1988) / (2026 - 1988)) * (x1 - x0);
+      const lane = { S: 0.22, A: 0.4, B: 0.6, C: 0.8 };
+      sim.force('radial', null);
+      sim.force('x', forceX((n) => yr(n.a.y)).strength(0.9)).force('y', forceY((n) => lane[n.a.t] * height).strength(0.25));
+      sim.force('parent').strength(0.02);
+    }
+    $('axis').hidden = mode !== 'timeline';
+    if (mode === 'timeline') drawAxis();
+    sim.alpha(0.9).restart();
   }
 
-  function renderTimeline() {
-    const TH = { S: 46, A: 34, B: 24, C: 14 };
-    const perYear = {};
-    $('ticks').innerHTML = [...A].sort((p, q) => p.y - q.y || q.s - p.s).filter((a) => st.tiers[a.t]).map((a) => {
-      const i = (perYear[a.y] = (perYear[a.y] || 0) + 1);
-      const on = a.id === st.focus;
-      return `<i style="left:${((a.y - 1988 + (i - 1) * 0.17) / 39 * 100).toFixed(2)}%;height:${on ? 56 : TH[a.t]}px;background:${on ? '#fff' : `var(--tier-${a.t})`}"></i>`;
-    }).join('');
-    $('years').innerHTML = [1988, 1995, 2000, 2005, 2010, 2015, 2020, 2026].map((y) => `<span style="left:${((y - 1988) / 39 * 100).toFixed(2)}%">${y}</span>`).join('');
+  function drawAxis() {
+    const x0 = 70, x1 = width - 70;
+    $('axis').innerHTML = [1988, 1995, 2000, 2005, 2010, 2015, 2020, 2026].map((y) => `<span style="left:${x0 + ((y - 1988) / 38) * (x1 - x0)}px">${y}</span>`).join('')
+      + ['S', 'A', 'B', 'C'].map((t, i) => `<em style="top:${[0.22, 0.4, 0.6, 0.8][i] * 100}%">${t} · ${TIER_LABEL[t]}</em>`).join('');
   }
 
-  function renderDossier() {
-    const F = byId[st.focus];
-    const span = (F.ds || '').slice(0, 7) + (F.de && F.de.slice(0, 4) !== (F.ds || '').slice(0, 4) ? ` → ${F.de.slice(0, 7)}` : '');
-    $('dossier').innerHTML = `
-      <div style="display:flex;align-items:center;gap:10px"><span class="tier t-${F.t}" style="font-size:13px;padding:6px 10px;letter-spacing:.06em">${F.t} · ${TIER_LABEL[F.t]}</span><span class="pix" style="font-size:18px;color:var(--text-dim)">${esc(span)}</span></div>
-      <div><h1>${esc(F.n)}</h1>${F.al.length ? `<p class="al">a.k.a. ${esc(F.al.join(' · '))}</p>` : ''}</div>
-      <div class="score"><b>${F.s}</b><span>/100 severity</span></div>
-      <div class="dims">${F.d.map((v, i) => `<div class="dim"><span>${DIMS[i]}</span><span class="blks" role="img" aria-label="${DIMS[i]} ${v} of 5">${[0, 1, 2, 3, 4].map((j) => `<i class="${j < v ? 'on' : ''}"></i>`).join('')}</span><span class="pix" style="font-size:18px;color:var(--text-mute)">${v}/5</span></div>`).join('')}</div>
-      <dl>
-        <dt>LOSS</dt><dd>${fmtUsd(F.loss)}</dd>
-        <dt>ACTOR</dt><dd>${esc(F.an.join(', ') || 'unattributed')}</dd>
-        <dt>CONFIDENCE</dt><dd>${esc(F.conf)}</dd>
-        <dt>TYPE</dt><dd>${esc(F.ct.join(' · '))}</dd>
-      </dl>
-      <p>${esc(F.sum)}</p>
-      ${F.why ? `<div class="why"><span class="kicker">WHY IT MATTERS</span><p>${esc(F.why)}</p></div>` : ''}
-      <div class="why"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span style="color:var(--text-mute)">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
+  function curve(l) {
+    const sx = l.source.x, sy = l.source.y, tx = l.target.x, ty = l.target.y;
+    const dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy) || 1;
+    const bend = Math.min(40, len * 0.14);
+    const mx = (sx + tx) / 2 - (dy / len) * bend, my = (sy + ty) / 2 + (dx / len) * bend;
+    return `M${sx},${sy}Q${mx},${my} ${tx},${ty}`;
+  }
+  function ticked() {
+    linkSel.attr('d', curve);
+    nodeSel.attr('transform', (n) => `translate(${n.x},${n.y})`);
   }
 
-  function renderAll() { renderChips(); renderList(); renderStage(); renderTimeline(); renderDossier(); }
-  function focus(id) {
-    if (!byId[id]) return;
-    st.focus = id;
+  // ---------- zoom / drag ----------
+  const zb = zoom().scaleExtent([0.35, 5]).on('zoom', (e) => {
+    root.attr('transform', e.transform);
+    host.classList.toggle('zoomed', e.transform.k > 1.5);
+  });
+  svg.call(zb).on('dblclick.zoom', null);
+  nodeSel.call(drag()
+    .on('start', (e, n) => { if (!e.active) sim.alphaTarget(0.25).restart(); n.fx = n.x; n.fy = n.y; })
+    .on('drag', (e, n) => { n.fx = e.x; n.fy = e.y; })
+    .on('end', (e, n) => { if (!e.active) sim.alphaTarget(0); n.fx = null; n.fy = null; }));
+
+  // ---------- focus / hover ----------
+  let selected = null;
+  const tip = $('tip');
+  function highlight(id) {
+    const nb = id ? neighbors.get(id) : null;
+    host.classList.toggle('focusing', !!id);
+    nodeSel.classed('on', (n) => !!id && (n.id === id || nb.has(n.id))).classed('me', (n) => n.id === id);
+    linkSel.classed('on', (l) => !!id && (l.source.id === id || l.target.id === id));
+  }
+  nodeSel
+    .on('mouseenter focus', (e, n) => {
+      highlight(n.id);
+      const conns = links.filter((l) => l.source.id === n.id || l.target.id === n.id).sort((x, y) => y.w - x.w).slice(0, 5);
+      tip.innerHTML = `<div class="tip-h"><span class="tier t-${n.a.t}">${n.a.t}</span><b>${esc(n.a.n)}</b><span class="pix">${n.a.y} · ${n.a.s}/100</span></div>`
+        + (conns.length ? `<ul>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<li><i class="k-${l.kind}"></i>${esc(o.a.n)} <span>${esc(l.why.slice(0, 2).join(' · '))}</span></li>`; }).join('')}</ul>` : '<p>no strong links</p>');
+      tip.hidden = false;
+      moveTip(e);
+    })
+    .on('mousemove', moveTip)
+    .on('mouseleave blur', () => { tip.hidden = true; highlight(selected); })
+    .on('click', (e, n) => focusNode(n.id, true))
+    .on('keydown', (e, n) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusNode(n.id, true); } });
+  function moveTip(e) {
+    const b = host.getBoundingClientRect();
+    const x = (e.clientX ?? b.left + b.width / 2) - b.left, y = (e.clientY ?? b.top + b.height / 2) - b.top;
+    tip.style.left = `${Math.min(x + 16, b.width - 340)}px`;
+    tip.style.top = `${Math.min(y + 16, b.height - 200)}px`;
+  }
+  svg.on('click', (e) => { if (e.target === svg.node()) clearFocus(); });
+
+  function focusNode(id, zoomTo) {
+    const n = N.get(id);
+    if (!n) return;
+    selected = id;
     history.replaceState(null, '', `#${id}`);
-    renderList(); renderStage(); renderTimeline(); renderDossier();
+    highlight(id);
+    renderDossier(n);
+    if (zoomTo && n.x != null) {
+      const k = 1.6;
+      svg.transition().duration(650).call(zb.transform, zoomIdentity.translate(width * 0.42 - n.x * k, height / 2 - n.y * k).scale(k));
+    }
+  }
+  function clearFocus() {
+    selected = null;
+    history.replaceState(null, '', location.pathname);
+    highlight(null);
+    $('dossier').classList.remove('open');
   }
 
-  $('q').addEventListener('input', (e) => { st.q = e.target.value; renderList(); });
-  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focus(b.dataset.id); });
-  $('nodes').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focus(b.dataset.id); });
-  window.addEventListener('hashchange', () => focus(location.hash.slice(1)));
-  renderAll();
+  // ---------- dossier ----------
+  function renderDossier(n) {
+    const F = n.a;
+    const span = (F.ds || '').slice(0, 7) + (F.de && F.de.slice(0, 4) !== (F.ds || '').slice(0, 4) ? ` → ${F.de.slice(0, 7)}` : '');
+    const conns = links.filter((l) => l.source.id === n.id || l.target.id === n.id).sort((x, y) => y.w - x.w);
+    $('dossier-body').innerHTML = `
+      <div class="d-top"><span class="tier t-${F.t}">${F.t} · ${TIER_LABEL[F.t]}</span><span class="pix">${esc(span)}</span></div>
+      <h1>${esc(F.n)}</h1>${F.al.length ? `<p class="al">a.k.a. ${esc(F.al.join(' · '))}</p>` : ''}
+      <div class="score"><b>${F.s}</b><span>/100 severity</span></div>
+      <div class="dims">${F.d.map((v, i) => `<div class="dim"><span>${DIMS[i]}</span><span class="blks" role="img" aria-label="${DIMS[i]} ${v} of 5">${[0, 1, 2, 3, 4].map((j) => `<i class="${j < v ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</div>
+      <dl><dt>LOSS</dt><dd>${fmtUsd(F.loss)}</dd><dt>ACTOR</dt><dd>${esc(F.an.join(', ') || 'unattributed')}</dd><dt>CONFIDENCE</dt><dd>${esc(F.conf)}</dd><dt>TYPE</dt><dd>${esc(F.ct.join(' · '))}</dd></dl>
+      <p>${esc(F.sum)}</p>
+      ${F.why ? `<div class="sect"><span class="kicker">WHY IT MATTERS</span><p>${esc(F.why)}</p></div>` : ''}
+      <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
+      <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
+    $('dossier').classList.add('open');
+    $('dossier-body').scrollTop = 0;
+  }
+  $('dossier-body').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
+  $('dossier-close').addEventListener('click', clearFocus);
+
+  // ---------- controls ----------
+  const tiers = { S: true, A: true, B: true, C: true };
+  const applyTiers = () => {
+    nodeSel.classed('gone', (n) => !tiers[n.a.t]);
+    linkSel.classed('gone', (l) => !tiers[l.source.a.t] || !tiers[l.target.a.t]);
+  };
+  $('tier-chips').innerHTML = Object.keys(tiers).map((t) => `<button class="chip" data-t="${t}" aria-pressed="true"><span class="sw t-${t}"></span>${t} · ${TIER_LABEL[t]}</button>`).join('');
+  $('tier-chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; tiers[b.dataset.t] = !tiers[b.dataset.t]; b.setAttribute('aria-pressed', tiers[b.dataset.t]); applyTiers(); });
+  $('mode').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    mode = b.dataset.m;
+    document.querySelectorAll('#mode button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    svg.transition().duration(500).call(zb.transform, zoomIdentity);
+    applyMode();
+  });
+  $('reset').addEventListener('click', () => { clearFocus(); svg.transition().duration(500).call(zb.transform, zoomIdentity); });
+
+  const dl = $('attack-list');
+  dl.innerHTML = A.map((a) => `<option value="${esc(a.n)}"></option>`).join('');
+  $('q').addEventListener('change', (e) => {
+    const v = e.target.value.trim().toLowerCase();
+    const hit = A.find((a) => a.n.toLowerCase() === v) || A.find((a) => a.n.toLowerCase().includes(v) || a.id.includes(v) || a.ac.some((x) => x.includes(v)));
+    if (hit) focusNode(hit.id, true);
+  });
+
+  new ResizeObserver(() => {
+    width = host.clientWidth; height = host.clientHeight;
+    svg.attr('viewBox', `0 0 ${width} ${height}`);
+    applyMode();
+  }).observe(host);
+
+  // initial: let it settle, then honour #hash
+  setTimeout(() => { const h = location.hash.slice(1); if (N.has(h)) focusNode(h, true); }, 1400);
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (N.has(h) && h !== selected) focusNode(h, true); });
 }
