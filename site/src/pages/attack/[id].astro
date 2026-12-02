@@ -59,7 +59,7 @@ const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 1e9 ? `$${(n 
       <a class="back pix" href={`/#${a.id}`}>← back to network</a>
       <div class="ad-top">
         <span class={`tier t-${meta.severity.tier}`}>{sev.tier} · {TL[sev.tier]}</span>
-        <span class="pix dates">{a.dates.start}{a.dates.end ? ` → ${a.dates.end}` : ''}</span>
+        <span class="num dates">{a.dates.start}{a.dates.end ? ` → ${a.dates.end}` : ''}</span>
       </div>
       <h1>{a.name}</h1>
       {a.aliases?.length ? <p class="al">a.k.a. {a.aliases.slice(0, 5).join(' · ')}</p> : null}
@@ -109,12 +109,12 @@ const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 1e9 ? `$${(n 
         <ol class="st-list">
           {stages.map((s: any) => (
             <li id={`stage-${s.seq}`} class={s.amplifier ? 'st amp' : 'st'}>
-              <div class="st-n pix">{String(s.seq).padStart(2, '0')}</div>
+              <div class="st-n num">{String(s.seq).padStart(2, '0')}</div>
               <div class="st-b">
                 <div class="st-meta">
                   {tacticUrl(s.tactic) ? <a class="tac" href={tacticUrl(s.tactic)} target="_blank" rel="noopener">{tacticName(s.tactic)}</a> : <span class="tac">{tacticName(s.tactic)}</span>}
                   <span class="lay pix">{s.layer}</span>
-                  {s.when ? <span class="pix when">{s.when}</span> : null}
+                  {s.when ? <span class="num when">{s.when}</span> : null}
                   {s.confidence ? <span class={`conf c-${s.confidence}`}>{s.confidence}</span> : null}
                 </div>
                 <h3>{s.title}</h3>
@@ -188,7 +188,7 @@ const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 1e9 ? `$${(n 
   .ad-h .al { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 20px; align-items: flex-end; }
   .facts > div { display: flex; flex-direction: column; gap: 4px; }
-  .facts .big { font: 400 64px/.8 var(--f-pixel); color: var(--sig-hot); }
+  .facts .big { font: 400 70px/.8 var(--f-num); color: var(--sig-hot); }
   .facts b { font: 500 15px var(--f-body); color: #fff; }
   .facts span:not(.kicker) { font: 20px var(--f-pixel); color: var(--text-mute); }
   .facts small { font: 16px var(--f-pixel); color: var(--text-mute); }

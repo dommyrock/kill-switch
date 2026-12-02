@@ -68,17 +68,18 @@ import Base from '../layouts/Base.astro';
   .nd .halo { fill: none; stroke: var(--sig-hot); stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .8; transform-box: fill-box; transform-origin: center; }
   .nd.me .halo, .nd:hover .halo { animation: rot 18s linear infinite; }
   @keyframes rot { to { transform: rotate(360deg); } }
-  .nd .lbl { font: 14px var(--f-pixel); fill: #9a9a9a; paint-order: stroke; stroke: #050505; stroke-width: 4px; opacity: 0; pointer-events: none; }
-  .nd.hub .lbl { fill: #e6e6e6; font-size: 15px; }
-  .nd.named .lbl { opacity: 1; }
-  .nd:hover .lbl, .nd:focus-visible .lbl, .nd.me .lbl { opacity: 1; fill: #fff; }
-  .nd.t-S .lbl { fill: #fff; font-family: var(--f-title); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
-  .nd .score { font: 15px var(--f-pixel); fill: #fff; pointer-events: none; }
+  .labels { pointer-events: none; }
+  .lg .lbl { font: 14px var(--f-pixel); fill: #9a9a9a; paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; opacity: 0; }
+  .lg.hub .lbl { fill: #e6e6e6; font-size: 15px; }
+  .lg.t-S .lbl { fill: #fff; font-family: var(--f-title); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+  .lg.named .lbl { opacity: 1; }
+  .lg.hov .lbl, .lg.me .lbl { opacity: 1; fill: #fff; }
+  .nd .score { font: 17px var(--f-num); fill: #fff; pointer-events: none; }
   .nd:hover .dot, .nd:focus-visible .dot, .nd.me .dot { stroke: #fff; stroke-width: 2; }
-  .focusing .nd { opacity: .14; }
-  .focusing .nd.on { opacity: 1; }
-  .focusing .nd.on .lbl { opacity: 1; fill: #d6d6d6; }
-  .focusing .nd.me .lbl { opacity: 1; fill: #fff; }
+  .focusing .nd, .focusing .lg { opacity: .14; }
+  .focusing .nd.on, .focusing .lg.on, .lg.hov { opacity: 1; }
+  .ringed .lg.on .lbl { opacity: 1; fill: #d6d6d6; }   /* neighbour titles only in the collision-free ring */
+  .lg.me .lbl, .lg.hov .lbl { fill: #fff; }
   .gone { display: none; }
 
   .tip { position: absolute; z-index: 5; width: 320px; padding: 10px 12px; background: rgba(8,8,8,.94); border: 1px solid var(--line-2); box-shadow: 0 8px 30px rgba(0,0,0,.6); pointer-events: none; }
@@ -115,8 +116,8 @@ import Base from '../layouts/Base.astro';
   .d-body h1 { margin: 0; font: 600 28px/1.1 var(--f-title); color: #fff; padding-right: 30px; }
   .d-body .al { margin: -6px 0 0; font-size: 13px; color: var(--text-dim); }
   .d-body .score { display: flex; align-items: baseline; gap: 8px; }
-  .d-body .score b { font: 400 58px/.8 var(--f-pixel); color: var(--sig-hot); }
-  .d-body .score span { font: 20px var(--f-pixel); color: var(--text-mute); }
+  .d-body .score b { font: 400 64px/.8 var(--f-num); color: var(--sig-hot); }
+  .d-body .score span { font: 22px var(--f-num); color: var(--text-mute); }
   .dims { display: flex; flex-direction: column; gap: 6px; }
   .dim { display: flex; align-items: center; gap: 10px; }
   .dim > span:first-child { font: 10px var(--f-display); width: 88px; color: #b0b0b0; letter-spacing: .06em; }
@@ -129,14 +130,14 @@ import Base from '../layouts/Base.astro';
   .sect .kicker { color: var(--sig-hot); }
   .conn { display: grid; grid-template-columns: auto 1fr; gap: 2px 0; text-align: left; padding: 6px 4px; }
   .conn:hover { background: #140808; }
-  .conn .cn { font-size: 14px; color: #eee; } .conn .cn small { font: 15px var(--f-pixel); color: var(--text-mute); }
+  .conn .cn { font-size: 14px; color: #eee; } .conn .cn small { font: 17px var(--f-num); color: var(--text-mute); }
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
   .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .chain li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 5px 0; border-left: 1px dashed #3a3a3a; margin-left: 10px; padding-left: 10px; position: relative; }
   .chain li::before { content: ''; position: absolute; left: -4px; top: 11px; width: 7px; height: 7px; background: #555; }
   .chain li.amp::before { background: var(--sig-hot); box-shadow: 0 0 6px var(--sig); }
-  .chain .cs { font: 17px var(--f-pixel); color: #777; }
+  .chain .cs { font: 19px var(--f-num); color: #777; }
   .chain li.amp .cs { color: var(--sig-hot); }
   .chain .cb { font-size: 14px; color: #e6e6e6; line-height: 1.4; }
   .chain .cb small { display: block; font: 14px var(--f-pixel); color: var(--text-mute); }

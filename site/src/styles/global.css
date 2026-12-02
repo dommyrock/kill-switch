@@ -1,3 +1,4 @@
+@font-face { font-family: 'VT323'; src: url('/fonts/vt323-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 /* Pixelify Sans (SIL OFL 1.1, self-hosted) — one typeface everywhere, three optical sizes */
 @font-face { font-family: 'Pixelify'; src: url('/fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 100%; }
 @font-face { font-family: 'Pixelify'; src: url('/fonts/pixelify-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; size-adjust: 100%; }
@@ -31,6 +32,7 @@
   --f-title: 'Pixelify', monospace;         /* titles */
   --f-pixel: 'Pixelify Px', monospace;      /* numbers, dense meta text */
   --f-body: 'Pixelify', monospace;          /* body */
+  --f-num: 'VT323', monospace;              /* numbers: squared, legible digits */
 }
 
 * { box-sizing: border-box; }
@@ -53,7 +55,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav a, .tog { font-family: var(--f-display); font-size: 13px; padding: 8px 12px; color: #cfcfcf; border: 1px solid var(--line-2); text-decoration: none; background: rgba(5,5,5,.5); min-height: 36px; display: inline-flex; align-items: center; }
 .nav a[aria-current="page"], .tog[aria-pressed="true"] { color: var(--text-hi); background: #2a0b09; border-color: var(--sig); }
 .spacer { flex: 1 1 auto; }
-.stats { font-family: var(--f-pixel); font-size: 20px; color: var(--text-dim); }
+.stats { font-family: var(--f-num); font-size: 20px; color: var(--text-dim); }
 
 /* shared bits */
 .chip { font-family: var(--f-display); font-size: 11px; letter-spacing: .06em; padding: 6px 10px; min-height: 32px; border: 1px solid var(--line-2); color: #cfcfcf; background: rgba(5,5,5,.6); }
@@ -63,6 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tier { font-family: var(--f-display); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
 .t-S { background: var(--tier-S); } .t-A { background: var(--tier-A); } .t-B { background: var(--tier-B); } .t-C { background: var(--tier-C); }
 .pix { font-family: var(--f-pixel); }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

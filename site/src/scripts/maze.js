@@ -78,6 +78,7 @@ export async function initMaze() {
   const root = svg.append('g');
   const gLinks = root.append('g').attr('class', 'links');
   const gNodes = root.append('g').attr('class', 'nodes');
+  const gLabels = root.append('g').attr('class', 'labels').attr('aria-hidden', 'true'); // titles above every node
 
   const linkSel = gLinks.selectAll('path').data(links).join('path').attr('class', (l) => `lk lk-${l.kind}`).style('--w', (l) => Math.min(2.4, 1 + l.w * 0.2).toFixed(2));
   const nodeSel = gNodes.selectAll('g').data(nodes).join('g')
@@ -86,7 +87,9 @@ export async function initMaze() {
     .attr('aria-label', (n) => `${n.a.n}, ${n.a.y}, tier ${n.a.t}, severity ${n.a.s}`);
   nodeSel.filter((n) => n.a.t === 'S').append('circle').attr('class', 'halo').attr('r', (n) => n.r + 7);
   nodeSel.append('circle').attr('class', 'dot').attr('r', (n) => n.r);
-  const textSel = nodeSel.append('text').attr('class', 'lbl').attr('x', (n) => n.r + 6).attr('dy', '0.35em').text((n) => (n.a.n.length > 36 ? n.a.n.slice(0, 34).trimEnd() + '…' : n.a.n));
+  const labelSel = gLabels.selectAll('g').data(nodes).join('g')
+    .attr('class', (n) => `lg t-${n.a.t}${n.hub ? ' hub' : ''}${n.a.s >= LABEL_MIN ? ' named' : ''}`);
+  const textSel = labelSel.append('text').attr('class', 'lbl').attr('x', (n) => n.r + 6).attr('dy', '0.35em').text((n) => (n.a.n.length > 36 ? n.a.n.slice(0, 34).trimEnd() + '…' : n.a.n));
   nodeSel.filter((n) => n.hub).append('text').attr('class', 'score').attr('text-anchor', 'middle').attr('dy', '0.36em').text((n) => n.a.s);
 
   // ---------- simulation ----------
@@ -138,6 +141,7 @@ export async function initMaze() {
     if (force !== true && sim.alpha() > 0.08 && (tickN++ & 1)) return; // halve SVG writes while the layout is hot
     linkSel.attr('d', curve);
     nodeSel.attr('transform', (n) => `translate(${n.x},${n.y})`);
+    labelSel.attr('transform', (n) => `translate(${n.x},${n.y})`);
   }
 
   // ---------- zoom / drag ----------
@@ -169,19 +173,21 @@ export async function initMaze() {
     const nb = id ? neighbors.get(id) : null;
     host.classList.toggle('focusing', !!id);
     nodeSel.classed('on', (n) => !!id && (n.id === id || nb.has(n.id))).classed('me', (n) => n.id === id);
+    labelSel.classed('on', (n) => !!id && (n.id === id || nb.has(n.id))).classed('me', (n) => n.id === id);
     linkSel.classed('on', (l) => !!id && (l.source.id === id || l.target.id === id));
   }
   nodeSel
     .on('mouseenter focus', (e, n) => {
       highlight(n.id);
+      labelSel.classed('hov', (m) => m === n);
       const conns = links.filter((l) => l.source.id === n.id || l.target.id === n.id).sort((x, y) => y.w - x.w).slice(0, 5);
-      tip.innerHTML = `<div class="tip-h"><span class="tier t-${n.a.t}">${n.a.t}</span><b>${esc(n.a.n)}</b><span class="pix">${n.a.y} · ${n.a.s}/100</span></div>`
+      tip.innerHTML = `<div class="tip-h"><span class="tier t-${n.a.t}">${n.a.t}</span><b>${esc(n.a.n)}</b><span class="num">${n.a.y} · ${n.a.s}/100</span></div>`
         + (conns.length ? `<ul>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<li><i class="k-${l.kind}"></i>${esc(o.a.n)} <span>${esc(l.why.slice(0, 2).join(' · '))}</span></li>`; }).join('')}</ul>` : '<p>no strong links</p>');
       tip.hidden = false;
       moveTip(e);
     })
     .on('mousemove', moveTip)
-    .on('mouseleave blur', () => { tip.hidden = true; highlight(selected); })
+    .on('mouseleave blur', () => { tip.hidden = true; labelSel.classed('hov', false); highlight(selected); })
     .on('click', (e, n) => focusNode(n.id, true))
     .on('keydown', (e, n) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusNode(n.id, true); } });
   function moveTip(e) {
@@ -200,6 +206,7 @@ export async function initMaze() {
     ring.forEach((m) => { m.fx = null; m.fy = null; });
     textSel.attr('x', (m) => m.r + 6).attr('text-anchor', 'start');
     ring = [];
+    host.classList.remove('ringed');
   }
   function layoutRing(n) {
     releaseRing();
@@ -225,6 +232,7 @@ export async function initMaze() {
     });
     n.fx = cx; n.fy = cy;
     ring = [n, ...nb];
+    host.classList.add('ringed');
     // titles point outward from the ring
     targets.forEach(({ m, left }) => {
       textSel.filter((t) => t === m).attr('x', left ? -(m.r + 6) : m.r + 6).attr('text-anchor', left ? 'end' : 'start');
@@ -272,7 +280,7 @@ export async function initMaze() {
     const conns = links.filter((l) => l.source.id === n.id || l.target.id === n.id).sort((x, y) => y.w - x.w);
     $('dossier-body').scrollTop = 0;
     $('dossier-body').innerHTML = `
-      <div class="d-top"><span class="tier t-${F.t}">${F.t} · ${TIER_LABEL[F.t]}</span><span class="pix">${esc(span)}</span></div>
+      <div class="d-top"><span class="tier t-${F.t}">${F.t} · ${TIER_LABEL[F.t]}</span><span class="num">${esc(span)}</span></div>
       <h1>${esc(F.n)}</h1>${F.al.length ? `<p class="al">a.k.a. ${esc(F.al.join(' · '))}</p>` : ''}
       <div class="score"><b>${F.s}</b><span>/100 severity</span></div>
       <div class="dims">${F.d.map((v, i) => `<div class="dim"><span>${DIMS[i]}</span><span class="blks" role="img" aria-label="${DIMS[i]} ${v} of 5">${[0, 1, 2, 3, 4].map((j) => `<i class="${j < v ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</div>
@@ -293,6 +301,7 @@ export async function initMaze() {
   const tiers = { S: true, A: true, B: true, C: true };
   const applyTiers = () => {
     nodeSel.classed('gone', (n) => !tiers[n.a.t]);
+    labelSel.classed('gone', (n) => !tiers[n.a.t]);
     linkSel.classed('gone', (l) => !tiers[l.source.a.t] || !tiers[l.target.a.t]);
   };
   $('tier-chips').innerHTML = Object.keys(tiers).map((t) => `<button class="chip" data-t="${t}" aria-pressed="true"><span class="sw t-${t}"></span>${t} · ${TIER_LABEL[t]}</button>`).join('');
