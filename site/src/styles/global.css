@@ -1,17 +1,7 @@
+/* VT323 (SIL OFL 1.1, self-hosted) — the single typeface of the site, in two optical sizes */
 @font-face { font-family: 'VT323'; src: url('/fonts/vt323-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-/* Pixelify Sans (SIL OFL 1.1, self-hosted) — one typeface everywhere, three optical sizes */
-@font-face { font-family: 'Pixelify'; src: url('/fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 100%; }
-@font-face { font-family: 'Pixelify'; src: url('/fonts/pixelify-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; size-adjust: 100%; }
-@font-face { font-family: 'Pixelify'; src: url('/fonts/pixelify-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; size-adjust: 100%; }
-@font-face { font-family: 'Pixelify'; src: url('/fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; size-adjust: 100%; }
-@font-face { font-family: 'Pixelify Px'; src: url('/fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 76%; }
-@font-face { font-family: 'Pixelify Px'; src: url('/fonts/pixelify-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; size-adjust: 76%; }
-@font-face { font-family: 'Pixelify Px'; src: url('/fonts/pixelify-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; size-adjust: 76%; }
-@font-face { font-family: 'Pixelify Px'; src: url('/fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; size-adjust: 76%; }
-@font-face { font-family: 'Pixelify Caps'; src: url('/fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 118%; }
-@font-face { font-family: 'Pixelify Caps'; src: url('/fonts/pixelify-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; size-adjust: 118%; }
-@font-face { font-family: 'Pixelify Caps'; src: url('/fonts/pixelify-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; size-adjust: 118%; }
-@font-face { font-family: 'Pixelify Caps'; src: url('/fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; size-adjust: 118%; }
+@font-face { font-family: 'VT323 Text'; src: url('/fonts/vt323-latin-400-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; size-adjust: 128%; }
+
 
 :root {
   --bg: #050505;
@@ -28,14 +18,15 @@
   --tier-A: #c81e17;
   --tier-B: #8a1a14;
   --tier-C: #4d1612;
-  --f-display: 'Pixelify Caps', monospace;  /* small uppercase labels */
-  --f-title: 'Pixelify', monospace;         /* titles */
-  --f-pixel: 'Pixelify Px', monospace;      /* numbers, dense meta text */
-  --f-body: 'Pixelify', monospace;          /* body */
-  --f-num: 'VT323', monospace;              /* numbers: squared, legible digits */
+  --f-display: 'VT323 Text', monospace;  /* small uppercase labels */
+  --f-title: 'VT323 Text', monospace;  /* titles */
+  --f-pixel: 'VT323', monospace;  /* dense meta text */
+  --f-body: 'VT323 Text', monospace;  /* body */
+  --f-num: 'VT323', monospace;  /* numbers */
 }
 
 * { box-sizing: border-box; }
+html { font-synthesis: none; -webkit-font-smoothing: auto; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--f-body); }
 a { color: var(--sig-hot); }
 a:hover { color: #ff8a80; }
