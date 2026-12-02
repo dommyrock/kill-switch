@@ -79,14 +79,14 @@ export async function initMaze() {
   const gLinks = root.append('g').attr('class', 'links');
   const gNodes = root.append('g').attr('class', 'nodes');
 
-  const linkSel = gLinks.selectAll('path').data(links).join('path').attr('class', (l) => `lk lk-${l.kind}`);
+  const linkSel = gLinks.selectAll('path').data(links).join('path').attr('class', (l) => `lk lk-${l.kind}`).style('--w', (l) => Math.min(2.4, 1 + l.w * 0.2).toFixed(2));
   const nodeSel = gNodes.selectAll('g').data(nodes).join('g')
     .attr('class', (n) => `nd t-${n.a.t}${n.hub ? ' hub' : ''}${n.a.s >= LABEL_MIN ? ' named' : ''}`)
     .attr('tabindex', 0).attr('role', 'button')
     .attr('aria-label', (n) => `${n.a.n}, ${n.a.y}, tier ${n.a.t}, severity ${n.a.s}`);
   nodeSel.filter((n) => n.a.t === 'S').append('circle').attr('class', 'halo').attr('r', (n) => n.r + 7);
   nodeSel.append('circle').attr('class', 'dot').attr('r', (n) => n.r);
-  nodeSel.append('text').attr('class', 'lbl').attr('x', (n) => n.r + 6).attr('dy', '0.35em').text((n) => n.a.n);
+  const textSel = nodeSel.append('text').attr('class', 'lbl').attr('x', (n) => n.r + 6).attr('dy', '0.35em').text((n) => (n.a.n.length > 36 ? n.a.n.slice(0, 34).trimEnd() + '…' : n.a.n));
   nodeSel.filter((n) => n.hub).append('text').attr('class', 'score').attr('text-anchor', 'middle').attr('dy', '0.36em').text((n) => n.a.s);
 
   // ---------- simulation ----------
@@ -98,9 +98,10 @@ export async function initMaze() {
     .force('parent', forceLink(parentLinks).id((n) => n.id).distance((l) => l.target.r + 26 + l.source.r).strength(0.55))
     .force('charge', forceManyBody().strength((n) => (n.hub ? -520 : -60)))
     .force('collide', forceCollide((n) => n.r + (n.hub ? 18 : 5)).iterations(2))
-    .on('tick', ticked);
+    .on('tick', ticked)
+    .stop();
 
-  function applyMode() {
+  function applyMode(alpha = 0.6, run = true) {
     if (mode === 'clusters') {
       sim.force('radial', forceRadial((n) => (n.hub ? (1 - n.a.s / 100) * R() * 1.25 : R() * 0.95), width / 2, height / 2).strength((n) => (n.hub ? 0.35 : 0.04)));
       sim.force('x', forceX(width / 2).strength(0.015)).force('y', forceY(height / 2).strength(0.02));
@@ -115,7 +116,8 @@ export async function initMaze() {
     }
     $('axis').hidden = mode !== 'timeline';
     if (mode === 'timeline') drawAxis();
-    sim.alpha(0.9).restart();
+    sim.alpha(alpha);
+    if (run) sim.restart();
   }
 
   function drawAxis() {
@@ -131,16 +133,29 @@ export async function initMaze() {
     const mx = (sx + tx) / 2 - (dy / len) * bend, my = (sy + ty) / 2 + (dx / len) * bend;
     return `M${sx},${sy}Q${mx},${my} ${tx},${ty}`;
   }
-  function ticked() {
+  let tickN = 0;
+  function ticked(force) {
+    if (force !== true && sim.alpha() > 0.08 && (tickN++ & 1)) return; // halve SVG writes while the layout is hot
     linkSel.attr('d', curve);
     nodeSel.attr('transform', (n) => `translate(${n.x},${n.y})`);
   }
 
   // ---------- zoom / drag ----------
-  const zb = zoom().scaleExtent([0.35, 5]).on('zoom', (e) => {
-    root.attr('transform', e.transform);
-    host.classList.toggle('zoomed', e.transform.k > 1.5);
-  });
+  // Zoom/pan is applied as a CSS transform on the <svg> (compositor-only, no SVG re-raster per frame)
+  // and committed to the <g> transform when the gesture/transition ends.
+  let committed = zoomIdentity;
+  const zb = zoom().scaleExtent([0.35, 5])
+    .on('start', () => { svg.style('will-change', 'transform'); window.dispatchEvent(new CustomEvent('nnp:busy', { detail: true })); })
+    .on('zoom', (e) => {
+      const t = e.transform, k = t.k / committed.k;
+      svg.style('transform', `translate(${t.x - committed.x * k}px,${t.y - committed.y * k}px) scale(${k})`);
+    })
+    .on('end', (e) => {
+      committed = e.transform;
+      root.attr('transform', committed);
+      svg.style('transform', null).style('will-change', null);
+      window.dispatchEvent(new CustomEvent('nnp:busy', { detail: false }));
+    });
   svg.call(zb).on('dblclick.zoom', null);
   nodeSel.call(drag()
     .on('start', (e, n) => { if (!e.active) sim.alphaTarget(0.25).restart(); n.fx = n.x; n.fy = n.y; })
@@ -177,6 +192,55 @@ export async function initMaze() {
   }
   svg.on('click', (e) => { if (e.target === svg.node()) clearFocus(); });
 
+  // ---------- ego ring: focused attack + its neighbours laid out so titles never collide ----------
+  let ring = []; // nodes currently pinned into the ring (incl. the focused one)
+  let anim = 0;
+  function releaseRing() {
+    cancelAnimationFrame(anim);
+    ring.forEach((m) => { m.fx = null; m.fy = null; });
+    textSel.attr('x', (m) => m.r + 6).attr('text-anchor', 'start');
+    ring = [];
+  }
+  function layoutRing(n) {
+    releaseRing();
+    const nb = [...neighbors.get(n.id)].map((id) => N.get(id)).filter((m) => tiers[m.a.t]);
+    const cx = n.x, cy = n.y;
+    // two columns: left half / right half by current x (minimal travel), each stacked by current y.
+    // every node gets a vertical slot as tall as it needs, so titles never collide.
+    nb.sort((p, q) => p.x - q.x);
+    const half = Math.ceil(nb.length / 2);
+    const sides = [nb.slice(0, half), nb.slice(half)].map((col) => col.sort((p, q) => p.y - q.y));
+    const slot = (m) => Math.max(26, 2 * m.r + 8);
+    const colH = sides.map((col) => col.reduce((h, m) => h + slot(m), 0));
+    const R = Math.max(150, n.r + 70, Math.max(...colH, 0) / 2 + 30);
+    const targets = [];
+    sides.forEach((col, side) => {
+      let y = cy - colH[side] / 2;
+      col.forEach((m) => {
+        const h = slot(m); const yy = y + h / 2; y += h;
+        const dy = yy - cy;
+        const dx = Math.sqrt(Math.max(R * R - dy * dy, (R * 0.35) ** 2));
+        targets.push({ m, left: side === 0, x: cx + (side === 0 ? -dx : dx), y: yy, x0: m.x, y0: m.y });
+      });
+    });
+    n.fx = cx; n.fy = cy;
+    ring = [n, ...nb];
+    // titles point outward from the ring
+    targets.forEach(({ m, left }) => {
+      textSel.filter((t) => t === m).attr('x', left ? -(m.r + 6) : m.r + 6).attr('text-anchor', left ? 'end' : 'start');
+    });
+    const t0 = performance.now(), DUR = 520;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+      targets.forEach(({ m, x, y, x0, y0 }) => { m.fx = m.x = x0 + (x - x0) * e; m.fy = m.y = y0 + (y - y0) * e; });
+      ticked();
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+    sim.alpha(0.15).restart();
+    return R;
+  }
+
   function focusNode(id, zoomTo) {
     const n = N.get(id);
     if (!n) return;
@@ -184,9 +248,12 @@ export async function initMaze() {
     history.replaceState(null, '', `#${id}`);
     highlight(id);
     renderDossier(n);
-    if (zoomTo && n.x != null) {
-      const k = 1.6;
-      svg.transition().duration(650).call(zb.transform, zoomIdentity.translate(width * 0.42 - n.x * k, height / 2 - n.y * k).scale(k));
+    if (n.x == null) return;
+    const R = layoutRing(n);
+    if (zoomTo) {
+      const visibleW = width - Math.min(420, width * 0.5);
+      const k = Math.max(0.45, Math.min(1.4, visibleW / (2 * (R + 340)), height / (2 * (R + 40))));
+      svg.transition().duration(650).call(zb.transform, zoomIdentity.translate(visibleW / 2 - n.x * k, height / 2 - n.y * k).scale(k));
     }
   }
   function clearFocus() {
@@ -194,6 +261,8 @@ export async function initMaze() {
     history.replaceState(null, '', location.pathname);
     highlight(null);
     $('dossier').classList.remove('open');
+    releaseRing();
+    sim.alpha(0.4).restart();
   }
 
   // ---------- dossier ----------
@@ -201,6 +270,7 @@ export async function initMaze() {
     const F = n.a;
     const span = (F.ds || '').slice(0, 7) + (F.de && F.de.slice(0, 4) !== (F.ds || '').slice(0, 4) ? ` → ${F.de.slice(0, 7)}` : '');
     const conns = links.filter((l) => l.source.id === n.id || l.target.id === n.id).sort((x, y) => y.w - x.w);
+    $('dossier-body').scrollTop = 0;
     $('dossier-body').innerHTML = `
       <div class="d-top"><span class="tier t-${F.t}">${F.t} · ${TIER_LABEL[F.t]}</span><span class="pix">${esc(span)}</span></div>
       <h1>${esc(F.n)}</h1>${F.al.length ? `<p class="al">a.k.a. ${esc(F.al.join(' · '))}</p>` : ''}
@@ -215,7 +285,6 @@ export async function initMaze() {
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
     $('dossier').classList.add('open');
-    $('dossier-body').scrollTop = 0;
   }
   $('dossier-body').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
   $('dossier-close').addEventListener('click', clearFocus);
@@ -233,7 +302,7 @@ export async function initMaze() {
     mode = b.dataset.m;
     document.querySelectorAll('#mode button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     svg.transition().duration(500).call(zb.transform, zoomIdentity);
-    applyMode();
+    applyMode(0.7);
   });
   $('reset').addEventListener('click', () => { clearFocus(); svg.transition().duration(500).call(zb.transform, zoomIdentity); });
 
@@ -245,13 +314,25 @@ export async function initMaze() {
     if (hit) focusNode(hit.id, true);
   });
 
+  // settle the layout off-screen (chunked so the main thread stays responsive), then show it already calm
+  let settled = false;
+  function settle() {
+    for (let i = 0; i < 60 && sim.alpha() > 0.04; i++) sim.tick();
+    if (sim.alpha() > 0.04) return requestAnimationFrame(settle);
+    ticked(true);
+    settled = true;
+    host.classList.add('ready');
+    sim.alphaTarget(0).alpha(0.03).restart();
+    const h = location.hash.slice(1); if (N.has(h)) focusNode(h, true);
+  }
+  let first = true;
   new ResizeObserver(() => {
     width = host.clientWidth; height = host.clientHeight;
     svg.attr('viewBox', `0 0 ${width} ${height}`);
-    applyMode();
+    if (first) { first = false; applyMode(0.9, false); requestAnimationFrame(settle); }
+    else applyMode(0.3);
   }).observe(host);
 
   // initial: let it settle, then honour #hash
-  setTimeout(() => { const h = location.hash.slice(1); if (N.has(h)) focusNode(h, true); }, 1400);
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (N.has(h) && h !== selected) focusNode(h, true); });
 }

@@ -12,17 +12,16 @@ const links = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} · kill-switch</title>
+  <title>{title} · killswitch</title>
   <link rel="preload" href="/fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  {page !== 'attack' && <link rel="preload" href="/data.json" as="fetch" crossorigin />}
 </head>
 <body>
   <div class="fx-bg" id="fx-bg"></div>
-  <div class="fx-scan" aria-hidden="true"></div>
-  <div class="fx-vig" aria-hidden="true"></div>
   <div class="app">
     <header class="top">
-      <a class="brand" href="/">KILL-<span>SWITCH</span></a>
+      <a class="brand" href="/">KILL<span>SWITCH</span></a>
       <nav class="nav" aria-label="Views">
         {links.map((l) => <a href={l.href} aria-current={l.id === page ? 'page' : undefined}>{l.label}</a>)}
       </nav>
@@ -36,11 +35,16 @@ const links = [
     const host = document.getElementById('fx-bg')!;
     const FIBERS = {
       glowColor: '#b8b8b8', secondaryColor: '#5c5c5c', lineColor: '#f2f2f2', gradient: 'depth',
-      layers: 3, twist: 1.2, threads: 72, fiberStyle: 'dots', depthOfField: 0.85, particles: 0.45,
+      layers: 3, twist: 1.2, threads: 48, fiberStyle: 'dots', depthOfField: 0.85, particles: 0.45,
       sparkle: 0.5, glow: 0.75, brightness: 0.85, vignette: 0.35, grain: 0.06, rotation: 18,
-      hoverEffect: 'focus', mouseInteraction: true, pulseOnClick: true, intro: true,
+      hoverEffect: 'focus', mouseInteraction: true, pulseOnClick: true, intro: true, dpr: 1, maxFps: 30,
     };
-    mountGhostFibers(host, FIBERS);
+    // start after first paint so it never delays content; pause while the network zooms/drags
+    const start = () => {
+      const fx = mountGhostFibers(host, FIBERS);
+      window.addEventListener('nnp:busy', (e) => fx.update({ paused: (e as CustomEvent).detail }));
+    };
+    ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 600 }) : setTimeout(start, 200);
   </script>
 </body>
 </html>

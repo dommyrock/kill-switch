@@ -48,11 +48,11 @@ import Base from '../layouts/Base.astro';
   .tmap-box { padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-x: auto; }
   .tmap { position: relative; min-width: 900px; }
   .tflows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-  .flow { fill: none; stroke-linecap: round; stroke-dasharray: 1 5; animation: march 2.4s linear infinite; }
+  .flow { fill: none; stroke-linecap: round; stroke-dasharray: 1 5; animation: march 2.4s linear 2; }
   .flow.out { stroke: #ff5a50; opacity: .55; }
   .flow.in { stroke: #d8d8d8; opacity: .45; }
   @keyframes march { to { stroke-dashoffset: -12 } }
-  #tiles { position: relative; z-index: 1; display: grid; gap: 3px; }
+  #tiles { position: relative; z-index: 1; display: grid; gap: 3px; aspect-ratio: 40 / 20; align-content: start; }
   .tile { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font: 13px/1 var(--f-pixel); color: #6d6d6d; background: rgba(255,255,255,.035); border: 1px solid transparent; position: relative; z-index: 1; }
   .tile.hit { color: #fff; cursor: pointer; }
   .tile.adv { border-color: #d8d8d8; }
@@ -78,7 +78,7 @@ import Base from '../layouts/Base.astro';
   .whw-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
   .whw h2 { margin: 0; font: 600 18px var(--f-title); color: #fff; }
   .whw .sub { font-size: 17px; color: var(--text-mute); }
-  .whw-scroll { overflow-x: auto; }
+  .whw-scroll { overflow-x: auto; min-height: 268px; }
   #whw { border-collapse: separate; border-spacing: 3px; font-family: var(--f-pixel); min-width: 760px; width: 100%; }
   #whw th { font: 10px var(--f-display); color: #b5b5b5; letter-spacing: .05em; padding: 4px 6px; text-align: center; vertical-align: bottom; }
   #whw th.rh { text-align: left; white-space: nowrap; }
@@ -88,7 +88,7 @@ import Base from '../layouts/Base.astro';
   #whw td.z { color: #3a3a3a; background: rgba(13,13,13,.8); }
   #whw td.tot { color: var(--sig-hot); }
 
-  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .split { min-height: 132px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .stat { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
   .stat b { font: 400 44px/.9 var(--f-pixel); }
   .stat .bar { height: 8px; background: #1a1a1a; }

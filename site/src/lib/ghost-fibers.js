@@ -476,7 +476,7 @@ const DEFAULTS = {
   thickness: 1, flow: 0.4, fiberStyle: 'dots', tips: 0, foldGlow: 1, perspective: 0.65, depthOfField: 0.85,
   focusDepth: 0, particles: 0.5, sparkle: 0.5, glow: 0.8, brightness: 1, vignette: 0.3, grain: 0.06,
   mouseInteraction: true, hoverEffect: 'focus', mouseStrength: 1, pulseOnClick: true, intro: true, lightMode: false,
-  paused: false, dpr: undefined
+  paused: false, dpr: undefined, maxFps: 60
 };
 
 const normalize = (p) => ({
@@ -516,7 +516,8 @@ const normalize = (p) => ({
   intro: p.intro,
   lightMode: p.lightMode,
   paused: p.paused,
-  dpr: p.dpr
+  dpr: p.dpr,
+  maxFps: Math.max(10, p.maxFps || 60)
 });
 
 export function mountGhostFibers(container, props = {}) {
@@ -816,10 +817,14 @@ export function mountGhostFibers(container, props = {}) {
     gl.bindVertexArray(null);
   };
 
+  let lastDraw = 0;
   const frame = (now) => {
     raf = 0;
     if (!alive || !visible || document.hidden) return;
     const s = settingsRef.current;
+    // frame cap: skip this rAF entirely if we drew too recently (keeps GPU free for the UI)
+    if (now - lastDraw < 1000 / s.maxFps - 2) { raf = requestAnimationFrame(frame); return; }
+    lastDraw = now;
     const elapsed = last ? (now - last) / 1000 : 1 / 60;
     const dt = Math.min(0.05, elapsed);
     last = now;
