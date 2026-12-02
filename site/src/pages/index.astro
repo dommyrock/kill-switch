@@ -63,24 +63,24 @@ import Base from '../layouts/Base.astro';
   .nd.t-C .dot { fill: #2a0d0b; stroke: #6b1a15; }
   .nd .halo { fill: none; stroke: var(--sig-hot); stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .8; animation: rot 18s linear infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes rot { to { transform: rotate(360deg); } }
-  .nd .lbl { font: 17px var(--f-pixel); fill: #9a9a9a; paint-order: stroke; stroke: #050505; stroke-width: 4px; opacity: 0; pointer-events: none; }
-  .nd.hub .lbl { fill: #e6e6e6; font-size: 19px; }
+  .nd .lbl { font: 14px var(--f-pixel); fill: #9a9a9a; paint-order: stroke; stroke: #050505; stroke-width: 4px; opacity: 0; pointer-events: none; }
+  .nd.hub .lbl { fill: #e6e6e6; font-size: 15px; }
   .nd.named .lbl { opacity: 1; }
   .nd:hover .lbl, .nd:focus-visible .lbl, .nd.me .lbl { opacity: 1; fill: #fff; }
-  .nd.t-S .lbl { fill: #fff; font-family: var(--f-title); font-weight: 600; font-size: 16px; letter-spacing: .02em; }
+  .nd.t-S .lbl { fill: #fff; font-family: var(--f-title); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
   .nd .score { font: 15px var(--f-pixel); fill: #fff; pointer-events: none; }
   .nd:hover .dot, .nd:focus-visible .dot, .nd.me .dot { stroke: #fff; stroke-width: 2; }
   .focusing .nd { opacity: .14; }
   .focusing .nd.on { opacity: 1; }
-  .focusing .nd.on .lbl { opacity: 1; fill: #fff; }
+  .focusing .nd.me .lbl { opacity: 1; fill: #fff; }
   .gone { display: none; }
 
   .tip { position: absolute; z-index: 5; width: 320px; padding: 10px 12px; background: rgba(8,8,8,.94); border: 1px solid var(--line-2); box-shadow: 0 8px 30px rgba(0,0,0,.6); pointer-events: none; }
   .tip-h { display: flex; align-items: center; gap: 8px; }
   .tip-h .tier { width: 20px; height: 20px; font-size: 11px; flex: none; }
-  .tip-h b { font: 500 13px var(--f-body); color: #fff; flex: 1; }
+  .tip-h b { font: 600 14px var(--f-body); color: #fff; flex: 1; }
   .tip-h .pix { font-size: 16px; color: var(--text-mute); }
-  .tip ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #ddd; }
+  .tip ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: #ddd; }
   .tip li span { color: var(--text-mute); }
   .tip p { margin: 6px 0 0; font-size: 12px; color: var(--text-mute); }
   i[class^="k-"] { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
@@ -107,7 +107,7 @@ import Base from '../layouts/Base.astro';
   .d-top .tier { font-size: 12px; padding: 6px 10px; letter-spacing: .06em; }
   .d-top .pix { font-size: 18px; color: var(--text-dim); }
   .d-body h1 { margin: 0; font: 600 28px/1.1 var(--f-title); color: #fff; padding-right: 30px; }
-  .d-body .al { margin: -6px 0 0; font-size: 12px; color: var(--text-dim); }
+  .d-body .al { margin: -6px 0 0; font-size: 13px; color: var(--text-dim); }
   .d-body .score { display: flex; align-items: baseline; gap: 8px; }
   .d-body .score b { font: 400 58px/.8 var(--f-pixel); color: var(--sig-hot); }
   .d-body .score span { font: 20px var(--f-pixel); color: var(--text-mute); }
@@ -115,15 +115,15 @@ import Base from '../layouts/Base.astro';
   .dim { display: flex; align-items: center; gap: 10px; }
   .dim > span:first-child { font: 10px var(--f-display); width: 88px; color: #b0b0b0; letter-spacing: .06em; }
   .blks { display: flex; gap: 3px; } .blks i { width: 14px; height: 9px; background: #2a2a2a; } .blks i.on { background: var(--sig); }
-  .d-body dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: 13px; }
+  .d-body dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: 14.5px; }
   .d-body dt { font: 10px var(--f-display); color: var(--text-dim); padding-top: 3px; }
   .d-body dd { margin: 0; color: #fff; }
-  .d-body p { margin: 0; font-size: 13px; line-height: 1.6; color: #cfcfcf; }
+  .d-body p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #d6d6d6; }
   .sect { border-top: 1px dashed var(--line-2); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
   .sect .kicker { color: var(--sig-hot); }
   .conn { display: grid; grid-template-columns: auto 1fr; gap: 2px 0; text-align: left; padding: 6px 4px; }
   .conn:hover { background: #140808; }
-  .conn .cn { font-size: 13px; color: #eee; } .conn .cn small { font: 15px var(--f-pixel); color: var(--text-mute); }
+  .conn .cn { font-size: 14px; color: #eee; } .conn .cn small { font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
   .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -132,12 +132,12 @@ import Base from '../layouts/Base.astro';
   .chain li.amp::before { background: var(--sig-hot); box-shadow: 0 0 6px var(--sig); }
   .chain .cs { font: 17px var(--f-pixel); color: #777; }
   .chain li.amp .cs { color: var(--sig-hot); }
-  .chain .cb { font-size: 12.5px; color: #e6e6e6; line-height: 1.4; }
+  .chain .cb { font-size: 14px; color: #e6e6e6; line-height: 1.4; }
   .chain .cb small { display: block; font: 14px var(--f-pixel); color: var(--text-mute); }
   .chain .cb b { color: var(--sig-hot); font-weight: 400; }
   .full { font: 11px var(--f-display); letter-spacing: .05em; color: var(--sig-hot); text-decoration: none; border: 1px solid var(--line-2); padding: 10px 12px; text-align: center; margin-top: 4px; }
   .full:hover { border-color: var(--sig); color: #fff; }
-  .d-body ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; }
+  .d-body ul { margin: 0; padding-left: 16px; font-size: 13.5px; line-height: 1.55; }
   .d-body .pub { color: var(--text-mute); }
 </style>
 
