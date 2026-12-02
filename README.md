@@ -1,10 +1,12 @@
-# not-not-petya
+# killswitch
+
+**Live:** https://kill-switch.pages.dev
 
 A sourced, structured dataset of the most consequential cyber attacks in history (1988 → 2026),
 built to drive network, map and timeline views of how attacks relate: shared actors, shared
 tooling and exploits, the system layers they hit, and where in the world they landed.
 
-Named after NotPetya (2017): the wiper dressed as ransomware, and the most destructive attack in this dataset.
+Started as *not-not-petya*, after NotPetya (2017): the wiper dressed as ransomware, and the most destructive attack in this dataset.
 
 ## What's here (v0.1, 2026-11-30)
 
