@@ -67,7 +67,7 @@ import Base from '../layouts/Base.astro';
   .nd.hub .lbl { fill: #e6e6e6; font-size: 19px; }
   .nd.named .lbl { opacity: 1; }
   .nd:hover .lbl, .nd:focus-visible .lbl, .nd.me .lbl { opacity: 1; fill: #fff; }
-  .nd.t-S .lbl { fill: #fff; font-family: var(--f-display); font-size: 14px; letter-spacing: .04em; }
+  .nd.t-S .lbl { fill: #fff; font-family: var(--f-title); font-weight: 600; font-size: 16px; letter-spacing: .02em; }
   .nd .score { font: 15px var(--f-pixel); fill: #fff; pointer-events: none; }
   .nd:hover .dot, .nd:focus-visible .dot, .nd.me .dot { stroke: #fff; stroke-width: 2; }
   .focusing .nd { opacity: .14; }
@@ -98,7 +98,7 @@ import Base from '../layouts/Base.astro';
   .axis span { position: absolute; bottom: 60px; transform: translateX(-50%); font-size: 17px; color: #777; border-left: 1px dashed #2a2a2a; height: calc(100% - 80px); top: 10px; padding-top: 0; display: flex; align-items: flex-end; padding-left: 4px; }
   .axis em { position: absolute; left: 12px; transform: translateY(-50%); font: normal 11px var(--f-display); color: #5c5c5c; letter-spacing: .06em; }
 
-  .dossier { position: absolute; top: 0; right: 0; bottom: 0; z-index: 4; width: min(420px, 100%); transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); background: rgba(6,6,6,.94); border-width: 0 0 0 1px; display: flex; flex-direction: column; }
+  .dossier { position: absolute; top: 0; right: 0; bottom: 0; z-index: 4; width: min(420px, 100%); transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); background: #060606; border-width: 0 0 0 1px; display: flex; flex-direction: column; }
   .dossier.open { transform: none; }
   .dossier .x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; font: 26px var(--f-pixel); color: #bbb; }
   .dossier .x:hover { color: #fff; }
@@ -106,7 +106,7 @@ import Base from '../layouts/Base.astro';
   .d-top { display: flex; align-items: center; gap: 10px; }
   .d-top .tier { font-size: 12px; padding: 6px 10px; letter-spacing: .06em; }
   .d-top .pix { font-size: 18px; color: var(--text-dim); }
-  .d-body h1 { margin: 0; font: 700 28px/1.1 var(--f-display); color: #fff; padding-right: 30px; }
+  .d-body h1 { margin: 0; font: 600 28px/1.1 var(--f-title); color: #fff; padding-right: 30px; }
   .d-body .al { margin: -6px 0 0; font-size: 12px; color: var(--text-dim); }
   .d-body .score { display: flex; align-items: baseline; gap: 8px; }
   .d-body .score b { font: 400 58px/.8 var(--f-pixel); color: var(--sig-hot); }

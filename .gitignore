@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.log
+
+# private hosting / domain notes — never publish
+infra.md
