@@ -193,8 +193,8 @@ export async function initMaze() {
   function moveTip(e) {
     const b = host.getBoundingClientRect();
     const x = (e.clientX ?? b.left + b.width / 2) - b.left, y = (e.clientY ?? b.top + b.height / 2) - b.top;
-    tip.style.left = `${Math.min(x + 16, b.width - 340)}px`;
-    tip.style.top = `${Math.min(y + 16, b.height - 200)}px`;
+    tip.style.left = `${Math.max(0, Math.min(x + 16, b.width - 340))}px`;
+    tip.style.top = `${Math.max(0, Math.min(y + 16, b.height - 200))}px`;
   }
   svg.on('click', (e) => { if (e.target === svg.node()) clearFocus(); });
 
@@ -207,6 +207,7 @@ export async function initMaze() {
     textSel.attr('x', (m) => m.r + 6).attr('text-anchor', 'start');
     ring = [];
     host.classList.remove('ringed');
+    labelSel.classed('ring', false);
   }
   function layoutRing(n) {
     releaseRing();
@@ -233,6 +234,7 @@ export async function initMaze() {
     n.fx = cx; n.fy = cy;
     ring = [n, ...nb];
     host.classList.add('ringed');
+    labelSel.classed('ring', (m) => ring.includes(m));
     // titles point outward from the ring
     targets.forEach(({ m, left }) => {
       textSel.filter((t) => t === m).attr('x', left ? -(m.r + 6) : m.r + 6).attr('text-anchor', left ? 'end' : 'start');
@@ -310,6 +312,7 @@ export async function initMaze() {
     const b = e.target.closest('button'); if (!b) return;
     mode = b.dataset.m;
     document.querySelectorAll('#mode button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    releaseRing(); // unpin the ego ring so the focused node + neighbours follow the new layout
     svg.transition().duration(500).call(zb.transform, zoomIdentity);
     applyMode(0.7);
   });
@@ -319,6 +322,7 @@ export async function initMaze() {
   dl.innerHTML = A.map((a) => `<option value="${esc(a.n)}"></option>`).join('');
   $('q').addEventListener('change', (e) => {
     const v = e.target.value.trim().toLowerCase();
+    if (!v) return; // '' would match every name via includes()
     const hit = A.find((a) => a.n.toLowerCase() === v) || A.find((a) => a.n.toLowerCase().includes(v) || a.id.includes(v) || a.ac.some((x) => x.includes(v)));
     if (hit) focusNode(hit.id, true);
   });

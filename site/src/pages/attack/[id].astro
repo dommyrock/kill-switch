@@ -51,7 +51,7 @@ const tacticId = (t: string) => vocab.chain_tactics[t] || '';
 const mitreUrl = (t: string) => `https://attack.mitre.org/techniques/${t.replace('.', '/')}/`;
 const tacticUrl = (t: string) => { const id = tacticId(t); return /^TA\d+$/.test(id) ? `https://attack.mitre.org/tactics/${id}/` : null; };
 const ampStages = new Set(stages.filter((s: any) => s.amplifier).map((s: any) => s.seq));
-const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 1e9 ? `$${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, '')}B` : n >= 1e6 ? `$${Math.round(n / 1e6)}M` : `$${Math.round(n / 1e3)}K`;
+const fmt = (n: number | null) => n == null ? 'undisclosed' : n >= 999.5e6 ? `$${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, '')}B` : n >= 999.5e3 ? `$${Math.round(n / 1e6)}M` : `$${Math.round(n / 1e3)}K`;
 ---
 <Base title={a.name} page="attack">
   <article class="ad">
