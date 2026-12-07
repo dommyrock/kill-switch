@@ -36,7 +36,7 @@ const attacks = idx.map((x) => {
     ds: f.dates.start, de: f.dates.end || null,
     rel: (f.relations || []).map((r) => [r.target, r.type]),
     // compact chain for the network drawer (full detail lives on /attack/<id>)
-    ch: f.attack_chain ? f.attack_chain.stages.map((st) => [st.seq, st.tactic, st.title, st.layer, !!st.amplifier, st.uses || []]) : [],
+    ch: f.attack_chain ? [...f.attack_chain.stages].sort((p, q) => p.seq - q.seq).map((st) => [st.seq, st.tactic, st.title, st.layer, !!st.amplifier, st.uses || []]) : [],
     // fallback sequence from the kill_chain buckets: [phase, text, uses (derived by name match)]
     kc: f.attack_chain ? [] : (() => { const M = matchers(f); return KC_PHASES.flatMap((ph) => (f.kill_chain?.[ph] || []).map((t) => [ph, t, usesIn(t, M)])); })(),
   };

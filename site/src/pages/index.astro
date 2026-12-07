@@ -133,7 +133,7 @@ import Base from '../layouts/Base.astro';
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
   /* stepping: an attack is selected, its step flow sits under the graph and the graph stays pinned above it */
-  .mz.stepping .net { position: sticky; top: 0; z-index: 3; height: 58vh; min-height: 320px; background: var(--bg); border-bottom: 1px solid var(--line-2); }
+  .mz.stepping .net { position: sticky; top: 0; z-index: 3; height: 58vh; min-height: min(320px, 70vh); background: var(--bg); border-bottom: 1px solid var(--line-2); }
   .steps { position: relative; z-index: 2; width: min(1040px, 100%); margin: 0 auto; padding: 28px 22px 18vh; }
   .steps > .sect { display: flex; flex-direction: column; gap: 14px; }
   .steps .kicker { color: var(--sig-hot); font-size: 15px; }

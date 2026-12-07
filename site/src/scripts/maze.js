@@ -378,14 +378,14 @@ export async function initMaze() {
       <dl><dt>LOSS</dt><dd>${fmtUsd(F.loss)}</dd><dt>ACTOR</dt><dd>${esc(F.an.join(', ') || 'unattributed')}</dd><dt>CONFIDENCE</dt><dd>${esc(F.conf)}</dd><dt>TYPE</dt><dd>${esc(F.ct.join(' · '))}</dd></dl>
       <p>${esc(F.sum)}</p>
       ${F.why ? `<div class="sect"><span class="kicker">WHY IT MATTERS</span><p>${esc(F.why)}</p></div>` : ''}
-      <div class="sect"><button class="full" id="to-steps" type="button">HOW IT WORKED · ${stepCount(F)} STEPS ↓</button>
+      <div class="sect"><button class="full" id="to-steps" type="button">HOW IT WORKED · ${stepCount(F) ? `${stepCount(F)} STEPS` : 'PENDING'} ↓</button>
         <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
     $('dossier').classList.add('open');
   }
   $('dossier-body').addEventListener('click', (e) => {
-    if (e.target.closest('#to-steps')) return scrollToSteps();
+    if (e.target.closest('#to-steps')) { scrollToSteps(); stepsEl.querySelector('.seq > li')?.focus({ preventScroll: true }); return; }
     const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true);
   });
 
@@ -397,8 +397,11 @@ export async function initMaze() {
     svg.attr('viewBox', `0 0 ${width} ${height}`);
     sizedTo = `${width}x${height}`;
   }
+  let stepsFor = null; // id of the attack whose steps are rendered
   function renderSteps(n) {
     const was = mz.classList.contains('stepping');
+    if (was && stepsFor === n.id) return; // same attack re-focused: keep the reader's place
+    stepsFor = n.id;
     stepsEl.innerHTML = howItWorked(n.a);
     stepsEl.hidden = false;
     mz.classList.add('stepping');
@@ -409,9 +412,10 @@ export async function initMaze() {
   function hideSteps() {
     if (!mz.classList.contains('stepping')) return;
     seqOff();
-    stepsEl.hidden = true; stepsEl.innerHTML = '';
+    stepsEl.hidden = true; stepsEl.innerHTML = ''; stepsFor = null;
     mz.classList.remove('stepping');
     syncSize();
+    applyMode(sim.alpha(), false); // forces/axis may have been set for the pinned height (mode switch or resize while stepping)
   }
   const stepsTopDoc = () => stepsEl.getBoundingClientRect().top + scrollY - host.offsetHeight;
   function scrollToSteps() { window.scrollTo(0, Math.max(0, stepsTopDoc())); }
@@ -534,7 +538,7 @@ export async function initMaze() {
   }
   let first = true;
   new ResizeObserver(() => {
-    if (`${host.clientWidth}x${host.clientHeight}` === sizedTo) return; // our own stepping toggle, already applied
+    if (!first && `${host.clientWidth}x${host.clientHeight}` === sizedTo) return; // our own stepping toggle, already applied
     width = host.clientWidth; height = host.clientHeight; sizedTo = `${width}x${height}`;
     svg.attr('viewBox', `0 0 ${width} ${height}`);
     if (first) { first = false; applyMode(0.9, false); requestAnimationFrame(settle); }
