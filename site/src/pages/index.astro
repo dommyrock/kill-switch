@@ -48,26 +48,24 @@ import Base from '../layouts/Base.astro';
   .net-svg:active { cursor: grabbing; }
 
   /* resting links (original look) */
-  .lk { fill: none; stroke-linecap: round; transition: opacity .25s; }
+  .lk { fill: none; stroke-linecap: round; }
   .lk-explicit { stroke: #ff3b30; stroke-width: 1.4; opacity: .55; }
   .lk-actor { stroke: #b3261e; stroke-width: 1; opacity: .38; }
   .lk-tool { stroke: #8a8a8a; stroke-width: .9; opacity: .22; stroke-dasharray: 2 4; }
   /* focused / hovered links: slim dotted, hit-map style (~20% wider) */
   .focusing .lk { opacity: .04; }
-  .focusing .lk.on { stroke-width: var(--w, 1.2); stroke-dasharray: 1 5; animation: flow 2.4s linear 2; }
+  .focusing .lk.on { stroke-width: var(--w, 1.2); stroke-dasharray: 1 5; }
   .focusing .lk-explicit.on, .focusing .lk-actor.on { stroke: #ff5a50; opacity: .66; }
   .focusing .lk-tool.on { stroke: #d8d8d8; opacity: .54; }
-  @keyframes flow { to { stroke-dashoffset: -12; } }
 
-  .nd { cursor: pointer; transition: opacity .25s; outline: none; }
+  .nd { cursor: pointer; outline: none; }
   .nd .dot { stroke: #050505; stroke-width: 1.5; }
   .nd.t-S .dot { fill: var(--tier-S); }
   .nd.t-A .dot { fill: var(--tier-A); }
   .nd.t-B .dot { fill: #7a1712; stroke: #b3261e; }
   .nd.t-C .dot { fill: #2a0d0b; stroke: #6b1a15; }
-  .nd .halo { fill: none; stroke: var(--sig-hot); stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .8; transform-box: fill-box; transform-origin: center; }
-  .nd.me .halo, .nd:hover .halo { animation: rot 18s linear infinite; }
-  @keyframes rot { to { transform: rotate(360deg); } }
+  .nd .halo { fill: none; stroke: var(--sig-hot); stroke-width: 1.2; stroke-dasharray: 3 5; opacity: .8; }
+  .nd.me .halo, .nd:hover .halo { stroke-dasharray: none; opacity: 1; }
   .labels { pointer-events: none; }
   .lg .lbl { font: 14px var(--f-pixel); fill: #9a9a9a; paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; opacity: 0; }
   .lg.hub .lbl { fill: #e6e6e6; font-size: 15px; }
@@ -105,7 +103,7 @@ import Base from '../layouts/Base.astro';
   .axis span { position: absolute; bottom: 60px; transform: translateX(-50%); font-size: 17px; color: #777; border-left: 1px dashed #2a2a2a; height: calc(100% - 80px); top: 10px; padding-top: 0; display: flex; align-items: flex-end; padding-left: 4px; }
   .axis em { position: absolute; left: 12px; transform: translateY(-50%); font: normal 11px var(--f-display); color: #5c5c5c; letter-spacing: .06em; }
 
-  .dossier { position: absolute; top: 0; right: 0; bottom: 0; z-index: 4; width: min(420px, 100%); transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); background: #060606; border-width: 0 0 0 1px; display: flex; flex-direction: column; }
+  .dossier { position: absolute; top: 0; right: 0; bottom: 0; z-index: 4; width: min(420px, 100%); transform: translateX(105%); background: #060606; border-width: 0 0 0 1px; display: flex; flex-direction: column; }
   .dossier.open { transform: none; }
   .dossier .x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; font: 26px var(--f-pixel); color: #bbb; }
   .dossier .x:hover { color: #fff; }

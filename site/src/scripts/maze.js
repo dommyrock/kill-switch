@@ -144,6 +144,46 @@ export async function initMaze() {
     labelSel.attr('transform', (n) => `translate(${n.x},${n.y})`);
   }
 
+  // ---------- relayout: solve the next layout off-screen, then one eased tween that only touches what moves ----------
+  // (a live simulation here would rewrite every link/node each frame for seconds and re-raster the whole SVG).
+  // `then` runs once the nodes have landed: camera moves go there, never alongside the tween, because SVG content
+  // changing under the zoom's CSS scale forces a full re-raster of the scaled layer every frame (~9x the raster cost).
+  let tween = 0, tweenEnd = null;
+  function relayout(alpha, maxTicks, dur = 520, then = null, minAlpha = 0.02) {
+    finishTween();
+    svg.interrupt(); // a camera move still in flight commits where it is (d3-zoom ends the gesture on interrupt)
+    sim.stop();
+    const from = nodes.map((n) => [n.x, n.y]);
+    sim.alpha(alpha);
+    for (let i = 0; i < maxTicks && sim.alpha() > minAlpha; i++) sim.tick();
+    sim.alpha(0);
+    const to = nodes.map((n) => [n.x, n.y]);
+    const moved = new Set(nodes.filter((n, i) => Math.abs(to[i][0] - from[i][0]) + Math.abs(to[i][1] - from[i][1]) > 0.5));
+    nodes.forEach((n, i) => { n.vx = n.vy = 0; if (moved.has(n)) { n.x = from[i][0]; n.y = from[i][1]; } });
+    if (!moved.size) { then?.(); return; }
+    const mNodes = nodeSel.filter((n) => moved.has(n)), mLabels = labelSel.filter((n) => moved.has(n));
+    const mLinks = linkSel.filter((l) => moved.has(l.source) || moved.has(l.target));
+    const draw = () => {
+      mLinks.attr('d', curve);
+      mNodes.attr('transform', (n) => `translate(${n.x},${n.y})`);
+      mLabels.attr('transform', (n) => `translate(${n.x},${n.y})`);
+    };
+    const idx = new Map(nodes.map((n, i) => [n, i]));
+    const t0 = performance.now();
+    tweenEnd = () => { moved.forEach((n) => { const [x, y] = to[idx.get(n)]; n.x = x; n.y = y; }); draw(); tween = 0; tweenEnd = null; };
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      if (k >= 1) { tweenEnd(); then?.(); return; }
+      const e = 1 - Math.pow(1 - k, 3);
+      moved.forEach((n) => { const i = idx.get(n); n.x = from[i][0] + (to[i][0] - from[i][0]) * e; n.y = from[i][1] + (to[i][1] - from[i][1]) * e; });
+      draw();
+      tween = requestAnimationFrame(step);
+    };
+    tween = requestAnimationFrame(step);
+  }
+  function finishTween() { if (tween) { cancelAnimationFrame(tween); tweenEnd(); } } // lands the nodes; skips `then`
+  const camera = (t, dur) => () => svg.transition().duration(dur).call(zb.transform, t);
+
   // ---------- zoom / drag ----------
   // Zoom/pan is applied as a CSS transform on the <svg> (compositor-only, no SVG re-raster per frame)
   // and committed to the <g> transform when the gesture/transition ends.
@@ -162,7 +202,7 @@ export async function initMaze() {
     });
   svg.call(zb).on('dblclick.zoom', null);
   nodeSel.call(drag()
-    .on('start', (e, n) => { if (!e.active) sim.alphaTarget(0.25).restart(); n.fx = n.x; n.fy = n.y; })
+    .on('start', (e, n) => { finishTween(); if (!e.active) sim.alphaTarget(0.25).restart(); n.fx = n.x; n.fy = n.y; })
     .on('drag', (e, n) => { n.fx = e.x; n.fy = e.y; })
     .on('end', (e, n) => { if (!e.active) sim.alphaTarget(0); n.fx = null; n.fy = null; }));
 
@@ -200,9 +240,8 @@ export async function initMaze() {
 
   // ---------- ego ring: focused attack + its neighbours laid out so titles never collide ----------
   let ring = []; // nodes currently pinned into the ring (incl. the focused one)
-  let anim = 0;
   function releaseRing() {
-    cancelAnimationFrame(anim);
+    finishTween();
     ring.forEach((m) => { m.fx = null; m.fy = null; });
     textSel.attr('x', (m) => m.r + 6).attr('text-anchor', 'start');
     ring = [];
@@ -228,7 +267,7 @@ export async function initMaze() {
         const h = slot(m); const yy = y + h / 2; y += h;
         const dy = yy - cy;
         const dx = Math.sqrt(Math.max(R * R - dy * dy, (R * 0.35) ** 2));
-        targets.push({ m, left: side === 0, x: cx + (side === 0 ? -dx : dx), y: yy, x0: m.x, y0: m.y });
+        targets.push({ m, left: side === 0, x: cx + (side === 0 ? -dx : dx), y: yy });
       });
     });
     n.fx = cx; n.fy = cy;
@@ -239,15 +278,7 @@ export async function initMaze() {
     targets.forEach(({ m, left }) => {
       textSel.filter((t) => t === m).attr('x', left ? -(m.r + 6) : m.r + 6).attr('text-anchor', left ? 'end' : 'start');
     });
-    const t0 = performance.now(), DUR = 520;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
-      targets.forEach(({ m, x, y, x0, y0 }) => { m.fx = m.x = x0 + (x - x0) * e; m.fy = m.y = y0 + (y - y0) * e; });
-      ticked();
-      if (k < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
-    sim.alpha(0.15).restart();
+    targets.forEach(({ m, x, y }) => { m.fx = x; m.fy = y; }); // pinned: the solve moves the rest out of their way
     return R;
   }
 
@@ -260,19 +291,18 @@ export async function initMaze() {
     renderDossier(n);
     if (n.x == null) return;
     const R = layoutRing(n);
-    if (zoomTo) {
-      const visibleW = width - Math.min(420, width * 0.5);
-      const k = Math.max(0.45, Math.min(1.4, visibleW / (2 * (R + 340)), height / (2 * (R + 40))));
-      svg.transition().duration(650).call(zb.transform, zoomIdentity.translate(visibleW / 2 - n.x * k, height / 2 - n.y * k).scale(k));
-    }
+    const visibleW = width - Math.min(420, width * 0.5);
+    const k = Math.max(0.45, Math.min(1.4, visibleW / (2 * (R + 340)), height / (2 * (R + 40))));
+    // ring forms first, then the camera glides in (n is pinned, so its position is final already)
+    relayout(0.15, 90, 420, zoomTo ? camera(zoomIdentity.translate(visibleW / 2 - n.x * k, height / 2 - n.y * k).scale(k), 560) : null);
   }
-  function clearFocus() {
+  function clearFocus(then = null) {
     selected = null;
     history.replaceState(null, '', location.pathname);
     highlight(null);
     $('dossier').classList.remove('open');
     releaseRing();
-    sim.alpha(0.4).restart();
+    relayout(0.4, 120, 520, then);
   }
 
   // ---------- dossier ----------
@@ -297,7 +327,7 @@ export async function initMaze() {
     $('dossier').classList.add('open');
   }
   $('dossier-body').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
-  $('dossier-close').addEventListener('click', clearFocus);
+  $('dossier-close').addEventListener('click', () => clearFocus());
 
   // ---------- controls ----------
   const tiers = { S: true, A: true, B: true, C: true };
@@ -313,10 +343,10 @@ export async function initMaze() {
     mode = b.dataset.m;
     document.querySelectorAll('#mode button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     releaseRing(); // unpin the ego ring so the focused node + neighbours follow the new layout
-    svg.transition().duration(500).call(zb.transform, zoomIdentity);
-    applyMode(0.7);
+    applyMode(0.7, false);
+    relayout(0.7, 300, 650, camera(zoomIdentity, 500), 0.004); // a whole new layout: solve it almost fully
   });
-  $('reset').addEventListener('click', () => { clearFocus(); svg.transition().duration(500).call(zb.transform, zoomIdentity); });
+  $('reset').addEventListener('click', () => clearFocus(camera(zoomIdentity, 500)));
 
   const dl = $('attack-list');
   dl.innerHTML = A.map((a) => `<option value="${esc(a.n)}"></option>`).join('');
