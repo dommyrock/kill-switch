@@ -292,6 +292,8 @@ export async function initMaze() {
     });
     return tags;
   };
+  // step-flow state: cached li offsets (relative to the scroller), active step, graph nodes lit for it
+  const seq = { li: [], tops: [], peers: [], fill: null, span: 1, active: -1, dirty: true, raf: 0, hold: -1, viewH: 0, maxScroll: 0, lit: [] };
   function howItWorked(F) {
     const ordered = F.ch.length > 0;
     const steps = ordered
@@ -299,19 +301,26 @@ export async function initMaze() {
       : (F.kc || []).map(([ph, text, uses]) => ({ label: PHASE[ph] || ph, text, amp: false, uses }));
     if (!steps.length) return '';
     const seen = new Set(); // peers are listed the first time a tool appears; later steps just name it
+    seq.peers = steps.map(() => []); // per step: ids of other attacks sharing that step's tools (graph highlight)
+    let cur = 0;
     const tag = (t) => {
       const first = !seen.has(t.key); seen.add(t.key);
-      const peers = first ? [...new Set(t.ids.flatMap((u) => usedBy.get(u) || []))].filter((a) => a.id !== F.id).sort((x, y) => y.s - x.s) : [];
+      const all = [...new Set(t.ids.flatMap((u) => usedBy.get(u) || []))].filter((a) => a.id !== F.id).sort((x, y) => y.s - x.s);
+      all.forEach((a) => seq.peers[cur].push(a.id));
+      const peers = first ? all : [];
       const label = clip(t.name, 40) + (t.cve && t.cve !== 'weak' ? ` · ${t.cve}` : '');
       const also = peers.length ? `<span class="also">also in ${peers.slice(0, 3).map((a) => `<button data-id="${a.id}" title="${esc(a.n)}">${esc(clip(a.n, 26))} '${String(a.y).slice(2)}</button>`).join(', ')}${peers.length > 3 ? ` +${peers.length - 3}` : ''}</span>` : '';
       return `<b class="${t.cve ? 'cve' : ''}" title="${esc(t.name)}">${esc(label)}</b>${also}`;
     };
     const step = (st, i) => {
+      cur = i;
       const tags = tagsFor(st.uses);
-      return `<li class="${st.amp ? 'amp' : ''}"><small>${String(i + 1).padStart(2, '0')} · ${esc(st.label)}${st.amp ? ' · <em>amplifier ▲</em>' : ''}</small>${esc(st.text)}${tags.length ? `<div class="tg">${tags.map(tag).join('')}</div>` : ''}</li>`;
+      return `<li tabindex="0" class="${st.amp ? 'amp' : ''}" aria-label="Step ${i + 1} of ${steps.length}"><span class="sn" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><small>${esc(st.label)}${st.amp ? ' · <em>amplifier ▲</em>' : ''}</small>${esc(st.text)}${tags.length ? `<div class="tg">${tags.map(tag).join('')}</div>` : ''}</li>`;
     };
+    const html = steps.map(step).join('');
+    seq.peers = seq.peers.map((p) => [...new Set(p)]);
     return `<div class="sect"><span class="kicker">HOW IT WORKED · ${steps.length} STEPS</span>
-        <ol class="seq">${steps.map(step).join('')}</ol>
+        <div class="seq-flow"><i class="seq-rail"></i><i class="seq-fill"></i><ol class="seq">${html}</ol></div>
         ${ordered ? '' : '<p class="seq-note">Grouped by kill-chain phase; tools matched from the text. Stage-by-stage reconstruction pending.</p>'}
         <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>`;
   }
@@ -332,8 +341,82 @@ export async function initMaze() {
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
     $('dossier').classList.add('open');
+    seqReset();
   }
   $('dossier-body').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
+
+  // ---------- step flow: scroll-driven highlight ----------
+  // One passive scroll listener coalesced into one rAF. Offsets are measured once per render/resize; the
+  // loop reads only scrollTop and touches only the previous/next active <li> plus one scaleY on the fill.
+  const dBody = $('dossier-body');
+  const NODE_C = 13; // y of a step node's centre inside its <li> (matches .seq .sn in index.astro)
+  let nodeEl = null; // attack id -> <g.nd>, built on first use
+  function seqMeasure() {
+    seq.dirty = false;
+    const flow = dBody.querySelector('.seq-flow');
+    seq.li = flow ? [...flow.querySelectorAll('.seq > li')] : [];
+    seq.fill = flow ? flow.querySelector('.seq-fill') : null;
+    if (!seq.li.length) return;
+    const base = dBody.getBoundingClientRect().top - dBody.scrollTop;
+    const flowTop = flow.getBoundingClientRect().top - base;
+    seq.tops = seq.li.map((el) => el.getBoundingClientRect().top - base + NODE_C);
+    seq.viewH = dBody.clientHeight; seq.maxScroll = dBody.scrollHeight - seq.viewH;
+    const top = seq.tops[0] - flowTop, h = Math.max(1, seq.tops[seq.tops.length - 1] - seq.tops[0]);
+    flow.style.setProperty('--rail-top', `${top}px`); flow.style.setProperty('--rail-h', `${h}px`);
+    seq.span = h;
+  }
+  function seqLight(ids) {
+    if (!nodeEl) { nodeEl = new Map(); nodeSel.each(function (n) { nodeEl.set(n.id, this); }); }
+    seq.lit.forEach((el) => el.classList.remove('seq-peer'));
+    seq.lit = ids.map((id) => nodeEl.get(id)).filter(Boolean);
+    seq.lit.forEach((el) => el.classList.add('seq-peer'));
+  }
+  function seqSet(i) {
+    if (i === seq.active) return;
+    const prev = seq.li[seq.active];
+    if (prev) { prev.classList.remove('on'); prev.removeAttribute('aria-current'); }
+    seq.active = i;
+    const next = seq.li[i];
+    if (next) { next.classList.add('on'); next.setAttribute('aria-current', 'step'); }
+    if (seq.fill) seq.fill.style.transform = `scaleY(${i < 0 ? 0 : (seq.tops[i] - seq.tops[0]) / seq.span})`;
+    seqLight(i < 0 ? [] : seq.peers[i] || []);
+  }
+  function seqUpdate() {
+    seq.raf = 0;
+    if (seq.dirty) seqMeasure();
+    if (!seq.li.length) return;
+    if (seq.hold >= 0) { const h = seq.hold; seq.hold = -1; return seqSet(h); }
+    const st = dBody.scrollTop;
+    let line = st + seq.viewH * 0.4; // reading line
+    // near the end of the scroll range, slide the line down so the last steps can still become active
+    const last = seq.tops[seq.tops.length - 1], maxLine = seq.maxScroll + seq.viewH * 0.4;
+    if (last > maxLine) line += (last - maxLine + 1) * Math.max(0, 1 - (seq.maxScroll - st) / (seq.viewH * 0.5));
+    let i = -1;
+    while (i + 1 < seq.tops.length && seq.tops[i + 1] <= line) i++;
+    seqSet(i);
+  }
+  const seqSchedule = () => { if (!seq.raf) seq.raf = requestAnimationFrame(seqUpdate); };
+  function seqReset() { // after each dossier render
+    seq.li = []; seq.active = -1; seq.hold = -1; seq.dirty = true;
+    seqLight([]); seqSchedule();
+  }
+  dBody.addEventListener('scroll', seqSchedule, { passive: true });
+  window.addEventListener('resize', () => { seq.dirty = true; seqSchedule(); }, { passive: true });
+  document.fonts?.ready.then(() => { seq.dirty = true; seqSchedule(); });
+  // keyboard: focusing a step (Tab) brings it to the reading line and makes it active
+  dBody.addEventListener('focusin', (e) => {
+    const li = e.target.closest('.seq > li');
+    if (!li) return;
+    if (seq.dirty) seqMeasure();
+    const i = seq.li.indexOf(li);
+    if (i < 0) return;
+    const want = Math.max(0, Math.min(seq.maxScroll, Math.round(seq.tops[i] - seq.viewH * 0.4)));
+    if (want !== dBody.scrollTop) { seq.hold = i; dBody.scrollTop = want; } else seqSet(i);
+  });
+  const seqOff = () => seqLight([]);
+  $('dossier-close').addEventListener('click', seqOff);
+  $('reset').addEventListener('click', seqOff);
+  svg.node().addEventListener('click', (e) => { if (e.target === svg.node()) seqOff(); });
   $('dossier-close').addEventListener('click', clearFocus);
 
   // ---------- controls ----------

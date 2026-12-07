@@ -134,13 +134,24 @@ import Base from '../layouts/Base.astro';
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
   /* HOW IT WORKED — vertical sequence: step rail, what happened, tool/exploit tag, other attacks using it */
-  .seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .seq li { padding: 4px 0 10px 14px; border-left: 1px dashed #3a3a3a; margin-left: 4px; position: relative; font-size: 14.5px; color: #e6e6e6; line-height: 1.35; }
-  .seq li:last-child { border-left-color: transparent; }
-  .seq li::before { content: ''; position: absolute; left: -4px; top: 9px; width: 7px; height: 7px; background: #555; }
-  .seq li.amp::before { background: var(--sig-hot); }
+  /* rail + fill are positioned from JS-measured node centres (--rail-top/--rail-h); progress = scaleY on .seq-fill only */
+  .seq-flow { position: relative; }
+  .seq-rail, .seq-fill { position: absolute; left: 14px; top: var(--rail-top, 13px); height: var(--rail-h, 0); pointer-events: none; }
+  .seq-rail { border-left: 1px dashed #4a4a4a; }
+  .seq-fill { left: 13px; width: 3px; background: var(--sig); transform-origin: 0 0; transform: scaleY(0); will-change: transform; }
+  .seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; }
+  .seq li { position: relative; padding: 4px 6px 12px 42px; font-size: 14.5px; color: #a8a8a8; line-height: 1.35; outline: none; }
+  .seq li:focus-visible { outline: 1px dashed var(--sig-hot); outline-offset: -1px; }
+  .seq .sn { position: absolute; left: 0; top: 2px; width: 29px; height: 22px; display: grid; place-items: center; font: 18px/1 var(--f-num); color: #777; background: #060606; border: 1px solid #3a3a3a; }
+  .seq li.amp .sn { border-color: var(--sig); color: var(--sig-hot); }
+  .seq li.on { color: #fff; background: linear-gradient(90deg, rgba(224,32,27,.10), rgba(224,32,27,0) 70%); }
+  .seq li.on .sn { background: var(--sig); border-color: var(--sig-hot); color: #fff; }
   .seq small { display: block; font: 15px var(--f-pixel); color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; }
+  .seq li.on small { color: #cfcfcf; }
   .seq small em { font-style: normal; color: var(--sig-hot); }
+  /* graph nodes of attacks that share the active step's tools */
+  .nd.seq-peer, .focusing .nd.seq-peer { opacity: 1; }
+  .nd.seq-peer .dot { stroke: var(--sig-hot); stroke-width: 3; stroke-dasharray: 3 2; }
   .seq .tg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 4px; font: 15px var(--f-pixel); }
   .seq .tg b { font-weight: 400; color: #fff; border: 1px solid #444; padding: 0 5px; background: #0d0d0d; }
   .seq .tg b.cve { border-color: var(--sig); color: #ffb3ad; }
