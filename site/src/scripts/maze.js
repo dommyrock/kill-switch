@@ -120,7 +120,7 @@ export async function initMaze() {
     $('axis').hidden = mode !== 'timeline';
     if (mode === 'timeline') drawAxis();
     sim.alpha(alpha);
-    if (run) sim.restart();
+    if (run) { finishTween(); sim.restart(); } // land any tween first: the live sim and the tween must not both write positions
   }
 
   function drawAxis() {
@@ -148,18 +148,21 @@ export async function initMaze() {
   // (a live simulation here would rewrite every link/node each frame for seconds and re-raster the whole SVG).
   // `then` runs once the nodes have landed: camera moves go there, never alongside the tween, because SVG content
   // changing under the zoom's CSS scale forces a full re-raster of the scaled layer every frame (~9x the raster cost).
-  let tween = 0, tweenEnd = null;
+  let tween = 0, tweenEnd = null, tweenThen = null;
   function relayout(alpha, maxTicks, dur = 520, then = null, minAlpha = 0.02) {
     finishTween();
+    if (!settled) { then?.(); return; } // the initial settle is still solving (and will honour any new pins)
     svg.interrupt(); // a camera move still in flight commits where it is (d3-zoom ends the gesture on interrupt)
     sim.stop();
     const from = nodes.map((n) => [n.x, n.y]);
     sim.alpha(alpha);
     for (let i = 0; i < maxTicks && sim.alpha() > minAlpha; i++) sim.tick();
     sim.alpha(0);
+    if (sim.alphaTarget() > 0) { ticked(true); sim.restart(); then?.(); return; } // a drag is live: keep its simulation running
     const to = nodes.map((n) => [n.x, n.y]);
     const moved = new Set(nodes.filter((n, i) => Math.abs(to[i][0] - from[i][0]) + Math.abs(to[i][1] - from[i][1]) > 0.5));
-    nodes.forEach((n, i) => { n.vx = n.vy = 0; if (moved.has(n)) { n.x = from[i][0]; n.y = from[i][1]; } });
+    // every node goes back to where it is drawn: movers are tweened to `to`, the rest stay put so data never drifts from the DOM
+    nodes.forEach((n, i) => { n.vx = n.vy = 0; n.x = from[i][0]; n.y = from[i][1]; });
     if (!moved.size) { then?.(); return; }
     const mNodes = nodeSel.filter((n) => moved.has(n)), mLabels = labelSel.filter((n) => moved.has(n));
     const mLinks = linkSel.filter((l) => moved.has(l.source) || moved.has(l.target));
@@ -170,10 +173,11 @@ export async function initMaze() {
     };
     const idx = new Map(nodes.map((n, i) => [n, i]));
     const t0 = performance.now();
-    tweenEnd = () => { moved.forEach((n) => { const [x, y] = to[idx.get(n)]; n.x = x; n.y = y; }); draw(); tween = 0; tweenEnd = null; };
+    tweenThen = then;
+    tweenEnd = () => { moved.forEach((n) => { const [x, y] = to[idx.get(n)]; n.x = x; n.y = y; }); draw(); tween = 0; tweenEnd = null; tweenThen = null; };
     const step = (now) => {
       const k = Math.min(1, (now - t0) / dur);
-      if (k >= 1) { tweenEnd(); then?.(); return; }
+      if (k >= 1) { const f = tweenThen; tweenEnd(); f?.(); return; }
       const e = 1 - Math.pow(1 - k, 3);
       moved.forEach((n) => { const i = idx.get(n); n.x = from[i][0] + (to[i][0] - from[i][0]) * e; n.y = from[i][1] + (to[i][1] - from[i][1]) * e; });
       draw();
@@ -189,7 +193,9 @@ export async function initMaze() {
   // and committed to the <g> transform when the gesture/transition ends.
   let committed = zoomIdentity;
   const zb = zoom().scaleExtent([0.35, 5])
-    .on('start', () => { svg.style('will-change', 'transform'); window.dispatchEvent(new CustomEvent('nnp:busy', { detail: true })); })
+    .on('start', (e) => {
+      if (e.sourceEvent) tweenThen = null; // the user took the camera: don't yank it away when the tween lands
+      svg.style('will-change', 'transform'); window.dispatchEvent(new CustomEvent('nnp:busy', { detail: true })); })
     .on('zoom', (e) => {
       const t = e.transform, k = t.k / committed.k;
       svg.style('transform', `translate(${t.x - committed.x * k}px,${t.y - committed.y * k}px) scale(${k})`);
@@ -202,8 +208,9 @@ export async function initMaze() {
     });
   svg.call(zb).on('dblclick.zoom', null);
   nodeSel.call(drag()
-    .on('start', (e, n) => { finishTween(); if (!e.active) sim.alphaTarget(0.25).restart(); n.fx = n.x; n.fy = n.y; })
-    .on('drag', (e, n) => { n.fx = e.x; n.fy = e.y; })
+    .on('start', (e, n) => { finishTween(); n.fx = n.x; n.fy = n.y; })
+    // heat the live simulation only once the pointer actually moves: a plain click must not re-raster the whole SVG
+    .on('drag', (e, n) => { if (!sim.alphaTarget()) sim.alphaTarget(0.25).restart(); n.fx = e.x; n.fy = e.y; })
     .on('end', (e, n) => { if (!e.active) sim.alphaTarget(0); n.fx = null; n.fy = null; }));
 
   // ---------- focus / hover ----------
@@ -236,7 +243,7 @@ export async function initMaze() {
     tip.style.left = `${Math.max(0, Math.min(x + 16, b.width - 340))}px`;
     tip.style.top = `${Math.max(0, Math.min(y + 16, b.height - 200))}px`;
   }
-  svg.on('click', (e) => { if (e.target === svg.node()) clearFocus(); });
+  svg.on('click', (e) => { if (e.target === svg.node() && (selected || ring.length)) clearFocus(); }); // nothing focused: don't re-heat the layout
 
   // ---------- ego ring: focused attack + its neighbours laid out so titles never collide ----------
   let ring = []; // nodes currently pinned into the ring (incl. the focused one)
