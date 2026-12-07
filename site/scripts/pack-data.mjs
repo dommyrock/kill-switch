@@ -13,9 +13,10 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Conservative tool/exploit detection in free-text kill-chain entries: only this attack's own tooling,
 // matched by full name, name without its "(...)" suffix, the bracketed bulletin id (MS17-010) or the CVE id.
 const matchers = (f) => [...(f.tooling.malware || []), ...(f.tooling.vulnerabilities || [])].map((t) => {
-  const pats = new Set([t.name, t.name.replace(/\s*\(.*\)\s*$/, '')]);
+  const nm = t.name || ''; // some vulnerabilities carry only id/vendor/product
+  const pats = new Set([nm, nm.replace(/\s*\(.*\)\s*$/, '')]);
   if (/^CVE-/i.test(t.id)) pats.add(t.id);
-  const bull = /\((MS\d\d-\d+)\)/.exec(t.name); if (bull) pats.add(bull[1]);
+  const bull = /\((MS\d\d-\d+)\)/.exec(nm); if (bull) pats.add(bull[1]);
   const res = [...pats].filter((x) => x && x.length >= 4).map((x) => new RegExp(`(^|[^\\w-])${reEsc(x)}($|[^\\w-])`, 'i'));
   return [t.id, res];
 });

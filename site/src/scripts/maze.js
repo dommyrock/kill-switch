@@ -336,12 +336,13 @@ export async function initMaze() {
     const steps = ordered
       ? F.ch.map(([, tac, title, layer, amp, uses]) => ({ label: `${tac.replace(/-/g, ' ')} · ${layer}`, text: title, amp, uses }))
       : (F.kc || []).map(([ph, text, uses]) => ({ label: PHASE[ph] || ph, text, amp: false, uses }));
-    if (!steps.length) return '';
+    const full = `<a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a>`;
+    if (!steps.length) return `<div class="sect"><span class="kicker">HOW IT WORKED · PENDING</span>${full}</div>`;
     const seen = new Set(); // peers are listed the first time a tool appears; later steps just name it
     seq.peers = steps.map(() => []); // per step: ids of other attacks sharing that step's tools (graph highlight)
     let cur = 0;
     const tag = (t) => {
-      const first = !seen.has(t.key); seen.add(t.key);
+      const first = t.ids.some((u) => !seen.has(u)); t.ids.forEach((u) => seen.add(u));
       const all = [...new Set(t.ids.flatMap((u) => usedBy.get(u) || []))].filter((a) => a.id !== F.id).sort((x, y) => y.s - x.s);
       all.forEach((a) => seq.peers[cur].push(a.id));
       const peers = first ? all : [];
@@ -352,14 +353,14 @@ export async function initMaze() {
     const step = (st, i) => {
       cur = i;
       const tags = tagsFor(st.uses);
-      return `<li tabindex="0" class="${st.amp ? 'amp' : ''}" aria-label="Step ${i + 1} of ${steps.length}"><span class="sn" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><small>${esc(st.label)}${st.amp ? ' · <em>amplifier ▲</em>' : ''}</small>${esc(st.text)}${tags.length ? `<div class="tg">${tags.map(tag).join('')}</div>` : ''}</li>`;
+      return `<li tabindex="0" class="${st.amp ? 'amp' : ''}"><span class="sr">Step ${i + 1} of ${steps.length}: </span><span class="sn" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><small>${esc(st.label)}${st.amp ? ' · <em>amplifier ▲</em>' : ''}</small>${esc(st.text)}${tags.length ? `<div class="tg">${tags.map(tag).join('')}</div>` : ''}</li>`;
     };
     const html = steps.map(step).join('');
     seq.peers = seq.peers.map((p) => [...new Set(p)]);
     return `<div class="sect"><span class="kicker">HOW IT WORKED · ${steps.length} STEPS</span>
         <div class="seq-flow"><i class="seq-rail"></i><i class="seq-fill"></i><ol class="seq">${html}</ol></div>
         ${ordered ? '' : '<p class="seq-note">Grouped by kill-chain phase; tools matched from the text. Stage-by-stage reconstruction pending.</p>'}
-        <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>`;
+        ${full}</div>`;
   }
   function renderDossier(n) {
     const F = n.a;
@@ -420,6 +421,7 @@ export async function initMaze() {
   }
   function seqUpdate() {
     seq.raf = 0;
+    if (!$('dossier').classList.contains('open')) return; // closed: stale steps must not light graph nodes
     if (seq.dirty) seqMeasure();
     if (!seq.li.length) return;
     if (seq.hold >= 0) { const h = seq.hold; seq.hold = -1; return seqSet(h); }
@@ -443,14 +445,18 @@ export async function initMaze() {
   // keyboard: focusing a step (Tab) brings it to the reading line and makes it active
   dBody.addEventListener('focusin', (e) => {
     const li = e.target.closest('.seq > li');
-    if (!li) return;
+    // only the step itself, focused from the keyboard: a mouse press on a step or its "also in" buttons must not
+    // scroll the panel between mousedown and mouseup (the click would land elsewhere)
+    if (!li || e.target !== li || !li.matches(':focus-visible') || !$('dossier').classList.contains('open')) return;
     if (seq.dirty) seqMeasure();
     const i = seq.li.indexOf(li);
     if (i < 0) return;
     const want = Math.max(0, Math.min(seq.maxScroll, Math.round(seq.tops[i] - seq.viewH * 0.4)));
-    if (want !== dBody.scrollTop) { seq.hold = i; dBody.scrollTop = want; } else seqSet(i);
+    seq.hold = i; // consumed by the next frame whether or not the assignment below actually scrolls
+    if (want !== dBody.scrollTop) dBody.scrollTop = want;
+    seqSchedule();
   });
-  const seqOff = () => seqLight([]);
+  const seqOff = () => { seqLight([]); seq.active = -1; seq.hold = -1; };
   $('dossier-close').addEventListener('click', seqOff);
   $('reset').addEventListener('click', seqOff);
   svg.node().addEventListener('click', (e) => { if (e.target === svg.node()) seqOff(); });
