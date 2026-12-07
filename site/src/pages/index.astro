@@ -133,15 +133,21 @@ import Base from '../layouts/Base.astro';
   .conn .cn { font-size: 14px; color: #eee; } .conn .cn small { font: 17px var(--f-num); color: var(--text-mute); }
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
-  .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .chain li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 5px 0; border-left: 1px dashed #3a3a3a; margin-left: 10px; padding-left: 10px; position: relative; }
-  .chain li::before { content: ''; position: absolute; left: -4px; top: 11px; width: 7px; height: 7px; background: #555; }
-  .chain li.amp::before { background: var(--sig-hot); box-shadow: 0 0 6px var(--sig); }
-  .chain .cs { font: 19px var(--f-num); color: #777; }
-  .chain li.amp .cs { color: var(--sig-hot); }
-  .chain .cb { font-size: 14px; color: #e6e6e6; line-height: 1.4; }
-  .chain .cb small { display: block; font: 14px var(--f-pixel); color: var(--text-mute); }
-  .chain .cb b { color: var(--sig-hot); font-weight: 400; }
+  /* HOW IT WORKED — vertical sequence: step rail, what happened, tool/exploit tag, other attacks using it */
+  .seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .seq li { padding: 4px 0 10px 14px; border-left: 1px dashed #3a3a3a; margin-left: 4px; position: relative; font-size: 14.5px; color: #e6e6e6; line-height: 1.35; }
+  .seq li:last-child { border-left-color: transparent; }
+  .seq li::before { content: ''; position: absolute; left: -4px; top: 9px; width: 7px; height: 7px; background: #555; }
+  .seq li.amp::before { background: var(--sig-hot); }
+  .seq small { display: block; font: 15px var(--f-pixel); color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; }
+  .seq small em { font-style: normal; color: var(--sig-hot); }
+  .seq .tg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 4px; font: 15px var(--f-pixel); }
+  .seq .tg b { font-weight: 400; color: #fff; border: 1px solid #444; padding: 0 5px; background: #0d0d0d; }
+  .seq .tg b.cve { border-color: var(--sig); color: #ffb3ad; }
+  .seq .also { color: var(--text-mute); }
+  .seq .also button { font: inherit; color: var(--sig-hot); padding: 0 0 0 6px; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .seq .also button:hover { color: #fff; }
+  .seq-note { font-size: 13px !important; color: var(--text-mute) !important; }
   .full { font: 11px var(--f-display); letter-spacing: .05em; color: var(--sig-hot); text-decoration: none; border: 1px solid var(--line-2); padding: 10px 12px; text-align: center; margin-top: 4px; }
   .full:hover { border-color: var(--sig); color: #fff; }
   .d-body ul { margin: 0; padding-left: 16px; font-size: 13.5px; line-height: 1.55; }

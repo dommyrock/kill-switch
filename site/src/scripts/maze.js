@@ -276,6 +276,45 @@ export async function initMaze() {
   }
 
   // ---------- dossier ----------
+  // "HOW IT WORKED": the attack's ordered steps, the tool/exploit used at each, and which other attacks used it too.
+  const TK = d.tk || {};
+  const usedBy = new Map(); // tooling id -> attacks (highest severity first) whose tools/vulns include it
+  [...A].sort((x, y) => y.s - x.s).forEach((a) => [...a.tl, ...a.v].forEach((u) => { if (!usedBy.has(u)) usedBy.set(u, []); usedBy.get(u).push(a); }));
+  const PHASE = { initial_access: 'initial access', propagation: 'propagation', persistence: 'persistence', payload_effect: 'payload / effect' };
+  const shortName = (x) => x.replace(/\s*\(.*\)\s*$/, '');
+  const clip = (x, n) => (x.length > n ? x.slice(0, n - 1).trimEnd() + '…' : x);
+  const tagsFor = (uses) => { // one tag per tool; a CVE folds into the tool that exploits it (EternalBlue + CVE-2017-0144)
+    const tags = uses.filter((u) => TK[u]?.[1] !== 'cve').map((u) => ({ key: u, ids: [u], name: shortName(TK[u]?.[0] || u), cve: null }));
+    uses.filter((u) => TK[u]?.[1] === 'cve').forEach((u) => {
+      const sn = shortName(TK[u]?.[0] || u), cve = /^CVE-/i.test(u) ? u : 'weak'; // non-CVE "vulns" are named weaknesses
+      const t = tags.find((x) => !x.cve && x.name.toLowerCase() === sn.toLowerCase());
+      if (t) { t.ids.push(u); t.cve = cve; } else tags.push({ key: u, ids: [u], name: sn, cve });
+    });
+    return tags;
+  };
+  function howItWorked(F) {
+    const ordered = F.ch.length > 0;
+    const steps = ordered
+      ? F.ch.map(([, tac, title, layer, amp, uses]) => ({ label: `${tac.replace(/-/g, ' ')} · ${layer}`, text: title, amp, uses }))
+      : (F.kc || []).map(([ph, text, uses]) => ({ label: PHASE[ph] || ph, text, amp: false, uses }));
+    if (!steps.length) return '';
+    const seen = new Set(); // peers are listed the first time a tool appears; later steps just name it
+    const tag = (t) => {
+      const first = !seen.has(t.key); seen.add(t.key);
+      const peers = first ? [...new Set(t.ids.flatMap((u) => usedBy.get(u) || []))].filter((a) => a.id !== F.id).sort((x, y) => y.s - x.s) : [];
+      const label = clip(t.name, 40) + (t.cve && t.cve !== 'weak' ? ` · ${t.cve}` : '');
+      const also = peers.length ? `<span class="also">also in ${peers.slice(0, 3).map((a) => `<button data-id="${a.id}" title="${esc(a.n)}">${esc(clip(a.n, 26))} '${String(a.y).slice(2)}</button>`).join(', ')}${peers.length > 3 ? ` +${peers.length - 3}` : ''}</span>` : '';
+      return `<b class="${t.cve ? 'cve' : ''}" title="${esc(t.name)}">${esc(label)}</b>${also}`;
+    };
+    const step = (st, i) => {
+      const tags = tagsFor(st.uses);
+      return `<li class="${st.amp ? 'amp' : ''}"><small>${String(i + 1).padStart(2, '0')} · ${esc(st.label)}${st.amp ? ' · <em>amplifier ▲</em>' : ''}</small>${esc(st.text)}${tags.length ? `<div class="tg">${tags.map(tag).join('')}</div>` : ''}</li>`;
+    };
+    return `<div class="sect"><span class="kicker">HOW IT WORKED · ${steps.length} STEPS</span>
+        <ol class="seq">${steps.map(step).join('')}</ol>
+        ${ordered ? '' : '<p class="seq-note">Grouped by kill-chain phase; tools matched from the text. Stage-by-stage reconstruction pending.</p>'}
+        <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>`;
+  }
   function renderDossier(n) {
     const F = n.a;
     const span = (F.ds || '').slice(0, 7) + (F.de && F.de.slice(0, 4) !== (F.ds || '').slice(0, 4) ? ` → ${F.de.slice(0, 7)}` : '');
@@ -289,9 +328,7 @@ export async function initMaze() {
       <dl><dt>LOSS</dt><dd>${fmtUsd(F.loss)}</dd><dt>ACTOR</dt><dd>${esc(F.an.join(', ') || 'unattributed')}</dd><dt>CONFIDENCE</dt><dd>${esc(F.conf)}</dd><dt>TYPE</dt><dd>${esc(F.ct.join(' · '))}</dd></dl>
       <p>${esc(F.sum)}</p>
       ${F.why ? `<div class="sect"><span class="kicker">WHY IT MATTERS</span><p>${esc(F.why)}</p></div>` : ''}
-      <div class="sect"><span class="kicker">ATTACK CHAIN · ${F.ch.length ? `${F.ch.length} STAGES` : 'PENDING'}</span>
-        ${F.ch.length ? `<ol class="chain">${F.ch.map(([seq, tac, title, layer, amp]) => `<li class="${amp ? 'amp' : ''}"><span class="cs">${String(seq).padStart(2, '0')}</span><span class="cb"><small>${esc(tac.replace(/-/g, ' '))} · ${esc(layer)}</small>${esc(title)}${amp ? ' <b>▲</b>' : ''}</span></li>`).join('')}</ol>` : ''}
-        <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>
+      ${howItWorked(F)}
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
     $('dossier').classList.add('open');
