@@ -32,6 +32,7 @@ import Base from '../layouts/Base.astro';
         <div class="d-body" id="dossier-body"></div>
       </aside>
     </div>
+    <section class="steps" id="steps" aria-label="How it worked" hidden></section>
   </div>
 </Base>
 
@@ -131,6 +132,18 @@ import Base from '../layouts/Base.astro';
   .conn .cn { font-size: 14px; color: #eee; } .conn .cn small { font: 17px var(--f-num); color: var(--text-mute); }
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
+  /* stepping: an attack is selected, its step flow sits under the graph and the graph stays pinned above it */
+  .mz.stepping .net { position: sticky; top: 0; z-index: 3; height: 58vh; min-height: 320px; background: var(--bg); border-bottom: 1px solid var(--line-2); }
+  .steps { position: relative; z-index: 2; width: min(1040px, 100%); margin: 0 auto; padding: 28px 22px 18vh; }
+  .steps > .sect { display: flex; flex-direction: column; gap: 14px; }
+  .steps .kicker { color: var(--sig-hot); font-size: 15px; }
+  .steps .seq li { font-size: 19px; padding: 6px 10px 18px 54px; }
+  .steps .seq .sn { width: 36px; height: 28px; font-size: 22px; }
+  .steps .seq-rail { left: 18px; } .steps .seq-fill { left: 17px; }
+  .steps .seq small { font-size: 17px; }
+  .steps .seq .tg { font-size: 17px; }
+  .steps .full { align-self: flex-start; }
+  #to-steps { width: 100%; }
   /* HOW IT WORKED — vertical sequence: step rail, what happened, tool/exploit tag, other attacks using it */
   /* rail + fill are positioned from JS-measured node centres (--rail-top/--rail-h); progress = scaleY on .seq-fill only */
   .seq-flow { position: relative; }

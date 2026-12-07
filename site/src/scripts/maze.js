@@ -296,6 +296,7 @@ export async function initMaze() {
     history.replaceState(null, '', `#${id}`);
     highlight(id);
     renderDossier(n);
+    renderSteps(n);
     if (n.x == null) return;
     const R = layoutRing(n);
     const visibleW = width - Math.min(420, width * 0.5);
@@ -308,6 +309,7 @@ export async function initMaze() {
     history.replaceState(null, '', location.pathname);
     highlight(null);
     $('dossier').classList.remove('open');
+    hideSteps();
     releaseRing();
     relayout(0.4, 120, 520, then);
   }
@@ -331,6 +333,7 @@ export async function initMaze() {
   };
   // step-flow state: cached li offsets (relative to the scroller), active step, graph nodes lit for it
   const seq = { li: [], tops: [], peers: [], fill: null, span: 1, active: -1, dirty: true, raf: 0, hold: -1, viewH: 0, maxScroll: 0, lit: [] };
+  const stepCount = (F) => (F.ch.length || (F.kc || []).length);
   function howItWorked(F) {
     const ordered = F.ch.length > 0;
     const steps = ordered
@@ -375,30 +378,62 @@ export async function initMaze() {
       <dl><dt>LOSS</dt><dd>${fmtUsd(F.loss)}</dd><dt>ACTOR</dt><dd>${esc(F.an.join(', ') || 'unattributed')}</dd><dt>CONFIDENCE</dt><dd>${esc(F.conf)}</dd><dt>TYPE</dt><dd>${esc(F.ct.join(' · '))}</dd></dl>
       <p>${esc(F.sum)}</p>
       ${F.why ? `<div class="sect"><span class="kicker">WHY IT MATTERS</span><p>${esc(F.why)}</p></div>` : ''}
-      ${howItWorked(F)}
+      <div class="sect"><button class="full" id="to-steps" type="button">HOW IT WORKED · ${stepCount(F)} STEPS ↓</button>
+        <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
     $('dossier').classList.add('open');
+  }
+  $('dossier-body').addEventListener('click', (e) => {
+    if (e.target.closest('#to-steps')) return scrollToSteps();
+    const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true);
+  });
+
+  // ---------- steps: full-width step flow under the graph (the graph is pinned above it while stepping) ----------
+  const stepsEl = $('steps'), mz = host.closest('.mz');
+  let sizedTo = ''; // the size syncSize() already applied: the ResizeObserver skips it (no live re-layout)
+  function syncSize() {
+    width = host.clientWidth; height = host.clientHeight;
+    svg.attr('viewBox', `0 0 ${width} ${height}`);
+    sizedTo = `${width}x${height}`;
+  }
+  function renderSteps(n) {
+    const was = mz.classList.contains('stepping');
+    stepsEl.innerHTML = howItWorked(n.a);
+    stepsEl.hidden = false;
+    mz.classList.add('stepping');
+    if (!was) syncSize(); // graph just shrank: camera maths below must use the new height
+    else if (scrollY > stepsTopDoc()) scrollToSteps(); // switching attacks mid-read: start the new flow at step 1
     seqReset();
   }
-  $('dossier-body').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
+  function hideSteps() {
+    if (!mz.classList.contains('stepping')) return;
+    seqOff();
+    stepsEl.hidden = true; stepsEl.innerHTML = '';
+    mz.classList.remove('stepping');
+    syncSize();
+  }
+  const stepsTopDoc = () => stepsEl.getBoundingClientRect().top + scrollY - host.offsetHeight;
+  function scrollToSteps() { window.scrollTo(0, Math.max(0, stepsTopDoc())); }
+  stepsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
 
   // ---------- step flow: scroll-driven highlight ----------
-  // One passive scroll listener coalesced into one rAF. Offsets are measured once per render/resize; the
-  // loop reads only scrollTop and touches only the previous/next active <li> plus one scaleY on the fill.
-  const dBody = $('dossier-body');
-  const NODE_C = 13; // y of a step node's centre inside its <li> (matches .seq .sn in index.astro)
+  // One passive window scroll listener coalesced into one rAF. Step offsets are measured once per render/resize
+  // (document coords); each frame reads scrollY plus the pinned graph's bottom edge (layout is clean, so no forced
+  // layout) and touches only the previous/next active <li>, one scaleY on the fill and the few peer nodes.
+  const NODE_C = 16; // y of a step node's centre inside its <li> (matches .steps .seq .sn in index.astro)
   let nodeEl = null; // attack id -> <g.nd>, built on first use
+  const stepping = () => mz.classList.contains('stepping');
+  const readLine = () => { const top = Math.max(0, host.getBoundingClientRect().bottom); return top + (innerHeight - top) * 0.3; };
   function seqMeasure() {
     seq.dirty = false;
-    const flow = dBody.querySelector('.seq-flow');
+    const flow = stepsEl.querySelector('.seq-flow');
     seq.li = flow ? [...flow.querySelectorAll('.seq > li')] : [];
     seq.fill = flow ? flow.querySelector('.seq-fill') : null;
     if (!seq.li.length) return;
-    const base = dBody.getBoundingClientRect().top - dBody.scrollTop;
-    const flowTop = flow.getBoundingClientRect().top - base;
-    seq.tops = seq.li.map((el) => el.getBoundingClientRect().top - base + NODE_C);
-    seq.viewH = dBody.clientHeight; seq.maxScroll = dBody.scrollHeight - seq.viewH;
+    const flowTop = flow.getBoundingClientRect().top + scrollY;
+    seq.tops = seq.li.map((el) => el.getBoundingClientRect().top + scrollY + NODE_C);
+    seq.maxScroll = document.documentElement.scrollHeight - innerHeight;
     const top = seq.tops[0] - flowTop, h = Math.max(1, seq.tops[seq.tops.length - 1] - seq.tops[0]);
     flow.style.setProperty('--rail-top', `${top}px`); flow.style.setProperty('--rail-h', `${h}px`);
     seq.span = h;
@@ -421,45 +456,41 @@ export async function initMaze() {
   }
   function seqUpdate() {
     seq.raf = 0;
-    if (!$('dossier').classList.contains('open')) return; // closed: stale steps must not light graph nodes
+    if (!stepping()) return;
     if (seq.dirty) seqMeasure();
     if (!seq.li.length) return;
     if (seq.hold >= 0) { const h = seq.hold; seq.hold = -1; return seqSet(h); }
-    const st = dBody.scrollTop;
-    let line = st + seq.viewH * 0.4; // reading line
-    // near the end of the scroll range, slide the line down so the last steps can still become active
-    const last = seq.tops[seq.tops.length - 1], maxLine = seq.maxScroll + seq.viewH * 0.4;
-    if (last > maxLine) line += (last - maxLine + 1) * Math.max(0, 1 - (seq.maxScroll - st) / (seq.viewH * 0.5));
+    const y = scrollY, off = readLine();
+    let line = y + off;
+    // near the end of the page, slide the line down so the last steps can still become active
+    const last = seq.tops[seq.tops.length - 1], maxLine = seq.maxScroll + off;
+    if (last > maxLine) line += (last - maxLine + 1) * Math.max(0, 1 - (seq.maxScroll - y) / (innerHeight * 0.5));
     let i = -1;
     while (i + 1 < seq.tops.length && seq.tops[i + 1] <= line) i++;
     seqSet(i);
   }
   const seqSchedule = () => { if (!seq.raf) seq.raf = requestAnimationFrame(seqUpdate); };
-  function seqReset() { // after each dossier render
+  function seqReset() { // after each steps render
     seq.li = []; seq.active = -1; seq.hold = -1; seq.dirty = true;
     seqLight([]); seqSchedule();
   }
-  dBody.addEventListener('scroll', seqSchedule, { passive: true });
-  window.addEventListener('resize', () => { seq.dirty = true; seqSchedule(); }, { passive: true });
+  function seqOff() { seqLight([]); seq.active = -1; seq.hold = -1; seq.li = []; }
+  addEventListener('scroll', seqSchedule, { passive: true });
+  addEventListener('resize', () => { seq.dirty = true; seqSchedule(); }, { passive: true });
   document.fonts?.ready.then(() => { seq.dirty = true; seqSchedule(); });
-  // keyboard: focusing a step (Tab) brings it to the reading line and makes it active
-  dBody.addEventListener('focusin', (e) => {
+  // keyboard: focusing a step (Tab) brings it to the reading line and makes it active. Only the step itself,
+  // focused from the keyboard: a mouse press on its "also in" buttons must not scroll between mousedown and mouseup.
+  stepsEl.addEventListener('focusin', (e) => {
     const li = e.target.closest('.seq > li');
-    // only the step itself, focused from the keyboard: a mouse press on a step or its "also in" buttons must not
-    // scroll the panel between mousedown and mouseup (the click would land elsewhere)
-    if (!li || e.target !== li || !li.matches(':focus-visible') || !$('dossier').classList.contains('open')) return;
+    if (!li || e.target !== li || !li.matches(':focus-visible') || !stepping()) return;
     if (seq.dirty) seqMeasure();
     const i = seq.li.indexOf(li);
     if (i < 0) return;
-    const want = Math.max(0, Math.min(seq.maxScroll, Math.round(seq.tops[i] - seq.viewH * 0.4)));
-    seq.hold = i; // consumed by the next frame whether or not the assignment below actually scrolls
-    if (want !== dBody.scrollTop) dBody.scrollTop = want;
+    const want = Math.max(0, Math.min(seq.maxScroll, Math.round(seq.tops[i] - host.offsetHeight - (innerHeight - host.offsetHeight) * 0.3)));
+    seq.hold = i; // consumed by the next frame whether or not the scroll below actually moves
+    if (want !== Math.round(scrollY)) window.scrollTo(0, want);
     seqSchedule();
   });
-  const seqOff = () => { seqLight([]); seq.active = -1; seq.hold = -1; };
-  $('dossier-close').addEventListener('click', seqOff);
-  $('reset').addEventListener('click', seqOff);
-  svg.node().addEventListener('click', (e) => { if (e.target === svg.node()) seqOff(); });
   $('dossier-close').addEventListener('click', () => clearFocus());
 
   // ---------- controls ----------
@@ -503,7 +534,8 @@ export async function initMaze() {
   }
   let first = true;
   new ResizeObserver(() => {
-    width = host.clientWidth; height = host.clientHeight;
+    if (`${host.clientWidth}x${host.clientHeight}` === sizedTo) return; // our own stepping toggle, already applied
+    width = host.clientWidth; height = host.clientHeight; sizedTo = `${width}x${height}`;
     svg.attr('viewBox', `0 0 ${width} ${height}`);
     if (first) { first = false; applyMode(0.9, false); requestAnimationFrame(settle); }
     else applyMode(0.3);
