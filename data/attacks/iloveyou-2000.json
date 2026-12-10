@@ -310,6 +310,13 @@
         "stages": [
           2
         ]
+      },
+      {
+        "factor": "Destructive file overwrite",
+        "explanation": "Destruction of user data made the worm costly even after email servers were cleaned.",
+        "stages": [
+          7
+        ]
       }
     ],
     "defender_gaps": [

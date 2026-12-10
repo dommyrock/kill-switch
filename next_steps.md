@@ -2,8 +2,9 @@
 
 ## 1. Attack chains: done (85 / 85)
 
-All 85 attacks now have a stage-by-stage `attack_chain` (58 added on 10 Dec 2026, 659 stages: 449 confirmed,
-161 reported, 49 assessed; 53 new sources, every one checked reachable). `docs/CHAIN_QUEUE.md` is regenerated.
+All 85 attacks now have a stage-by-stage `attack_chain`: 659 stages in all (449 confirmed, 161 reported,
+49 assessed). The 58 chains added on 10 Dec 2026 hold 424 of them (279 confirmed, 117 reported, 28 assessed)
+and cite 53 new sources, every one checked reachable. `docs/CHAIN_QUEUE.md` is regenerated.
 Uncertain steps are marked `reported` / `assessed` and the unknowns are in each file's `data_quality.gaps`.
 
 Two limits to keep in mind:
@@ -12,7 +13,7 @@ Two limits to keep in mind:
   SentinelLabs AcidRain (HTTP 429), the PwC Cloud Hopper report, the Senate Target PDF (read via the govinfo
   hearing record), the ICO Marriott notice (via law-firm summaries), the Sky Mavis Ronin post-mortem (404),
   OAIC/ASD pages for Medibank (403), the RSA blog, Symantec's Shamoon and Dark Seoul posts.
-- **169 of the 659 stages have no tool tag** (`uses` empty). These are steps like reconnaissance, attribution or
+- **168 of the 659 stages have no tool tag** (`uses` empty). These are steps like reconnaissance, attribution or
   impact where no named tool applies, or where the source names none.
 
 ## 2. Data conflicts found in existing fields (not yet fixed)

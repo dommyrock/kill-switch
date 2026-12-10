@@ -415,7 +415,7 @@
       {
         "seq": 2,
         "tactic": "initial-access",
-        "title": "IT-network foothold: Cryptcat backdoor and Exchange webshells",
+        "title": "IT foothold: Cryptcat backdoor and Exchange webshells",
         "description": "The initial foothold used a Cryptcat-based backdoor; webshells were planted on Outlook/Exchange servers by editing existing flogon.js and logoff.aspx files. How the actor first got in is not published. Mandiant's 2019 profile combines several incident responses, so the link to this specific victim is reported rather than confirmed.",
         "techniques": [
           "T1505.003",

@@ -607,6 +607,7 @@
         "factor": "Trusted inter-organisation VPN",
         "explanation": "The DCCC-DNC VPN gave a compromised committee a direct path to the other.",
         "stages": [
+          4,
           5
         ]
       },

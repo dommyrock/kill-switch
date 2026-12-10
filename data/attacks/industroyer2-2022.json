@@ -248,7 +248,7 @@
       {
         "seq": 6,
         "tactic": "impair-process-control",
-        "title": "16:10 UTC: Industroyer2 sends IEC-104 commands to substations",
+        "title": "16:10 UTC: Industroyer2 sends IEC-104 commands",
         "description": "A scheduled task created at 15:02:22 UTC ran Industroyer2 at 16:10:00 UTC (it accepts -t for a delay and -o for debug output). It killed a hard-coded process and an operator-specified one and, if enabled, renamed that application with '.MZ' so it could not restart; then for each configuration entry a thread sent TESTFR, STARTDT and a General Interrogation, followed by Single or Double Commands (Select/Execute) setting chosen IOAs ON or OFF. Mandiant notes IOA meanings are vendor- and user-specific, so the exact physical effect (circuit-breaker opening) is inferred, not confirmed. CERT-UA and ESET report the attack was prevented before the outage took effect.",
         "techniques": [
           "T1569.002",

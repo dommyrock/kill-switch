@@ -432,6 +432,9 @@
         "source_refs": [
           0,
           1
+        ],
+        "uses": [
+          "tech-expired-ssl-inspection-cert"
         ]
       },
       {

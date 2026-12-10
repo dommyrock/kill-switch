@@ -392,7 +392,7 @@
       {
         "seq": 4,
         "tactic": "lateral-movement",
-        "title": "Token used from a third engineer's machine to reach the withdrawal service",
+        "title": "Token from a third engineer's machine reaches withdrawals",
         "description": "The token was used while controlling a third engineer's computer to reach a service container that submits withdrawal transactions. Elliptic found no evidence of stolen private keys and concluded Binance's own systems were made to sign malicious transactions; TRM assesses the actor controlled the hot-wallet signing system, since valid signatures for ten chains with different key types and schemes appeared within about 30 minutes. Binance later said it was not one person and found more breach points.",
         "techniques": [
           "T1078"

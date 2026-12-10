@@ -527,7 +527,7 @@
       {
         "seq": 5,
         "tactic": "resource-development",
-        "title": "Learn the three DMS platforms; build and test gateway firmware",
+        "title": "Learn the three DMS platforms; build/test gateway firmware",
         "description": "The three companies ran different distribution management systems, so the attackers learned to operate each through native operator screens. They also developed malicious firmware for the serial-to-Ethernet converters at substations: the same firmware went to many devices at several sites within a short period, so it was built in advance. E-ISAC/SANS assess with high confidence that the capability was tested before 23 December, likely on equipment in the attackers' own lab. The converter vendor is undisclosed.",
         "techniques": [
           "T1587.001",

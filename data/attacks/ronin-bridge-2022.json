@@ -121,7 +121,7 @@
         "zero_day": false
       },
       {
-        "id": "ronin-axie-dao-allowlist",
+        "id": "tech-ronin-axie-dao-allowlist",
         "name": "Stale Axie DAO allow-list permission letting Sky Mavis obtain a signature from the Axie DAO validator (misconfiguration, no CVE)",
         "vendor": "Sky Mavis / Axie DAO",
         "product": "Ronin Bridge validator set",
@@ -190,7 +190,7 @@
           "T1550"
         ],
         "uses": [
-          "ronin-axie-dao-allowlist",
+          "tech-ronin-axie-dao-allowlist",
           "ronin-validator-key-compromise"
         ],
         "layer": "identity-auth",
@@ -227,7 +227,7 @@
         "name": "Four Sky Mavis keys + stale Axie DAO permission",
         "components": [
           "ronin-validator-key-compromise",
-          "ronin-axie-dao-allowlist"
+          "tech-ronin-axie-dao-allowlist"
         ],
         "why_it_worked": "Compromising Sky Mavis' own four validators alone was one signature short of the 5-of-9 threshold; the unrevoked Axie DAO allow-list supplied the fifth, turning a host compromise into full bridge control."
       }

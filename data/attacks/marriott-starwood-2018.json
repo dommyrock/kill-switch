@@ -503,6 +503,13 @@
         "stages": [
           7
         ]
+      },
+      {
+        "factor": "Harvested credentials with database reach",
+        "explanation": "Harvested credentials included accounts able to query the reservation database.",
+        "stages": [
+          3
+        ]
       }
     ],
     "defender_gaps": [

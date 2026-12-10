@@ -208,7 +208,7 @@
       {
         "seq": 3,
         "tactic": "persistence",
-        "title": "Backdoors: proxy-routed HTTPS, service upgrade, trojanized Notepad",
+        "title": "Backdoors: proxy-routed HTTPS, service, trojanized Notepad",
         "description": "The main backdoor connects over HTTPS through a proxy hard-coded to an address in the victim LAN, so it works in one organisation only, to a C2 server (most run Tor; Dragos found two of three IPs listed as Tor nodes). It POSTs the hardware-profile GUID, version (1.1e) and a hard-coded host ID (DEF, DC-2, SRV_WSUS, SCE-WSUS01, CES and others), and runs 11 commands including run-as-user, download, stop service, and ImagePath replacement. With administrator rights the attacker upgrades it to a Windows service (v1.1s) by overwriting the ImagePath of a non-critical service. A backdoored Notepad with a different C2 downloads shellcode as a fallback. A time-of-day activity window is configurable but all samples run around the clock.",
         "techniques": [
           "T1543.003",

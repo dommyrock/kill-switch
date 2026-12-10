@@ -59,6 +59,17 @@
     ]
   },
   {
+    "id": "tor",
+    "name": "Tor",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "industroyer-2016",
+      "salesloft-drift-2025",
+      "viasat-kasat-2022",
+      "wannacry-2017"
+    ]
+  },
+  {
     "id": "eternalromance",
     "name": "EternalRomance (modified)",
     "kind": "exploit",
@@ -66,16 +77,6 @@
       "bad-rabbit-2017",
       "notpetya-2017",
       "shadow-brokers-2016"
-    ]
-  },
-  {
-    "id": "tor",
-    "name": "Tor",
-    "kind": "legit-tool-abused",
-    "attacks": [
-      "industroyer-2016",
-      "viasat-kasat-2022",
-      "wannacry-2017"
     ]
   },
   {
@@ -1599,14 +1600,6 @@
   {
     "id": "github-workflows",
     "name": "GitHub Actions workflows / guest collaborator",
-    "kind": "legit-tool-abused",
-    "attacks": [
-      "salesloft-drift-2025"
-    ]
-  },
-  {
-    "id": "tor-network",
-    "name": "Tor anonymity network",
     "kind": "legit-tool-abused",
     "attacks": [
       "salesloft-drift-2025"

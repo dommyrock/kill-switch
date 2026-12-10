@@ -677,7 +677,7 @@
       {
         "seq": 9,
         "tactic": "impact",
-        "title": "Later families: Prestige, NikoWiper, RansomBoggs, multi-wiper",
+        "title": "Later families: Prestige, NikoWiper, RansomBoggs and more",
         "description": "From October 2022: Prestige ransomware against Ukrainian and Polish logistics (2022-10-11), NikoWiper (SDelete-based) at a Ukrainian energy company, RansomBoggs filecoder (2022-11-21), SDelete use at a software reseller (2023-01-01), a January 2023 news-agency attack with CaddyWiper, ZeroWipe, SDelete, AwfulShred and BidSwipe, and SwiftSlicer on local governments. ESET says POWERGAP pushed these as well.",
         "techniques": [
           "T1485",
@@ -749,6 +749,13 @@
         "stages": [
           3,
           6
+        ]
+      },
+      {
+        "factor": "Legitimately signed driver",
+        "explanation": "A legitimately signed driver defeated driver-signing protections.",
+        "stages": [
+          4
         ]
       }
     ],

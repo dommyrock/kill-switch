@@ -402,6 +402,13 @@
           1,
           3
         ]
+      },
+      {
+        "factor": "Multi-country relay hops",
+        "explanation": "Multi-country relays obscured origin and complicated law-enforcement response.",
+        "stages": [
+          4
+        ]
       }
     ],
     "defender_gaps": [

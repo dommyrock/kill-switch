@@ -58,7 +58,7 @@
     ],
     "vulnerabilities": [
       {"id": "CVE-2008-4250", "name": "Windows Server service RPC vulnerability (MS08-067)", "vendor": "Microsoft", "product": "Windows 2000/XP/Server 2003/Vista/Server 2008", "zero_day": false},
-      {"id": "tech-autorun-usb-propagation", "name": "Windows AutoRun/AutoPlay on removable media", "vendor": "Microsoft", "product": "Windows autorun.inf handling", "zero_day": false},
+      {"id": "windows-autorun-abuse", "name": "Windows AutoRun/AutoPlay on removable media", "vendor": "Microsoft", "product": "Windows autorun.inf handling", "zero_day": false},
       {"id": "tech-weak-admin-share-passwords", "name": "Weak/common administrator passwords on network shares", "vendor": "Microsoft", "product": "Windows ADMIN$/IPC$ shares", "zero_day": false}
     ],
     "infrastructure_notes": "Updates RSA-signed (1024-bit A, 4096-bit B) and RC4-encrypted; used Ron Rivest's MD6 hash shortly after its publication. DGA domains pre-registered/blocked by CWG with ICANN, Verisign, Neustar, Afilias, CNNIC and others."
@@ -175,7 +175,7 @@
         "uses": [
           "conficker",
           "tech-weak-admin-share-passwords",
-          "tech-autorun-usb-propagation"
+          "windows-autorun-abuse"
         ],
         "layer": "identity-auth",
         "when": "2008-12-29 onward",
@@ -278,7 +278,7 @@
         "components": [
           "CVE-2008-4250",
           "tech-weak-admin-share-passwords",
-          "tech-autorun-usb-propagation"
+          "windows-autorun-abuse"
         ],
         "why_it_worked": "Each vector fit a different victim: the exploit hit unpatched hosts, the password dictionary hit patched hosts on Windows networks, and autorun crossed segments and air gaps. Combined with disabling updates and AV, a single reinfectable foothold per network persisted."
       },

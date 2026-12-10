@@ -22,6 +22,16 @@
     ]
   },
   {
+    "id": "windows-autorun-abuse",
+    "name": "Windows AutoRun on removable media (design weakness)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "buckshot-yankee-2008",
+      "conficker-2008"
+    ]
+  },
+  {
     "id": "CVE-2008-4250",
     "name": "Windows Server service RPC vulnerability (MS08-067)",
     "vendor": "Microsoft",
@@ -179,15 +189,6 @@
     ]
   },
   {
-    "id": "windows-autorun-abuse",
-    "name": "Windows AutoRun on removable media (design weakness)",
-    "vendor": "Microsoft",
-    "product": "Windows",
-    "attacks": [
-      "buckshot-yankee-2008"
-    ]
-  },
-  {
     "id": "tech-aws-session-token-hijack",
     "name": "Reusable AWS STS session tokens on a developer workstation with write access to production S3 front-end",
     "attacks": [
@@ -242,15 +243,6 @@
     "product": "VPN",
     "attacks": [
       "colonial-pipeline-2021"
-    ]
-  },
-  {
-    "id": "tech-autorun-usb-propagation",
-    "name": "Windows AutoRun/AutoPlay on removable media",
-    "vendor": "Microsoft",
-    "product": "Windows autorun.inf handling",
-    "attacks": [
-      "conficker-2008"
     ]
   },
   {
@@ -858,7 +850,7 @@
     ]
   },
   {
-    "id": "ronin-axie-dao-allowlist",
+    "id": "tech-ronin-axie-dao-allowlist",
     "name": "Stale Axie DAO allow-list permission letting Sky Mavis obtain a signature from the Axie DAO validator (misconfiguration, no CVE)",
     "vendor": "Sky Mavis / Axie DAO",
     "product": "Ronin Bridge validator set",

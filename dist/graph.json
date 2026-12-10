@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-10T20:54:31.142Z",
+    "generated": "2026-12-10T21:01:46.019Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -2588,12 +2588,6 @@
       "toolKind": "legit-tool-abused"
     },
     {
-      "id": "tool:tor-network",
-      "kind": "tool",
-      "label": "Tor anonymity network",
-      "toolKind": "legit-tool-abused"
-    },
-    {
       "id": "tool:jumbledpath",
       "kind": "tool",
       "label": "JumbledPath",
@@ -3188,11 +3182,6 @@
       "label": "Windows Server service RPC vulnerability (MS08-067)"
     },
     {
-      "id": "vuln:tech-autorun-usb-propagation",
-      "kind": "vulnerability",
-      "label": "Windows AutoRun/AutoPlay on removable media"
-    },
-    {
       "id": "vuln:tech-weak-admin-share-passwords",
       "kind": "vulnerability",
       "label": "Weak/common administrator passwords on network shares"
@@ -3563,7 +3552,7 @@
       "label": "Ronin 5-of-9 validator threshold with stale Axie DAO allow-list (design weakness, no CVE)"
     },
     {
-      "id": "vuln:ronin-axie-dao-allowlist",
+      "id": "vuln:tech-ronin-axie-dao-allowlist",
       "kind": "vulnerability",
       "label": "Stale Axie DAO allow-list permission letting Sky Mavis obtain a signature from the Axie DAO validator (misconfiguration, no CVE)"
     },
@@ -6253,6 +6242,13 @@
     },
     {
       "source": "industroyer-2016",
+      "target": "salesloft-drift-2025",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "industroyer-2016",
       "target": "viasat-kasat-2022",
       "type": "shared-tool",
       "via": "tor",
@@ -6260,6 +6256,20 @@
     },
     {
       "source": "industroyer-2016",
+      "target": "wannacry-2017",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "salesloft-drift-2025",
+      "target": "viasat-kasat-2022",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "salesloft-drift-2025",
       "target": "wannacry-2017",
       "type": "shared-tool",
       "via": "tor",
@@ -6368,6 +6378,13 @@
       "target": "shadow-brokers-2016",
       "type": "shared-exploit",
       "via": "CVE-2017-0145",
+      "derived": true
+    },
+    {
+      "source": "buckshot-yankee-2008",
+      "target": "conficker-2008",
+      "type": "shared-exploit",
+      "via": "windows-autorun-abuse",
       "derived": true
     },
     {
@@ -7211,7 +7228,7 @@
     },
     {
       "source": "conficker-2008",
-      "target": "vuln:tech-autorun-usb-propagation",
+      "target": "vuln:windows-autorun-abuse",
       "type": "exploits"
     },
     {
@@ -10556,7 +10573,7 @@
     },
     {
       "source": "ronin-bridge-2022",
-      "target": "vuln:ronin-axie-dao-allowlist",
+      "target": "vuln:tech-ronin-axie-dao-allowlist",
       "type": "exploits"
     },
     {
@@ -10661,7 +10678,7 @@
     },
     {
       "source": "salesloft-drift-2025",
-      "target": "tool:tor-network",
+      "target": "tool:tor",
       "type": "uses"
     },
     {

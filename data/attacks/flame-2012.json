@@ -384,7 +384,7 @@
       {
         "seq": 4,
         "tactic": "propagation",
-        "title": "Local spread: Stuxnet-era exploits, USB, shares and backdoor accounts",
+        "title": "Local spread: Stuxnet-era exploits, USB, shares, accounts",
         "description": "Within a network Flame replicated by the MS10-061 print-spooler flaw (running a MOF file through WMI), remote job tasks and 'net use' shares, and by creating 'HelpAssistant' backdoor accounts on domain controllers (Limbo) and logging into machines with them (Frog). For removable media the Infectmedia module offered autorun.inf (Autorun_infector) and a junction-point/LNK variant (Euphoria); CrySyS saw clear indications of the MS10-046 LNK exploit, although Kaspersky observed these USB modules disabled in the sample configuration.",
         "techniques": [
           "T1091",
@@ -435,7 +435,7 @@
       {
         "seq": 6,
         "tactic": "discovery",
-        "title": "Host profiling, security-product check and admin-token hunting",
+        "title": "Host profiling, security-product check, admin-token hunt",
         "description": "Lua scripts and modules gathered basic host data (basic_info_app.lua), parsed the Security event log, listed files (Weasel, Boost; full directory listings stored in SQLite ~rf*.tmp files) and cruised token objects for Administrators and Domain Admins (CRUISE_CRED.lua), recording hits in the CLAN database. The Security module identified anti-virus and firewall products, and an embedded script queried for processes such as avp.exe, outpost.exe and aupdrun.exe before deploying.",
         "techniques": [
           "T1082",

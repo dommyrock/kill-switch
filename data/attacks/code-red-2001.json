@@ -214,6 +214,22 @@
       {
         "seq": 6,
         "tactic": "impact",
+        "title": "Collateral damage on network devices",
+        "description": "Some routers, switches, DSL modems and printers with web-management interfaces on port 80 crashed or rebooted when probed by infected hosts. Losses were later put at $2.6 billion in widely cited, unaudited industry reporting (Pinsent Masons).",
+        "techniques": [
+          "T1499"
+        ],
+        "layer": "network-edge",
+        "when": "2001-07-19",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
         "title": "Scheduled flood against the White House",
         "description": "The worm stops spreading and floods the White House web server (198.137.240.91 in eEye's analysis; www1.whitehouse.gov per CAIDA) on port 80. Triggers are stated differently: eEye's disassembly reads time-of-day, with threads sending ~100 kB to the target between 20:00 and 23:59 UTC then sleeping ~4.5 hours (and notes its own wording is inconsistent); CAIDA's archive describes a calendar schedule where infection stops on the 20th and the DoS runs from the 20th to the 28th of each month. The White House changed its IP address ahead of the 20 July flood.",
         "techniques": [
@@ -228,22 +244,6 @@
         "source_refs": [
           4,
           0
-        ]
-      },
-      {
-        "seq": 7,
-        "tactic": "impact",
-        "title": "Collateral damage on network devices",
-        "description": "Some routers, switches, DSL modems and printers with web-management interfaces on port 80 crashed or rebooted when probed by infected hosts. Losses were later put at $2.6 billion in widely cited, unaudited industry reporting (Pinsent Masons).",
-        "techniques": [
-          "T1499"
-        ],
-        "layer": "network-edge",
-        "when": "2001-07-19",
-        "confidence": "reported",
-        "source_refs": [
-          0,
-          3
         ]
       },
       {
@@ -305,14 +305,14 @@
         "factor": "Web-managed embedded devices exposed on port 80",
         "explanation": "Routers, DSL modems and printers crashed under scan traffic, extending impact beyond Windows servers.",
         "stages": [
-          7
+          6
         ]
       },
       {
         "factor": "Calendar/time-triggered flood",
         "explanation": "A pre-programmed global flood against a fixed target created a predictable, coordinated DDoS with no C&C.",
         "stages": [
-          6
+          7
         ]
       }
     ],
@@ -332,7 +332,7 @@
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Author never identified.", "Code Red II infection count not separately measured.", "Attack chain: eEye and CAIDA disagree on when the White House flood starts (eEye: time-of-day window 20:00-23:59 UTC, with its own text internally inconsistent; CAIDA: days 20-28 of the month); both are stated in stage 6", "Attack chain: Code Red II internals (root.exe, explorer.exe trojan) rely on the file's existing kill_chain and a CAIDA one-line summary; no CRII teardown was opened"],
+    "gaps": ["Author never identified.", "Code Red II infection count not separately measured.", "Attack chain: eEye and CAIDA disagree on when the White House flood starts (eEye: time-of-day window 20:00-23:59 UTC, with its own text internally inconsistent; CAIDA: days 20-28 of the month); both are stated in stage 7", "Attack chain: Code Red II internals (root.exe, explorer.exe trojan) rely on the file's existing kill_chain and a CAIDA one-line summary; no CRII teardown was opened"],
     "last_reviewed": "2026-11-30"
   }
 }

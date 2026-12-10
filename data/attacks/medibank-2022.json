@@ -134,7 +134,7 @@
       {
         "seq": 1,
         "tactic": "initial-access",
-        "title": "Credentials saved in a personal browser profile and synced home",
+        "title": "Credentials saved in a personal browser profile, synced home",
         "description": "The contractor used a personal browser profile on his work computer and saved his Medibank credentials in it; they synced to his home computer. This is an OAIC allegation relayed by press; it has not been tested in court.",
         "techniques": [
           "T1555.003"
@@ -192,7 +192,7 @@
       {
         "seq": 4,
         "tactic": "lateral-movement",
-        "title": "Admin account reaches network drives, consoles and jump boxes",
+        "title": "Admin account reaches drives, consoles and jump boxes",
         "description": "The compromised admin account reportedly had access to most Medibank systems, including network drives, management consoles and RDP to jump-box servers. Tools used for discovery and movement are not described in the sources read (no Active Directory detail).",
         "techniques": [
           "T1078.002",

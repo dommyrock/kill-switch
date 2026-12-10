@@ -471,6 +471,13 @@
           4,
           5
         ]
+      },
+      {
+        "factor": "Zero-day spear-phish",
+        "explanation": "A zero-day gave AV and patching no chance; target selection used social-network data.",
+        "stages": [
+          1
+        ]
       }
     ],
     "defender_gaps": [

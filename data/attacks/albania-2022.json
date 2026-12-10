@@ -631,6 +631,13 @@
         "stages": [
           10
         ]
+      },
+      {
+        "factor": "Security tooling disabled before detonation",
+        "explanation": "Blinding EDR and Defender before detonation let both payloads run unhindered.",
+        "stages": [
+          6
+        ]
       }
     ],
     "defender_gaps": [

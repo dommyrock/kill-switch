@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-10T20:54:31.142Z",
+    "generated": "2026-12-10T21:01:46.019Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -1399,7 +1399,7 @@
       ],
       "vulnerabilities": [
         "CVE-2008-4250",
-        "tech-autorun-usb-propagation",
+        "windows-autorun-abuse",
         "tech-weak-admin-share-passwords"
       ],
       "economic_loss_usd": null,
@@ -6445,7 +6445,7 @@
       "tools": [],
       "vulnerabilities": [
         "ronin-validator-key-compromise",
-        "ronin-axie-dao-allowlist"
+        "tech-ronin-axie-dao-allowlist"
       ],
       "economic_loss_usd": 620000000,
       "physical_damage": false,
@@ -6660,7 +6660,7 @@
         "trufflehog",
         "salesforce-cli",
         "github-workflows",
-        "tor-network"
+        "tor"
       ],
       "vulnerabilities": [
         "tech-github-account-compromise",

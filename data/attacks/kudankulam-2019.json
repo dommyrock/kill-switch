@@ -374,14 +374,15 @@
       {
         "seq": 5,
         "tactic": "exfiltration",
-        "title": "Archive moved to an internal share with hard-coded admin credentials",
+        "title": "Archive staged on an internal share with domain-admin creds",
         "description": "The result archive (~$[ID]MT.tmp) is copied with `net use` and `move` to \\\\10.38.1.35\\C$\\Windows\\Temp\\MpLogs using hard-coded domain-administrator credentials. No external C2 is described in either analysis, so the data went to an internal staging host from which another tool would have to carry it out.",
         "techniques": [
           "T1021.002",
           "T1074.002"
         ],
         "uses": [
-          "dtrack"
+          "dtrack",
+          "tech-hardcoded-domain-admin-staging"
         ],
         "layer": "enterprise-application",
         "when": "2019-09",

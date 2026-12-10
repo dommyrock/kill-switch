@@ -561,6 +561,13 @@
         "stages": [
           3
         ]
+      },
+      {
+        "factor": "Heating instead of a shutdown",
+        "explanation": "Heating, not just stopping, turned refrigeration into a fire hazard.",
+        "stages": [
+          6
+        ]
       }
     ],
     "defender_gaps": [
