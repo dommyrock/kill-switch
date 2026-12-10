@@ -4,7 +4,7 @@
 
 ### Why they are missing
 
-The "HOW IT WORKED" step flow on the maze page reads each attack's `attack_chain.stages[]`. Each stage holds its
+The "HOW IT WORKED" step flow on the INDEX page (`/tiers`, click a row) reads each attack's `attack_chain.stages[]`. Each stage holds its
 order, tactic, system layer, what happened, the exact tools/CVEs it used (`uses`), confidence and sources.
 
 Only **27 of 85** attacks have one. Commit `15dfdb9` (1 Dec 2026) ran a research pass, one agent per era batch,
@@ -64,7 +64,7 @@ is the pattern that worked.
 
 Each batch: one research agent per batch, briefed with `docs/CHAIN_BRIEF.md` and the batch's notes from
 `docs/CHAIN_RESEARCH_NOTES.md`. Then `node scripts/build.mjs --check` (0 errors) and
-`node scripts/chain-queue.mjs`. Rebuild the site and spot-check `/#<id>` (step flow) and `/attack/<id>`
+`node scripts/chain-queue.mjs`. Rebuild the site and spot-check `/tiers#<id>` (step flow) and `/attack/<id>`
 (stack diagram). Have a human read the S/A chains before deploying.
 
 | Batch | Attacks | Notes |
@@ -86,13 +86,7 @@ gone everywhere.
 - Open questions listed under each batch in `docs/CHAIN_RESEARCH_NOTES.md` (Colonial stage 4 has no
   source_ref; the Kaseya CVE mapping is unconfirmed; the JLR entry vector is inference).
 
-## 2. Open UX decision
-
-While an attack's steps are open, the mouse wheel over the pinned graph zooms the graph. To scroll through the
-steps, the pointer must be over the steps area. Option: while steps are open, zoom only with Ctrl/⌘ + wheel so
-the wheel always scrolls the page. This changes the current "scroll to zoom" behaviour, so it needs a decision.
-
-## 3. Deploying
+## 2. Deploying
 
 The Cloudflare Pages project `kill-switch` is **not connected to git**: pushing `main` does not deploy.
 After merging:
