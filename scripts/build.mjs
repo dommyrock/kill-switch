@@ -125,8 +125,10 @@ for (const f of fs.existsSync(profDir) ? fs.readdirSync(profDir).filter((x) => x
 // research disagreements log: data/research_disagreements.json (docs/CONSENSUS_RULES.md)
 const disPath = 'data/research_disagreements.json';
 if (fs.existsSync(path.join(ROOT, disPath))) {
-  const dis = readJSON(disPath), errs = [], seen = new Set();
-  validate(readJSON('schema/research-disagreements.schema.json'), dis, 'research_disagreements', errs);
+  let dis = { items: [] };
+  const errs = [], seen = new Set();
+  try { dis = readJSON(disPath); } catch (e) { errs.push(`invalid JSON — ${e.message}`); }
+  if (!errs.length) validate(readJSON('schema/research-disagreements.schema.json'), dis, 'research_disagreements', errs);
   (dis.items || []).forEach((it) => {
     if (seen.has(it.id)) errs.push(`${it.id}: duplicate id`); seen.add(it.id);
     (it.subjects || []).forEach((s) => { if (!fs.existsSync(path.join(ROOT, 'data', `${s}.json`))) errs.push(`${it.id}: subject ${s} does not exist`); });

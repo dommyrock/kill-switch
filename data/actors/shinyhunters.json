@@ -38,14 +38,6 @@
       ]
     },
     {
-      "technique": "T1528",
-      "name": "OAuth token theft from a SaaS vendor",
-      "note": "Drift OAuth tokens (UNC6395) gave bulk SOQL exports of Cases, Accounts and Users; query jobs deleted afterward. Loot was searched for AWS keys (AKIA), Snowflake tokens and passwords. Group link is provisional.",
-      "source_refs": [
-        2
-      ]
-    },
-    {
       "technique": "T1566.004",
       "name": "Vishing to link a rogue Salesforce app",
       "note": "UNC6040 poses as IT support and has the victim enter a connection code for a modified Data Loader (e.g. 'My Ticket Portal'). Data is then pulled by scripts over Tor. Extortion UNC6240 claims to be ShinyHunters.",
@@ -94,20 +86,6 @@
       "why": "UNC6040 gets staff to authorise a rogue Data Loader app, which then bulk-exports data with no vulnerability involved.",
       "source_refs": [
         3
-      ]
-    },
-    {
-      "point": "Set IP limits on connected apps; when a SaaS vendor leaks tokens, revoke them and hunt UniqueQuery logs and Tor exits.",
-      "why": "The Drift thefts used stolen integration tokens, and the actor deleted query jobs but left logs.",
-      "source_refs": [
-        2
-      ]
-    },
-    {
-      "point": "Search CRM and ticket data for secrets (AKIA, snowflakecomputing.com, passwords) and rotate them.",
-      "why": "After exporting CRM data the actor searched it for AWS keys and Snowflake tokens to pivot into victims' cloud.",
-      "source_refs": [
-        2
       ]
     },
     {

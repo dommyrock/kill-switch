@@ -212,7 +212,12 @@
    "id": "elderwood",
    "name": "Elderwood",
    "type": "state-affiliated",
-   "sponsor_country": "CN"
+   "sponsor_country": "CN",
+   "aliases": [
+    "Elderwood Gang",
+    "Beijing Group",
+    "Sneaky Panda"
+   ]
   },
   "china-state-unknown": {
    "id": "china-state-unknown",
@@ -503,10 +508,7 @@
    "id": "comodohacker",
    "name": "ComodoHacker",
    "type": "individual",
-   "sponsor_country": "IR",
-   "aliases": [
-    "Ich Sun"
-   ]
+   "sponsor_country": "IR"
   },
   "fsb-center-18": {
    "id": "fsb-center-18",
@@ -530,7 +532,7 @@
   "aquatic-panda": {
    "id": "aquatic-panda",
    "name": "Aquatic Panda",
-   "type": "nation-state",
+   "type": "state-affiliated",
    "sponsor_country": "CN",
    "mitre_group": "G0143"
   },
@@ -539,7 +541,7 @@
    "name": "HelloKitty",
    "type": "criminal",
    "aliases": [
-    "Death Kitty"
+    "FiveHands"
    ]
   },
   "hive": {

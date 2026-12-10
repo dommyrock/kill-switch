@@ -378,7 +378,7 @@ export async function initMaze() {
     const plural = (k) => `${k} ATTACK${k === 1 ? '' : 'S'}`;
     const dl = e.kind === 'attacker'
       ? [['TYPE', e.meta[1]], ['SPONSOR', d.countries?.[e.meta[2]]?.[0] || e.meta[2]]]
-      : [['TYPE', e.sub && e.sub !== 'cve' ? e.sub.replace(/-/g, ' ') : e.kind], ['ID', e.id]];
+      : [['TYPE', e.sub && e.sub !== 'cve' ? e.sub.replace(/-/g, ' ') : e.kind], ['ID', e.id], ['CVE', e.cve && e.cve !== e.id ? e.cve : '']];
     $('dossier-body').scrollTop = 0;
     $('dossier-body').innerHTML = `
       <div class="d-top"><span class="kind">${e.kind.toUpperCase()}</span><span class="num">${plural(list.length)}</span></div>

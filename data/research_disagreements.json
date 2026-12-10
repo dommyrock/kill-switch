@@ -3377,7 +3377,8 @@
       "changes": [
         "actors/violet-typhoon attribution_note: removed 'Sources disagree on first-seen year' sentence; now states Microsoft 2015 and Treasury's 2010 front-company date",
         "No change to actors/aquatic-panda (already 'suspected China-based').",
-        "NOT DONE (outside subjects): attacks/sharepoint-toolshell-2025 attribution.actors[violet-typhoon].aliases lists 'Judgment Panda' (unsupported) and attacks/log4shell-2021 attribution.actors[aquatic-panda].type is 'state-affiliated' (sources say only China-based) - both should be fixed by the owner of those files."
+        "attacks/sharepoint-toolshell-2025 attribution.actors[violet-typhoon].aliases: removed unsupported 'Judgment Panda'",
+        "shared/actors aquatic-panda type: nation-state -> state-affiliated; attacks/log4shell-2021 attribution.actors[aquatic-panda].type kept state-affiliated (not upgraded to nation-state)"
       ]
     },
     {

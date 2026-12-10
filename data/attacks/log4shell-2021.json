@@ -39,7 +39,7 @@
         "id": "aquatic-panda",
         "name": "Aquatic Panda",
         "aliases": [],
-        "type": "nation-state",
+        "type": "state-affiliated",
         "sponsor_country": "CN",
         "mitre_group": "G0143"
       },

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-10T21:01:46.019Z",
+    "generated": "2026-12-10T22:06:22.403Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -1318,7 +1318,7 @@
         "disclosed": "2008-11",
         "precision": "approx"
       },
-      "summary": "A Windows worm first seen in November 2008 that exploited the Server service RPC flaw MS08-067 (patched one month earlier out-of-band), later adding brute-forcing of admin shares and USB autorun propagation. Successive variants used a domain generation algorithm (250 domains/day for A/B, 50,000/day across 110 TLDs for C), RSA-signed updates and peer-to-peer channels to build one of the largest botnets ever, with millions of infected PCs including networks of the French Navy and UK military. Its authors largely refrained from using it, aside from an April 2009 push of Waledac spam bots and fake antivirus.",
+      "summary": "A Windows worm first seen in November 2008 that exploited the Server service RPC flaw MS08-067 (patched one month earlier out-of-band), later adding brute-forcing of admin shares and USB autorun propagation. Successive variants used a domain generation algorithm (250 domains/day for A/B, 50,000/day across 110 TLDs for C), RSA-signed updates and peer-to-peer channels to build one of the largest botnets ever, with millions of infected PCs including networks of the French Navy and UK military. Its authors largely refrained from using it, aside from an April 2009 update (Conficker.E) that reportedly delivered Waledac spam bots and fake antivirus.",
       "categories": [
         "worm"
       ],
@@ -1422,13 +1422,13 @@
       "name": "Ukraine power grid attack (December 2015)",
       "year": 2015,
       "dates": {
-        "start": "2015-03",
+        "start": "2015-05",
         "end": "2015-12-23",
         "discovered": "2015-12-23",
         "disclosed": "2015-12-23",
         "precision": "month"
       },
-      "summary": "On December 23, 2015, Russian military intelligence hackers remotely opened breakers at substations of three Ukrainian regional distribution companies (Prykarpattyaoblenergo, Kyivoblenergo, Chernivtsioblenergo), cutting power to about 225,000 customers for one to six hours. The intruders had entered via spear-phishing with macro-laden Office documents delivering BlackEnergy 3 in spring 2015, harvested credentials, and used VPN access and the utilities' own distribution management systems to operate the grid. They simultaneously bricked serial-to-Ethernet gateways with malicious firmware, disabled control-center UPS units, flooded call centers with a telephone DoS and wiped workstations with KillDisk.",
+      "summary": "On December 23, 2015, Russian military intelligence hackers remotely opened breakers at substations of three Ukrainian regional distribution companies (Prykarpattyaoblenergo, Kyivoblenergo, Chernivtsioblenergo), cutting power to about 225,000 customers for one to six hours. The intruders had entered via spear-phishing with macro-laden Office documents delivering BlackEnergy 3 in late spring 2015, harvested credentials, and used VPN access and the utilities' own distribution management systems to operate the grid. They simultaneously bricked serial-to-Ethernet gateways with malicious firmware, disabled control-center UPS units, flooded call centers with a telephone DoS and wiped workstations with KillDisk.",
       "categories": [
         "sabotage",
         "destruction-wiper"
@@ -1508,7 +1508,7 @@
         "disclosed": "2022-04-18",
         "precision": "day"
       },
-      "summary": "From April 2022 the Conti ransomware group compromised Costa Rica's Ministry of Finance (Hacienda) and then several other government bodies, crippling tax collection and customs systems, leaking hundreds of gigabytes of data and demanding $10M, later $20M. On 8 May 2022 newly inaugurated President Rodrigo Chaves declared a national emergency — the first country to do so over a ransomware attack — while Conti openly called for the overthrow of the government. On 31 May the Hive gang, linked to former Conti affiliates, hit the Costa Rican Social Security Fund (CCSS), forcing the national health system offline.",
+      "summary": "From April 2022 the Conti ransomware group compromised Costa Rica's Ministry of Finance (Hacienda) and then several other government bodies, crippling tax collection and customs systems, leaking hundreds of gigabytes of data and demanding $10M, later $20M. On 8 May 2022 newly inaugurated President Rodrigo Chaves declared a national emergency — the first country to do so over a ransomware attack — while Conti openly called for the overthrow of the government. On 31 May the Hive gang, which AdvIntel counts among the Conti-loyal groups Conti's leaders were dispersing to, hit the Costa Rican Social Security Fund (CCSS), forcing the national health system offline.",
       "categories": [
         "ransomware",
         "extortion-data-theft"
@@ -1821,9 +1821,7 @@
         "advanced"
       ],
       "global": false,
-      "tools": [
-        "fofa"
-      ],
+      "tools": [],
       "vulnerabilities": [
         "CVE-2025-41450",
         "tech-default-or-predictable-credentials"
@@ -1854,7 +1852,7 @@
         "disclosed": "2021-05-14",
         "precision": "day"
       },
-      "summary": "On 14 May 2021 Conti ransomware was detonated across Ireland's national Health Service Executive after an intrusion that began on 18 March 2021 when a staff member opened a malicious Excel attachment. The HSE shut down all of its IT systems nationwide, forcing hospitals back to paper for weeks, cancelling appointments and delaying diagnostics; about 700 GB of data was stolen. Conti later handed over a decryptor for free but still threatened to leak data.",
+      "summary": "On 14 May 2021 Conti ransomware was detonated across Ireland's national Health Service Executive after an intrusion that began on 18 March 2021 when a staff member opened a malicious Excel attachment. The HSE shut down all of its IT systems nationwide, forcing hospitals back to paper for weeks, cancelling appointments and delaying diagnostics; Conti later shared samples of HSE and hospital data, and some of it was published. Conti handed over a decryptor for free but still threatened to leak data.",
       "categories": [
         "ransomware",
         "extortion-data-theft"
@@ -2386,12 +2384,12 @@
       "year": 2014,
       "dates": {
         "start": "2014",
-        "end": "2017-08-04",
+        "end": "2017-08",
         "discovered": "2017-08",
         "disclosed": "2017-12-14",
         "precision": "approx"
       },
-      "summary": "In 2017 attackers inside a Saudi Arabian petrochemical facility - widely reported as Petro Rabigh - deployed TRITON, malware built to reprogram Schneider Electric Triconex safety instrumented system (SIS) controllers, the last automated layer that shuts a plant down before an explosion or toxic release. A coding error caused controllers to fail safe and trip the plant in June and again on 4 August 2017, which led to the discovery. Mandiant disclosed the malware in December 2017, later linked its development to Russia's state-owned Central Scientific Research Institute of Chemistry and Mechanics (CNIIHM), and the US sanctioned the institute and indicted one of its employees.",
+      "summary": "In 2017 attackers inside a petrochemical facility in the Middle East (reported to be in Saudi Arabia) deployed TRITON, malware built to reprogram Schneider Electric Triconex safety instrumented system (SIS) controllers, the last automated layer that shuts a plant down before an explosion or toxic release. A coding error caused controllers to fail safe and trip the plant in August 2017, which led to the discovery. Mandiant disclosed the malware in December 2017 and later assessed with high confidence that the intrusion activity was supported by Russia's state-owned Central Scientific Research Institute of Chemistry and Mechanics (CNIIHM); the US sanctioned the institute and indicted one of its employees.",
       "categories": [
         "sabotage",
         "pre-positioning"
@@ -2412,7 +2410,7 @@
       "actors": [
         "xenotime"
       ],
-      "attribution_confidence": "confirmed",
+      "attribution_confidence": "high",
       "origin_countries": [
         "RU"
       ],
@@ -2420,7 +2418,7 @@
         {
           "country": "SA",
           "role": "primary",
-          "note": "Petrochemical facility (reported as Petro Rabigh, Rabigh).",
+          "note": "Petrochemical facility in the Middle East (Saudi Arabia per press reports).",
           "development": "emerging-developing",
           "income": "high",
           "region": "Asia"
@@ -3139,7 +3137,7 @@
         "disclosed": "2015-06-04",
         "precision": "month"
       },
-      "summary": "Between 2013 and 2015, hackers widely attributed to China stole highly sensitive records from the US Office of Personnel Management: personnel files of about 4.2 million current and former federal employees and the background-investigation records of about 21.5 million people (22.1 million unique individuals in total), including every SF-86 security-clearance questionnaire filed since 2000 and roughly 5.6 million fingerprint records. The attackers first stole network manuals in 2013-2014 (actor 'X1'), then used credentials of a background-check contractor (KeyPoint) to enter and deploy PlugX/Hikit-family malware (actor 'X2'), exfiltrating data before OPM detected the intrusion in April 2015.",
+      "summary": "Between 2013 and 2015, hackers widely attributed to China stole highly sensitive records from the US Office of Personnel Management: personnel files of about 4.2 million current and former federal employees and the background-investigation records of about 21.5 million people (22.1 million unique individuals in total), including every SF-86 security-clearance questionnaire filed since 2000 and roughly 5.6 million fingerprint records. The attackers first stole network manuals in 2013-2014 (actor 'X1'), then used credentials of a background-check contractor (KeyPoint) to enter and deploy PlugX and Sakula malware (actor 'X2'), exfiltrating data before OPM detected the intrusion in April 2015.",
       "categories": [
         "espionage",
         "data-breach",
@@ -3180,7 +3178,6 @@
       "global": false,
       "tools": [
         "plugx",
-        "hikit",
         "sakula"
       ],
       "vulnerabilities": [
@@ -3582,7 +3579,7 @@
         "disclosed": "2022-01-15",
         "precision": "day"
       },
-      "summary": "Before and during Russia's full-scale invasion of Ukraine, Russian military intelligence units unleashed an unprecedented series of destructive wipers against Ukrainian government, financial, energy, IT and logistics organisations. WhisperGate (13-14 January 2022, fake ransomware with defacements of ~70 government websites) was followed by HermeticWiper on 23 February, IsaacWiper on 24 February, CaddyWiper from 14 March and further families (DoubleZero, AwfulShred, Prestige, RansomBoggs) through 2022. Most families shared no code, suggesting multiple teams and rapid tool turnover.",
+      "summary": "Before and during Russia's full-scale invasion of Ukraine, Russian military intelligence units unleashed an unprecedented series of destructive wipers against Ukrainian government, financial, energy, IT and logistics organisations. WhisperGate (13-14 January 2022, fake ransomware, with about 70 government websites affected and defaced) was followed by HermeticWiper on 23 February, IsaacWiper on 24 February, CaddyWiper from 14 March and further families (DoubleZero, AwfulShred, Prestige, RansomBoggs) through 2022. Most families shared no code, suggesting multiple teams and rapid tool turnover.",
       "categories": [
         "destruction-wiper"
       ],
@@ -3830,7 +3827,7 @@
         "disclosed": "2012-08-16",
         "precision": "day"
       },
-      "summary": "On August 15, 2012, during Ramadan, the Shamoon (Disttrack) wiper overwrote the master boot records and files of about 30,000-35,000 Saudi Aramco workstations, replacing data with a fragment of an image of a burning US flag. A group calling itself the 'Cutting Sword of Justice' claimed the attack, and Qatar's RasGas was hit by a similar attack days later. Oil production was not affected, but Aramco's business systems were crippled for weeks.",
+      "summary": "On August 15, 2012, during Ramadan, the Shamoon (Disttrack) wiper overwrote the master boot records and files of more than 30,000 Saudi Aramco workstations, replacing data with a fragment of an image of a burning US flag. A group calling itself the 'Cutting Sword of Justice' claimed the attack, and Qatar's RasGas was hit by a similar attack days later. Oil production was not affected, but Aramco's business systems were crippled for weeks.",
       "categories": [
         "destruction-wiper",
         "hacktivism"
@@ -3988,7 +3985,7 @@
         "disclosed": "2026-10-30",
         "precision": "approx"
       },
-      "summary": "On 29 October 2026 attackers drained Binance hot wallets on ten blockchains of roughly US$6.3-6.4 billion in crypto-assets, most of it in about 20 minutes. Binance traced access to compromised engineer workstations (including a fake job interview lure) that yielded a deployment permission token, and on Ethereum the attacker abused pre-signed EIP-7702 authorizations to turn the hot wallet into an attacker-controlled sweeper. The FBI attributed the theft to North Korea's TraderTraitor cluster on 31 October; stablecoin issuers froze roughly US$2.7-3 billion and Binance covered user losses from its own reserves.",
+      "summary": "On 29 October 2026 attackers drained Binance hot wallets on ten blockchains of roughly US$6.3-6.4 billion in crypto-assets, most of it in about 20 minutes. Binance traced access to compromised engineer workstations (including a fake job interview lure) that yielded a deployment permission token, and on Ethereum the attacker abused EIP-7702 authorizations signed with the hot wallet's key to turn the hot wallet into an attacker-controlled sweeper. The FBI attributed the theft to North Korea's TraderTraitor cluster on 31 October; stablecoin issuers froze roughly US$2.7-3 billion and Binance covered user losses from its own reserves.",
       "categories": [
         "financial-theft"
       ],
@@ -4067,7 +4064,7 @@
         "disclosed": "2022-06-27",
         "precision": "day"
       },
-      "summary": "On 27 June 2022 the hacker persona Predatory Sparrow (Gonjeshke Darande) attacked three state-owned Iranian steelmakers — Khouzestan Steel, Mobarakeh Steel and Hormozgan Steel — accusing them of IRGC ties and sanctions evasion. At Khouzestan Steel a machine malfunctioned and spewed molten steel, starting a fire shown in CCTV footage the group published, and production halted for days. The group said it had warned emergency services in advance and acted carefully to avoid harming people; Check Point linked the 'Chaplin' malware to the Meteor wiper used against Iran's railways in 2021.",
+      "summary": "On 27 June 2022 the hacker persona Predatory Sparrow (Gonjeshke Darande) attacked three state-owned Iranian steelmakers — Khouzestan Steel, Mobarakeh Steel and Hormozgan Steel — accusing them of IRGC ties and sanctions evasion. The group published CCTV footage it said showed a machine at Khouzestan Steel spewing molten steel and starting a fire, and production was temporarily halted. The group said it had warned emergency services in advance and acted carefully to avoid harming people; Check Point linked the 'Chaplin' malware to the Meteor wiper used against Iran's railways in 2021.",
       "categories": [
         "sabotage",
         "hacktivism",
@@ -4332,7 +4329,7 @@
       "actors": [
         "elderwood"
       ],
-      "attribution_confidence": "high",
+      "attribution_confidence": "medium",
       "origin_countries": [
         "CN"
       ],
@@ -4392,7 +4389,7 @@
         "disclosed": "2018-11-30",
         "precision": "month"
       },
-      "summary": "Attackers broke into Starwood Hotels' guest reservation database in 2014 and remained undetected for four years, including two years after Marriott acquired Starwood in 2016. A database-monitoring alert on 8 September 2018 exposed the intrusion; Marriott disclosed it on 30 November 2018 as affecting up to 500 million guests, later revised to about 383 million guest records including 5.25 million unencrypted passport numbers and 8.6 million encrypted payment cards. US officials attributed it to Chinese state intelligence as part of a bulk personal-data collection effort.",
+      "summary": "Attackers broke into Starwood Hotels' guest reservation database in 2014 and remained undetected for four years, including two years after Marriott acquired Starwood in 2016. A database-monitoring alert raised on 7 September 2018 and passed to Marriott on 8 September exposed the intrusion; Marriott disclosed it on 30 November 2018 as affecting up to 500 million guests, and the UK ICO later found about 339 million guest records exposed, including 5.25 million unencrypted passport numbers and 8.6 million encrypted payment cards. US officials attributed it to Chinese state intelligence as part of a bulk personal-data collection effort.",
       "categories": [
         "data-breach",
         "espionage"
@@ -5349,7 +5346,7 @@
         "disclosed": "2018-02-12",
         "precision": "day"
       },
-      "summary": "During the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018, a destructive worm wiped and disabled thousands of computers belonging to the organising committee and its IT provider, knocking out Wi-Fi, the official website, ticket printing, IPTV in the press centre and access-gate systems for about 12 hours. The malware stole credentials and spread via PsExec and WMI, then deleted backups and shut systems down. It was packed with false flags - including a forged Rich header imitating North Korea's Lazarus Group and code fragments resembling Chinese groups - before being attributed by the UK and the US DOJ to Russian GRU Unit 74455.",
+      "summary": "During the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018, a destructive worm wiped and disabled thousands of computers belonging to the organising committee and its IT provider, knocking out Wi-Fi, the official website, ticket printing, IPTV in the press centre and access-gate systems for about 12 hours. The malware stole credentials and spread via PsExec and WMI, then deleted backups and shut systems down. It was packed with false flags - including a forged Rich header imitating North Korea's Lazarus Group and disguises as Chinese hackers - before being attributed by the UK and the US DOJ to Russian GRU Unit 74455.",
       "categories": [
         "destruction-wiper",
         "worm"
@@ -5603,7 +5600,7 @@
         "disclosed": "2012-09-18",
         "precision": "month"
       },
-      "summary": "From late 2011, and escalating sharply from September 2012 into mid-2013, Iranian operators working for IRGC-linked contractors ITSec Team and Mersad Co. ran a sustained distributed denial-of-service campaign against nearly 50 US financial institutions, including Bank of America, JPMorgan Chase, Capital One, PNC and the New York Stock Exchange. The attacks, publicly claimed by the 'Izz ad-Din al-Qassam Cyber Fighters' as protest over the 'Innocence of Muslims' video, used botnets of compromised web servers to generate floods of up to 140 Gbps, knocking bank websites offline on 176 days and costing tens of millions of dollars in mitigation. One defendant also intruded into the SCADA system of the Bowman Avenue Dam in Rye, New York in 2013.",
+      "summary": "From late 2011, and escalating sharply from September 2012 into mid-2013, Iranian operators working for IRGC-linked contractors ITSec Team and Mersad Co. ran a sustained distributed denial-of-service campaign against nearly 50 US financial institutions, including Bank of America, JPMorgan Chase, Capital One, PNC and the New York Stock Exchange. The attacks, publicly claimed by the 'Izz ad-Din al-Qassam Cyber Fighters' as protest over the 'Innocence of Muslims' video, used botnets of compromised web servers to generate floods of up to 140 Gbps, flooding the banks' servers over the course of 176 days and costing tens of millions of dollars in mitigation. One defendant also intruded into the SCADA system of the Bowman Avenue Dam in Rye, New York in 2013.",
       "categories": [
         "ddos",
         "hacktivism"
@@ -5670,7 +5667,7 @@
         "disclosed": "2011-08-29",
         "precision": "day"
       },
-      "summary": "Between June and July 2011 an intruder gained complete control of the Dutch certificate authority DigiNotar, including all servers managing its CAs, and issued at least 531 rogue certificates, among them a wildcard certificate for *.google.com. The fraudulent Google certificate was used for a large-scale man-in-the-middle attack on roughly 300,000 unique IP addresses, about 99% in Iran, exposing Gmail and other traffic. When the breach became public in late August 2011, browsers and the Dutch government revoked trust in DigiNotar, disrupting Dutch e-government services, and the company went bankrupt within weeks.",
+      "summary": "Between June and July 2011 an intruder gained complete control of the Dutch certificate authority DigiNotar, including all servers managing its CAs, and issued at least 531 rogue certificates, among them a wildcard certificate for *.google.com. The fraudulent Google certificate was used for a large-scale man-in-the-middle attack on roughly 300,000 unique IP addresses, about 95% in Iran, exposing Gmail and other traffic. When the breach became public in late August 2011, browsers and the Dutch government revoked trust in DigiNotar, disrupting Dutch e-government services, and the company went bankrupt within weeks.",
       "categories": [
         "espionage",
         "supply-chain"
@@ -5698,7 +5695,7 @@
         {
           "country": "IR",
           "role": "primary",
-          "note": "~99% of the 298,140 IPs that hit the rogue Google certificate OCSP checks were Iranian (Fox-IT)",
+          "note": "95% of the 298,140 IPs that hit the rogue Google certificate OCSP checks were Iranian (Fox-IT)",
           "development": "emerging-developing",
           "income": "upper-middle",
           "region": "Asia"
@@ -6473,7 +6470,7 @@
         "disclosed": "2021-07-22",
         "precision": "day"
       },
-      "summary": "On 22 July 2021 ransomware disrupted IT systems of Transnet, South Africa's state-owned port, rail and pipeline operator, forcing its container terminals in Durban, Cape Town, Ngqura and Port Elizabeth to revert to manual, paper-based processes. Transnet declared force majeure at its container terminals — the first such declaration at South African ports due to a cyberattack — until systems were restored and the declaration lifted on 2 August 2021. The ransomware was identified by researchers as Death Kitty / HelloKitty.",
+      "summary": "On 22 July 2021 ransomware disrupted IT systems of Transnet, South Africa's state-owned port, rail and pipeline operator, forcing its container terminals in Durban, Cape Town, Ngqura and Port Elizabeth to revert to manual, paper-based processes. Transnet declared force majeure at its container terminals — the first such declaration at South African ports due to a cyberattack — until systems were restored and the declaration lifted on 2 August 2021. The ransomware was identified by researchers as the Hello Kitty ransomware family (also called FiveHands).",
       "categories": [
         "ransomware"
       ],
@@ -6534,7 +6531,7 @@
         "disclosed": "2022-10-13",
         "precision": "day"
       },
-      "summary": "In October 2022 a REvil-linked Russian criminal used credentials stolen from a third-party IT contractor to log into Medibank's VPN, which lacked multi-factor authentication, and exfiltrated about 520 GB of data on 9.7 million current and former customers of Australia's largest private health insurer, including health claims data for ~480,000 people. Medibank refused a ransom demand of about US$10M ($1 per customer), and the attackers published the data, including records related to abortions, mental health and drug treatment, on a dark-web leak site.",
+      "summary": "Between August and October 2022 Russian criminals believed linked to REvil used credentials stolen from a third-party IT contractor to log into Medibank's VPN, which lacked multi-factor authentication, and exfiltrated about 520 GB of data on 9.7 million current and former customers of Australia's largest private health insurer, including health claims data for ~480,000 people. Medibank refused a ransom demand of about US$10M ($1 per customer), and the attackers published the data, including records related to abortions, mental health and drug treatment, on a dark-web leak site.",
       "categories": [
         "extortion-data-theft",
         "data-breach"
@@ -6622,7 +6619,7 @@
         "internet-services"
       ],
       "actors": [
-        "shinyhunters"
+        "unc6395"
       ],
       "attribution_confidence": "low",
       "origin_countries": [],
@@ -7213,7 +7210,7 @@
         "disclosed": "2022-11-23",
         "precision": "day"
       },
-      "summary": "On 23 November 2022 a ransomware attack encrypted servers running the NIC e-Hospital system at the All India Institute of Medical Sciences (AIIMS) in New Delhi, India's premier public hospital, forcing it to run outpatient registration, admissions, billing and lab reporting manually for about two weeks. The government told Parliament five servers and about 1.3 TB of data were encrypted; the investigation was led by Delhi Police's IFSO unit with CERT-In and the NIA, and the perpetrators were not publicly identified.",
+      "summary": "On 23 November 2022 a ransomware attack encrypted servers running the NIC e-Hospital system at the All India Institute of Medical Sciences (AIIMS) in New Delhi, India's premier public hospital, forcing it to run outpatient registration, admissions, billing and lab reporting manually for about two weeks. The government told Parliament that five physical servers hosting the NIC e-Hospital application were affected and about 1.3 TB of data was encrypted; the investigation was led by Delhi Police's IFSO unit with CERT-In and the NIA, and the perpetrators were not publicly identified.",
       "categories": [
         "ransomware"
       ],
@@ -7460,7 +7457,7 @@
         "disclosed": "2017-10-24",
         "precision": "day"
       },
-      "summary": "On 24 October 2017 a ransomware outbreak spread through drive-by downloads on compromised Russian and Ukrainian news websites that offered a fake Adobe Flash installer. Once run, Bad Rabbit used a modified EternalRomance exploit, Mimikatz-style credential theft and SMB brute-forcing to spread internally, then encrypted files and the disk with abused DiskCryptor code, demanding 0.05 BTC. Victims included the Interfax and Fontanka media outlets in Russia and the Kyiv Metro, Odesa International Airport and the Ministry of Infrastructure in Ukraine.",
+      "summary": "On 24 October 2017 a ransomware outbreak spread through drive-by downloads on compromised news and media websites that offered a fake Adobe Flash installer. Once run, Bad Rabbit used a modified EternalRomance exploit, Mimikatz-style credential theft and SMB brute-forcing to spread internally, then encrypted files and the disk with abused DiskCryptor code, demanding 0.05 BTC. Most victims were in Russia (about 65% of ESET's detections, against about 12% in Ukraine); they included the Interfax and Fontanka media outlets in Russia and the Kyiv Metro, Odesa International Airport and the Ministry of Infrastructure in Ukraine.",
       "categories": [
         "ransomware",
         "worm"
@@ -7643,7 +7640,7 @@
         "disclosed": "2019-10-30",
         "precision": "approx"
       },
-      "summary": "In 2019 a variant of DTrack, a backdoor associated with North Korea's Lazarus Group, was found on the administrative network of the Kudankulam Nuclear Power Plant in Tamil Nadu, India's largest nuclear plant. CERT-In alerted the operator NPCIL on 4 September 2019 after analyst Pukhraj Singh relayed a third-party tip that Kudankulam and the Indian Space Research Organisation had been targeted. After a public denial on 29 October, NPCIL confirmed on 30 October that malware was found on an internet-connected administrative computer and said the reactor control network was isolated and unaffected.",
+      "summary": "In 2019 malware that security researchers identified as a variant of DTrack, a backdoor Kaspersky attributes to North Korea's Lazarus Group, was found on the administrative network of the Kudankulam Nuclear Power Plant in Tamil Nadu, India's largest nuclear plant. CERT-In alerted the operator NPCIL on 4 September 2019 after analyst Pukhraj Singh relayed a third-party tip that Kudankulam and the Indian Space Research Organisation had been targeted. After a public denial on 29 October, NPCIL confirmed on 30 October that malware was found on an internet-connected administrative computer and said the reactor control network was isolated and unaffected.",
       "categories": [
         "espionage"
       ],
@@ -7660,7 +7657,7 @@
       "actors": [
         "lazarus"
       ],
-      "attribution_confidence": "medium",
+      "attribution_confidence": "low",
       "origin_countries": [
         "KP"
       ],

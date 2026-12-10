@@ -188,7 +188,7 @@
       "strategic": 2,
       "novelty": 3
     },
-    "rationale": "Economic 4 rather than 5: gross theft exceeds US$6B, but ~US$2.85B was frozen and Binance absorbed the remainder, so unrecovered loss sits around US$3.3B (the $1-5B band). Scale 2: one organization, but with market-wide price and outflow effects. Societal 1: users were reimbursed. Strategic 2: FBI attribution and FCA inquiry; no sanctions or indictments yet, though it materially funds a sanctioned weapons programme. Novelty 3: first multi-chain compromise of an exchange's hot-wallet signing infrastructure at this scale and first major abuse of pre-signed EIP-7702 delegations for persistence."
+    "rationale": "Economic 4 rather than 5: gross theft exceeds US$6B, but ~US$2.85B was frozen and Binance absorbed the remainder, so unrecovered loss sits around US$3.3B (the $1-5B band). Scale 2: one organization, but with market-wide price and outflow effects. Societal 1: users were reimbursed. Strategic 2: FBI attribution and FCA inquiry; no sanctions or indictments yet, though it materially funds a sanctioned weapons programme. Novelty 3: first multi-chain compromise of an exchange's hot-wallet signing infrastructure at this scale and first major abuse of signed EIP-7702 delegations for persistence."
   },
   "response": {
     "indictments": [],

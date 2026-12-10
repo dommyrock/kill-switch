@@ -326,9 +326,6 @@
     "name": "ComodoHacker",
     "type": "individual",
     "sponsor_country": "IR",
-    "aliases": [
-      "Ich Sun"
-    ],
     "attacks": [
       "diginotar-2011"
     ]
@@ -446,7 +443,7 @@
   {
     "id": "aquatic-panda",
     "name": "Aquatic Panda",
-    "type": "nation-state",
+    "type": "state-affiliated",
     "sponsor_country": "CN",
     "mitre_group": "G0143",
     "attacks": [
@@ -537,6 +534,11 @@
     "name": "Elderwood",
     "type": "state-affiliated",
     "sponsor_country": "CN",
+    "aliases": [
+      "Elderwood Gang",
+      "Beijing Group",
+      "Sneaky Panda"
+    ],
     "attacks": [
       "operation-aurora-2009"
     ]
@@ -723,7 +725,7 @@
     "name": "HelloKitty",
     "type": "criminal",
     "aliases": [
-      "Death Kitty"
+      "FiveHands"
     ],
     "attacks": [
       "transnet-2021"

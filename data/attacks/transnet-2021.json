@@ -3,8 +3,7 @@
   "name": "Transnet ports ransomware attack",
   "aliases": [
     "Transnet cyberattack",
-    "Transnet Port Terminals attack",
-    "Death Kitty Transnet"
+    "Transnet Port Terminals attack"
   ],
   "summary": "On 22 July 2021 ransomware disrupted IT systems of Transnet, South Africa's state-owned port, rail and pipeline operator, forcing its container terminals in Durban, Cape Town, Ngqura and Port Elizabeth to revert to manual, paper-based processes. Transnet declared force majeure at its container terminals — the first such declaration at South African ports due to a cyberattack — until systems were restored and the declaration lifted on 2 August 2021. The ransomware was identified by researchers as the Hello Kitty ransomware family (also called FiveHands).",
   "why_it_matters": "A rare ransomware attack on a developing country's national port system, coming days after deadly civil unrest in KwaZulu-Natal, it showed how a single IT compromise can freeze the main trade gateway of an entire regional economy.",

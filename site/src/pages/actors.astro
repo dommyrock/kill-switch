@@ -271,9 +271,9 @@ import Base from '../layouts/Base.astro';
     const board = (title: string, sub: string, xs: any[], val: (x: any) => string, note: (x: any) => string) => `
       <div class="panel blk ov"><h3>${title} <small>${sub}</small></h3><ol class="ovl">${xs.map((x: any) => `
         <li><button type="button" data-id="${x.id}"><span class="nm">${esc(x.name)}</span><span class="mt">${esc(note(x))}</span></button><b>${val(x)}</b></li>`).join('')}</ol></div>`;
-    const kinds = [['STATE & STATE-LINKED', 'state'], ['CRIMINAL', 'criminal'], ['HACKTIVIST', 'hacktivist'], ['INDIVIDUALS', 'individual']].map(([l, k]) => [l, real.filter((x: any) => x.kind === k).length]);
+    const kinds = [['STATE & STATE-LINKED', 'state'], ['CRIMINAL', 'criminal'], ['HACKTIVIST', 'hacktivist'], ['INDIVIDUALS', 'individual'], ['UNCLEAR AFFILIATION', 'unknown']].map(([l, k]) => [l, real.filter((x: any) => x.kind === k).length]);
     const byCountry = new Map<string, number>();
-    real.forEach((x: any) => { if (x.sponsor_country) byCountry.set(x.sponsor_country, (byCountry.get(x.sponsor_country) || 0) + x.atks.length); });
+    real.forEach((x: any) => { if (x.sponsor_country && x.kind === 'state') byCountry.set(x.sponsor_country, (byCountry.get(x.sponsor_country) || 0) + x.atks.length); });
     const ctry = [...byCountry].sort((p, q) => q[1] - p[1]).slice(0, 8);
     const cMax = ctry[0]?.[1] || 1;
     const unattributed = A.filter((a: any) => a.ac.every((id: string) => PLACEHOLDER(byId.get(id) || { id, type: 'unknown' }))).length;
@@ -287,7 +287,7 @@ import Base from '../layouts/Base.astro';
         ${board('MOST SOPHISTICATED', 'novelty score, then CVEs used', top((x) => novelty(x) * 100 + cves(x)), (x) => `${novelty(x)}/5`, (x) => `${cves(x)} CVE${cves(x) === 1 ? '' : 's'} · ${maxBy(x.atks, (a: any) => a.d[5]).n}`)}
         ${board('COSTLIEST', 'known losses, estimated', top(lossOf), (x) => fmtUsd(lossOf(x)).replace(' est.', ''), (x) => `${x.atks.length} attack${x.atks.length === 1 ? '' : 's'}`)}
         ${board('WIDEST REACH', 'countries hit', top(reach), (x) => String(reach(x)), (x) => `${x.sponsor_country || pretty(x.type)} · ${x.atks.length} attack${x.atks.length === 1 ? '' : 's'}`)}
-        <div class="panel blk ov"><h3>BY SPONSOR COUNTRY <small>attacks by state-linked and national groups</small></h3>
+        <div class="panel blk ov"><h3>BY SPONSOR COUNTRY <small>attacks by state and state-linked groups</small></h3>
           <div class="bars2">${ctry.map(([c, n]) => `<span>${esc(cname(c))}</span><i style="width:${Math.round((100 * n) / cMax)}%"></i><em>${n}</em>`).join('')}</div></div>
       </div>`;
   }
