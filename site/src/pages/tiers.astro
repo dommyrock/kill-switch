@@ -21,7 +21,7 @@ import Base from '../layouts/Base.astro';
 
     <section aria-labelledby="h-how" class="sec how" id="how-sec" hidden>
       <div>
-        <h2 id="h-how">HOW IT WORKED</h2>
+        <h2 id="h-how" tabindex="-1">HOW IT WORKED</h2>
         <p>The attack in the order it happened: each step, the tool or exploit used, and which other attacks used the same one. Scroll to walk through it.</p>
       </div>
       <div class="how-body" id="how"></div>
@@ -122,17 +122,22 @@ import Base from '../layouts/Base.astro';
   let selected = '';
   const byId = new Map(A.map((a: any) => [a.id, a]));
   const howSec = document.getElementById('how-sec')!;
-  const steps = mountSteps(document.getElementById('how')!, d, { onSelect: (id: string) => select(id, true) });
-  function select(id: string, scroll: boolean) {
+  const steps = mountSteps(document.getElementById('how')!, d, { onSelect: (id: string) => select(id, true, true) });
+  // focus: user-initiated picks move keyboard focus to the flow's heading, so Tab continues into the steps
+  // (and an "also in" button that the re-render destroys doesn't drop focus back to <body>)
+  function select(id: string, scroll: boolean, focus = false) {
     const a = byId.get(id);
     if (!a) return;
     selected = id;
     history.replaceState(null, '', `#${id}`);
     document.querySelectorAll('#cols .row.sel').forEach((r) => r.classList.remove('sel'));
-    document.querySelector(`#cols .row[data-id="${id}"]`)?.classList.add('sel');
+    const row = document.querySelector(`#cols .row[data-id="${id}"]`);
+    row?.classList.add('sel');
+    row?.scrollIntoView({ block: 'nearest' }); // inside its scrolling column (arriving via #hash it may be far down)
     howSec.hidden = false;
     steps.show(a);
     if (scroll) howSec.scrollIntoView({ block: 'start' });
+    if (focus) document.getElementById('h-how')!.focus({ preventScroll: true });
   }
 
   const renderCols = () => {
@@ -171,9 +176,10 @@ import Base from '../layouts/Base.astro';
   });
   document.getElementById('cols')!.addEventListener('click', (e) => {
     const r = (e.target as Element).closest('a.row') as HTMLElement | null;
-    if (!r || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
+    const m = e as MouseEvent;
+    if (!r || m.button !== 0 || m.metaKey || m.ctrlKey || m.shiftKey || m.altKey) return; // let the browser open it elsewhere
     e.preventDefault();
-    select(r.dataset.id!, true);
+    select(r.dataset.id!, true, true);
   });
   renderCols();
   renderMatrix();

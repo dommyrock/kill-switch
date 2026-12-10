@@ -9,12 +9,14 @@ import { esc } from './data.js';
 const PHASE = { initial_access: 'initial access', propagation: 'propagation', persistence: 'persistence', payload_effect: 'payload / effect' };
 const shortName = (x) => x.replace(/\s*\(.*\)\s*$/, '');
 const clip = (x, n) => (x.length > n ? x.slice(0, n - 1).trimEnd() + '…' : x);
-const NODE_C = 16; // y of a step node's centre inside its <li> (matches .seq .sn top + height / 2)
+const NODE_C = 16; // y of a step node's centre inside its <li>: .how .seq .sn in tiers.astro (top 2px + 28px / 2)
 const LINE = 0.4; // reading line, as a fraction of the viewport height
 
 export const stepCount = (F) => F.ch.length || (F.kc || []).length;
 
 export function mountSteps(el, d, { onSelect } = {}) {
+  const box = el.closest('section') || el; // the page hides the whole section until an attack is chosen
+  const isOff = () => el.hidden || box.hidden;
   const TK = d.tk || {};
   const usedBy = new Map(); // tooling id -> attacks (highest severity first) whose tools/vulns include it
   [...d.attacks].sort((x, y) => y.s - x.s).forEach((a) => [...a.tl, ...a.v].forEach((u) => { if (!usedBy.has(u)) usedBy.set(u, []); usedBy.get(u).push(a); }));
@@ -79,7 +81,7 @@ export function mountSteps(el, d, { onSelect } = {}) {
   }
   function update() {
     seq.raf = 0;
-    if (el.hidden) return;
+    if (isOff()) return;
     if (seq.dirty) measure();
     if (!seq.li.length) return;
     if (seq.hold >= 0) { const h = seq.hold; seq.hold = -1; return set(h); }
@@ -100,7 +102,7 @@ export function mountSteps(el, d, { onSelect } = {}) {
   // so a mouse press on an "also in" button never scrolls the page between mousedown and mouseup)
   el.addEventListener('focusin', (e) => {
     const li = e.target.closest('.seq > li');
-    if (!li || e.target !== li || !li.matches(':focus-visible') || el.hidden) return;
+    if (!li || e.target !== li || !li.matches(':focus-visible') || isOff()) return;
     if (seq.dirty) measure();
     const i = seq.li.indexOf(li);
     if (i < 0) return;
