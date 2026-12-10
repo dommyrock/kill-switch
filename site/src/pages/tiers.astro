@@ -16,7 +16,15 @@ import Base from '../layouts/Base.astro';
         </div>
       </div>
       <div class="cols" id="cols"></div>
-      <p class="pix note">bars: economic · physical · scale · societal · strategic · novelty — click a row to open it in the maze</p>
+      <p class="pix note">bars: economic · physical · scale · societal · strategic · novelty — click a row to see how it worked, step by step</p>
+    </section>
+
+    <section aria-labelledby="h-how" class="sec how" id="how-sec" hidden>
+      <div>
+        <h2 id="h-how">HOW IT WORKED</h2>
+        <p>The attack in the order it happened: each step, the tool or exploit used, and which other attacks used the same one. Scroll to walk through it.</p>
+      </div>
+      <div class="how-body" id="how"></div>
     </section>
 
     <section aria-labelledby="h-surface" class="sec">
@@ -51,7 +59,49 @@ import Base from '../layouts/Base.astro';
   .bars { display: flex; align-items: flex-end; gap: 2px; height: 20px; }
   .bars i { width: 4px; }
   .row .sc { font: 24px var(--f-num); color: var(--sig-hot); width: 26px; text-align: right; }
+  .row.sel { background: #1d0806; box-shadow: inset 3px 0 0 var(--sig-hot); }
   .mx-box { overflow-x: auto; padding: 14px; }
+
+  /* HOW IT WORKED on the index page */
+  .how { scroll-margin-top: 16px; }
+  .how-body { max-width: 1040px; display: flex; flex-direction: column; gap: 14px; }
+  .hw-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .hw-h .tier { width: 30px; height: 30px; font-size: 18px; flex: none; }
+  .hw-h h3 { margin: 0; font: 600 24px var(--f-title); color: #fff; flex: 1 1 auto; }
+  .hw-h h3 small { font: 400 20px var(--f-num); color: var(--text-mute); margin-left: 8px; }
+  .how .full { font: 11px var(--f-display); letter-spacing: .05em; color: var(--sig-hot); text-decoration: none; border: 1px solid var(--line-2); padding: 9px 12px; }
+  .how .full:hover { border-color: var(--sig); color: #fff; }
+  .how .kicker { color: var(--sig-hot); font-size: 13px; }
+  /* HOW IT WORKED — vertical sequence: step rail, what happened, tool/exploit tag, other attacks using it */
+  /* rail + fill are positioned from JS-measured node centres (--rail-top/--rail-h); progress = scaleY on .seq-fill only */
+  .seq-flow { position: relative; }
+  .seq-rail, .seq-fill { position: absolute; left: 14px; top: var(--rail-top, 13px); height: var(--rail-h, 0); pointer-events: none; }
+  .seq-rail { border-left: 1px dashed #4a4a4a; }
+  .seq-fill { left: 13px; width: 3px; background: var(--sig); transform-origin: 0 0; transform: scaleY(0); will-change: transform; }
+  .seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; }
+  .seq li { position: relative; padding: 4px 6px 12px 42px; font-size: 14.5px; color: #a8a8a8; line-height: 1.35; outline: none; }
+  .seq li:focus-visible { outline: 1px dashed var(--sig-hot); outline-offset: -1px; }
+  .seq .sn { position: absolute; left: 0; top: 2px; width: 29px; height: 22px; display: grid; place-items: center; font: 18px/1 var(--f-num); color: #777; background: #060606; border: 1px solid #3a3a3a; }
+  .seq li.amp .sn { border-color: var(--sig); color: var(--sig-hot); }
+  .seq li.on { color: #fff; background: linear-gradient(90deg, rgba(224,32,27,.10), rgba(224,32,27,0) 70%); }
+  .seq li.on .sn { background: var(--sig); border-color: var(--sig-hot); color: #fff; }
+  .seq small { display: block; font: 15px var(--f-pixel); color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; }
+  .seq li.on small { color: #cfcfcf; }
+  .seq small em { font-style: normal; color: var(--sig-hot); }
+  .seq .tg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 4px; font: 15px var(--f-pixel); }
+  .seq .tg b { font-weight: 400; color: #fff; border: 1px solid #444; padding: 0 5px; background: #0d0d0d; }
+  .seq .tg b.cve { border-color: var(--sig); color: #ffb3ad; }
+  .seq .also { color: var(--text-mute); }
+  .seq .also button { font: inherit; color: var(--sig-hot); padding: 0 0 0 6px; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .seq .also button:hover { color: #fff; }
+  .seq-note { font-size: 13px !important; color: var(--text-mute) !important; }
+  /* index page sizes: room for a wide, readable flow */
+  .how .seq li { font-size: 19px; padding: 6px 10px 18px 54px; }
+  .how .seq .sn { width: 36px; height: 28px; font-size: 22px; }
+  .how .seq-rail { left: 18px; } .how .seq-fill { left: 17px; }
+  .how .seq small { font-size: 17px; }
+  .how .seq .tg { font-size: 17px; }
+  .how { padding-bottom: 8vh; }
   .mx { min-width: 1080px; min-height: 790px; display: grid; gap: 2px; align-content: start; }
   .mx .hd { font: 16px var(--f-pixel); color: #b5b5b5; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; align-self: end; white-space: nowrap; height: 110px; }
   .mx .lb { font: 18px var(--f-pixel); color: #d0d0d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: center; }
@@ -61,6 +111,7 @@ import Base from '../layouts/Base.astro';
 
 <script>
   import { loadData, esc, setStats, TIER_LABEL, TIER_MIN } from '../scripts/data.js';
+  import { mountSteps } from '../scripts/steps.js';
   const LAYERS = ['human', 'email-collaboration', 'removable-media', 'iot-embedded', 'financial-messaging', 'managed-service-provider', 'software-supply-chain', 'cloud-saas', 'database-data-store', 'enterprise-application', 'web-application', 'internet-infrastructure', 'space-satellite', 'telecom-core', 'network-edge', 'pki-trust', 'identity-auth', 'endpoint-os', 'os-kernel', 'boot', 'firmware-hardware', 'ics-supervisory', 'ics-field', 'physical-process'];
   const CATS = ['espionage', 'pre-positioning', 'sabotage', 'destruction-wiper', 'ransomware', 'extortion-data-theft', 'data-breach', 'financial-theft', 'ddos', 'worm', 'supply-chain', 'mass-exploitation', 'influence-operation', 'hacktivism'];
 
@@ -68,12 +119,27 @@ import Base from '../layouts/Base.astro';
   const A = d.attacks;
   setStats(A);
   let sort = 'score';
+  let selected = '';
+  const byId = new Map(A.map((a: any) => [a.id, a]));
+  const howSec = document.getElementById('how-sec')!;
+  const steps = mountSteps(document.getElementById('how')!, d, { onSelect: (id: string) => select(id, true) });
+  function select(id: string, scroll: boolean) {
+    const a = byId.get(id);
+    if (!a) return;
+    selected = id;
+    history.replaceState(null, '', `#${id}`);
+    document.querySelectorAll('#cols .row.sel').forEach((r) => r.classList.remove('sel'));
+    document.querySelector(`#cols .row[data-id="${id}"]`)?.classList.add('sel');
+    howSec.hidden = false;
+    steps.show(a);
+    if (scroll) howSec.scrollIntoView({ block: 'start' });
+  }
 
   const renderCols = () => {
     document.getElementById('cols')!.innerHTML = (['S', 'A', 'B', 'C'] as const).map((t) => {
       const items = A.filter((a: any) => a.t === t).sort((p: any, q: any) => (sort === 'year' ? p.y - q.y : q.s - p.s));
       return `<div class="panel col"><div class="col-h" style="border-color:var(--tier-${t})"><span class="tier t-${t}">${t}</span><div><b>${TIER_LABEL[t]}</b><small>${items.length} attacks · score ≥ ${TIER_MIN[t]}</small></div></div>
-        <div class="col-l">${items.map((a: any) => `<a class="row" href="/#${a.id}"><div style="min-width:0"><div class="nm">${esc(a.n)}</div><div class="mt">${a.y} · ${esc(a.ac.filter((x: string) => x !== 'unknown')[0] || 'unattributed')}</div></div>
+        <div class="col-l">${items.map((a: any) => `<a class="row${a.id === selected ? ' sel' : ''}" href="#${a.id}" data-id="${a.id}"><div style="min-width:0"><div class="nm">${esc(a.n)}</div><div class="mt">${a.y} · ${esc(a.ac.filter((x: string) => x !== 'unknown')[0] || 'unattributed')}</div></div>
           <div class="bars" aria-hidden="true">${a.d.map((v: number) => `<i style="height:${3 + v * 3.4}px;background:${v >= 4 ? '#ff3b30' : v >= 2 ? '#a3241d' : '#4a4a4a'}"></i>`).join('')}</div><span class="sc">${a.s}</span></a>`).join('')}</div></div>`;
     }).join('');
   };
@@ -103,6 +169,14 @@ import Base from '../layouts/Base.astro';
     document.querySelectorAll('#sorts button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderCols();
   });
+  document.getElementById('cols')!.addEventListener('click', (e) => {
+    const r = (e.target as Element).closest('a.row') as HTMLElement | null;
+    if (!r || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
+    e.preventDefault();
+    select(r.dataset.id!, true);
+  });
   renderCols();
   renderMatrix();
+  if (location.hash.length > 1) select(location.hash.slice(1), true);
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== selected) select(id, true); });
 </script>
