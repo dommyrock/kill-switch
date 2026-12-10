@@ -15,7 +15,10 @@
     "disclosed": "2025-09-20",
     "precision": "day"
   },
-  "categories": ["ransomware", "supply-chain"],
+  "categories": [
+    "ransomware",
+    "supply-chain"
+  ],
   "attribution": {
     "actors": [
       {
@@ -26,45 +29,127 @@
     ],
     "confidence": "unknown",
     "attributed_by": [],
-    "motive": ["financial"],
+    "motive": [
+      "financial"
+    ],
     "notes": "No authority has named a perpetrator. Independent researchers (Kevin Beaumont, Dominic Alvieri) linked the encryptor to HardBit ransomware; other variants (BlackBit, LokiLocker) circulated speculatively. The Everest ransomware/extortion group listed Collins on its leak site in October 2025 claiming data from the incident, unconfirmed by RTX. The NCA arrested a man in his forties in West Sussex on 23 September 2025 on suspicion of Computer Misuse Act offences; he was released on conditional bail and his role is not public."
   },
   "geography": {
     "origin_countries": [],
     "target_countries": [
-      {"country": "BE", "role": "collateral", "note": "Brussels Airport worst hit; asked airlines to cancel ~half of Monday 22 Sept departures; accelerated replacement of the check-in system."},
-      {"country": "GB", "role": "collateral", "note": "London Heathrow check-in/bag drop disrupted; Collins vendor arrest by NCA."},
-      {"country": "DE", "role": "collateral", "note": "Berlin Brandenburg (BER) delays and cancellations."},
-      {"country": "IE", "role": "collateral", "note": "Dublin and Cork airports used manual bag tags/boarding passes."},
-      {"country": "US", "role": "primary", "note": "Collins Aerospace (RTX) — the vendor whose MUSE systems were encrypted; operational impact was in European airport deployments."}
+      {
+        "country": "BE",
+        "role": "collateral",
+        "note": "Brussels Airport worst hit; asked airlines to cancel ~half of Monday 22 Sept departures; accelerated replacement of the check-in system."
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "London Heathrow check-in/bag drop disrupted; Collins vendor arrest by NCA."
+      },
+      {
+        "country": "DE",
+        "role": "collateral",
+        "note": "Berlin Brandenburg (BER) delays and cancellations."
+      },
+      {
+        "country": "IE",
+        "role": "collateral",
+        "note": "Dublin and Cork airports used manual bag tags/boarding passes."
+      },
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "Collins Aerospace (RTX) — the vendor whose MUSE systems were encrypted; operational impact was in European airport deployments."
+      }
     ],
     "countries_affected_count": 4,
     "global": false
   },
   "targets": {
-    "sectors": ["transportation-aviation", "technology"],
+    "sectors": [
+      "transportation-aviation",
+      "technology"
+    ],
     "organizations": [
-      {"name": "Collins Aerospace (RTX Corporation)", "country": "US", "sector": "transportation-aviation", "impact": "Ransomware on systems supporting MUSE; RTX states no material financial impact."},
-      {"name": "Brussels Airport", "country": "BE", "sector": "transportation-aviation", "impact": "Most severe disruption; dozens of cancellations per day; airlines asked to cancel ~half of 22 Sept departures; new check-in system rolled out from 29 Sept."},
-      {"name": "London Heathrow Airport", "country": "GB", "sector": "transportation-aviation", "impact": "Delays and some cancellations; 'vast majority' of flights operated with manual workarounds."},
-      {"name": "Berlin Brandenburg Airport", "country": "DE", "sector": "transportation-aviation", "impact": "Long queues, delays and cancellations over the weekend."},
-      {"name": "Dublin Airport", "country": "IE", "sector": "transportation-aviation", "impact": "Manual issuing of bag tags and boarding passes by some airlines."}
+      {
+        "name": "Collins Aerospace (RTX Corporation)",
+        "country": "US",
+        "sector": "transportation-aviation",
+        "impact": "Ransomware on systems supporting MUSE; RTX states no material financial impact."
+      },
+      {
+        "name": "Brussels Airport",
+        "country": "BE",
+        "sector": "transportation-aviation",
+        "impact": "Most severe disruption; dozens of cancellations per day; airlines asked to cancel ~half of 22 Sept departures; new check-in system rolled out from 29 Sept."
+      },
+      {
+        "name": "London Heathrow Airport",
+        "country": "GB",
+        "sector": "transportation-aviation",
+        "impact": "Delays and some cancellations; 'vast majority' of flights operated with manual workarounds."
+      },
+      {
+        "name": "Berlin Brandenburg Airport",
+        "country": "DE",
+        "sector": "transportation-aviation",
+        "impact": "Long queues, delays and cancellations over the weekend."
+      },
+      {
+        "name": "Dublin Airport",
+        "country": "IE",
+        "sector": "transportation-aviation",
+        "impact": "Manual issuing of bag tags and boarding passes by some airlines."
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["enterprise-application", "software-supply-chain", "managed-service-provider"],
+  "layers": [
+    "enterprise-application",
+    "software-supply-chain",
+    "managed-service-provider"
+  ],
   "kill_chain": {
-    "initial_access": ["Unknown; not disclosed by RTX/Collins."],
-    "propagation": ["Ransomware affected MUSE systems that RTX says reside on customer-specific networks outside the RTX enterprise network"],
-    "persistence": ["Unknown; Brussels reported Collins had not yet delivered a secure updated version days later"],
-    "payload_effect": ["Encryption of MUSE passenger-processing systems; loss of electronic check-in, kiosk, bag-drop and boarding functions", "Fallback to manual check-in causing delays and cancellations"],
-    "mitre_techniques": ["T1486", "T1489"]
+    "initial_access": [
+      "Unknown; not disclosed by RTX/Collins."
+    ],
+    "propagation": [
+      "Ransomware affected MUSE systems that RTX says reside on customer-specific networks outside the RTX enterprise network"
+    ],
+    "persistence": [
+      "Unknown; Brussels reported Collins had not yet delivered a secure updated version days later"
+    ],
+    "payload_effect": [
+      "Encryption of MUSE passenger-processing systems; loss of electronic check-in, kiosk, bag-drop and boarding functions",
+      "Fallback to manual check-in causing delays and cancellations"
+    ],
+    "mitre_techniques": [
+      "T1486",
+      "T1489"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "hardbit", "name": "HardBit ransomware (reported, unconfirmed)", "kind": "ransomware", "role": "Encryptor reportedly identified by independent researchers"}
+      {
+        "id": "hardbit",
+        "name": "HardBit ransomware (reported, unconfirmed)",
+        "kind": "ransomware",
+        "role": "Encryptor reportedly identified by independent researchers"
+      },
+      {
+        "id": "redline-infostealer",
+        "name": "RedLine infostealer (per Hudson Rock)",
+        "kind": "infostealer",
+        "role": "Alleged source of 2022 credentials later used against ftp.arinc.com"
+      }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-unrotated-default-credentials",
+        "name": "Default-style FTP credentials never rotated after infostealer exposure"
+      }
+    ],
     "infrastructure_notes": "MUSE (Multi-User System Environment) lets airlines share check-in desks, kiosks and gates; offered as locally hosted vMUSE and cloud cMUSE. ENISA said it had identified the ransomware type but did not name it publicly."
   },
   "impact": {
@@ -110,13 +195,34 @@
     "takedowns": []
   },
   "timeline": [
-    {"date": "2025-09-19", "event": "RTX becomes aware of ransomware on systems supporting MUSE; disruption begins Friday night."},
-    {"date": "2025-09-20", "event": "Heathrow, Brussels, Berlin and others report check-in disruption; manual processing."},
-    {"date": "2025-09-22", "event": "ENISA confirms third-party ransomware incident; Brussels asks airlines to cancel ~half of departures; Collins says fixes in 'final stages'."},
-    {"date": "2025-09-23", "event": "NCA arrests a man in West Sussex."},
-    {"date": "2025-09-24", "event": "RTX files Form 8-K describing a product cybersecurity incident involving ransomware."},
-    {"date": "2025-09-29", "event": "Brussels Airport begins rolling out a new check-in and boarding system."},
-    {"date": "2025-10-17", "event": "Everest group lists Collins on its leak site claiming related data (unconfirmed)."}
+    {
+      "date": "2025-09-19",
+      "event": "RTX becomes aware of ransomware on systems supporting MUSE; disruption begins Friday night."
+    },
+    {
+      "date": "2025-09-20",
+      "event": "Heathrow, Brussels, Berlin and others report check-in disruption; manual processing."
+    },
+    {
+      "date": "2025-09-22",
+      "event": "ENISA confirms third-party ransomware incident; Brussels asks airlines to cancel ~half of departures; Collins says fixes in 'final stages'."
+    },
+    {
+      "date": "2025-09-23",
+      "event": "NCA arrests a man in West Sussex."
+    },
+    {
+      "date": "2025-09-24",
+      "event": "RTX files Form 8-K describing a product cybersecurity incident involving ransomware."
+    },
+    {
+      "date": "2025-09-29",
+      "event": "Brussels Airport begins rolling out a new check-in and boarding system."
+    },
+    {
+      "date": "2025-10-17",
+      "event": "Everest group lists Collins on its leak site claiming related data (unconfirmed)."
+    }
   ],
   "relations": [],
   "notable_facts": [
@@ -130,11 +236,86 @@
     "The arrested West Sussex man's relation to the attack has not been publicly established."
   ],
   "sources": [
-    {"title": "RTX Corporation Form 8-K (Item 8.01) — product cybersecurity incident involving ransomware", "publisher": "U.S. SEC EDGAR / RTX Corporation", "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182925000036/rtx-20250919.htm", "type": "company-disclosure", "date": "2025-09-24", "supports": ["dates", "impact.economic_loss_usd", "kill_chain"]},
-    {"title": "UK arrest following aerospace cyber incident", "publisher": "National Crime Agency", "url": "https://www.nationalcrimeagency.gov.uk/news/uk-arrest-following-aerospace-cyber-incident", "type": "government", "date": "2025-09-24", "supports": ["response.indictments"]},
-    {"title": "EU's cyber agency blames ransomware as Euro airport check-in chaos continues", "publisher": "The Register", "url": "https://www.theregister.com/2025/09/22/eus_cyber_agency_confirms_ransomware/", "type": "journalism", "date": "2025-09-22", "supports": ["targets.organizations", "geography.target_countries", "attribution"]},
-    {"title": "European airports face delays after ransomware attack on check-in systems", "publisher": "The Record by Recorded Future News", "url": "https://therecord.media/europe-airports-delays-ransomware-attack-checkin-systems", "type": "journalism", "date": "2025-09-22", "supports": ["impact.effects", "timeline"]},
-    {"title": "What we know (and what we don't) so far about the cyberattack on European airports", "publisher": "Acronis TRU", "url": "https://www.acronis.com/en-us/tru/posts/arincs-common-use-passenger-processing-system-muse-disruption-impacts-flights-across-europe/", "type": "vendor-report", "date": "2025-09-25", "supports": ["tooling", "disputed", "notable_facts"]}
+    {
+      "title": "RTX Corporation Form 8-K (Item 8.01) — product cybersecurity incident involving ransomware",
+      "publisher": "U.S. SEC EDGAR / RTX Corporation",
+      "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182925000036/rtx-20250919.htm",
+      "type": "company-disclosure",
+      "date": "2025-09-24",
+      "supports": [
+        "dates",
+        "impact.economic_loss_usd",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "UK arrest following aerospace cyber incident",
+      "publisher": "National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/uk-arrest-following-aerospace-cyber-incident",
+      "type": "government",
+      "date": "2025-09-24",
+      "supports": [
+        "response.indictments"
+      ]
+    },
+    {
+      "title": "EU's cyber agency blames ransomware as Euro airport check-in chaos continues",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2025/09/22/eus_cyber_agency_confirms_ransomware/",
+      "type": "journalism",
+      "date": "2025-09-22",
+      "supports": [
+        "targets.organizations",
+        "geography.target_countries",
+        "attribution"
+      ]
+    },
+    {
+      "title": "European airports face delays after ransomware attack on check-in systems",
+      "publisher": "The Record by Recorded Future News",
+      "url": "https://therecord.media/europe-airports-delays-ransomware-attack-checkin-systems",
+      "type": "journalism",
+      "date": "2025-09-22",
+      "supports": [
+        "impact.effects",
+        "timeline"
+      ]
+    },
+    {
+      "title": "What we know (and what we don't) so far about the cyberattack on European airports",
+      "publisher": "Acronis TRU",
+      "url": "https://www.acronis.com/en-us/tru/posts/arincs-common-use-passenger-processing-system-muse-disruption-impacts-flights-across-europe/",
+      "type": "vendor-report",
+      "date": "2025-09-25",
+      "supports": [
+        "tooling",
+        "disputed",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Collins Aerospace: Old Passwords and Delayed Response Enable Data Theft",
+      "publisher": "heise online",
+      "url": "https://heise.de/-10900183",
+      "type": "journalism",
+      "date": "2025-10-26",
+      "supports": [
+        "attribution",
+        "disputed",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Collins Aerospace Hit Twice: 2022 Infostealer Infection Enabled a Separate Breach",
+      "publisher": "Hudson Rock (InfoStealers.com)",
+      "url": "https://www.infostealers.com/article/collins-aerospace-hit-twice-2022-infostealer-infection-enabled-a-separate-breach/",
+      "type": "vendor-report",
+      "date": "2025-10",
+      "supports": [
+        "tooling",
+        "disputed"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "medium",
@@ -144,8 +325,198 @@
       "No economic loss estimate for airlines/airports.",
       "End date (29 Sept) reflects Brussels' replacement rollout; full MUSE restoration date not confirmed.",
       "Everest claim date (17 Oct 2025) taken from search-result snippet of aviation press, not the leak site.",
-      "Outcome of the NCA investigation unknown as of review."
+      "Outcome of the NCA investigation unknown as of review.",
+      "Everest's access date, data volumes and negotiation timeline are attacker claims; sources disagree on volume (50+ GB per heise vs 9 GB SQL dump / 1.5M records per Hudson Rock).",
+      "Hudson Rock's two-attack reading is a vendor interpretation; heise says it is unresolved whether it was one handled-poorly incident or two. Hudson Rock's FTP usernames are not reproduced here.",
+      "Whether any MUSE ransomware operator used the 2022 credentials is not established."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Public information describes two overlapping events. Hudson Rock traced default-style FTP credentials for ftp.arinc.com to a February 2022 RedLine infostealer infection on a Collins employee's PC; the credentials were never rotated, and Everest says it used them around 10 September 2025 to take data (50+ GB per Everest/heise; Hudson Rock lists a 9 GB SQL dump, ~1.5 million passenger records and 3,637 employee records). Separately, ransomware hit the MUSE passenger-processing environment on 19 September, knocking out check-in at Heathrow, Brussels, Berlin and Dublin. Hudson Rock argues these were different actors; the ransomware's entry path is unknown and the strain (HardBit) is unconfirmed.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "credential-access",
+        "title": "Infostealer steals employee credentials",
+        "description": "Hudson Rock says a RedLine infostealer infected a Collins employee's Windows 10 PC (screenshot dated 14 Feb 2022), capturing the default-style ARINC FTP login. The credentials were never rotated.",
+        "techniques": [
+          "T1555",
+          "T1056"
+        ],
+        "uses": [
+          "redline-infostealer"
+        ],
+        "layer": "identity-auth",
+        "when": "2022-02-14",
+        "amplifier": true,
+        "amplifier_note": "A years-old infostealer log provided durable access because nothing invalidated the credentials.",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Login to ftp.arinc.com with unrotated credentials",
+        "description": "Everest claims it accessed a Collins FTP server on 10 September 2025 using the simple default-style account; Hudson Rock says exfiltration began ~10 Sept and access was blocked 11 Sept. Both sources rely on attacker claims and a vendor reading of dark-web logs; Collins has not confirmed.",
+        "techniques": [
+          "T1078",
+          "T1133"
+        ],
+        "uses": [
+          "tech-unrotated-default-credentials"
+        ],
+        "layer": "cloud-saas",
+        "when": "2025-09-10",
+        "amplifier": true,
+        "amplifier_note": "The FTP access point stayed open for years without MFA or credential rotation.",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "exfiltration",
+        "title": "Data from FTP server claimed stolen",
+        "description": "Everest claims 50+ GB (heise) / about 1.5 million passenger records, a 9 GB SQL dump, 3,637 employee records and audit logs (Hudson Rock). Dublin Airport Authority confirmed August boarding-pass data was compromised. Everest contacted RTX on 15 Sept and negotiations reportedly broke off 18-24 Sept.",
+        "techniques": [
+          "T1048",
+          "T1567"
+        ],
+        "layer": "database-data-store",
+        "when": "2025-09-10 to 2025-09-11",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "initial-access",
+        "title": "MUSE environment access by the ransomware operator",
+        "description": "How the operator reached MUSE systems is not public. Acronis lists possibilities (direct compromise or third-party supply chain) without evidence; Hudson Rock thinks it was a different actor from Everest and found no encryption tied to Everest. RTX says MUSE airport systems operate outside the RTX enterprise network.",
+        "layer": "enterprise-application",
+        "when": "before 2025-09-19",
+        "confidence": "assessed",
+        "source_refs": [
+          4,
+          6,
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Ransomware on MUSE servers",
+        "description": "Collins shut down servers on 19 September after ransomware affected systems supporting vMUSE/cMUSE; RTX's 8-K and ENISA confirm ransomware. HardBit was reported by independent researchers but never confirmed; the family is unnamed officially.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "hardbit"
+        ],
+        "layer": "enterprise-application",
+        "when": "2025-09-19 night",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Shared check-in platform fails across airports",
+        "description": "MUSE lets many airlines share desks, kiosks and gates, and cMUSE/vMUSE served Heathrow, Brussels, Berlin Brandenburg and Dublin. Airports fell back to manual check-in; Brussels asked airlines to cancel about half of departures for a day and later moved to a new system.",
+        "techniques": [
+          "T1489"
+        ],
+        "layer": "enterprise-application",
+        "when": "2025-09-20 to 2025-09-29",
+        "amplifier": true,
+        "amplifier_note": "One vendor platform shared by many airports and 80+ airlines turned one environment's outage into a Europe-wide disruption.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          3,
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "monetization",
+        "title": "Everest extortion and leak-site listing",
+        "description": "Everest, which says it does not use ransomware, ran negotiations and listed Collins on its leak site around 17 October claiming related data; heise notes this is unverified.",
+        "techniques": [
+          "T1657"
+        ],
+        "layer": "cloud-saas",
+        "when": "2025-09-15 to 2025-10-17",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Infostealer-sourced credentials + never-rotated default-style FTP login",
+        "components": [
+          "redline-infostealer",
+          "tech-unrotated-default-credentials"
+        ],
+        "why_it_worked": "A 2022 infostealer log yielded credentials that remained valid three years later, so the attacker needed no exploit or phishing."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Shared common-use platform",
+        "explanation": "MUSE is designed for many airlines to share infrastructure, so one vendor outage cascaded to several large airports at once.",
+        "stages": [
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "Cloud/third-party concentration",
+        "explanation": "cMUSE increases dependence on the vendor's resilience (Acronis); manual fallback was slow.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Stale credentials never rotated",
+        "explanation": "Credentials from a 2022 infection remained valid in 2025.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Two events in one week, unclear disclosure",
+        "explanation": "Hudson Rock reports overlapping extortion and ransomware; heise says at least one airline was not told about the data theft (Beaumont's claim).",
+        "stages": [
+          3,
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Default-style credentials without rotation or MFA on an internet-facing FTP server",
+      "No monitoring or revocation of credentials exposed by infostealer logs",
+      "Single shared passenger-processing platform across airports without isolated fallback",
+      "Slow or incomplete disclosure of data theft to affected airlines",
+      "No public technical post-mortem from Collins/RTX"
+    ]
   }
 }

@@ -124,6 +124,149 @@
     "vulnerabilities": [],
     "infrastructure_notes": "Few technical indicators published; BSSN said encryption left limited forensic artefacts."
   },
+  "attack_chain": {
+    "summary": "Publicly available detail is thin. Per the communications minister's briefing to parliament, someone tried to disable Windows Defender on PDNS 2 in Surabaya at 23:15 WIB on 17 June 2024; at 00:54 on 20 June malicious activity began (failed installs, deletion of important filesystem files, termination of running services) and Defender crashed a minute later. BSSN identified the ransomware as Brain Cipher, a newer variant of LockBit 3.0, which encrypted data and left limited forensic evidence. The attackers demanded US$8 million; 282 digital services were paralysed and only five recovered by themselves because they had backups. The initial access vector is not established; experts suspect phishing or weak credential hygiene.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Initial access (not established)",
+        "description": "BSSN has not published the entry vector. Outside experts quoted by IDN Times suspect a phishing link or fake page opened by staff, or negligent password handling, and say the data centre was 'not sterile'; Telkom said it awaited BSSN's forensic audit. This stage is an assessed placeholder.",
+        "techniques": [
+          "T1566"
+        ],
+        "layer": "human",
+        "when": "before 2024-06-17",
+        "confidence": "assessed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "defense-evasion",
+        "title": "Attempt to disable Windows Defender",
+        "description": "At 23:15 WIB on 17 June 2024 an attempt was made to disable Windows Defender on PDNS 2 Surabaya, about two days before the encryption activity began. No response is reported.",
+        "techniques": [
+          "T1562.001"
+        ],
+        "layer": "endpoint-os",
+        "when": "2024-06-17 23:15 WIB",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Malicious activity and Defender crash",
+        "description": "At 00:54 WIB on 20 June 2024 the minister reported malicious activity: failed malicious installs, deletion of important filesystem files and shutdown of running services; Windows Defender crashed at 00:55.",
+        "techniques": [
+          "T1489",
+          "T1485"
+        ],
+        "uses": [
+          "brain-cipher"
+        ],
+        "layer": "endpoint-os",
+        "when": "2024-06-20 00:54 WIB",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Brain Cipher (LockBit 3.0 variant) encrypts PDNS 2",
+        "description": "BSSN identified the ransomware as Brain Cipher, a newer variant of LockBit 3.0; the encryption also destroyed digital evidence, limiting forensics. It locked documents, email and databases of the hosted government workloads.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "brain-cipher",
+          "lockbit-3"
+        ],
+        "layer": "database-data-store",
+        "when": "2024-06-20",
+        "amplifier": true,
+        "amplifier_note": "Encryption of a shared government data centre hit hundreds of tenant services at once.",
+        "confidence": "confirmed",
+        "source_refs": [
+          5,
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "282 government services paralysed, immigration down",
+        "description": "282 digital services were paralysed, including immigration checks at international airports (long queues); only five recovered because they held their own backups, and other agencies had to find backups in their own institutions and re-upload them. Immigration services were back to normal by 24 June 07:00 WIB; the system was still down about 13 days in.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "brain-cipher"
+        ],
+        "layer": "enterprise-application",
+        "when": "2024-06-20 to 2024-06-24",
+        "amplifier": true,
+        "amplifier_note": "Most tenants kept no backups outside PDNS 2, so recovery depended on the attackers or on re-creation of data.",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "monetization",
+        "title": "US$8M ransom demand, refused",
+        "description": "Brain Cipher demanded US$8 million (about Rp131 billion), promising restoration within 4-6 hours of payment; the minister refused to pay. The later free release of the decryptor (3 Jul 2024) is recorded in the file's timeline but was not re-read here.",
+        "techniques": [
+          "T1657"
+        ],
+        "layer": "email-collaboration",
+        "when": "2024-06-20 to 2024-06-24",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Consolidated national data centre",
+        "explanation": "A temporary national data centre hosted hundreds of central and regional services, so a single encryption event hit all of them.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "No tenant backups",
+        "explanation": "Only five of 282 services recovered on their own because they had backups; the rest had no copy outside PDNS 2.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Defender disable attempt went unanswered",
+        "explanation": "About two days passed between the first attempt to disable Defender and encryption, with no reported containment (assessed).",
+        "stages": [
+          2,
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Government agencies did not keep backups outside the data centre (a mandatory backup rule followed)",
+      "Endpoint protection relied on Windows Defender, which was disabled and crashed without effective alerting (reported)",
+      "Initial access and dwell time not investigated publicly; BSSN says encryption destroyed evidence",
+      "Weak credential or phishing defences suspected but not confirmed"
+    ]
+  },
   "impact": {
     "economic_loss_usd": {
       "low": null,
@@ -252,6 +395,26 @@
       "supports": [
         "response.policy_changes"
       ]
+    },
+    {
+      "title": "Profil Brain Cipher, hacker PDNS (IDN Times)",
+      "publisher": "IDN Times",
+      "url": "https://www.idntimes.com/news/indonesia/profil-brain-cipher-hacker-pdns-00-bbwlv-jt2dgh",
+      "type": "journalism",
+      "date": "2024-06",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "BSSN ungkap investigasi terkini usai ransomware serang pusat data (detikInet, 26 Jun 2024)",
+      "publisher": "detikInet",
+      "url": "https://inet.detik.com/security/d-7409149/bssn-ungkap-investigasi-terkini-usai-ransomware-serang-pusat-data",
+      "type": "journalism",
+      "date": "2024-06-26",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -262,7 +425,9 @@
       "No economic cost estimate",
       "Affected-agency figures (282/239/43) come from Kominfo statements relayed by Indonesian press (Bisnis.com) that could not be opened directly",
       "Whether data was exfiltrated is not established",
-      "Start of intrusion (pre-encryption dwell time) not published"
+      "Start of intrusion (pre-encryption dwell time) not published",
+      "Attack chain: timeline (Defender disable attempt 17 Jun, activity 20 Jun) is the minister's account to parliament as reported by IDN Times; no BSSN technical report",
+      "Attack chain: how Brain Cipher was deployed across PDNS 2 and with which tools is not published"
     ],
     "last_reviewed": "2026-11-30"
   }

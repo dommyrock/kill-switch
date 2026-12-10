@@ -276,8 +276,208 @@
     "gaps": [
       "The 2013 breach actor is unknown",
       "Class-action and price-cut figures from general reporting rather than primary filings in this review",
-      "Exact number of cookie-forged accounts (~6,500 per reporting) not verified against primary source"
+      "Exact number of cookie-forged accounts (~6,500 per reporting) not verified against primary source",
+      "Attack chain covers the 2014 FSB-linked intrusion only; no technical record of how the Aug 2013 theft of all ~3 billion accounts was carried out",
+      "Attack chain: the indictment does not state the initial vector into Yahoo (it mentions stolen employee credentials and spearphishing generally); the semi-privileged-employee spearphish is from DOJ/press statements not verified in the indictment text; malware used is unnamed"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "The DOJ-documented chain concerns the 2014 intrusion (not the unattributed Aug 2013 theft). By early 2014 Alexsey Belan, working for FSB officers, had a foothold in Yahoo's network, found the User Database (UDB) and the Account Management Tool (AMT), and in Nov-Dec 2014 copied a backup of the UDB by FTP. The UDB held a per-account cryptographic 'nonce'; with it the conspirators could mint valid authentication cookies outside Yahoo's network (and, with loaded tools, inside it) and read targeted mailboxes without passwords, reaching more than 6,500 accounts. Access ran until at least Sept 2016, and Belan also monetised it for spam and gift-card fraud.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Foothold in Yahoo's network",
+        "description": "In or around early 2014 the conspirators gained unauthorized access to Yahoo's network and began reconnaissance. The indictment alleges Belan stole and used Yahoo employee credentials, and describes spearphishing (malware attachments or credential-harvesting links) as a method of the conspiracy; the exact vector into Yahoo is not stated in the indictment (the existing record, citing DOJ communications, says a semi-privileged employee was spearphished).",
+        "techniques": [
+          "T1566",
+          "T1078"
+        ],
+        "layer": "email-collaboration",
+        "when": "early 2014 (no later than Jan 2014)",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "discovery",
+        "title": "Locating the UDB and AMT",
+        "description": "After gaining access Belan located the network resources of interest: the User Database (UDB: names, recovery emails and phone numbers, challenge questions and answers, and the per-account nonce) and the Account Management Tool (AMT) used to view and edit UDB records.",
+        "techniques": [
+          "T1083",
+          "T1018"
+        ],
+        "layer": "database-data-store",
+        "when": "2014",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "Tools loaded to keep and conceal access",
+        "description": "Malicious files and software tools were downloaded onto Yahoo's network to gain and maintain further unauthorized access and to conceal its extent; access continued to at least Sept 2016. These same loaded programs were used to mint cookies internally. The tools themselves are not named in the indictment.",
+        "techniques": [
+          "T1105"
+        ],
+        "layer": "endpoint-os",
+        "when": "2014-2016",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "exfiltration",
+        "title": "Backup copy of the UDB stolen over FTP",
+        "description": "In Nov-Dec 2014 Belan stole a backup copy of the UDB as it existed in early Nov 2014 and moved at least part of it by File Transfer Protocol to a computer he controlled. The copy included the nonces needed for offline cookie forging.",
+        "techniques": [
+          "T1005",
+          "T1048.003"
+        ],
+        "layer": "database-data-store",
+        "when": "2014-11 to 2014-12",
+        "amplifier": true,
+        "amplifier_note": "One stolen file contained the secret that made later cookie forging possible for hundreds of millions of accounts, without ever needing their passwords.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "credential-access",
+        "title": "Forging cookies outside Yahoo's network",
+        "description": "Using the stolen nonces, the conspirators manually minted authentication cookies externally so Yahoo's servers treated them as previously logged-in users. The indictment shows accounts whose password (and so nonce) changed after the Nov 2014 copy could not be accessed this way, while those unchanged were. A cookie-manager screenshot with instructions was passed from Dokuchaev to Sushchin on 2015-07-20.",
+        "techniques": [
+          "T1606.001"
+        ],
+        "uses": [
+          "yahoo-cookie-forging"
+        ],
+        "layer": "identity-auth",
+        "when": "2015-2016",
+        "amplifier": true,
+        "amplifier_note": "Password-less access to any account whose nonce was in the stolen copy; invisible to password-based detection.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "persistence",
+        "title": "Internal cookie minting and AMT access",
+        "description": "Beginning around Oct 2014 and until at least Nov 2016 the conspirators also minted cookies inside Yahoo's network using programs loaded onto Yahoo systems, and used the AMT to access account information and to keep persistent access to some compromised accounts.",
+        "techniques": [
+          "T1606.001",
+          "T1098"
+        ],
+        "uses": [
+          "yahoo-cookie-forging"
+        ],
+        "layer": "identity-auth",
+        "when": "2014-10 to 2016-11",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "collection",
+        "title": "Targeted mailbox access",
+        "description": "The AMT could not text-search data, so the conspirators searched the stolen UDB (for example for recovery addresses at a company of interest) to identify employees of target organizations, then used AMT and cookies to read the mailboxes. Cookie minting reached more than 6,500 Yahoo accounts belonging to Russian journalists and officials, US officials, and staff of webmail, cloud and financial firms.",
+        "techniques": [
+          "T1114.002"
+        ],
+        "layer": "email-collaboration",
+        "when": "2014-2016",
+        "amplifier": true,
+        "amplifier_note": "Combining the UDB copy (searchable) with the AMT (account access) turned a bulk theft into precise targeting.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "lateral-movement",
+        "title": "Pivot to targets' other webmail accounts",
+        "description": "When the FSB officers learned from the Yahoo access that a target also used another provider, they tasked Karim Baratov to take over that account (for example Google webmail accounts of Russian officials); Baratov was paid a bounty per success.",
+        "techniques": [
+          "T1078.004"
+        ],
+        "layer": "email-collaboration",
+        "when": "2014-2016",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Belan's side monetisation",
+        "description": "Belan used the access for personal gain: manipulating Yahoo search results for erectile-dysfunction drugs, searching user mail for credit-card and gift-card numbers, and accessing more than 30 million accounts whose contacts were stolen for a spam marketing scheme.",
+        "techniques": [
+          "T1657"
+        ],
+        "layer": "database-data-store",
+        "when": "2014-2016",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Per-account cryptographic values stored in the same database as profile data",
+        "explanation": "One backup copy of the UDB contained the nonces for every account in it, so a single theft enabled forged logins at scale for as long as users kept their passwords.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Admin tool plus searchable data combined",
+        "explanation": "The AMT gave account-level access while the UDB copy gave search; the combination let the actors pick high-value targets (and their recovery addresses at other providers) precisely.",
+        "stages": [
+          2,
+          7,
+          8
+        ]
+      },
+      {
+        "factor": "Long dwell time",
+        "explanation": "The intrusion ran from early 2014 to at least Sept 2016; the 2014 UDB copy remained usable against any account whose password had not changed.",
+        "stages": [
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "State protection of a criminal hacker",
+        "explanation": "FSB officers directed and shielded Belan and passed him law-enforcement intelligence, so the access was exploited for both espionage and profit.",
+        "stages": [
+          9
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Backup copy of the UDB reachable from a compromised host and removable over FTP without alerting",
+      "Authentication nonces/cookie material stored alongside user profile data",
+      "No detection of forged cookies minted inside the network or presented from unexpected locations",
+      "Admin tool (AMT) reachable from a compromised internal host with weak access monitoring",
+      "Intruder remained undetected from early 2014 until the Dec 2014 data theft was noticed and then to at least Sept 2016"
+    ]
   }
 }

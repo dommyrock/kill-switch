@@ -144,7 +144,12 @@
         "mitre_software": "S0074"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-no-mfa-remote-access",
+        "name": "Remote access to the internal network without multi-factor authentication"
+      }
+    ],
     "infrastructure_notes": "OPM detected the intrusion after noticing SSL traffic to opmsecurity.org, a domain spoofing the agency. The House report concluded OPM lacked multi-factor authentication for remote access and had ignored repeated Inspector General warnings."
   },
   "impact": {
@@ -296,6 +301,36 @@
       "supports": [
         "impact.effects"
       ]
+    },
+    {
+      "title": "Congressional report slams OPM on data breach",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2016/09/congressional-report-slams-opm-on-data-breach/",
+      "type": "journalism",
+      "date": "2016-09-07",
+      "supports": [
+        "attack_chain",
+        "timeline"
+      ]
+    },
+    {
+      "title": "The OPM hack explained: Bad security practices meet China's Captain America",
+      "publisher": "CSO Online",
+      "url": "https://www.csoonline.com/article/3318238/data-breach/the-opm-hack-explained-bad-security-practices-meet-chinas-captain-america.html",
+      "type": "journalism",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "Hearing: Data Breach: OPM (June 24, 2015) - House Oversight and Government Reform Committee",
+      "publisher": "US Government Publishing Office / US House of Representatives",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-114hhrg22363/html/CHRG-114hhrg22363.htm",
+      "type": "government",
+      "date": "2015-06-24",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -303,8 +338,237 @@
     "gaps": [
       "House report PDF is image-based; detailed findings (X1/X2, KeyPoint, Hikit) are from prior knowledge of the report and were not text-verified in this review",
       "Fingerprint revision (5.6M) and Yu Pingan arrest not verified against a primary source here",
-      "No authoritative total cost"
+      "No authoritative total cost",
+      "Attack chain: the House report PDF is image-only; its findings were read through KrebsOnSecurity's summary, CSO Online and the June 2015 hearing transcript (only the first ~100k characters)",
+      "Attack chain: Hikit appears in the existing tooling but no source read confirms its use at OPM; it is not used in any stage",
+      "Attack chain: how the KeyPoint credential was stolen, and how X1 first got in, are unknown; Active Directory escalation and PlugX/Sakula placement are single-source (CSO)",
+      "Existing timeline puts background-investigation theft in 2015-03; the House report (via Krebs) says Jul-Aug 2014 (fingerprints Mar 2015) - existing fields not changed"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Two Chinese-linked intruders. 'X1' was in OPM's network by Nov 2013, stealing IT manuals and architecture material; OPM and US-CERT chose to watch it rather than evict it. On 2014-05-07 'X2' logged in with a KeyPoint contractor's stolen credentials (no multi-factor authentication on remote access), installed malware and a backdoor, and survived the 2014-05-27 'Big Bang' that evicted X1. X2 deployed PlugX and Sakula (including on the administrative jump server), took background-investigation files in Jul-Aug 2014, then pivoted to the Interior Department data centre holding personnel records (4.2M records, Dec 2014) and took fingerprints in Mar 2015. A beacon to opm-security.org was noticed on 2015-04-15.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "collection",
+        "title": "X1 steals OPM system documentation",
+        "description": "Hacker X1 breached OPM in or before Nov 2013 and took manuals and IT-architecture information about OPM systems; how X1 got in is unclear. US-CERT told OPM on 2014-03-20 that data was being exfiltrated. The documentation gave a later intruder a map of the systems that held the real prizes.",
+        "techniques": [
+          "T1005"
+        ],
+        "layer": "enterprise-application",
+        "when": "2013-11 to 2014-03",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "X2 logs in with a KeyPoint credential",
+        "description": "On 2014-05-07, while OPM was watching X1, a second intruder (X2) posing as an employee of contractor KeyPoint logged in to OPM's network with the contractor's OPM credentials, installed malware and created a backdoor. OPM's then-director testified that 'the adversary leveraged a compromised KeyPoint user credential'; KeyPoint disputed responsibility. Remote access had no two-factor authentication; contractors (USIS, KeyPoint) were targeted from Dec 2013, but how the credential was stolen is not established.",
+        "techniques": [
+          "T1199",
+          "T1078",
+          "T1133"
+        ],
+        "uses": [
+          "tech-no-mfa-remote-access"
+        ],
+        "layer": "identity-auth",
+        "when": "2014-05-07",
+        "amplifier": true,
+        "amplifier_note": "A single contractor credential, with no second factor, opened OPM's internal network.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "PlugX and Sakula on OPM servers",
+        "description": "X2 installed PlugX on several OPM servers including the administrative jump server used to log in to other servers, and the Sakula RAT at about the same time; malware was also placed on a KeyPoint web server on 2014-06-05. An OPM researcher later found the beacon coming from mcutil.dll, which cloaked PlugX. The House report's mention of Hikit was not confirmed in the text sources read.",
+        "techniques": [
+          "T1219",
+          "T1574.002"
+        ],
+        "uses": [
+          "plugx",
+          "sakula"
+        ],
+        "layer": "endpoint-os",
+        "when": "2014-05 to 2014-06",
+        "amplifier": true,
+        "amplifier_note": "Implants on the jump server gave access to every server it administered.",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "privilege-escalation",
+        "title": "Active Directory escalation to root",
+        "description": "X2 reportedly used an Active Directory technique to gain root/administrative access to OPM systems.",
+        "techniques": [
+          "T1078.002"
+        ],
+        "layer": "identity-auth",
+        "when": "2014",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "persistence",
+        "title": "X2 survives the 'Big Bang'",
+        "description": "On 2014-05-27 OPM and DHS carried out a remediation to evict X1 after X1 loaded keystroke loggers onto database administrators' workstations. X2, undetected, kept its foothold and backdoor, so the eviction did not stop the theft.",
+        "techniques": [
+          "T1133"
+        ],
+        "layer": "enterprise-application",
+        "when": "2014-05-27",
+        "amplifier": true,
+        "amplifier_note": "OPM had deliberately watched X1 for months instead of evicting it, and the later eviction missed a second actor.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "command-and-control",
+        "title": "Look-alike C2 domains",
+        "description": "X2 used spoofed OPM-themed domains for C2: opmlearning.org (registered 2014-07-29), wdc-news-post.com (2015-03-03) and opm-security.org (the domain whose beacon exposed the intrusion in Apr 2015). Registrants used superhero-themed names.",
+        "techniques": [
+          "T1583.001",
+          "T1036"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2014-07 to 2015-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "exfiltration",
+        "title": "Background-investigation files stolen",
+        "description": "In Jul-Aug 2014 security-clearance background investigation files (SF-86 forms) were exfiltrated; per the House report this is when the 21.5M-person theft occurred, not Mar 2015.",
+        "techniques": [
+          "T1005",
+          "T1041"
+        ],
+        "layer": "database-data-store",
+        "when": "2014-07 to 2014-08",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "lateral-movement",
+        "title": "Pivot to the Interior-hosted personnel data",
+        "description": "From about Oct 2014 X2 moved to an Interior Department server in the Interior Business Center data centre that hosted OPM personnel records; US-CERT said EINSTEIN detected malicious activity there. About 4.2M personnel records were exfiltrated in Dec 2014.",
+        "techniques": [
+          "T1021",
+          "T1041"
+        ],
+        "layer": "database-data-store",
+        "when": "2014-10 to 2014-12",
+        "amplifier": true,
+        "amplifier_note": "Centralised, shared hosting put personnel records on a path the intruder already controlled.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "exfiltration",
+        "title": "Fingerprint theft",
+        "description": "Fingerprint records (5.6M people) began to be exfiltrated around 2015-03-26.",
+        "techniques": [
+          "T1041"
+        ],
+        "layer": "database-data-store",
+        "when": "2015-03",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Contractor credential + no MFA + PlugX/Sakula on jump server",
+        "components": [
+          "plugx",
+          "sakula",
+          "tech-no-mfa-remote-access"
+        ],
+        "why_it_worked": "A valid credential entered through unprotected remote access, and implants on the administrative jump server turned that one login into reach across many servers; the backdoor then survived the eviction aimed at the other intruder."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "No multi-factor authentication on remote access",
+        "explanation": "The House report found that adopting it earlier 'would have precluded continued access by the intruder'; OPM added two-factor in Jan 2015 after X2 was already inside.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Monitoring X1 instead of evicting it",
+        "explanation": "OPM kept X1 running for counterintelligence value and failed to see X2 arriving during the same window; the 'Big Bang' left X2 behind.",
+        "stages": [
+          1,
+          2,
+          5
+        ]
+      },
+      {
+        "factor": "Concentrated records and shared hosting",
+        "explanation": "Background-investigation and personnel data in a few systems, one hosted by Interior, meant a few footholds held 21.5M investigation records and 5.6M fingerprints.",
+        "stages": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "factor": "Slow detection",
+        "explanation": "X2 was first noticed on 2015-04-15, about 11 months after arrival, when a beacon to opm-security.org was found while examining SSL traffic; OPM had earlier rejected licensing the tool that detected it.",
+        "stages": [
+          3,
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No two-factor authentication on remote access, despite long-standing federal requirements",
+      "Contractor credentials valid on OPM's internal network without strong binding or monitoring",
+      "Eviction of X1 not coordinated with a full hunt for other intruders",
+      "Administrative jump server and database servers lacking endpoint detection that would have caught PlugX/Sakula",
+      "Limited visibility into encrypted SSL traffic; sloppy cyber hygiene noted by the House committee",
+      "Encryption would not have stopped the theft because privileged credentials were used (OPM testimony)"
+    ]
   }
 }

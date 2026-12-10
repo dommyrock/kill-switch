@@ -177,6 +177,18 @@
         "name": "Malicious serial-to-Ethernet gateway firmware",
         "kind": "ics-malware",
         "role": "Bricked substation communication gateways to block remote recovery"
+      },
+      {
+        "id": "native-hmi-dms-remote-operation",
+        "name": "Native DMS/HMI remote operation (no custom ICS malware)",
+        "kind": "management-plane-abused",
+        "role": "Operators' own SCADA/DMS clients and OS remote-admin tools used over VPN to open breakers"
+      },
+      {
+        "id": "ups-remote-management-interface",
+        "name": "UPS remote management interface",
+        "kind": "management-plane-abused",
+        "role": "Scheduled UPS disconnects to cut power to control-centre equipment"
       }
     ],
     "vulnerabilities": [
@@ -191,6 +203,12 @@
         "id": "gateway-unauthenticated-firmware-update",
         "name": "Unauthenticated firmware update on serial-to-Ethernet converters",
         "product": "Substation serial-to-Ethernet gateways",
+        "zero_day": false
+      },
+      {
+        "id": "tech-vpn-without-two-factor",
+        "name": "ICS VPN access from the business network without two-factor authentication (no CVE)",
+        "product": "Utility business-to-ICS VPNs",
         "zero_day": false
       }
     ],
@@ -406,8 +424,299 @@
     "gaps": [
       "No official economic loss estimate",
       "Exact substation count and per-company customer counts not officially consolidated",
-      "Identity of the serial-to-Ethernet gateway vendor(s) not officially disclosed"
+      "Identity of the serial-to-Ethernet gateway vendor(s) not officially disclosed",
+      "Ukraine 2015 attack_chain: BlackEnergy's exact role is unresolved (CISA: role unknown, may have been used to acquire credentials), and the E-ISAC/SANS report's credential-theft, directory-service and UPS-preparation steps are analytic inferences from partial forensics.",
+      "The ESET SSHBearDoor article does not say which utility hosts carried the backdoored Dropbear server; stage 2 records it as part of the same campaign, not as confirmed on each oblenergo.",
+      "Whether the serial-to-Ethernet firmware was pre-staged on all three companies' devices and the number of affected substations (E-ISAC: 'at least 27', probably higher) are not officially consolidated; the Wired and other press accounts in sources[] were not opened for this chain.",
+      "Access dates differ in wording: E-ISAC says more than six months before 23 Dec 2015; the FBI indictment says preparations began late spring 2015 with spearphishing."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "From about spring 2015 Sandworm sent spearphishing emails with macro-laden Office files that installed BlackEnergy 3 on the IT networks of three Ukrainian distribution companies, harvested credentials and mapped the networks. Over several months they used the credentials to reach the ICS networks through VPNs that appear to have lacked two-factor authentication, learned each company's different distribution management system, and built and tested malicious firmware for substation serial-to-Ethernet gateways. On 23 December 2015, within about 30 minutes across three companies, operators-at-a-distance used the utilities' own HMIs and remote-admin tools to open breakers at at least 27 substations (about 225,000 customers), while UPS disconnects, gateway firmware overwrites, a telephone flood on call centres and KillDisk wiping delayed recovery. None of the malware itself caused the outage; the direct manipulation of the ICS did.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Spearphishing with macro-enabled Office documents",
+        "description": "Emails with Word or Excel documents embedding BlackEnergy 3 went to IT staff and system administrators of the three distribution companies. A popup urged users to enable macros, which installed BlackEnergy 3 using ordinary Office functionality, with no exploit code observed. The FBI indictment dates the campaign to late spring 2015; E-ISAC says access began more than six months before the outage.",
+        "techniques": [
+          "T1566.001",
+          "T1204.002"
+        ],
+        "uses": [
+          "blackenergy-3",
+          "office-macro-abuse"
+        ],
+        "layer": "email-collaboration",
+        "when": "~2015-03 to 2015-06",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "command-and-control",
+        "title": "BlackEnergy 3 beacons; SSHBearDoor as a second channel",
+        "description": "After install, BlackEnergy 3 connected to its C2 IPs so the adversary could collect information and control hosts. ESET analysed a campaign-linked backdoored Dropbear SSH server launched by a VBS file, listening on port 6789 and accepting a hard-coded password or a hard-coded RSA key for any user; it served as an alternate access path. CISA says BlackEnergy was found at all three companies but its role is unknown.",
+        "techniques": [
+          "T1071.001",
+          "T1021.004",
+          "T1543"
+        ],
+        "uses": [
+          "blackenergy-3",
+          "dropbear-ssh-backdoor"
+        ],
+        "layer": "endpoint-os",
+        "when": "2015-spring to 2015-12",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Credential theft and privilege escalation in IT",
+        "description": "E-ISAC/SANS assess that the attackers used BlackEnergy 3 (including keystroke logging) to harvest legitimate credentials, escalate privileges, and target directory-service infrastructure so they could appear as authorised users, then moved away from the original footholds and C2 servers. The FBI indictment says BlackEnergy was used to steal user credentials later used to reach the SCADA networks; CISA says the use of BlackEnergy for credentials is still under evaluation.",
+        "techniques": [
+          "T1056.001",
+          "T1078",
+          "T1003"
+        ],
+        "uses": [
+          "blackenergy-3"
+        ],
+        "layer": "identity-auth",
+        "when": "2015-spring to 2015-12",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "VPN pivot from the business network into SCADA",
+        "description": "Using valid stolen credentials the adversary pivoted into the segments holding SCADA dispatch workstations and servers via VPNs into the ICS network that appear to have lacked two-factor authentication; the firewall also allowed remote-admin traffic out of the environment. In each company they then performed internal discovery to find the DMS, serial-to-Ethernet devices and, at least at one, a UPS network.",
+        "techniques": [
+          "T1133",
+          "T1078",
+          "T1021"
+        ],
+        "uses": [
+          "tech-vpn-without-two-factor"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2015-summer to 2015-12",
+        "amplifier": true,
+        "amplifier_note": "Business-to-ICS VPN with single-factor credentials turned an IT compromise into operational control",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "resource-development",
+        "title": "Learn the three DMS platforms; build and test gateway firmware",
+        "description": "The three companies ran different distribution management systems, so the attackers learned to operate each through native operator screens. They also developed malicious firmware for the serial-to-Ethernet converters at substations: the same firmware went to many devices at several sites within a short period, so it was built in advance. E-ISAC/SANS assess with high confidence that the capability was tested before 23 December, likely on equipment in the attackers' own lab. The converter vendor is undisclosed.",
+        "techniques": [
+          "T1587.001",
+          "T0857"
+        ],
+        "uses": [
+          "malicious-serial-to-ethernet-firmware",
+          "gateway-unauthenticated-firmware-update"
+        ],
+        "layer": "ics-field",
+        "when": "2015-summer to 2015-12",
+        "confidence": "assessed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "execution",
+        "title": "Pre-stage KillDisk, UPS disconnects and operator lock-out",
+        "description": "A modified KillDisk was installed across the environment; ESET's energy variants take a command-line argument that delays the payload, clear the Windows Application, Security, Setup and System event logs and target only about 35 file extensions plus the processes komut.exe and sec_service.exe. UPS disconnects were scheduled through the units' remote management interface so the control-centre power would drop after the outage. The last preparation was taking control of operator workstations to lock operators out.",
+        "techniques": [
+          "T1053",
+          "T1561.002",
+          "T0816"
+        ],
+        "uses": [
+          "killdisk",
+          "ups-remote-management-interface"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2015-12-23, just before attack",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impair-process-control",
+        "title": "Remote breaker opening through the operators' own HMIs",
+        "description": "Multiple external operators, using OS remote-administration tools or remote ICS client software over the VPN connections, manually opened circuit breakers through the SCADA/DMS clients. The three attacks occurred within 30 minutes of each other, starting around 15:35 local time at one company (seven 110 kV and 23 35 kV substations there); at least 27 substations were taken offline overall (probably more), affecting about 225,000 customers. Neither BlackEnergy 3 nor KillDisk had the capability to cause the outage.",
+        "techniques": [
+          "T0855",
+          "T0831",
+          "T0886"
+        ],
+        "uses": [
+          "native-hmi-dms-remote-operation"
+        ],
+        "layer": "physical-process",
+        "when": "2015-12-23 ~15:35 local",
+        "amplifier": true,
+        "amplifier_note": "Three utilities, many substations, 30 minutes: coordination made manual recovery slow",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "inhibit-response-function",
+        "title": "Brick gateways and flood the call centres",
+        "description": "At the same time as the breaker operation, the malicious firmware was uploaded to the serial-to-Ethernet gateways, rendering them inoperable so that even recovered operator workstations could not send remote commands to bring substations back online (E-ISAC: 'blowing the bridges'). A telephone denial of service of thousands of calls to the energy company's call centre kept customers from reporting or learning about outages.",
+        "techniques": [
+          "T0814"
+        ],
+        "uses": [
+          "malicious-serial-to-ethernet-firmware",
+          "gateway-unauthenticated-firmware-update"
+        ],
+        "layer": "ics-field",
+        "when": "2015-12-23 ~15:35 local",
+        "amplifier": true,
+        "amplifier_note": "Forced operators to restore by hand at each substation",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "impact",
+        "title": "KillDisk wipes workstations, servers and an RTU HMI card",
+        "description": "KillDisk executed at the conclusion of each attack: it deleted files, event logs and the MBR and rebooted the machines so they were inoperable. It killed sec_service.exe (possibly an ICS serial-to-Ethernet connector) and komut.exe and overwrote the former. In at least one instance, Windows-based HMIs embedded in remote terminal units were overwritten. The UPS disconnects dropped power to control-centre equipment.",
+        "techniques": [
+          "T1485",
+          "T1561.002",
+          "T1070.001",
+          "T1529"
+        ],
+        "uses": [
+          "killdisk"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2015-12-23 after breaker operation",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "impact",
+        "title": "Outage and manual restoration",
+        "description": "About 225,000 customers lost power for roughly one to six hours; the utilities moved to manual operations, restored service within hours, and continued in a constrained mode afterwards. Three further organisations were also intruded on but had no operational impact.",
+        "techniques": [
+          "T0827"
+        ],
+        "uses": [],
+        "layer": "physical-process",
+        "when": "2015-12-23 evening",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Stolen credentials + unprotected VPN + native HMI",
+        "components": [
+          "blackenergy-3",
+          "tech-vpn-without-two-factor",
+          "native-hmi-dms-remote-operation"
+        ],
+        "why_it_worked": "BlackEnergy 3 supplied legitimate credentials, the VPN accepted them as single-factor, and the HMIs let any logged-in operator open breakers, so no ICS exploit or custom switching malware was needed."
+      },
+      {
+        "name": "Breaker opening + firmware bricking + KillDisk + UPS",
+        "components": [
+          "native-hmi-dms-remote-operation",
+          "malicious-serial-to-ethernet-firmware",
+          "killdisk",
+          "ups-remote-management-interface"
+        ],
+        "why_it_worked": "Each element removed one recovery path: the gateways blocked remote re-closure, KillDisk removed workstations and views, the UPS disconnect cut control-centre power, and the call-centre flood isolated customers, turning a short outage into hours of manual field recovery."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Months of undetected access",
+        "explanation": "E-ISAC says access started more than six months before the outage, giving time to learn three different DMS platforms.",
+        "stages": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Remote access without strong authentication or monitoring",
+        "explanation": "ICS VPNs from the business network appeared to lack two-factor authentication, the firewall allowed remote-admin out, and no ICS network monitoring was evident.",
+        "stages": [
+          4,
+          7
+        ]
+      },
+      {
+        "factor": "Remotely controllable breakers",
+        "explanation": "The utilities' DMS/HMI let operators open breakers at dozens of substations remotely, so one authenticated session could reach many sites.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Delayed restoration by design",
+        "explanation": "Gateway firmware overwrite, KillDisk, UPS and TDoS targeted restoration and communication rather than causing the initial outage.",
+        "stages": [
+          6,
+          8,
+          9
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Office macros enabled for staff; no application whitelisting to stop BlackEnergy",
+      "VPN from the business network into the ICS network without two-factor authentication",
+      "Firewall permitted remote-admin sessions from the ICS network outward",
+      "No continuous network security monitoring of the ICS network",
+      "Serial-to-Ethernet gateways accepted unauthenticated firmware updates",
+      "Open-source disclosure of RTU vendors and versions by ICS vendors helped target selection"
+    ]
   }
 }

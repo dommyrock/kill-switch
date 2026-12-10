@@ -127,9 +127,23 @@
         "kind": "legit-tool-abused",
         "role": "Signed driver giving raw disk access to overwrite MBR and files",
         "mitre_software": "S0364"
+      },
+      {
+        "id": "shamoon-reporter-netinit",
+        "name": "Shamoon reporter / communication module (NETINIT.EXE)",
+        "kind": "other",
+        "role": "Reports infection counts to an internal server every five minutes and can reset the wipe trigger time"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-windows-admin-share-propagation",
+        "name": "Remote copy and execution over Admin$ / network shares with administrative credentials",
+        "vendor": "Microsoft",
+        "product": "Windows SMB shares",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "Wiper PDB path 'C:\\Shamoon\\ArabianGulf\\wiper\\release\\wiper.pdb' (Kaspersky). No internet C2; reporting to an internal Aramco host. Kaspersky noted coding errors and judged it less sophisticated than the 'Wiper' used against Iran."
   },
   "impact": {
@@ -236,6 +250,204 @@
     "Attribution to Iran is based on anonymous US officials; no formal attribution for the 2012 wave.",
     "Initial access vector (insider vs phishing) not publicly confirmed."
   ],
+  "attack_chain": {
+    "summary": "How Shamoon first entered Saudi Aramco has never been published; an insider with privileged access and a targeted intrusion are both reported, not proven. The dropper installed a Windows service, a reporter (netinit.exe) that checked in to a host inside Aramco's own network, a signed commercial raw-disk driver (EldoS RawDisk, drdisk.sys) and a wiper with a name drawn from a list of system-like words. McAfee reported spread over Admin$ shares, and a hard-coded time bomb synchronised to a hacktivist group's declaration started the wiper on 15 August 2012, overwriting user files with a burning-flag JPEG fragment and the MBR and partition tables and forcing a reboot. About 30,000 Aramco workstations were destroyed and had to be replaced, and a similar attack hit RasGas days later.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Entry into Aramco's network (vector unpublished)",
+        "description": "No dropper delivery, phishing mail or exploit has been published. McAfee called the initial infection vector unknown; Kaspersky judged from telemetry (only two sightings, both researchers) that the malware was used in 'very focused targeted attacks'; the CCDCOE cyber-law record repeats the claim that a company insider with privileged network access launched it on 15 August 2012. Seculert described a two-stage targeted attack with lateral movement.",
+        "techniques": [
+          "T1078",
+          "T1566"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "before 2012-08-15",
+        "confidence": "assessed",
+        "source_refs": [
+          4,
+          1,
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "execution",
+        "title": "Dropper installs service, reporter, wiper and driver",
+        "description": "The dropper (called str.exe in McAfee's analysis) installs an auto-start Windows service (trksrv.exe) and extracts a 64-bit copy, the reporter NETINIT.EXE (resource 113), the destructive module (resource 112, saved in System32 under a name from a hard-coded list of 29 system-like words such as 'ctrl', 'dfrag', 'dnslookup' and 'power') and the signed RawDisk driver (resource 101) as drdisk.sys, loaded as the kernel service 'drdisk'. Components are stored XOR-encrypted in the resources.",
+        "techniques": [
+          "T1543.003",
+          "T1036.005",
+          "T1027",
+          "T1140"
+        ],
+        "uses": [
+          "shamoon",
+          "shamoon-reporter-netinit"
+        ],
+        "layer": "endpoint-os",
+        "when": "before 2012-08-15",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "Network spread across Admin$ shares",
+        "description": "McAfee reported that Shamoon could spread to other machines over Admin$ network shares; the sources read do not describe the exact commands or how administrative credentials were obtained. Reach to tens of thousands of workstations implies domain-level administrative access before the trigger.",
+        "techniques": [
+          "T1021.002",
+          "T1570",
+          "T1078.002"
+        ],
+        "uses": [
+          "shamoon",
+          "tech-windows-admin-share-propagation"
+        ],
+        "layer": "identity-auth",
+        "when": "before 2012-08-15",
+        "amplifier": true,
+        "amplifier_note": "One administrative path reaching tens of thousands of machines made a single synchronised wipe possible.",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "command-and-control",
+        "title": "Internal reporting and trigger control",
+        "description": "The reporter (NETINIT.EXE, started with argument 1) connects over HTTP through WinINet to a hard-coded address, an internal host (10.1.252.19) rather than the internet, every five minutes, sending the count of overwritten files, the machine's IP address and a random identifier. It accepts two commands: execute an arbitrary program (never worked, because of a format-string bug) and set the 'game over' time, written to a .pnf file in %WINDIR%\\inf, which replaces the hard-coded trigger moment.",
+        "techniques": [
+          "T1071.001",
+          "T1029",
+          "T1008"
+        ],
+        "uses": [
+          "shamoon-reporter-netinit"
+        ],
+        "layer": "endpoint-os",
+        "when": "before 2012-08-15",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "privilege-escalation",
+        "title": "Abuse of the signed RawDisk driver for raw disk access",
+        "description": "The destructive module uses the EldoS-signed RawDisk driver to write directly to disk sectors, bypassing file-system protections. The driver's Open call needs a LicenseKey (obtainable from the vendor site during installation) and a trial check: Shamoon sets the date to a random day between 1 and 20 August 2012 so the trial has not expired. Kaspersky notes the driver is not malicious itself but gives raw access to wipe the MBR.",
+        "techniques": [
+          "T1068",
+          "T1561.002"
+        ],
+        "uses": [
+          "rawdisk"
+        ],
+        "layer": "os-kernel",
+        "when": "2012-08",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Time-bomb wipe of 30,000+ workstations",
+        "description": "The hard-coded activation date in the destructor matches the date and time announced by a hacktivist group for Aramco. When it fires the wiper builds file lists (f1.inf, f2.inf) of documents, downloads, pictures, videos, music and desktop files, overwrites them repeatedly with fragments of a burning US flag image, writes 0x30000-byte JPEG fragments over the disk including the MBR and partition tables, and runs 'shutdown -r -f -t 2'. Panetta said more than 30,000 machines were rendered useless and replaced. Aramco shut down its corporate network (email and internet) while oil production on isolated systems continued, according to the CCDCOE record.",
+        "techniques": [
+          "T1485",
+          "T1561.002",
+          "T1529"
+        ],
+        "uses": [
+          "shamoon",
+          "rawdisk"
+        ],
+        "layer": "boot",
+        "when": "2012-08-15 ~11:08 local",
+        "amplifier": true,
+        "amplifier_note": "All machines were set to fire at the same moment, on the eve of Lailat al-Qadr, leaving no time to contain it.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Second victim: RasGas",
+        "description": "A similar attack hit RasGas of Qatar days later (Panetta); RasGas reported a virus on its office systems on 27 August. The sources read do not describe its technical chain, which is presumed to be the same malware.",
+        "techniques": [
+          "T1485"
+        ],
+        "uses": [
+          "shamoon"
+        ],
+        "layer": "endpoint-os",
+        "when": "2012-08-27",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Administrative reach + time bomb + signed raw-disk driver",
+        "components": [
+          "tech-windows-admin-share-propagation",
+          "shamoon",
+          "rawdisk"
+        ],
+        "why_it_worked": "Admin-level access let the dropper be placed on tens of thousands of hosts before it did anything visible; the hard-coded trigger synchronised the wipe, and the signed commercial driver bypassed file-system protections to overwrite the MBR."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Synchronised trigger",
+        "explanation": "A fixed activation time kept the malware dormant and quiet until all machines were infected, then destroyed them together.",
+        "stages": [
+          4,
+          6
+        ]
+      },
+      {
+        "factor": "Homogeneous Windows estate under shared administration",
+        "explanation": "Roughly three-quarters of Aramco's corporate PCs were reachable by the same propagation, per the CCDCOE summary of press reports.",
+        "stages": [
+          3,
+          6
+        ]
+      },
+      {
+        "factor": "No internet C2 needed",
+        "explanation": "The reporter talked only to an internal host, leaving little egress traffic to detect before detonation.",
+        "stages": [
+          4
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No published account of detection of the dropper, reporter or driver before 15 August 2012",
+      "Administrative shares open and administrative accounts able to reach tens of thousands of workstations",
+      "Signed third-party raw-disk driver allowed to load on corporate endpoints",
+      "No tested offline backups or fast reimaging for the workstation fleet; machines were replaced"
+    ]
+  },
   "sources": [
     {
       "title": "Remarks by Secretary Panetta on Cybersecurity to the Business Executives for National Security, New York City (Defending the Nation from Cyber Attack)",
@@ -280,6 +492,25 @@
         "kill_chain.mitre_techniques",
         "tooling.malware"
       ]
+    },
+    {
+      "title": "Disttrack sabotage malware wipes data at Middle East energy organization",
+      "publisher": "SecurityWeek (summarising Symantec, Kaspersky and McAfee)",
+      "url": "https://www.securityweek.com/disttrack-sabotage-malware-wipes-data-unnamed-middle-east-energy-organization",
+      "type": "journalism",
+      "date": "2012-08-16",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "Shamoon (2012)",
+      "publisher": "CCDCOE Cyber Law Toolkit",
+      "url": "https://cyberlaw.ccdcoe.org/wiki/Shamoon_(2012)",
+      "type": "academic",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -287,7 +518,8 @@
     "gaps": [
       "No official cost figure",
       "No formal attribution",
-      "Primary New York Times and CNN reporting could not be retrieved for this review"
+      "Primary New York Times and CNN reporting could not be retrieved for this review",
+      "Attack chain: initial access (insider vs. external intrusion) and how administrative credentials were obtained are unpublished. The original Symantec W32.Disttrack post could not be opened, so file names (trksrv.exe vs trksvr.exe) follow SecurityWeek's summary and Kaspersky. The exact 15 Aug 11:08 trigger time comes from the existing record, not Kaspersky's text, which gives only a matching hard-coded date."
     ],
     "last_reviewed": "2026-11-30"
   }

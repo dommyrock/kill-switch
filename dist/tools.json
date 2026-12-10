@@ -9,6 +9,7 @@
       "bad-rabbit-2017",
       "cloud-hopper-2016",
       "costa-rica-2022",
+      "diginotar-2011",
       "dnc-hack-2016",
       "hse-ireland-2021",
       "log4shell-2021",
@@ -34,6 +35,18 @@
     ]
   },
   {
+    "id": "impacket",
+    "name": "Impacket",
+    "kind": "legit-tool-abused",
+    "mitre_software": "S0357",
+    "attacks": [
+      "albania-2022",
+      "sharepoint-toolshell-2025",
+      "ukraine-wipers-2022",
+      "volt-typhoon-2023"
+    ]
+  },
+  {
     "id": "cobalt-strike",
     "name": "Cobalt Strike",
     "kind": "framework",
@@ -53,6 +66,16 @@
       "bad-rabbit-2017",
       "notpetya-2017",
       "shadow-brokers-2016"
+    ]
+  },
+  {
+    "id": "tor",
+    "name": "Tor",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "industroyer-2016",
+      "viasat-kasat-2022",
+      "wannacry-2017"
     ]
   },
   {
@@ -135,6 +158,15 @@
     ]
   },
   {
+    "id": "arguepatch",
+    "name": "ArguePatch",
+    "kind": "loader-dropper",
+    "attacks": [
+      "industroyer2-2022",
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
     "id": "revil",
     "name": "REvil / Sodinokibi ransomware",
     "kind": "ransomware",
@@ -152,16 +184,6 @@
     "attacks": [
       "shamoon-2012",
       "sony-pictures-2014"
-    ]
-  },
-  {
-    "id": "impacket",
-    "name": "Impacket",
-    "kind": "legit-tool-abused",
-    "mitre_software": "S0357",
-    "attacks": [
-      "sharepoint-toolshell-2025",
-      "volt-typhoon-2023"
     ]
   },
   {
@@ -262,6 +284,46 @@
     ]
   },
   {
+    "id": "aspx-webshells",
+    "name": "ASPX web shells (Pickers.aspx, ClientBin.aspx)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "jason-exe",
+    "name": "Jason.exe",
+    "kind": "other",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "disable-defender",
+    "name": "disable-defender.exe",
+    "kind": "other",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "mellona",
+    "name": "Mellona.exe (MassExecuter.exe)",
+    "kind": "other",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
+    "id": "goxml",
+    "name": "GoXml.exe",
+    "kind": "ransomware",
+    "attacks": [
+      "albania-2022"
+    ]
+  },
+  {
     "id": "bad-rabbit",
     "name": "Bad Rabbit",
     "kind": "ransomware",
@@ -295,6 +357,30 @@
     ]
   },
   {
+    "id": "macktruck-faketls-backdoor",
+    "name": "MACKTRUCK / FakeTLS backdoor",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "bangladesh-bank-2016"
+    ]
+  },
+  {
+    "id": "eip7702-sweeper-contract",
+    "name": "EIP-7702 sweeper contract",
+    "kind": "other",
+    "attacks": [
+      "binance-2026"
+    ]
+  },
+  {
+    "id": "tornado-cash",
+    "name": "Tornado Cash",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "binance-2026"
+    ]
+  },
+  {
     "id": "blaster",
     "name": "Blaster / MSBlast / Lovsan",
     "kind": "worm",
@@ -306,6 +392,14 @@
     "id": "welchia",
     "name": "Welchia / Nachi",
     "kind": "worm",
+    "attacks": [
+      "blaster-2003"
+    ]
+  },
+  {
+    "id": "dcom-c-exploit",
+    "name": "dcom.c public exploit (July 2003)",
+    "kind": "exploit",
     "attacks": [
       "blaster-2003"
     ]
@@ -445,6 +539,14 @@
     ]
   },
   {
+    "id": "redline-infostealer",
+    "name": "RedLine infostealer (per Hudson Rock)",
+    "kind": "infostealer",
+    "attacks": [
+      "collins-aerospace-2025"
+    ]
+  },
+  {
     "id": "darkside",
     "name": "DarkSide ransomware",
     "kind": "ransomware",
@@ -470,6 +572,14 @@
     ]
   },
   {
+    "id": "spyprotect-2009",
+    "name": "SpyProtect 2009 / Spyware Protect 2009 rogue antivirus",
+    "kind": "other",
+    "attacks": [
+      "conficker-2008"
+    ]
+  },
+  {
     "id": "hive",
     "name": "Hive ransomware",
     "kind": "ransomware",
@@ -488,6 +598,30 @@
   {
     "id": "rclone",
     "name": "Rclone",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "nltest",
+    "name": "nltest",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "sharefinder",
+    "name": "ShareFinder (PowerView)",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "costa-rica-2022"
+    ]
+  },
+  {
+    "id": "adfind",
+    "name": "AdFind",
     "kind": "legit-tool-abused",
     "attacks": [
       "costa-rica-2022"
@@ -518,6 +652,54 @@
     ]
   },
   {
+    "id": "putty-ssh-tools",
+    "name": "UPX-packed PuTTY tools (alg.exe plink-style SSH, conime.exe SCP)",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "dark-seoul-2013"
+    ]
+  },
+  {
+    "id": "diginotar-aspx-stepping-stone",
+    "name": "ASPX file-manager scripts (b.aspx, settings.aspx, up.aspx)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "pwdump-cachedump",
+    "name": "pwdump / cachedump",
+    "kind": "credential-stealer",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "cain-and-abel",
+    "name": "Cain & Abel",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "diginotar-xuda-scripts",
+    "name": "XUDA scripts abusing the CA software API",
+    "kind": "other",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "diginotar-svchost-uploader",
+    "name": "svchost.exe uploader on Public-CA",
+    "kind": "other",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
     "id": "x-agent",
     "name": "X-Agent (CHOPSTICK / Sofacy)",
     "kind": "rat-backdoor",
@@ -541,6 +723,46 @@
     "kind": "rat-backdoor",
     "attacks": [
       "dnc-hack-2016"
+    ]
+  },
+  {
+    "id": "remcom",
+    "name": "RemCOM",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "dnc-hack-2016"
+    ]
+  },
+  {
+    "id": "rar-exe",
+    "name": "rar.exe",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "dnc-hack-2016"
+    ]
+  },
+  {
+    "id": "ping-flood-bat-scripts",
+    "name": "Forum-distributed ping command lines and .bat scripts",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "estonia-2007"
+    ]
+  },
+  {
+    "id": "estonia-ddos-botnets",
+    "name": "Rented/hijacked botnets (incl. ~85,000-host botnet reported by CERT-EE)",
+    "kind": "botnet",
+    "attacks": [
+      "estonia-2007"
+    ]
+  },
+  {
+    "id": "comment-spam-bots",
+    "name": "Comment/e-mail spam robots",
+    "kind": "other",
+    "attacks": [
+      "estonia-2007"
     ]
   },
   {
@@ -618,6 +840,22 @@
     ]
   },
   {
+    "id": "flame-gadget-munch-snack",
+    "name": "Gadget / Munch / Snack modules",
+    "kind": "other",
+    "attacks": [
+      "flame-2012"
+    ]
+  },
+  {
+    "id": "flame-limbo-frog",
+    "name": "Limbo / Frog modules",
+    "kind": "other",
+    "attacks": [
+      "flame-2012"
+    ]
+  },
+  {
     "id": "fofa",
     "name": "FOFA",
     "kind": "legit-tool-abused",
@@ -642,10 +880,34 @@
     ]
   },
   {
+    "id": "war-bat-ping-script",
+    "name": "war.bat Windows batch ping-flood script",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "georgia-2008"
+    ]
+  },
+  {
+    "id": "stopgeorgia-target-list",
+    "name": "StopGeorgia.ru / stopgeorgia.info target list and tool hub",
+    "kind": "other",
+    "attacks": [
+      "georgia-2008"
+    ]
+  },
+  {
     "id": "gh0st-rat",
     "name": "gh0st RAT",
     "kind": "rat-backdoor",
     "mitre_software": "S0032",
+    "attacks": [
+      "ghostnet-2009"
+    ]
+  },
+  {
+    "id": "ghostnet-first-stage-trojan",
+    "name": "GhostNet first-stage trojan",
+    "kind": "rat-backdoor",
     "attacks": [
       "ghostnet-2009"
     ]
@@ -708,6 +970,46 @@
     ]
   },
   {
+    "id": "industroyer-main-backdoor",
+    "name": "Industroyer main backdoor",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "industroyer-notepad-backdoor",
+    "name": "Trojanized Notepad backdoor",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "industroyer-launcher",
+    "name": "Industroyer launcher",
+    "kind": "loader-dropper",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "industroyer-payload-101-104-61850-opc",
+    "name": "Industroyer protocol payloads (IEC 101, IEC 104, IEC 61850, OPC DA)",
+    "kind": "ics-malware",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "industroyer-port-scanner",
+    "name": "Industroyer custom port scanner",
+    "kind": "other",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
     "id": "industroyer2",
     "name": "Industroyer2",
     "kind": "ics-malware",
@@ -736,14 +1038,6 @@
     "id": "orcshred",
     "name": "ORCSHRED",
     "kind": "worm",
-    "attacks": [
-      "industroyer2-2022"
-    ]
-  },
-  {
-    "id": "arguepatch",
-    "name": "ArguePatch",
-    "kind": "loader-dropper",
     "attacks": [
       "industroyer2-2022"
     ]
@@ -822,11 +1116,83 @@
     ]
   },
   {
+    "id": "jndi-exploit-kit",
+    "name": "Public JNDI exploit kits (JNDIExploit, JNDI-Injection-Exploit)",
+    "kind": "framework",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "ngrok",
+    "name": "Ngrok",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "nightsky",
+    "name": "NightSky ransomware",
+    "kind": "ransomware",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "kinsing",
+    "name": "Kinsing / BashMiner coin miners",
+    "kind": "botnet",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "hazyload",
+    "name": "HazyLoad",
+    "kind": "other",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
+    "id": "ninerat",
+    "name": "NineRAT",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "log4shell-2021"
+    ]
+  },
+  {
     "id": "dragonforce-ransomware",
     "name": "DragonForce ransomware",
     "kind": "ransomware",
     "attacks": [
       "marks-spencer-2025"
+    ]
+  },
+  {
+    "id": "unnamed-rat",
+    "name": "Unnamed remote access trojan(s)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "marriott-starwood-2018"
+    ]
+  },
+  {
+    "id": "memory-scraper",
+    "name": "Memory-scraping malware",
+    "kind": "infostealer",
+    "attacks": [
+      "marriott-starwood-2018"
+    ]
+  },
+  {
+    "id": "medibank-infostealer",
+    "name": "Unidentified information-stealing malware on contractor's home PC",
+    "kind": "infostealer",
+    "attacks": [
+      "medibank-2022"
     ]
   },
   {
@@ -871,6 +1237,14 @@
     ]
   },
   {
+    "id": "mirai-loader",
+    "name": "Mirai report server and loader",
+    "kind": "loader-dropper",
+    "attacks": [
+      "mirai-dyn-2016"
+    ]
+  },
+  {
     "id": "loki2",
     "name": "LOKI2 (modified)",
     "kind": "rat-backdoor",
@@ -882,6 +1256,14 @@
     "id": "penquin-turla",
     "name": "Penquin Turla (ancestor)",
     "kind": "rat-backdoor",
+    "attacks": [
+      "moonlight-maze-1996"
+    ]
+  },
+  {
+    "id": "moonlight-maze-sniffers",
+    "name": "Open-source sniffers and tasking scripts",
+    "kind": "other",
     "attacks": [
       "moonlight-maze-1996"
     ]
@@ -923,6 +1305,14 @@
     "name": "LockerGoga",
     "kind": "ransomware",
     "mitre_software": "S0372",
+    "attacks": [
+      "norsk-hydro-2019"
+    ]
+  },
+  {
+    "id": "ad-domain-controller-push",
+    "name": "Manual push of ransomware from domain controllers (admin tooling)",
+    "kind": "management-plane-abused",
     "attacks": [
       "norsk-hydro-2019"
     ]
@@ -1002,8 +1392,40 @@
     ]
   },
   {
+    "id": "od-office-lure-powershell",
+    "name": "Weaponised Office documents with PowerShell downloader",
+    "kind": "loader-dropper",
+    "attacks": [
+      "olympic-destroyer-2018"
+    ]
+  },
+  {
+    "id": "od-meterpreter-powershell",
+    "name": "Meterpreter and PowerShell scriptlets (TCP 4444 opener, downloader)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "olympic-destroyer-2018"
+    ]
+  },
+  {
     "id": "itsoknoproblembro",
     "name": "itsoknoproblembro (Brobot) DDoS toolkit",
+    "kind": "botnet",
+    "attacks": [
+      "operation-ababil-2012"
+    ]
+  },
+  {
+    "id": "kamikaze-ddos-script",
+    "name": "Kamikaze HTTP/HTTPS DDoS PHP script",
+    "kind": "botnet",
+    "attacks": [
+      "operation-ababil-2012"
+    ]
+  },
+  {
+    "id": "amos-ddos-script",
+    "name": "Amos DDoS PHP script",
     "kind": "botnet",
     "attacks": [
       "operation-ababil-2012"
@@ -1057,6 +1479,22 @@
     "name": "Dridex",
     "kind": "loader-dropper",
     "mitre_software": "S0384",
+    "attacks": [
+      "pemex-2019"
+    ]
+  },
+  {
+    "id": "emotet",
+    "name": "Emotet",
+    "kind": "loader-dropper",
+    "attacks": [
+      "pemex-2019"
+    ]
+  },
+  {
+    "id": "process-hacker",
+    "name": "Process Hacker (with kernel driver)",
+    "kind": "legit-tool-abused",
     "attacks": [
       "pemex-2019"
     ]
@@ -1132,6 +1570,14 @@
     "mitre_software": "S0688",
     "attacks": [
       "predatory-sparrow-steel-2022"
+    ]
+  },
+  {
+    "id": "ftp-rar-staging",
+    "name": "FTP + password-protected RAR staging",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "rsa-securid-2011"
     ]
   },
   {
@@ -1272,6 +1718,14 @@
     ]
   },
   {
+    "id": "shamoon-reporter-netinit",
+    "name": "Shamoon reporter / communication module (NETINIT.EXE)",
+    "kind": "other",
+    "attacks": [
+      "shamoon-2012"
+    ]
+  },
+  {
     "id": "spinstall0-webshell",
     "name": "spinstall0.aspx web shell",
     "kind": "rat-backdoor",
@@ -1384,6 +1838,14 @@
     ]
   },
   {
+    "id": "solar-sunrise-sniffer",
+    "name": "Implanted network sniffer",
+    "kind": "other",
+    "attacks": [
+      "solar-sunrise-1998"
+    ]
+  },
+  {
     "id": "sunspot",
     "name": "SUNSPOT",
     "kind": "other",
@@ -1432,6 +1894,22 @@
     "id": "destover",
     "name": "Destover (Wiper.Destover / SMB worm tool)",
     "kind": "wiper",
+    "attacks": [
+      "sony-pictures-2014"
+    ]
+  },
+  {
+    "id": "spe-flash-lure-backdoor",
+    "name": "'Advertising Video Clips (Adobe Flash).exe' backdoor",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "sony-pictures-2014"
+    ]
+  },
+  {
+    "id": "dprk-smb-worm-tool",
+    "name": "SMB Worm Tool (TA14-353A)",
+    "kind": "worm",
     "attacks": [
       "sony-pictures-2014"
     ]
@@ -1494,6 +1972,14 @@
     ]
   },
   {
+    "id": "titan-rain-trojan",
+    "name": "Unnamed trojan (DoD alert, Nov 2003)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "titan-rain-2003"
+    ]
+  },
+  {
     "id": "hellokitty",
     "name": "HelloKitty / Death Kitty ransomware",
     "kind": "ransomware",
@@ -1521,6 +2007,38 @@
   {
     "id": "plink",
     "name": "PLINK",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "exchange-webshells",
+    "name": "Webshells on Outlook/Exchange servers (modified flogon.js / logoff.aspx)",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "sechack",
+    "name": "SecHack",
+    "kind": "credential-stealer",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "netexec-osa",
+    "name": "NetExec (custom, 'NetExec 2014 by OSA')",
+    "kind": "other",
+    "attacks": [
+      "triton-2017"
+    ]
+  },
+  {
+    "id": "wmimplant",
+    "name": "WMImplant (customised)",
     "kind": "legit-tool-abused",
     "attacks": [
       "triton-2017"
@@ -1556,6 +2074,22 @@
     "id": "malicious-serial-to-ethernet-firmware",
     "name": "Malicious serial-to-Ethernet gateway firmware",
     "kind": "ics-malware",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "native-hmi-dms-remote-operation",
+    "name": "Native DMS/HMI remote operation (no custom ICS malware)",
+    "kind": "management-plane-abused",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "ups-remote-management-interface",
+    "name": "UPS remote management interface",
+    "kind": "management-plane-abused",
     "attacks": [
       "ukraine-grid-2015"
     ]
@@ -1621,10 +2155,42 @@
     ]
   },
   {
+    "id": "powergap",
+    "name": "POWERGAP",
+    "kind": "other",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "sdelete",
+    "name": "SDelete / NikoWiper",
+    "kind": "legit-tool-abused",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "ransomboggs",
+    "name": "RansomBoggs",
+    "kind": "ransomware",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
     "id": "acidrain",
     "name": "AcidRain",
     "kind": "wiper",
     "mitre_software": "S1125",
+    "attacks": [
+      "viasat-kasat-2022"
+    ]
+  },
+  {
+    "id": "ka-sat-management-commands",
+    "name": "Legitimate KA-SAT modem management commands",
+    "kind": "management-plane-abused",
     "attacks": [
       "viasat-kasat-2022"
     ]
@@ -1655,9 +2221,17 @@
     ]
   },
   {
-    "id": "tor",
-    "name": "Tor client",
-    "kind": "legit-tool-abused",
+    "id": "contopee",
+    "name": "Backdoor.Contopee",
+    "kind": "rat-backdoor",
+    "attacks": [
+      "wannacry-2017"
+    ]
+  },
+  {
+    "id": "bravonc",
+    "name": "Backdoor.Bravonc / Trojan.Bravonc",
+    "kind": "loader-dropper",
     "attacks": [
       "wannacry-2017"
     ]

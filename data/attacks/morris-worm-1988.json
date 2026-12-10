@@ -267,14 +267,187 @@
         "response.indictments",
         "targets.organizations"
       ]
+    },
+    {
+      "title": "With Microscope and Tweezers: The Worm from MIT's Perspective (program analysis)",
+      "publisher": "MIT (Mark Eichin & Jon Rochlis)",
+      "url": "https://web.mit.edu/eichin/www/virus/program.html",
+      "type": "academic",
+      "date": "1988-11",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
       "No reliable economic total; infection count is an extrapolation.",
-      "Sentencing details (probation, 400 hours, $10,050 fine) are from court records summarized in secondary sources; the 2d Cir. opinion was not fetched."
+      "Sentencing details (probation, 400 hours, $10,050 fine) are from court records summarized in secondary sources; the 2d Cir. opinion was not fetched.",
+      "attack_chain: exact count of hosts reached via each vector (sendmail vs fingerd vs rsh/rexec) is not documented in the sources read; fingerd payload worked only on VAX per Eichin & Rochlis."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "The worm ran as a self-contained process that disguised itself as a shell, harvested trusted-host and password data from each victim, and then tried four remote vectors against gateways and trusted hosts: rsh trust, rexec with cracked passwords, the sendmail DEBUG command and a fingerd gets() overflow. Each successful vector delivered a small C 'grappling hook' (l1.c) that called back to the attacker host, pulled the rest of the worm's object files, compiled and launched them, and then killed its parent. A reinfection check on TCP port 23357 was skipped about one run in seven, so machines accumulated copies until load made them unusable.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "discovery",
+        "title": "Harvest local trust and credential data",
+        "description": "On each new host the worm read /etc/hosts.equiv, /.rhosts, /etc/passwd and users' .forward files to learn trusted machines, usernames, encrypted passwords and GECOS fields, and ran `netstat -r -n` to collect up to 500 gateways as first targets.",
+        "techniques": [
+          "T1018",
+          "T1087"
+        ],
+        "uses": [
+          "morris-worm"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "credential-access",
+        "title": "Offline password cracking",
+        "description": "`cracksome` tried empty passwords, the username, doubled username, GECOS-derived names and reversed last name, then a built-in 400-odd word list (high bit set to obscure it), then /usr/dict/words, against every collected hash; hits fed rexec logins and further trust discovery.",
+        "techniques": [
+          "T1110.002"
+        ],
+        "uses": [
+          "morris-worm"
+        ],
+        "layer": "identity-auth",
+        "amplifier": true,
+        "amplifier_note": "Weak, dictionary-guessable passwords and widely shared trust meant each compromised account unlocked many more hosts.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "Remote entry via sendmail, fingerd, rsh/rexec",
+        "description": "Against targets with TCP/514 open or reachable gateways the worm tried: rsh (works where the current account is trusted), rexec with a cracked username and password, the sendmail DEBUG option to run a shell command that fed l1.c in the mail body, and a crafted finger request overflowing fingerd's gets() buffer to spawn a shell (VAX only; it did not work on Sun-3).",
+        "techniques": [
+          "T1190",
+          "T1021"
+        ],
+        "uses": [
+          "morris-worm",
+          "sendmail-debug-1988",
+          "fingerd-gets-overflow-1988"
+        ],
+        "layer": "network-edge",
+        "amplifier": true,
+        "amplifier_note": "Three independent vectors plus trust and passwords meant patching one hole did not stop spread; sendmail debug was enabled on many hosts by default.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "execution",
+        "title": "Grappling-hook bootstrap and compile on host",
+        "description": "The 99-line l1.c deleted its binary, forked and connected back to the infecting host, sent a magic number, received length-prefixed object files (VAX, Sun-3 variants), then exec'd a shell. The parent worm compiled/linked the objects on the victim and started them with `-p <pid>` so the new copy killed its parent and erased the files.",
+        "techniques": [
+          "T1059.004",
+          "T1105"
+        ],
+        "uses": [
+          "morris-worm"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "Disguise and trace removal",
+        "description": "The worm overwrote argv[0] with `sh`, set core dump size to zero, deleted its binaries and temp files after loading, and forked every cycle to get a fresh PID and reset CPU time, hindering detection by process accounting.",
+        "techniques": [
+          "T1036.004",
+          "T1070.004"
+        ],
+        "uses": [
+          "morris-worm"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "propagation",
+        "title": "Repeat spread and flawed reinfection check",
+        "description": "Each infected host looped: crack passwords, attack gateways, then local and guessed hosts, listen 30 s for other copies, fork. The check for an existing copy via the 127.0.0.1:23357 listener was skipped about 1 run in 7 and had design flaws, so hosts were reinfected repeatedly and load grew until machines were unusable.",
+        "techniques": [
+          "T1570",
+          "T1499"
+        ],
+        "uses": [
+          "morris-worm"
+        ],
+        "layer": "internet-infrastructure",
+        "amplifier": true,
+        "amplifier_note": "The 1-in-7 skip of the reinfection check (intended as an anti-cleanup measure) turned a slow worm into a denial of service on VAX and Sun-3 hosts across the Internet.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Trust relationships + password cracking + remote service bugs",
+        "components": [
+          "morris-worm",
+          "sendmail-debug-1988",
+          "fingerd-gets-overflow-1988"
+        ],
+        "why_it_worked": "Credential and trust data harvested on one host (hosts.equiv, .rhosts, cracked passwords) opened rsh/rexec to neighbours, while sendmail DEBUG and the fingerd overflow reached hosts where no credentials were known, so a host lacking one weakness was usually vulnerable to another."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Reinfection-check flaw",
+        "explanation": "Random skipping of the already-infected test let many copies run per host, consuming CPU and process slots.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Homogeneous, trusting early Internet",
+        "explanation": "Monoculture of BSD VAX/Sun-3 hosts, enabled sendmail DEBUG, shared passwords and rsh trust meant almost any host had a path in.",
+        "stages": [
+          2,
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "sendmail DEBUG command left enabled",
+      "fingerd used gets() with no bounds check",
+      "Weak, guessable passwords and readable password hashes in /etc/passwd",
+      "Wide rhosts/hosts.equiv trust",
+      "No central incident communication channel; sites disconnected and lost mail needed to coordinate fixes"
+    ]
   }
 }

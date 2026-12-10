@@ -52,10 +52,12 @@
   "tooling": {
     "malware": [
       {"id": "evtdiag-swift-malware", "name": "evtdiag.exe SWIFT Alliance Access tamperer", "kind": "other", "role": "Modified SWIFT software checks and hid fraudulent messages"},
-      {"id": "nestegg", "name": "Nestegg", "kind": "rat-backdoor", "role": "BlueNoroff backdoor used in SWIFT-related intrusions"}
+      {"id": "nestegg", "name": "Nestegg", "kind": "rat-backdoor", "role": "BlueNoroff backdoor used in SWIFT-related intrusions"},
+      {"id": "macktruck-faketls-backdoor", "name": "MACKTRUCK / FakeTLS backdoor", "kind": "rat-backdoor", "role": "Backdoor speaking a custom binary protocol disguised as TLS on port 443; file transfer, zip archiving, execution; used at Bangladesh Bank from March 2015"}
     ],
     "vulnerabilities": [
-      {"id": "bangladesh-bank-swift-hygiene", "name": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)", "vendor": "Bangladesh Bank", "product": "SWIFT Alliance Access deployment", "zero_day": false}
+      {"id": "bangladesh-bank-swift-hygiene", "name": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)", "vendor": "Bangladesh Bank", "product": "SWIFT Alliance Access deployment", "zero_day": false},
+      {"id": "tech-swift-operator-impersonation", "name": "SWIFT message creation reachable from the compromised bank network with operator-level access", "vendor": "Bangladesh Bank", "product": "SWIFTLIVE / SWIFT Alliance Access", "zero_day": false}
     ],
     "infrastructure_notes": "Funds sent to four RCBC accounts opened in May 2015 with fake identities; one transfer flagged in Sri Lanka because 'Foundation' was misspelled 'Fandation'. NY Fed review of the remaining instructions was reportedly triggered because 'Jupiter' (the RCBC branch street) matched a sanctioned entity name."
   },
@@ -116,6 +118,251 @@
     "Liability disputes between Bangladesh Bank, the NY Fed, SWIFT and RCBC; RCBC denies responsibility.",
     "North Korea denies involvement."
   ],
+  "attack_chain": {
+    "summary": "North Korean operators (charged as the Lazarus Group) spear-phished Bangladesh Bank staff with fake job-application links from 29 January 2015, installed a FakeTLS backdoor in March 2015 and then waited about ten months. On 20 January 2016 they installed the in-memory NESTEGG backdoor with a scheduled task, opened the firewall for it, and on 29 January moved laterally to SWIFTLIVE, the SWIFT Alliance Access server. There the evtdiag.exe malware patched a two-byte conditional jump in liboradb.dll so database transactions could be altered, deleted the fraudulent messages from the local Oracle message tables, and diverted confirmation printouts through nroff.exe. Over the 4-5 February weekend they sent authenticated SWIFT instructions to the New York Fed for about $1 billion, of which $81 million reached accounts at RCBC in the Philippines (opened in May 2015 under fictitious names) and was laundered through casinos; $20 million sent to Sri Lanka was stopped.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Recon of Bangladeshi banks and mule accounts prepared",
+        "description": "Reconnaissance of specific Bangladeshi banks began as early as 7-8 October 2014 from an account linked to North Korean IPs; by June 2015 an address book held 37 @bb.org.bd employee addresses. In May 2015 accounts were opened in the Philippines in the names of fictitious persons; their real account numbers later appeared in the fraudulent SWIFT messages. The actors also ran test spear-phishing messages between their own accounts.",
+        "techniques": [
+          "T1589",
+          "T1593",
+          "T1585.002",
+          "T1583.001"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2014-10 to 2015-05",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Spear-phishing with fake job-application résumé links",
+        "description": "On 29 January 2015 yardgen@gmail.com sent 10 messages to 16 Bangladesh Bank addresses, and again on 23 February to ten recipients, posing as a job applicant ('Rasel Ahlam') with a link to a Resum.zip file on an attacker-referenced web server (the DOJ says the links may have hosted the malware). Forensics found at least three bank computers that tried to download that file between 29 January and 24 February 2015; the users matched two recipients and one contact saved in the attackers' address book. The actor had researched PDF exploits and CVEs the same day.",
+        "techniques": [
+          "T1566.002",
+          "T1204.002"
+        ],
+        "uses": [],
+        "layer": "email-collaboration",
+        "when": "2015-01-29 to 2015-02-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "FakeTLS backdoor installed and left dormant",
+        "description": "By March 2015 the intruders had moved inside the network and saved a backdoor using a custom binary protocol designed to look like TLS (a Lazarus trait). It could transfer files, create zip archives and run files, and had three hard-coded IP addresses; the DOJ ties MACKTRUCK variants to both Sony Pictures and Bangladesh Bank. FakeTLS traffic is ignored by many IDS products that assume TLS cannot be inspected. The foothold then sat for nearly a year.",
+        "techniques": [
+          "T1071.001",
+          "T1573.002",
+          "T1001.003"
+        ],
+        "uses": [
+          "macktruck-faketls-backdoor"
+        ],
+        "layer": "endpoint-os",
+        "when": "2015-03 to 2016-01",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "NESTEGG installed, firewall opened",
+        "description": "On 20 January 2016 a scheduled task installed the NESTEGG dropper, named hkcmd.exe after a real Intel utility, using a password that was MD5-hashed to decrypt two embedded payloads; about 30 seconds later the firewall was modified to allow inbound access on a port and the malware began accepting commands. NESTEGG runs only in memory, can proxy to other infected hosts, list, upload, download and delete files and processes, and re-registers itself if it detects shutdown. The same password prefix appears at an African bank, a Southeast Asian bank and a separate North Korean incident, which helped link victims. A crash dump on 27 January captured two attacker domains while the operator was removing traces.",
+        "techniques": [
+          "T1053.005",
+          "T1620",
+          "T1562.004",
+          "T1090.001",
+          "T1070"
+        ],
+        "uses": [
+          "nestegg"
+        ],
+        "layer": "endpoint-os",
+        "when": "2016-01-20 to 2016-01-27",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Move onto the SWIFTLIVE server",
+        "description": "On 29 January 2016, from the computer holding the FakeTLS backdoor, the intruders moved to SWIFTLIVE, the core of the bank's SWIFT environment running SWIFT Alliance Access, a customer-managed gateway that records local copies of messages, prints them and enters them in a database. They made at least four log-in attempts, deleted some evidence, but left one attempt using a credential name belonging to a South American currency exchange, an apparent slip between simultaneous intrusions.",
+        "techniques": [
+          "T1021",
+          "T1078",
+          "T1070.001"
+        ],
+        "uses": [
+          "tech-swift-operator-impersonation"
+        ],
+        "layer": "financial-messaging",
+        "when": "2016-01-29",
+        "amplifier": true,
+        "amplifier_note": "SWIFT terminal reachable from a network the attackers already controlled, with no isolation of the payment environment.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "defense-evasion",
+        "title": "evtdiag.exe patches liboradb.dll in memory",
+        "description": "evtdiag.exe (with evtsys.exe and nroff_b.exe) registered as a service in the SWIFT Alliance/Oracle environment, decrypted its RC4-encrypted gpca.dat configuration (transaction IDs, C2 IP 196.202.103.174) and scanned for liboradb.dll, the module handling database start/backup/restore. It replaced the bytes 0x75 0x04 (a JNZ) with two NOPs so a failed check (likely a key or authorisation check) fell through to the success path, allowing it to run database transactions. It waited for a log-in journal entry containing BBHOBDDH (Bangladesh Bank's SWIFT code) and was set to run until 06:00 on 6 February 2016.",
+        "techniques": [
+          "T1055",
+          "T1562.001",
+          "T1543.003",
+          "T1027"
+        ],
+        "uses": [
+          "evtdiag-swift-malware"
+        ],
+        "layer": "financial-messaging",
+        "when": "2016-01-29 to 2016-02-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Fraudulent authenticated SWIFT payment orders to the NY Fed",
+        "description": "Over the weekend of 4-5 February 2016 the attackers crafted and sent real, authenticated SWIFT messages, appearing to come from the bank's own system and employees, telling the Federal Reserve Bank of New York to debit Bangladesh Bank's dollar account and pay accounts in the Philippines and Sri Lanka via US correspondent banks. The attempted theft approached $1 billion; $81 million went to the Philippine accounts and $20 million to Sri Lanka. The BAE analysis does not explain how the messages were sent (credentials or operator access are not documented).",
+        "techniques": [
+          "T1565.002",
+          "T1657"
+        ],
+        "uses": [
+          "evtdiag-swift-malware",
+          "tech-swift-operator-impersonation"
+        ],
+        "layer": "financial-messaging",
+        "when": "2016-02-04 to 2016-02-05",
+        "amplifier": true,
+        "amplifier_note": "Sent over the 4-5 February weekend; the bank only discovered the fraud on 8 February (existing timeline).",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "defense-evasion",
+        "title": "Delete message records and doctor confirmation printouts",
+        "description": "evtdiag.exe parsed *.prc and *.fal message files for strings from gpca.dat, looked up each message with SELECT ... FROM SAAOWNER.MESG_*, then ran DELETE statements on the MESG and TEXT tables and UPDATE statements on balance reports through 'sqlplus -S / as sysdba'. For confirmations it converted SWIFT messages to PCL .prt files, submitted doctored copies via nroff.exe to the 'HP LaserJet 400 M401' printer and overwrote the .prt files with zeros. It was meant to be securely deleted at 06:00 on 6 February via evtsys.exe, but bank staff had shut the server down on 5 February, so the instruction never ran and the malware was preserved.",
+        "techniques": [
+          "T1070",
+          "T1565.001",
+          "T1485",
+          "T1027"
+        ],
+        "uses": [
+          "evtdiag-swift-malware"
+        ],
+        "layer": "financial-messaging",
+        "when": "2016-02-04 to 2016-02-06",
+        "amplifier": true,
+        "amplifier_note": "Local copies and printouts were the bank's own tripwire; removing them hid the transfers from the staff who would normally reconcile confirmations.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "monetization",
+        "title": "Funds laundered through Philippine casinos",
+        "description": "The $81 million credited to four accounts at RCBC in the Philippines, opened in May 2015 with fictitious identities, was moved through multiple bank accounts, a money-remitting business and casino junkets. The $20 million sent to Sri Lanka was stopped by the recipient bank. Most of the $81 million has not been recovered.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [],
+        "layer": "financial-messaging",
+        "when": "2016-02-05 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Fake-TLS backdoor + NESTEGG + SWIFT server malware",
+        "components": [
+          "macktruck-faketls-backdoor",
+          "nestegg",
+          "evtdiag-swift-malware"
+        ],
+        "why_it_worked": "The FakeTLS backdoor provided a quiet year-long channel through TLS-looking traffic; NESTEGG added an in-memory, firewall-opened second path for operator access; evtdiag.exe then patched the SWIFT software's own checks and removed local records. Each layer covered a different defender control: network IDS, disk forensics and SWIFT reconciliation."
+      },
+      {
+        "name": "Authenticated SWIFT messages + record deletion + printer redirection",
+        "components": [
+          "evtdiag-swift-malware",
+          "tech-swift-operator-impersonation"
+        ],
+        "why_it_worked": "Because the messages were genuine and authenticated from the bank's own system, SWIFT and the Fed treated them as valid. Hiding the database entries and confirmations removed the local alarm until the next business day."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Long dwell time",
+        "explanation": "About ten months of access (FakeTLS from March 2015, SWIFTLIVE reached 29 January 2016) allowed the actors to learn the SWIFT workflow and prepare account-specific malware and mule accounts.",
+        "stages": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "Weekend timing",
+        "explanation": "The orders were sent just before the Bangladesh weekend, so the first confirmations that staff could have checked arrived days after funds had moved.",
+        "stages": [
+          7,
+          8
+        ]
+      },
+      {
+        "factor": "Local-only controls on the SWIFT terminal",
+        "explanation": "The bank relied on locally stored messages and printed confirmations for reconciliation, which were exactly the artefacts the malware rewrote.",
+        "stages": [
+          6,
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "SWIFT Alliance Access server reachable from the general corporate network, with the attackers able to log in (reported by Bangladeshi investigators: second-hand US$10 switches and no firewall)",
+      "FakeTLS command-and-control not detected for roughly ten months",
+      "No integrity monitoring of SWIFT application libraries (liboradb.dll) or the Oracle message tables",
+      "Reconciliation depended on the same host's local database and printer rather than an independent view of messages sent",
+      "No out-of-band confirmation or payment limits on large instructions to the NY Fed account",
+      "Credentials with SWIFT message-creation rights usable from compromised machines (how they were obtained is not publicly documented)"
+    ]
+  },
   "sources": [
     {"title": "United States v. Park Jin Hyok - Criminal Complaint", "publisher": "US Department of Justice", "url": "https://www.justice.gov/opa/press-release/file/1092091/download", "type": "court-indictment", "date": "2018-06-08", "supports": ["attribution", "kill_chain.initial_access", "timeline"]},
     {"title": "Two bytes to $951m", "publisher": "BAE Systems Threat Research", "url": "https://baesystemsai.blogspot.com/2016/04/two-bytes-to-951m.html", "type": "vendor-report", "date": "2016-04-25", "supports": ["tooling", "kill_chain.payload_effect"]},
@@ -126,5 +373,5 @@
     {"title": "Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups", "publisher": "US Department of the Treasury", "url": "https://home.treasury.gov/news/press-releases/sm774", "type": "government", "date": "2019-09-13", "supports": ["response.sanctions"]},
     {"title": "APT38, Group G0082", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0082/", "type": "standards-body", "supports": ["attribution.actors"]}
   ],
-  "data_quality": {"confidence": "high", "gaps": ["Recovery figures vary.", "Bangladesh government investigation report not public."], "last_reviewed": "2026-11-30"}
+  "data_quality": {"confidence": "high", "gaps": ["Recovery figures vary.", "Bangladesh government investigation report not public.", "Attack chain: how the attackers obtained SWIFT operator credentials or otherwise authenticated the fraudulent messages is not documented in the DOJ complaint or BAE report. The 35-order/30-blocked breakdown and the Fed's review triggers rest on existing sources not re-verified for the chain; the Bangladeshi investigators' network-hygiene claims are reported only."], "last_reviewed": "2026-11-30"}
 }

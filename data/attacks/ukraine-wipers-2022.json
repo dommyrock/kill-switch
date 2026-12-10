@@ -214,9 +214,52 @@
         "name": "Prestige ransomware",
         "kind": "ransomware",
         "role": "Pseudo-ransomware against Polish/Ukrainian logistics (Oct 2022)"
+      },
+      {
+        "id": "impacket",
+        "name": "Impacket",
+        "kind": "legit-tool-abused",
+        "role": "Remote execution of WhisperGate stage1.exe"
+      },
+      {
+        "id": "arguepatch",
+        "name": "ArguePatch",
+        "kind": "loader-dropper",
+        "role": "Loader for CaddyWiper (ESET)"
+      },
+      {
+        "id": "powergap",
+        "name": "POWERGAP",
+        "kind": "other",
+        "role": "PowerShell script that pushes wipers via GPO (ESET)"
+      },
+      {
+        "id": "sdelete",
+        "name": "SDelete / NikoWiper",
+        "kind": "legit-tool-abused",
+        "role": "Secure deletion tool abused as wiper"
+      },
+      {
+        "id": "ransomboggs",
+        "name": "RansomBoggs",
+        "kind": "ransomware",
+        "role": ".NET filecoder, Nov 2022"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-code-signing-cert-impersonation",
+        "name": "Code-signing certificate issued to impersonated company (Hermetica Digital)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-signed-driver-abuse",
+        "name": "Legitimately signed EaseUS Partition Master driver abused for raw disk access",
+        "vendor": "EaseUS (signed by CHENGDU YIWO Tech)",
+        "product": "Partition Master driver",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "HermeticWiper was signed with a code-signing certificate issued to Hermetica Digital Ltd (Cyprus) in April 2021, indicating long preparation. ESET found no code overlap among WhisperGate, HermeticWiper, IsaacWiper and CaddyWiper."
   },
   "impact": {
@@ -446,8 +489,274 @@
     "confidence": "medium",
     "gaps": [
       "Victim counts per wiper family largely unpublished",
-      "Economic impact unknown"
+      "Economic impact unknown",
+      "Initial access for WhisperGate, HermeticWiper, IsaacWiper and CaddyWiper is not described in the sources read",
+      "ESET attributes most operations to Sandworm; the file's DOJ attribution of WhisperGate to GRU Unit 29155 differs by unit, and the DOJ pages and Microsoft Cadet Blizzard post were not re-read for this chain",
+      "Industroyer2 internals are not covered in the cited sources"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Russian operators prepared for months (a code-signing certificate obtained April 2021, wiper builds from October-December 2021) and then ran a rolling series of destructive operations. WhisperGate (13 January 2022) overwrote the MBR behind a fake ransom note and corrupted files. HermeticWiper (23 February) was pushed through domain GPOs and the HermeticWizard worm and used a signed EaseUS driver to destroy disk structures, with HermeticRansom as a decoy. IsaacWiper followed on 24 February, CaddyWiper from 14 March (via GPO and the ArguePatch loader), then DoubleZero, the Industroyer2 combination in April and further families into 2023. ESET found no code overlap between the first four families.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Months of preparation: signing cert, builds, access",
+        "description": "The HermeticWiper/HermeticWizard code-signing certificate was issued to 'Hermetica Digital Ltd' on 2021-04-13 (revoked by DigiCert 2022-02-24; ESET suspects impersonation, as the named company denied involvement). Oldest HermeticWiper compile timestamp is 2021-12-28 and oldest IsaacWiper timestamp 2021-10-19, so victim networks were compromised weeks to months before deployment.",
+        "techniques": [
+          "T1588.003",
+          "T1587.001"
+        ],
+        "uses": [
+          "tech-code-signing-cert-impersonation"
+        ],
+        "layer": "pki-trust",
+        "when": "2021-04 to 2022-02",
+        "amplifier": true,
+        "amplifier_note": "Pre-positioned access let wipers detonate on a schedule tied to the invasion.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "impact",
+        "title": "WhisperGate: fake ransomware MBR wiper (Jan 2022)",
+        "description": "First seen 2022-01-13 on dozens of Ukrainian government, non-profit and IT systems. stage1.exe was run through Impacket, overwrote the MBR with a $10k bitcoin ransom note when powered down (no victim ID or recovery path, so a ruse); stage2.exe pulled a file corrupter from a hardcoded Discord link that overwrote files of many extensions with fixed bytes and renamed them with random four-byte extensions. Initial access is not described by Microsoft; Microsoft tracked the actor as DEV-0586, since renamed Cadet Blizzard.",
+        "techniques": [
+          "T1561.002",
+          "T1485",
+          "T1021.002"
+        ],
+        "uses": [
+          "whispergate",
+          "impacket"
+        ],
+        "layer": "boot",
+        "when": "2022-01-13 to 2022-01-14",
+        "amplifier": true,
+        "amplifier_note": "Fake-ransomware framing delayed recognition that data was unrecoverable.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "propagation",
+        "title": "HermeticWiper deployed via GPO and HermeticWizard",
+        "description": "From about 14:52 UTC on 2022-02-23, after DDoS attacks and hours before the invasion, HermeticWiper hit hundreds of machines in at least five Ukrainian organisations. In one organisation it was pushed through the default domain GPO, implying Active Directory control; elsewhere Impacket may have been used. HermeticWizard (regsvr32-launched DLL) found targets via DNS cache, ARP table and port probes (135/139/445/22), and spread by a WMI spreader (copy to ADMIN$, run via WMI/DCOM, fallback remote service) and an SMB spreader with a short hardcoded credential list, clearing the System log afterward. Initial access is unknown.",
+        "techniques": [
+          "T1484.001",
+          "T1047",
+          "T1021.002"
+        ],
+        "uses": [
+          "hermeticwiper",
+          "hermeticwizard",
+          "impacket"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-02-23",
+        "amplifier": true,
+        "amplifier_note": "Worm plus GPO covered whole domains in minutes.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "HermeticWiper destroys disk structures via signed driver",
+        "description": "HermeticWiper embeds four EaseUS Partition Master drivers (signed by CHENGDU YIWO Tech), drops one matching the OS and loads it as a service for raw disk access. It disables Volume Shadow Copy, then overwrites the MBR, MFT, $Bitmap, $LogFile, registry hives and event logs with random bytes, wipes folders and reboots; ESET believes machines are unrecoverable.",
+        "techniques": [
+          "T1561.002",
+          "T1014",
+          "T1490"
+        ],
+        "uses": [
+          "hermeticwiper",
+          "tech-signed-driver-abuse"
+        ],
+        "layer": "os-kernel",
+        "when": "2022-02-23",
+        "amplifier": true,
+        "amplifier_note": "A legitimately signed driver defeated driver-signing protections.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "HermeticRansom decoy",
+        "description": "In a smaller number of cases a Go ransomware (HermeticRansom, SonicVote to Microsoft) ran alongside; on one machine the sequence was wiper cc.exe 17:49 UTC, ransomware cc2.exe 18:06 UTC, a second wiper 18:26 UTC, once via GPO. It may have obscured the wiping. Its binary contains strings referencing President Biden.",
+        "techniques": [
+          "T1486",
+          "T1036"
+        ],
+        "uses": [
+          "hermeticransom"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-02-23",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "IsaacWiper on a government network",
+        "description": "First seen 2022-02-24 against a Ukrainian government network until 02-26 as unsigned clean.exe/cl.exe or DLLs (cl64.dll etc.). It overwrites the first 0x10000 bytes of each physical disk with a Mersenne Twister stream, then files on logical drives. No code overlap with HermeticWiper; a 02-25 build added logging to C:\\ProgramData\\log.txt, suggesting the first run failed on some machines.",
+        "techniques": [
+          "T1561.002",
+          "T1485"
+        ],
+        "uses": [
+          "isaacwiper"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-02-24 to 2022-02-26",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "CaddyWiper via GPO and ArguePatch loader",
+        "description": "ESET saw CaddyWiper on several dozen systems at a Ukrainian bank from 2022-03-14, destroying user data and partition information, with no code similarity to earlier wipers and evidence of earlier network compromise. ESET reports Sandworm deployed wipers in almost all cases through Active Directory GPO (T1484.001) using the POWERGAP script; from April CaddyWiper was loaded by ArguePatch, a modified legitimate binary loading shellcode. An x64 CaddyWiper appeared 2022-10-03.",
+        "techniques": [
+          "T1484.001",
+          "T1561.002"
+        ],
+        "uses": [
+          "caddywiper",
+          "arguepatch",
+          "powergap"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-03-14 to 2022-10",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "DoubleZero and the Industroyer2 combined attack",
+        "description": "CERT-UA reported the .NET wiper DoubleZero on 2022-03-17. On 2022-04-08 CaddyWiper, ArguePatch, Linux wipers (AwfulShred) and Industroyer2 were combined in a failed attempt to disrupt an electricity provider; internals of Industroyer2 are not in the sources read here.",
+        "techniques": [
+          "T1561.002",
+          "T1485"
+        ],
+        "uses": [
+          "doublezero",
+          "caddywiper",
+          "arguepatch"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2022-03-17 to 2022-04-08",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "impact",
+        "title": "Later families: Prestige, NikoWiper, RansomBoggs, multi-wiper",
+        "description": "From October 2022: Prestige ransomware against Ukrainian and Polish logistics (2022-10-11), NikoWiper (SDelete-based) at a Ukrainian energy company, RansomBoggs filecoder (2022-11-21), SDelete use at a software reseller (2023-01-01), a January 2023 news-agency attack with CaddyWiper, ZeroWipe, SDelete, AwfulShred and BidSwipe, and SwiftSlicer on local governments. ESET says POWERGAP pushed these as well.",
+        "techniques": [
+          "T1485",
+          "T1486"
+        ],
+        "uses": [
+          "prestige",
+          "sdelete",
+          "ransomboggs"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-10 to 2023-01",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Domain GPO push + HermeticWizard worm + signed EaseUS driver",
+        "components": [
+          "hermeticwiper",
+          "hermeticwizard",
+          "tech-signed-driver-abuse"
+        ],
+        "why_it_worked": "Domain control let the wiper run on every joined machine; the worm covered hosts outside GPO scope; the signed driver gave kernel disk access without raising Windows driver warnings."
+      },
+      {
+        "name": "Decoy ransomware + wiper",
+        "components": [
+          "hermeticransom",
+          "hermeticwiper"
+        ],
+        "why_it_worked": "Ransomware in the same window made the incident look financially motivated and could mask the wiper, as WhisperGate's fake MBR note did."
+      },
+      {
+        "name": "ArguePatch loader + CaddyWiper",
+        "components": [
+          "arguepatch",
+          "caddywiper"
+        ],
+        "why_it_worked": "A modified legitimate binary loading external shellcode kept the wiper off disk as a standalone file, adding a fresh tool each wave."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Pre-positioned Active Directory control",
+        "explanation": "Compromise months in advance (compile dates Oct-Dec 2021, cert April 2021) made GPO deployment possible on the chosen date.",
+        "stages": [
+          1,
+          3,
+          7
+        ]
+      },
+      {
+        "factor": "Rapid tool turnover and no code reuse",
+        "explanation": "WhisperGate, HermeticWiper, IsaacWiper and CaddyWiper share no code per ESET, so signature-based detection from one wave did not carry to the next.",
+        "stages": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Timing with the invasion and DDoS",
+        "explanation": "HermeticWiper hit after DDoS and hours before the invasion; IsaacWiper followed the next day.",
+        "stages": [
+          3,
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Domain controllers and GPO channels compromised without detection for weeks to months",
+      "No allowlisting of signed drivers; vulnerable-driver blocking absent",
+      "Flat SMB/WMI reachability between hosts (ADMIN$ shares)",
+      "Initial access routes unpublished for most families, implying uncorrected exposures"
+    ]
   }
 }

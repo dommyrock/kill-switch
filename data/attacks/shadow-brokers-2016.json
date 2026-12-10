@@ -382,6 +382,36 @@
       "supports": [
         "relations"
       ]
+    },
+    {
+      "title": "Cisco Security Advisory: Cisco ASA SNMP Remote Code Execution Vulnerability (cisco-sa-20160817-asa-snmp)",
+      "publisher": "Cisco",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20160817-asa-snmp",
+      "type": "government",
+      "date": "2016-08-17",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "Brokers with Shadows: Analyzing the vulnerabilities and attacks spawned from the leaked NSA hacking tools",
+      "publisher": "Check Point Research",
+      "url": "http://research.checkpoint.com/2017/brokers-shadows-analyzing-vulnerabilities-attacks-spawned-leaked-nsa-hacking-tools/",
+      "type": "vendor-report",
+      "date": "2017-05",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "WannaCry Malware Profile",
+      "publisher": "Mandiant (FireEye)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/wannacry-malware-profile/",
+      "type": "vendor-report",
+      "date": "2017-05",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -389,8 +419,230 @@
     "gaps": [
       "No official attribution of the leakers.",
       "Dates of individual dumps and CVE mappings for firewall exploits from memory of vendor advisories; Cisco/Fortinet advisories not re-opened here.",
-      "NYT 'Security Breach and Spilled Secrets Have Shaken the N.S.A.' (Nov 2017) could not be fetched."
+      "NYT 'Security Breach and Spilled Secrets Have Shaken the N.S.A.' (Nov 2017) could not be fetched.",
+      "Shadow Brokers attack_chain: how the toolset left NSA/TAO custody (insider, operator error, stolen staging server) is not publicly established; stage 1 is assessed. Kaspersky states it cannot determine how the trove was obtained.",
+      "Leak-by-leak dates and the full tool list between Aug 2016 and Apr 2017 were not re-verified; only the 13 Aug 2016, 14 Mar 2017 (patch) and 14 Apr 2017 events and the Cisco advisory were checked against opened sources."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "A group calling itself the Shadow Brokers obtained NSA/TAO (Equation Group) tooling dating from about 2013, published a first archive on 13 August 2016 and an auction teaser for a second, then on 14 April 2017 released the Windows exploit framework FuzzBunch with EternalBlue, EternalRomance, EternalChampion, EternalSynergy and the DoublePulsar implant. Microsoft had shipped MS17-010 on 14 March, but a large installed base stayed unpatched, and within days hundreds of thousands of hosts were implanted with DoublePulsar. WannaCry and NotPetya then reused the SMB exploits as the propagation engine for their payloads. The chain is a weapons-diffusion path rather than a single intrusion: the harm came from a time gap between disclosure of capability and patch deployment.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "collection",
+        "title": "Equation Group tooling leaves NSA custody",
+        "description": "A trove of exploits, implants and scripts attributed to the NSA's TAO / Equation Group, with file timestamps mostly from 2013 (newest October 2013) reached the Shadow Brokers. How it was obtained (insider, operator mistake, compromised staging server) has never been officially established; Kaspersky explicitly says it cannot say how.",
+        "techniques": [
+          "T1005"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "before 2016-08-13 (tools dated 2013)",
+        "confidence": "assessed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "exfiltration",
+        "title": "First public dump of Equation firewall tools",
+        "description": "On 13 August 2016 the Shadow Brokers posted two PGP-encrypted archives: one free (about 300 MB of firewall exploits, implants and scripts with names like BANANAUSURPER, BLATSTING, BUZZDIRECTION) and one withheld pending an 'auction'. Kaspersky tied several hundred tools to known Equation malware via shared RC5/RC6 crypto (347 instances, a distinctive RC6 variant in 24 forms), and concluded with high confidence they were related.",
+        "techniques": [
+          "T1567"
+        ],
+        "uses": [
+          "extrabacon"
+        ],
+        "layer": "network-edge",
+        "when": "2016-08-13",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "resource-development",
+        "title": "Firewall exploits become public, vendors race to patch",
+        "description": "The first dump contained working exploits for Cisco ASA/PIX and other vendors' firewalls. EXTRABACON abuses a buffer overflow in the ASA SNMP code (CVE-2016-6366; needs the SNMP community string or v3 credentials) and gives code execution or a reload. Cisco learned of the post on 15 August and published its advisory on 17 August 2016, stating the exploit was publicly disclosed by the Shadow Brokers; PIX and FWSM were end of support and received no fix. Other firewall bugs in the dump (EPICBANANA, BENIGNCERTAIN) came from the same release; their CVE mappings are recorded from memory (not verified here).",
+        "techniques": [
+          "T1588.005"
+        ],
+        "uses": [
+          "extrabacon",
+          "CVE-2016-6366",
+          "CVE-2016-6367",
+          "CVE-2016-6415"
+        ],
+        "layer": "network-edge",
+        "when": "2016-08-15 to 2016-09",
+        "amplifier": true,
+        "amplifier_note": "Devices that sit on the network edge were exposed to anyone who could read the dump; end-of-support PIX/FWSM never got a fix",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "monetization",
+        "title": "Failed 'auction' and later sales attempts",
+        "description": "The group demanded bitcoin for the passphrase of the withheld archive; Kaspersky called the asking price 'optimistic at best'. Later dumps continued through 2017 as the group tried to sell and then dumped freely. The commercial return was negligible compared with the downstream damage.",
+        "techniques": [],
+        "uses": [],
+        "layer": "human",
+        "when": "2016-08 to 2017",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "exfiltration",
+        "title": "'Lost in Translation': Windows SMB exploit suite released",
+        "description": "On 14 April 2017 the group published FuzzBunch (the exploitation framework) with EternalBlue (CVE-2017-0144), EternalRomance (CVE-2017-0145), EternalChampion (CVE-2017-0146), EternalSynergy (CVE-2017-0143) against the SMBv1 server and the DoublePulsar kernel implant. Microsoft had published MS17-010 on 14 March 2017 (bulletin: no flaw yet publicly disclosed or exploited), a month earlier, and it was rated Critical for all supported releases; unsupported systems such as XP were not covered by the bulletin.",
+        "techniques": [
+          "T1588.005",
+          "T1588.006"
+        ],
+        "uses": [
+          "fuzzbunch",
+          "eternalblue",
+          "eternalromance",
+          "eternalchampion",
+          "eternalsynergy",
+          "doublepulsar",
+          "CVE-2017-0144",
+          "CVE-2017-0145",
+          "CVE-2017-0146",
+          "CVE-2017-0143"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-04-14",
+        "amplifier": true,
+        "amplifier_note": "Nation-state grade, unauthenticated, wormable SMB RCE released into the open with an easy-to-use framework",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          6
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "persistence",
+        "title": "Mass DoublePulsar implanting by third parties",
+        "description": "Check Point saw a first large wave of scanning and attacks from 21 April 2017 that mostly installed DoublePulsar, and counted more than 400,000 implanted systems in about 150 countries before WannaCry. DoublePulsar accepts three commands: 0x23 (ping/check), 0xC8 (run shellcode or load a DLL) and 0x77 (uninstall), so any implanted host was a ready-made foothold.",
+        "techniques": [
+          "T1210",
+          "T1543"
+        ],
+        "uses": [
+          "doublepulsar",
+          "eternalblue"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-04-21 onward",
+        "amplifier": true,
+        "amplifier_note": "Created a pool of pre-compromised hosts that later worms reused without needing the exploit again",
+        "confidence": "confirmed",
+        "source_refs": [
+          6
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "propagation",
+        "title": "WannaCry and NotPetya reuse the exploits",
+        "description": "WannaCry (12 May 2017) combined EternalBlue with DoublePulsar as a random-IP and LAN SMB worm; Mandiant describes its spreader as exploiting MS17-010 using the leaked EternalBlue. NotPetya (27 June 2017) used EternalBlue and EternalRomance (CVE-2017-0144/0145, XOR-0xCC-encrypted SMBv1 packets) alongside a Mimikatz-like credential dumper, PsExec and WMIC; Microsoft notes that MS17-010-patched or SMBv1-disabled systems were not affected by that particular mechanism.",
+        "techniques": [
+          "T1210",
+          "T1021.002"
+        ],
+        "uses": [
+          "eternalblue",
+          "eternalromance",
+          "doublepulsar",
+          "CVE-2017-0144",
+          "CVE-2017-0145"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-05-12 and 2017-06-27",
+        "amplifier": true,
+        "amplifier_note": "Two of the most damaging cyber events built their spread engine on the leaked exploits within weeks",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          7
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "FuzzBunch + EternalBlue/DoublePulsar",
+        "components": [
+          "fuzzbunch",
+          "eternalblue",
+          "doublepulsar"
+        ],
+        "why_it_worked": "FuzzBunch packaged the exploit, payload staging and implant management so that low-skill operators could reproduce NSA-grade SMB compromises; EternalBlue gave the unauthenticated entry and DoublePulsar the persistent shellcode/DLL loading channel."
+      },
+      {
+        "name": "Multiple SMBv1 exploits for different OS builds",
+        "components": [
+          "eternalblue",
+          "eternalromance",
+          "eternalchampion",
+          "eternalsynergy"
+        ],
+        "why_it_worked": "The four Eternal* bugs target different SMBv1 server paths and Windows versions, so a worm could fall back to another exploit if one failed on a particular build or when only part of the estate was patched."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Disclosure-to-patch gap on a huge installed base",
+        "explanation": "The exploits were public for a month after MS17-010 was available, but many organisations did not patch; the leak turned a patchable bug into a mass-exploitation toolkit.",
+        "stages": [
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "Ready-to-use framework",
+        "explanation": "FuzzBunch and DoublePulsar lowered the skill bar for criminal and state actors alike.",
+        "stages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "End-of-support and legacy devices",
+        "explanation": "Cisco PIX/FWSM got no fix, and Windows versions outside support in 2017 stayed vulnerable.",
+        "stages": [
+          3,
+          5
+        ]
+      },
+      {
+        "factor": "Hoarded zero-days",
+        "explanation": "Microsoft argued that government stockpiling of vulnerabilities is a systemic problem: the NSA exploit stolen and leaked was then used in the WannaCry attack.",
+        "stages": [
+          1,
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Slow deployment of MS17-010 (published 14 March 2017) across enterprise and health-care estates",
+      "SMBv1 left enabled and TCP/445 reachable from the internet",
+      "SNMP exposed on perimeter ASA firewalls with guessable community strings (EXTRABACON precondition)",
+      "End-of-support firewalls and Windows releases with no fix path",
+      "No detection for DoublePulsar implants (named-pipe / SMB multiplex ID 0x51 probes)"
+    ]
   }
 }

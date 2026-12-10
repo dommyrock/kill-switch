@@ -180,6 +180,24 @@
         "name": "Rclone",
         "kind": "legit-tool-abused",
         "role": "Exfiltration to MEGA"
+      },
+      {
+        "id": "nltest",
+        "name": "nltest",
+        "kind": "legit-tool-abused",
+        "role": "Domain controller and trust discovery"
+      },
+      {
+        "id": "sharefinder",
+        "name": "ShareFinder (PowerView)",
+        "kind": "legit-tool-abused",
+        "role": "Network share discovery"
+      },
+      {
+        "id": "adfind",
+        "name": "AdFind",
+        "kind": "legit-tool-abused",
+        "role": "Active Directory enumeration"
       }
     ],
     "vulnerabilities": [
@@ -344,8 +362,236 @@
     "gaps": [
       "No official economic estimate",
       "Number of institutions confirmed vs claimed differs",
-      "State Department reward page not retrievable (secondary confirmation only)"
+      "State Department reward page not retrievable (secondary confirmation only)",
+      "Initial foothold and how the first VPN credentials were stolen are not public (ESET/AdvIntel account is ambiguous)",
+      "Hive's initial access into CCSS and the Conti ransomware deployment mechanics are not documented in the cited sources",
+      "Stage timings are inferred from ESET's ~5 day window starting 2022-04-11"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Conti operator MemberX entered the Costa Rican Ministry of Finance with already-compromised VPN credentials around 11 April 2022 and ran Cobalt Strike, spreading with PsExec and harvesting credentials with Mimikatz. DCSync and Zerologon gave domain control; Atera was installed for persistence and Rclone sent data to MEGA. After about five days the ransomware ran, shutting down tax and customs systems, and the stolen data was leaked and used for a $10M demand. Per AdvIntel the campaign doubled as Conti's farewell publicity act; on 31 May Hive, linked to ex-Conti members, hit the CCSS health system by an unpublished route.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Valid Ministry of Finance VPN credentials",
+        "description": "Operator 'MemberX' (Conti, publicly credited as unc1756) entered the Hacienda network on ~2022-04-11 using already-compromised VPN credentials. ESET, relaying AdvIntel, says the credentials were stolen after an encrypted Cobalt Strike was placed on a subnet of the agency, so the exact first foothold and how the first credentials were obtained is not public.",
+        "techniques": [
+          "T1133",
+          "T1078"
+        ],
+        "uses": [
+          "cobalt-strike"
+        ],
+        "layer": "network-edge",
+        "when": "~2022-04-11",
+        "confidence": "reported",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "discovery",
+        "title": "Domain and share reconnaissance",
+        "description": "Using the Cobalt Strike channel, the operator ran nltest to list domain controllers and trusts, then ShareFinder and AdFind to map shares and AD objects, returning output to the operator's machine through the beacon.",
+        "techniques": [
+          "T1018",
+          "T1482",
+          "T1135"
+        ],
+        "uses": [
+          "cobalt-strike",
+          "nltest",
+          "sharefinder",
+          "adfind"
+        ],
+        "layer": "identity-auth",
+        "when": "2022-04-11 to ~04-13",
+        "confidence": "reported",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "PsExec-launched beacons over admin shares",
+        "description": "With administrator permissions the operator browsed shared folders and used PsExec to start Cobalt Strike beacons remotely, giving local admin on further hosts.",
+        "techniques": [
+          "T1021.002",
+          "T1569.002"
+        ],
+        "uses": [
+          "psexec",
+          "cobalt-strike"
+        ],
+        "layer": "endpoint-os",
+        "when": "~2022-04-12",
+        "confidence": "reported",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Mimikatz dump, then DCSync and Zerologon",
+        "description": "Mimikatz extracted passwords and NTDS hashes from local machines, yielding local, domain and enterprise admin hashes. Enterprise credentials were then used for DCSync and the Zerologon attack (CVE-2020-1472) against domain controllers, giving access to several hosts connected to the agency network.",
+        "techniques": [
+          "T1003.001",
+          "T1003.006",
+          "T1210"
+        ],
+        "uses": [
+          "mimikatz",
+          "CVE-2020-1472"
+        ],
+        "layer": "identity-auth",
+        "when": "~2022-04-12 to 04-14",
+        "amplifier": true,
+        "amplifier_note": "Domain-wide control meant every Hacienda system, and later other ministries, could be encrypted from one position.",
+        "confidence": "reported",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "persistence",
+        "title": "Atera RMM agent via MSI",
+        "description": "Attackers deployed the legitimate Atera remote administration agent through MSI scripts, a persistence channel that blends with normal IT tooling.",
+        "techniques": [
+          "T1219"
+        ],
+        "uses": [
+          "atera"
+        ],
+        "layer": "endpoint-os",
+        "when": "~2022-04",
+        "confidence": "reported",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "Rclone upload to MEGA",
+        "description": "Data was copied out with Rclone to the MEGA cloud service. Conti later leaked more than 670 GB of government data on 2022-05-20 as extortion leverage.",
+        "techniques": [
+          "T1567.002"
+        ],
+        "uses": [
+          "rclone"
+        ],
+        "layer": "cloud-saas",
+        "when": "~2022-04-11 to 04-16",
+        "amplifier": true,
+        "amplifier_note": "Stolen data kept the extortion alive after systems were restored, and fed the $10M then $20M demands and the national emergency.",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Conti encryption of Hacienda and other ministries",
+        "description": "After roughly five days in the network the ransomware was executed (ESET does not describe the payload mechanics). Hacienda disclosed the intrusion on 2022-04-18; tax (ATV) and customs (TICA) systems were down for weeks, and other bodies (MICITT, MTSS) were hit.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "conti"
+        ],
+        "layer": "database-data-store",
+        "when": "~2022-04-16 to 04-18",
+        "amplifier": true,
+        "amplifier_note": "Customs and tax systems are single points of failure for national trade and payroll.",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "monetization",
+        "title": "Extortion, political messaging and the Hive hit on CCSS",
+        "description": "Conti demanded $10M (later doubled) and called for regime overthrow; AdvIntel concluded payment was secondary to publicity while Conti's leadership dispersed. On 2022-05-31 Hive ransomware, linked to ex-Conti members, hit CCSS: reportedly 30 of ~1,500 servers, including the EDUS records and prescription systems, with ransom notes printed on agency printers. Hive's intrusion path is not public.",
+        "techniques": [
+          "T1486",
+          "T1657"
+        ],
+        "uses": [
+          "hive"
+        ],
+        "layer": "human",
+        "when": "2022-05-08 to 05-31",
+        "amplifier": true,
+        "amplifier_note": "A second group hit the health system while the government was still recovering.",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          0,
+          3
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Cobalt Strike + PsExec + Mimikatz + Zerologon",
+        "components": [
+          "cobalt-strike",
+          "psexec",
+          "mimikatz",
+          "CVE-2020-1472"
+        ],
+        "why_it_worked": "VPN credentials gave a legitimate-looking entry; beacons run over PsExec spread access; Mimikatz harvested admin hashes and DCSync/Zerologon turned local admin into domain control, so encryption could cover the whole estate."
+      },
+      {
+        "name": "Atera + Rclone (living off legitimate tools)",
+        "components": [
+          "atera",
+          "rclone"
+        ],
+        "why_it_worked": "Both are legitimate admin/cloud tools that standard EDR rules often allow, giving durable access and bulk exfiltration without custom malware."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Domain-level compromise of a central ministry",
+        "explanation": "Hacienda runs national tax and customs; full AD control allowed encryption of both at once.",
+        "stages": [
+          4,
+          7
+        ]
+      },
+      {
+        "factor": "Double extortion with political framing",
+        "explanation": "The data leak and calls to overthrow the government escalated pressure and led to the first ransomware-driven national emergency.",
+        "stages": [
+          6,
+          8
+        ]
+      },
+      {
+        "factor": "Ransomware crews as successive actors",
+        "explanation": "The Hive attack on CCSS a few weeks later hit while national response capacity was stretched.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "VPN access without evident MFA or compromised-credential monitoring",
+      "Unpatched domain controllers vulnerable to Zerologon (CVE-2020-1472, patched Aug 2020)",
+      "No detection of Cobalt Strike, PsExec, Atera or Rclone/MEGA traffic during ~5 days of activity",
+      "Flat access from one subnet to domain controllers and shares"
+    ]
   }
 }

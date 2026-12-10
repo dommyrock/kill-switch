@@ -155,6 +155,30 @@
         "name": "PLINK",
         "kind": "legit-tool-abused",
         "role": "SSH tunnelling"
+      },
+      {
+        "id": "exchange-webshells",
+        "name": "Webshells on Outlook/Exchange servers (modified flogon.js / logoff.aspx)",
+        "kind": "rat-backdoor",
+        "role": "IT-network access and persistence (Mandiant 2019, incident set incl. a second facility)"
+      },
+      {
+        "id": "sechack",
+        "name": "SecHack",
+        "kind": "credential-stealer",
+        "role": "Custom credential harvester ('by OSA', compiled 23 Oct 2014) used alongside Mimikatz"
+      },
+      {
+        "id": "netexec-osa",
+        "name": "NetExec (custom, 'NetExec 2014 by OSA')",
+        "kind": "other",
+        "role": "Custom lateral-movement and remote-command tool"
+      },
+      {
+        "id": "wmimplant",
+        "name": "WMImplant (customised)",
+        "kind": "legit-tool-abused",
+        "role": "Public PowerShell WMI tool, customised and tested by the actor in 2017"
       }
     ],
     "vulnerabilities": [
@@ -335,6 +359,16 @@
       "supports": [
         "attribution.actors"
       ]
+    },
+    {
+      "title": "TRITON Actor TTP Profile, Custom Attack Tools, Detections, and ATT&CK Mapping",
+      "publisher": "Mandiant (Google Cloud)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/triton-actor-ttp-profile-custom-attack-tools-detections",
+      "type": "vendor-report",
+      "date": "2019-04-10",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -343,8 +377,304 @@
       "DOJ indictment press release blocked automated fetch; indictment details from memory.",
       "Victim name only from press.",
       "Vulnerability CVE mapping not confirmed (CVE-2018-7522 is sometimes cited); recorded with a slug instead.",
-      "MIT Technology Review quote not re-verified."
+      "MIT Technology Review quote not re-verified.",
+      "TRITON attack_chain: how the attackers first entered the victim's IT network (Mandiant gives only the Cryptcat backdoor and Exchange webshells, not the entry method) and how they reached the SIS engineering workstation is unpublished; the victim's name and the exact trip dates are not given in any opened primary source.",
+      "Mandiant's 2019 TTP report merges several TRITON incident responses including a second facility, so stages 2-4 (IT tooling) are marked reported for this specific victim; Mandiant's Dec 2017 report states no intrusion timeline.",
+      "The 'PROGRAM key-switch mode' claim in tooling.infrastructure_notes was not found in the Mandiant Dec 2017 report text read here (it appears there only as a recommendation); CISA says post-implant commands are accepted regardless of key position."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "TEMP.Veles (assessed Russian state-backed, with CNIIHM support) established a foothold in the victim's IT network using Cryptcat/PLINK backdoors and Exchange webshells, harvested credentials with Mimikatz and a custom tool, and moved laterally with RDP, PsExec and WinRM into the OT DMZ and onto the DCS, spending almost a year in the networks. They then reached a Windows engineering workstation on the Triconex SIS network and deployed a Py2EXE script named trilog.exe that speaks the undocumented, unauthenticated TriStation UDP protocol. The script downloaded an injector and implant that used a zero-day in Tricon MP 3008 firmware (10.0-10.4) to write a remote-access implant into controller memory. A bug in that implant made the redundant processors fail a validation check, so controllers failed safe and tripped the plant, exposing the intrusion.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "TRITON framework and intrusion tools built and tested",
+        "description": "The actor reverse-engineered the undocumented TriStation protocol (similar to the documented TSAA, so possible from public docs and traffic) and built the TRITON framework (TsHi, TsBase, TsLow Python layers, inject.bin and imain.bin PowerPC payloads) plus a Tricon firmware exploit. A malware testing environment shows tool testing from at least 2013, with Cryptcat builds tested in 2014 and re-tested in 2017 and WMImplant tuned for AV evasion in 2017. FireEye assesses with high confidence that CNIIHM, a Russian government-owned institute, supported the intrusion and likely built custom intrusion tools, but lacks direct evidence that it developed TRITON itself.",
+        "techniques": [
+          "T1587.001",
+          "T1587.004",
+          "T1588"
+        ],
+        "uses": [
+          "triton",
+          "cryptcat",
+          "wmimplant",
+          "triconex-tricon-3008-firmware-zero-day"
+        ],
+        "layer": "firmware-hardware",
+        "when": "2013-2017",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          1,
+          7
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "IT-network foothold: Cryptcat backdoor and Exchange webshells",
+        "description": "The initial foothold used a Cryptcat-based backdoor; webshells were planted on Outlook/Exchange servers by editing existing flogon.js and logoff.aspx files. How the actor first got in is not published. Mandiant's 2019 profile combines several incident responses, so the link to this specific victim is reported rather than confirmed.",
+        "techniques": [
+          "T1505.003",
+          "T1190"
+        ],
+        "uses": [
+          "cryptcat",
+          "exchange-webshells"
+        ],
+        "layer": "enterprise-application",
+        "when": "dates unpublished; almost a year before the SIS access",
+        "confidence": "reported",
+        "source_refs": [
+          7
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "Scheduled tasks and encrypted SSH/RDP tunnels",
+        "description": "Cryptcat and PLINK backdoors ran daily as scheduled tasks named ProgramDataUpdater and NetworkAccessProtectionUpdateDB; PLINK created encrypted SSH tunnels used to move tools, run commands and tunnel RDP. Files were renamed to look legitimate (such as KB77846376.exe), timestomped, and tools and logs deleted after use.",
+        "techniques": [
+          "T1053.005",
+          "T1572",
+          "T1021.001",
+          "T1036",
+          "T1070.006"
+        ],
+        "uses": [
+          "cryptcat",
+          "plink"
+        ],
+        "layer": "endpoint-os",
+        "when": "throughout the intrusion",
+        "confidence": "reported",
+        "source_refs": [
+          7,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Credential harvesting with Mimikatz and SecHack",
+        "description": "The actor used Mimikatz and a custom harvester, SecHack (compiled October 2014), which produce very similar output, to obtain domain and local credentials for lateral movement.",
+        "techniques": [
+          "T1003.001"
+        ],
+        "uses": [
+          "mimikatz",
+          "sechack"
+        ],
+        "layer": "identity-auth",
+        "when": "throughout the intrusion",
+        "confidence": "reported",
+        "source_refs": [
+          7
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "IT to OT DMZ to DCS",
+        "description": "Using the stolen credentials and a custom NetExec tool, plus RDP, PsExec and WinRM to blend with administrator activity, the actor moved from the IT network into the OT DMZ and onto the DCS, deploying custom backdoors in the IT and DMZ shortly before the SIS access. Mandiant says they gained a reliable DCS foothold but did not use it to learn plant operations or manipulate the process; the actor was in the networks for almost a year before reaching the SIS workstation.",
+        "techniques": [
+          "T1021.001",
+          "T1021.006",
+          "T1570",
+          "T1021.002"
+        ],
+        "uses": [
+          "netexec-osa",
+          "mimikatz",
+          "plink"
+        ],
+        "layer": "ics-supervisory",
+        "when": "dates unpublished; before the SIS access",
+        "amplifier": true,
+        "amplifier_note": "About a year of dwell time and a DCS foothold before any visible action",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          7
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "lateral-movement",
+        "title": "Remote access to the SIS engineering workstation",
+        "description": "The attacker gained remote access to a Windows engineering workstation on the SIS network and used it as the platform to program the Triconex controllers. Segregation of safety from DCS and IT networks, and avoiding dual-homed engineering workstations, were Mandiant's recommendations; how this hop was made is not published.",
+        "techniques": [
+          "T1021",
+          "T0886"
+        ],
+        "uses": [],
+        "layer": "ics-supervisory",
+        "when": "2017, before the first trip",
+        "amplifier": true,
+        "amplifier_note": "Safety network reachable from the DCS network",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "execution",
+        "title": "Deploy trilog.exe and library.zip",
+        "description": "The attacker placed trilog.exe, a Py2EXE script named to mimic the Triconex Trilog log viewer, with library.zip (Python libraries plus the Ts* framework) on the engineering workstation. It takes one controller IP as argument (no automatic discovery in this script), so it was run per controller; interaction was done off-hours to reduce the chance operators would notice.",
+        "techniques": [
+          "T1036.005",
+          "T1059.006"
+        ],
+        "uses": [
+          "triton"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2017",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3,
+          7
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "privilege-escalation",
+        "title": "Inject firmware implant using the Tricon 3008 zero-day",
+        "description": "trilog.exe connects over the TriStation UDP protocol (port 1502, no authentication or encryption) to the TCM, reads status and downloads a small PresetStatus program to set a control value, then appends inject.bin and imain.bin as a new program. The injector verifies the target firmware, uses a vulnerability in Tricon MP 3008 firmware 10.0-10.4 to escalate privileges, writes the imain.bin implant into the in-memory firmware region, enables it, and reverts privileges. The script then overwrites its program slot with a dummy program, an anti-forensics step; on error it tries to restore prior state or overwrites with invalid data.",
+        "techniques": [
+          "T0857",
+          "T0820",
+          "T1068"
+        ],
+        "uses": [
+          "triton",
+          "triconex-tricon-3008-firmware-zero-day"
+        ],
+        "layer": "firmware-hardware",
+        "when": "2017",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "inhibit-response-function",
+        "title": "Implant as SIS remote-access trojan",
+        "description": "The implant lets the attacker read and write controller memory and execute arbitrary code by crafted network packets from any device on the safety network, regardless of key-switch position. Mandiant concludes the attacker was intent on an outcome beyond a shutdown and made several attempts to deliver working logic; in the lab, a conditional check in an attack script stopped the payload from persisting. The attacker could have combined SIS reprogramming with DCS manipulation to create a hazard.",
+        "techniques": [
+          "T0831",
+          "T0856",
+          "T0800"
+        ],
+        "uses": [
+          "triton"
+        ],
+        "layer": "ics-field",
+        "when": "2017",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "impact",
+        "title": "Controllers fail safe and trip the plant",
+        "description": "Some SIS controllers entered a failed safe state and shut the process down: the application code between the redundant processing units failed a validation check, producing an MP diagnostic failure, which Mandiant assesses with moderate confidence was an inadvertent result of the attacker's modification of application memory. The trip led the owner to investigate and uncover TRITON. The existing record dates the trips to June and 4 August 2017.",
+        "techniques": [
+          "T0827",
+          "T0813"
+        ],
+        "uses": [
+          "triton"
+        ],
+        "layer": "physical-process",
+        "when": "2017-06 and 2017-08 (dates from the existing record)",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Unauthenticated TriStation protocol + firmware zero-day",
+        "components": [
+          "triton",
+          "triconex-tricon-3008-firmware-zero-day"
+        ],
+        "why_it_worked": "The TriStation protocol accepts program downloads without authentication, giving a delivery path; the firmware flaw then let the injector gain privileges and place a persistent implant in firmware memory, so the attacker no longer needed the engineering software or the key switch."
+      },
+      {
+        "name": "IT credentials + OT pivot tooling",
+        "components": [
+          "mimikatz",
+          "sechack",
+          "netexec-osa",
+          "plink"
+        ],
+        "why_it_worked": "Harvested credentials combined with RDP, PsExec, WinRM and SSH tunnels let the actor behave like an administrator across IT, DMZ, DCS and SIS segments without malware that signatures would catch."
+      },
+      {
+        "name": "Safety reprogramming + DCS foothold",
+        "components": [
+          "triton",
+          "netexec-osa"
+        ],
+        "why_it_worked": "Mandiant notes a DCS foothold plus a reprogrammed SIS could create a physical hazard (a disabled SIS during a DCS-driven unsafe condition); each was in place but the attack was not completed."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Long dwell time",
+        "explanation": "Almost a year in the networks before reaching the SIS workstation allowed development and testing.",
+        "stages": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Safety network reachable from the DCS",
+        "explanation": "An engineering workstation with network access to the Triconex controllers could be reached remotely, so safety logic could be rewritten from the corporate side.",
+        "stages": [
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "Undocumented but unauthenticated safety protocol",
+        "explanation": "TriStation lacks authentication and encryption, with only optional ACLs on the PLC.",
+        "stages": [
+          7,
+          8
+        ]
+      },
+      {
+        "factor": "Safety controller as the last automated layer",
+        "explanation": "Compromising the SIS removes the safeguard against a DCS-driven hazard, so the potential consequence is explosive or toxic release rather than outage.",
+        "stages": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "SIS engineering workstation reachable remotely from the DCS/IT side (dual-homed or poorly segmented)",
+      "Triconex key left in PROGRAM mode and unaudited key state (Mandiant recommendation; the actual state is not confirmed)",
+      "Tricon MP 3008 firmware 10.0-10.4 vulnerable to privilege escalation (zero-day at the time)",
+      "TriStation UDP 1502 reachable without ACLs; no ICS network monitoring for unexpected flows",
+      "Exchange servers and IT hosts compromised for about a year without detection; no application whitelisting on engineering workstations"
+    ]
   }
 }

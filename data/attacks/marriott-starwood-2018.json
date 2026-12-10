@@ -1,54 +1,142 @@
 {
   "id": "marriott-starwood-2018",
   "name": "Marriott / Starwood guest reservation database breach",
-  "aliases": ["Marriott data breach", "Starwood breach", "SPG reservation database breach"],
+  "aliases": [
+    "Marriott data breach",
+    "Starwood breach",
+    "SPG reservation database breach"
+  ],
   "summary": "Attackers broke into Starwood Hotels' guest reservation database in 2014 and remained undetected for four years, including two years after Marriott acquired Starwood in 2016. A database-monitoring alert on 8 September 2018 exposed the intrusion; Marriott disclosed it on 30 November 2018 as affecting up to 500 million guests, later revised to about 383 million guest records including 5.25 million unencrypted passport numbers and 8.6 million encrypted payment cards. US officials attributed it to Chinese state intelligence as part of a bulk personal-data collection effort.",
   "why_it_matters": "One of the largest personal-data breaches ever and a textbook case of acquired cyber risk in M&A: Marriott inherited a compromised network and was fined under GDPR for failing to detect it. Passport and travel histories at this scale are a counter-intelligence goldmine, and the case is a key data point in the pattern of Chinese bulk collection on Westerners (OPM, Anthem, Equifax).",
-  "dates": {"start": "2014-07", "end": "2018-09-10", "discovered": "2018-09-08", "disclosed": "2018-11-30", "precision": "month"},
-  "categories": ["data-breach", "espionage"],
+  "dates": {
+    "start": "2014-07",
+    "end": "2018-09-10",
+    "discovered": "2018-09-08",
+    "disclosed": "2018-11-30",
+    "precision": "month"
+  },
+  "categories": [
+    "data-breach",
+    "espionage"
+  ],
   "attribution": {
     "actors": [
-      {"id": "china-state-unknown", "name": "Chinese Ministry of State Security-linked hackers (reported)", "type": "nation-state", "sponsor_country": "CN"}
+      {
+        "id": "china-state-unknown",
+        "name": "Chinese Ministry of State Security-linked hackers (reported)",
+        "type": "nation-state",
+        "sponsor_country": "CN"
+      }
     ],
     "confidence": "medium",
-    "attributed_by": ["US Secretary of State Mike Pompeo (Dec 2018, public remarks)", "Anonymous US officials via New York Times, Reuters and AP (Dec 2018)"],
-    "motive": ["espionage"],
+    "attributed_by": [
+      "US Secretary of State Mike Pompeo (Dec 2018, public remarks)",
+      "Anonymous US officials via New York Times, Reuters and AP (Dec 2018)"
+    ],
+    "motive": [
+      "espionage"
+    ],
     "notes": "No formal technical attribution or indictment has been published. Investigators reportedly found tools and techniques associated with Chinese intelligence; Recorded Future cautioned that no indicators had been released. China denied involvement. The stolen data has not surfaced on criminal markets."
   },
   "geography": {
-    "origin_countries": ["CN"],
+    "origin_countries": [
+      "CN"
+    ],
     "target_countries": [
-      {"country": "US", "role": "primary", "note": "US company and large share of guests."},
-      {"country": "GB", "role": "collateral", "note": "~7 million UK guest records (ICO)."}
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "US company and large share of guests."
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "~7 million UK guest records (ICO)."
+      }
     ],
     "countries_affected_count": null,
     "global": true
   },
   "targets": {
-    "sectors": ["hospitality-gaming"],
+    "sectors": [
+      "hospitality-gaming"
+    ],
     "organizations": [
-      {"name": "Marriott International (Starwood Hotels & Resorts)", "country": "US", "sector": "hospitality-gaming", "impact": "~383M guest records exposed; GBP 18.4M ICO fine; FTC order and US$52M state settlement (2024)."}
+      {
+        "name": "Marriott International (Starwood Hotels & Resorts)",
+        "country": "US",
+        "sector": "hospitality-gaming",
+        "impact": "~383M guest records exposed; GBP 18.4M ICO fine; FTC order and US$52M state settlement (2024)."
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["database-data-store", "enterprise-application", "identity-auth", "endpoint-os"],
+  "layers": [
+    "database-data-store",
+    "enterprise-application",
+    "identity-auth",
+    "endpoint-os"
+  ],
   "kill_chain": {
-    "initial_access": ["Web shell installed on a Starwood system in 2014 (ICO penalty notice)"],
-    "propagation": ["RAT and Mimikatz used to harvest credentials and reach the guest reservation database"],
-    "persistence": ["Remote access trojan and web shell; undetected for ~4 years"],
-    "payload_effect": ["Exfiltration of guest records incl. names, addresses, phone numbers, emails, passport numbers, dates of birth, travel details and encrypted payment cards"],
-    "mitre_techniques": ["T1505.003", "T1219", "T1003.001", "T1213", "T1560", "T1041"]
+    "initial_access": [
+      "Web shell installed on a Starwood system in 2014 (ICO penalty notice)"
+    ],
+    "propagation": [
+      "RAT and Mimikatz used to harvest credentials and reach the guest reservation database"
+    ],
+    "persistence": [
+      "Remote access trojan and web shell; undetected for ~4 years"
+    ],
+    "payload_effect": [
+      "Exfiltration of guest records incl. names, addresses, phone numbers, emails, passport numbers, dates of birth, travel details and encrypted payment cards"
+    ],
+    "mitre_techniques": [
+      "T1505.003",
+      "T1219",
+      "T1003.001",
+      "T1213",
+      "T1560",
+      "T1041"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "web-shell", "name": "Web shell", "kind": "rat-backdoor", "role": "Initial foothold"},
-      {"id": "mimikatz", "name": "Mimikatz", "kind": "credential-stealer", "role": "Credential harvesting", "mitre_software": "S0002"}
+      {
+        "id": "web-shell",
+        "name": "Web shell",
+        "kind": "rat-backdoor",
+        "role": "Initial foothold"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential harvesting",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "unnamed-rat",
+        "name": "Unnamed remote access trojan(s)",
+        "kind": "rat-backdoor",
+        "role": "Remote administration installed via the web shell (not named in the ICO summaries)"
+      },
+      {
+        "id": "memory-scraper",
+        "name": "Memory-scraping malware",
+        "kind": "infostealer",
+        "role": "Searched Starwood devices' memory for payment card data after Sept 2016"
+      }
     ],
     "vulnerabilities": [],
     "infrastructure_notes": "Detected via an IBM Guardium database-monitoring alert on a query by an administrator account on 8 Sept 2018; attackers had encrypted extracted data files before exfiltration."
   },
   "impact": {
-    "economic_loss_usd": {"low": 100000000, "high": 200000000, "best_estimate": null, "basis": "Reported fines and settlements: ICO GBP 18.4M (~US$24M, 2020), US$52M to 49 states and DC (2024), plus remediation and litigation; Marriott disclosed insurance-offset costs in filings. No authoritative total; range is an order-of-magnitude estimate."},
+    "economic_loss_usd": {
+      "low": 100000000,
+      "high": 200000000,
+      "best_estimate": null,
+      "basis": "Reported fines and settlements: ICO GBP 18.4M (~US$24M, 2020), US$52M to 49 states and DC (2024), plus remediation and litigation; Marriott disclosed insurance-offset costs in filings. No authoritative total; range is an order-of-magnitude estimate."
+    },
     "ransom_paid_usd": null,
     "stolen_usd": null,
     "systems_affected": null,
@@ -66,41 +154,364 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 3, "physical": 0, "scale": 4, "societal": 1, "strategic": 2, "novelty": 1},
+    "dimensions": {
+      "economic": 3,
+      "physical": 0,
+      "scale": 4,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 1
+    },
     "rationale": "Economic 3: >US$100M in fines, settlements and remediation. Physical 0. Scale 4: hundreds of millions of guests from many countries. Societal 1: no service disruption; privacy/intelligence harm. Strategic 2: public US attribution to China and GDPR enforcement, no sanctions. Novelty 1: conventional intrusion tradecraft."
   },
   "response": {
     "indictments": [],
     "sanctions": [],
-    "policy_changes": ["ICO GDPR fine (2020) set precedent for acquirer liability for inherited breaches.", "FTC order (2024) and US$52M multistate settlement."],
+    "policy_changes": [
+      "ICO GDPR fine (2020) set precedent for acquirer liability for inherited breaches.",
+      "FTC order (2024) and US$52M multistate settlement."
+    ],
     "takedowns": []
   },
   "timeline": [
-    {"date": "2014-07", "event": "Attackers gain access to Starwood network."},
-    {"date": "2016-09-23", "event": "Marriott completes acquisition of Starwood."},
-    {"date": "2018-09-08", "event": "Database monitoring alert flags unusual query."},
-    {"date": "2018-11-30", "event": "Marriott discloses breach of up to 500M guests."},
-    {"date": "2018-12-11", "event": "Reports cite US officials attributing the breach to Chinese intelligence."},
-    {"date": "2019-01-04", "event": "Marriott revises count to ~383M guest records."},
-    {"date": "2020-10-30", "event": "ICO fines Marriott GBP 18.4M."},
-    {"date": "2024-10-09", "event": "FTC and states announce Marriott settlements; FTC order finalised Dec 2024."}
+    {
+      "date": "2014-07",
+      "event": "Attackers gain access to Starwood network."
+    },
+    {
+      "date": "2016-09-23",
+      "event": "Marriott completes acquisition of Starwood."
+    },
+    {
+      "date": "2018-09-08",
+      "event": "Database monitoring alert flags unusual query."
+    },
+    {
+      "date": "2018-11-30",
+      "event": "Marriott discloses breach of up to 500M guests."
+    },
+    {
+      "date": "2018-12-11",
+      "event": "Reports cite US officials attributing the breach to Chinese intelligence."
+    },
+    {
+      "date": "2019-01-04",
+      "event": "Marriott revises count to ~383M guest records."
+    },
+    {
+      "date": "2020-10-30",
+      "event": "ICO fines Marriott GBP 18.4M."
+    },
+    {
+      "date": "2024-10-09",
+      "event": "FTC and states announce Marriott settlements; FTC order finalised Dec 2024."
+    }
   ],
   "relations": [
-    {"target": "opm-2015", "type": "same-campaign", "note": "Part of the pattern of Chinese bulk collection of US persons' data cited by US officials."},
-    {"target": "equifax-2017", "type": "same-campaign", "note": "Same pattern of Chinese state bulk PII collection."}
+    {
+      "target": "opm-2015",
+      "type": "same-campaign",
+      "note": "Part of the pattern of Chinese bulk collection of US persons' data cited by US officials."
+    },
+    {
+      "target": "equifax-2017",
+      "type": "same-campaign",
+      "note": "Same pattern of Chinese state bulk PII collection."
+    }
   ],
   "notable_facts": [
     "The intrusion predated Marriott's acquisition of Starwood by two years.",
     "Starwood had disclosed a separate point-of-sale malware breach in 2015 without discovering the database intrusion."
   ],
-  "disputed": ["Attribution rests on anonymous officials and political statements; no technical evidence released.", "Final record count is an upper bound with duplicates; unique guest count is lower."],
-  "sources": [
-    {"title": "Marriott Provides Update on Starwood Database Security Incident", "publisher": "Marriott International", "url": "https://news.marriott.com/news/2019/01/04/marriott-provides-update-on-starwood-database-security-incident", "type": "company-disclosure", "date": "2019-01-04", "supports": ["impact.records_exposed", "impact.effects"]},
-    {"title": "Chinese Hackers Are Likely Responsible For Marriott Data Breach, Reports Say", "publisher": "NPR", "url": "https://www.npr.org/2018/12/12/675983642/chinese-hackers-are-responsible-for-marriott-data-breach-reports-say", "type": "journalism", "date": "2018-12-12", "supports": ["attribution"]},
-    {"title": "Compromise of Marriott International", "publisher": "Council on Foreign Relations, Cyber Operations Tracker", "url": "https://www.cfr.org/cyber-operations/compromise-of-marriott-international", "type": "academic", "supports": ["attribution"]},
-    {"title": "Marriott hack hits 500 million Starwood guests", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-46401890", "type": "journalism", "date": "2018-11-30", "supports": ["dates", "timeline"]},
-    {"title": "Marriott is fined GBP 18.4m for massive data breach", "publisher": "Simmons & Simmons", "url": "https://www.simmons-simmons.com/en/publications/ckgwfvhmp1g2r0a71j9xyp76j/marriott-is-fined-18-4m-for-massive-data-breach", "type": "other", "date": "2020-11", "supports": ["response.policy_changes", "kill_chain"]},
-    {"title": "FTC orders Marriott to pay $52M and enhance security practices", "publisher": "TechTarget", "url": "https://www.techtarget.com/searchsecurity/news/366613513/FTC-orders-Marriott-to-pay-52M-and-enhance-security-practices", "type": "journalism", "date": "2024-10-09", "supports": ["response.policy_changes", "impact.effects"]}
+  "disputed": [
+    "Attribution rests on anonymous officials and political statements; no technical evidence released.",
+    "Final record count is an upper bound with duplicates; unique guest count is lower."
   ],
-  "data_quality": {"confidence": "medium", "gaps": ["ICO penalty notice and FTC release blocked automated fetch.", "Economic total is a rough estimate.", "Marriott news page content (figures) not rendered for automated fetch; figures from widely reported Jan 2019 update."], "last_reviewed": "2026-11-30"}
+  "sources": [
+    {
+      "title": "Marriott Provides Update on Starwood Database Security Incident",
+      "publisher": "Marriott International",
+      "url": "https://news.marriott.com/news/2019/01/04/marriott-provides-update-on-starwood-database-security-incident",
+      "type": "company-disclosure",
+      "date": "2019-01-04",
+      "supports": [
+        "impact.records_exposed",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Chinese Hackers Are Likely Responsible For Marriott Data Breach, Reports Say",
+      "publisher": "NPR",
+      "url": "https://www.npr.org/2018/12/12/675983642/chinese-hackers-are-responsible-for-marriott-data-breach-reports-say",
+      "type": "journalism",
+      "date": "2018-12-12",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Compromise of Marriott International",
+      "publisher": "Council on Foreign Relations, Cyber Operations Tracker",
+      "url": "https://www.cfr.org/cyber-operations/compromise-of-marriott-international",
+      "type": "academic",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Marriott hack hits 500 million Starwood guests",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/technology-46401890",
+      "type": "journalism",
+      "date": "2018-11-30",
+      "supports": [
+        "dates",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Marriott is fined GBP 18.4m for massive data breach",
+      "publisher": "Simmons & Simmons",
+      "url": "https://www.simmons-simmons.com/en/publications/ckgwfvhmp1g2r0a71j9xyp76j/marriott-is-fined-18-4m-for-massive-data-breach",
+      "type": "other",
+      "date": "2020-11",
+      "supports": [
+        "response.policy_changes",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "FTC orders Marriott to pay $52M and enhance security practices",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/searchsecurity/news/366613513/FTC-orders-Marriott-to-pay-52M-and-enhance-security-practices",
+      "type": "journalism",
+      "date": "2024-10-09",
+      "supports": [
+        "response.policy_changes",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Marriott penalty notice: the download",
+      "publisher": "Simmons & Simmons",
+      "url": "https://www.simmons-simmons.com/en/publications/ckhknw59xa1380912ta8hvkhl/marriott-penalty-notice-the-download",
+      "type": "other",
+      "date": "2020-11",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "An analysis of the monetary penalty notice issued by the ICO to Marriott International, Inc. dated 30 October 2020",
+      "publisher": "Stephenson Harwood",
+      "url": "https://www.stephensonharwood.com/insights/an-analysis-of-the-monetary-penalty-notice-issued-by-the-information-commissioner-s-office-to-marriott-international-inc-dated-30-october-2020/",
+      "type": "other",
+      "date": "2020-11",
+      "supports": [
+        "attack_chain"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "ICO penalty notice and FTC release blocked automated fetch.",
+      "Economic total is a rough estimate.",
+      "Marriott news page content (figures) not rendered for automated fetch; figures from widely reported Jan 2019 update.",
+      "Attack chain: the ICO penalty notice PDF returned HTTP 403; the chain comes from two law-firm summaries of it, which differ slightly (the dump-period and memory-scraper claims appear only in Simmons & Simmons)",
+      "Attack chain: initial vector for the web shell, RAT names, exfiltration channel and the exact dates of the memory-scraping stage are not public; attribution to China is reported, not formally confirmed",
+      "ICO figure is ~339M guest records; the existing record carries other counts (500M originally, ~383M revised by Marriott) - existing fields not changed; the Guardium alert is dated 2018-09-07 in the ICO summaries, existing record says 2018-09-08 (the date Accenture alerted Marriott)"
+    ],
+    "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "As described in the UK ICO's penalty notice (read through two law-firm analyses), an attacker installed a web shell on a device in the Starwood network in July 2014, used it to install remote access trojans, ran Mimikatz to harvest credentials from memory, and with the compromised (including privileged) accounts queried the Starwood Guest Reservation Database, exporting data to .dmp files. Memory-scraping malware was placed on several Starwood devices to look for payment cards. The access persisted through Marriott's Sept 2016 acquisition of Starwood until the attacker triggered an IBM Guardium alert on 2018-09-07 and Accenture alerted Marriott the next day. How the web shell was first installed and how the data left are not public.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Web shell on a Starwood device",
+        "description": "In July 2014 an attacker installed a web shell on a device within the Starwood network, allowing remote access and editing of the system. The ICO summaries do not say how the shell was placed (the vulnerable service or credential is not stated).",
+        "techniques": [
+          "T1505.003"
+        ],
+        "uses": [
+          "web-shell"
+        ],
+        "layer": "web-application",
+        "when": "2014-07",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Remote access trojans installed",
+        "description": "Through the web shell the attacker installed remote access trojans for administrator-level remote control. Neither summary names the RAT.",
+        "techniques": [
+          "T1219"
+        ],
+        "uses": [
+          "unnamed-rat"
+        ],
+        "layer": "endpoint-os",
+        "when": "2014-07 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Mimikatz credential harvesting",
+        "description": "The attacker installed and ran Mimikatz, harvesting login credentials temporarily stored in system memory.",
+        "techniques": [
+          "T1003.001"
+        ],
+        "uses": [
+          "mimikatz"
+        ],
+        "layer": "identity-auth",
+        "when": "2014-2015",
+        "amplifier": true,
+        "amplifier_note": "Harvested credentials included accounts able to query the reservation database.",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Use of compromised privileged accounts",
+        "description": "The compromised accounts, including privileged ones, were used to run commands on the Starwood Guest Reservation Database (managed by Accenture), including to identify payment card data.",
+        "techniques": [
+          "T1078",
+          "T1021"
+        ],
+        "layer": "identity-auth",
+        "when": "2014-2018",
+        "amplifier": true,
+        "amplifier_note": "The ICO found privileged-account activity was not logged or monitored well enough to expose this.",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "collection",
+        "title": "Database queries and .dmp exports",
+        "description": "The attacker queried reservation data and exported whole databases to .dmp files, apparently for later copying; Simmons & Simmons states database dumps continued from April 2015 to May 2016. Alerts existed only on payment-card tables and there was no server-side logging of file creation, so full exports went unseen. Existing record: extracted files were encrypted before exfiltration.",
+        "techniques": [
+          "T1213",
+          "T1560"
+        ],
+        "layer": "database-data-store",
+        "when": "2015-04 to 2018-09",
+        "amplifier": true,
+        "amplifier_note": "Monitoring covered only the payment-card tables, not full database exports.",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "execution",
+        "title": "Memory scraping for payment cards",
+        "description": "After Marriott's acquisition of Starwood (Sept 2016), memory-scraping malware was installed on multiple Starwood devices to search for payment card data, according to the Simmons & Simmons summary of the notice.",
+        "techniques": [
+          "T1005"
+        ],
+        "uses": [
+          "memory-scraper"
+        ],
+        "layer": "endpoint-os",
+        "when": "after 2016-09",
+        "amplifier": true,
+        "amplifier_note": "Access outlived the acquisition: the intrusion was not found in post-merger diligence.",
+        "confidence": "reported",
+        "source_refs": [
+          6
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "exfiltration",
+        "title": "Data leaves Starwood systems (route unknown)",
+        "description": "About 339 million guest records (names, addresses, passport numbers, travel details; some passport numbers unencrypted) were affected. The channel and dates of exfiltration are not given in the sources read; this stage is inferred from the data-theft outcome and the existing record.",
+        "techniques": [
+          "T1041"
+        ],
+        "layer": "database-data-store",
+        "when": "2014-2018",
+        "confidence": "assessed",
+        "source_refs": [
+          6,
+          7,
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Web shell + RAT + Mimikatz + privileged DB account",
+        "components": [
+          "web-shell",
+          "unnamed-rat",
+          "mimikatz"
+        ],
+        "why_it_worked": "The web shell supplied a persistent foothold, RATs gave interactive control, and Mimikatz-harvested credentials supplied accounts with rights on the reservation database; no step needed a new vulnerability once the shell was in."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Four years of undetected access",
+        "explanation": "July 2014 to Sept 2018, spanning Marriott's acquisition of Starwood; the ICO notice covers only the period after GDPR took effect (25 May 2018).",
+        "stages": [
+          1,
+          6
+        ]
+      },
+      {
+        "factor": "Monitoring gaps",
+        "explanation": "Insufficient logging of privileged account activity and databases; alerts on payment-card tables only; no aggregated logs; the attack was found only when Guardium fired.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "M&A integration",
+        "explanation": "The Starwood environment was inherited and not hardened or inspected after the Sept 2016 acquisition.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Unencrypted passport numbers",
+        "explanation": "Payment data was encrypted but not all passport numbers were, raising the impact of the database exports.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Insufficient monitoring of privileged accounts",
+      "Insufficient database monitoring; Guardium alerts limited to payment-card tables; failure to aggregate logs",
+      "No server hardening or application whitelisting on critical systems",
+      "Not all passport numbers encrypted",
+      "No post-acquisition security assessment that would have found a four-year-old web shell and RATs",
+      "Regular testing of security measures lacking (ICO)"
+    ]
+  }
 }

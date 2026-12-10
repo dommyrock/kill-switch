@@ -50,7 +50,11 @@
     "mitre_techniques": ["T1498", "T1498.001", "T1499", "T1491.002", "T1584.005"]
   },
   "tooling": {
-    "malware": [],
+    "malware": [
+      {"id": "ping-flood-bat-scripts", "name": "Forum-distributed ping command lines and .bat scripts", "kind": "legit-tool-abused", "role": "Windows ping parameters and executable .bat files posted on Russian-language forums for volunteers to run (phase I)"},
+      {"id": "estonia-ddos-botnets", "name": "Rented/hijacked botnets (incl. ~85,000-host botnet reported by CERT-EE)", "kind": "botnet", "role": "Phase II DDoS: UDP/ICMP/SYN floods and malformed GET requests against government, bank, media and ISP DNS targets"},
+      {"id": "comment-spam-bots", "name": "Comment/e-mail spam robots", "kind": "other", "role": "Mass comment spam on forums and news sites and e-mail spam against published government addresses"}
+    ],
     "vulnerabilities": [],
     "infrastructure_notes": "Mix of volunteer scripted ping floods and botnets; Estonia filtered/limited foreign (non-.ee) traffic at peak. Analyses noted ICMP-heavy floods (contrast with HTTP-based floods used against Georgia in 2008)."
   },
@@ -105,16 +109,217 @@
     "Goloskokov's claim of acting alone with friends is doubted by Estonian experts given botnet scale.",
     "Estonia's informal Article 5 discussion is reported in secondary literature; no formal invocation occurred."
   ],
+  "attack_chain": {
+    "summary": "The Estonian campaign ran in two overlapping phases. From 27 April 2007 Russian-language forums distributed ping command lines, .bat files, target lists and attack times, so thousands of volunteers produced uncoordinated but numerous ping floods and malformed web queries against government and media sites. From 30 April larger botnets (one reported at ~85,000 hosts, nodes in 178 countries, C&C moved to uncooperative jurisdictions) delivered coordinated UDP, ICMP, SYN and malformed-GET floods timed to politically symbolic dates (4, 9, 15 and 18 May), and went after Elion's DNS and routers as well as banks, news portals and ISPs. Estonia's near-total dependence on online banking turned availability loss of a few hours into national impact, and its defenders blunted the floods mainly by adding bandwidth and cutting off foreign (non-.ee) traffic at the cost of locking out legitimate foreign users.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Mobilisation on Russian-language forums",
+        "description": "Calls to action, command-line instructions and target lists were posted on Russian-language forums and sites (regardless of where hosted). Attacks were scheduled for specific times to concentrate traffic, IRC was used for coordination, and participants discussed funding rental of server farms and botnets for DDoS. Trigger: the 26-27 April 2007 Bronze Soldier relocation and riots in Tallinn.",
+        "techniques": [
+          "T1583.005",
+          "T1584.005"
+        ],
+        "uses": [
+          "ping-flood-bat-scripts"
+        ],
+        "layer": "human",
+        "when": "2007-04-26/27 onward",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "impact",
+        "title": "Phase I: ping floods from volunteers",
+        "description": "Users ran ping with specified parameters from the Windows command line; later executable .bat files automated repeated ping requests. Initial attacks (first reported late 27 April) hit government sites and news outlets carrying coverage of the riots. The pings were simple, ineptly coordinated and easily mitigated, but numerous enough to disturb targets; Galushkevich's conviction documents ping floods against the Reform Party web and intranet server 25 April to 4 May.",
+        "techniques": [
+          "T1498.001",
+          "T1204"
+        ],
+        "uses": [
+          "ping-flood-bat-scripts"
+        ],
+        "layer": "network-edge",
+        "when": "2007-04-27 to 04-29",
+        "amplifier": true,
+        "amplifier_note": "Zero-skill participation (copy a .bat file) turned a political mood into thousands of attack sources",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "impact",
+        "title": "Malformed web queries and defacement",
+        "description": "Pinging was soon followed by malformed GET queries massively used against government and media sites, and by SYN floods and ping of death. A hacker broke into the Estonian Reform Party site and posted a forged apology in Russian signed by PM Ansip. Mass comment spam and e-mail spam hit forums, news sites and the published contact addresses of public-service employees (published under a 2001 policy).",
+        "techniques": [
+          "T1498.001",
+          "T1491.002",
+          "T1565"
+        ],
+        "uses": [
+          "comment-spam-bots"
+        ],
+        "layer": "web-application",
+        "when": "2007-04-27 to 05-18",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "command-and-control",
+        "title": "Botnet DDoS ramps up",
+        "description": "From 30 April large botnets were used with professional-looking coordination. Attackers concealed origin through global botnets, proxy servers in other countries (including NATO states) and likely IP spoofing; computers from 178 countries took part per the State Informatics Centre. C&C servers were purposefully moved to jurisdictions that would not cooperate, which later obstructed mutual legal assistance. The shift from forum mobs to botnets was gradual.",
+        "techniques": [
+          "T1584.005",
+          "T1090",
+          "T1498.001"
+        ],
+        "uses": [
+          "estonia-ddos-botnets"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2007-04-30 onward",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Attacks on Elion DNS and routers",
+        "description": "DNS servers and routers run by ISP Elion were repeatedly attacked 30 April to 18 May and were briefly disrupted in parts of the country; Elisa and Starman were also hit. Hitting resolvers and upstream routers rather than websites degraded name resolution for many Estonian services at once. Arbor counted 128 unique DDoS attacks on Estonian websites in the period it observed.",
+        "techniques": [
+          "T1498.001",
+          "T1498.002"
+        ],
+        "uses": [
+          "estonia-ddos-botnets"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2007-04-30 to 05-18",
+        "amplifier": true,
+        "amplifier_note": "Single points of failure in national ISP DNS/routing multiplied effect beyond the directly attacked sites",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Timed waves on symbolic dates (4, 9, 15, 18 May)",
+        "description": "4 May: intense, precisely concentrated floods on sites and DNS overnight. 9-11 May (Victory Day): attacks rose ~150% at 23:00 EET on 8 May (midnight Moscow time), shut down up to 58 sites at once, and targeted government sites; Hansapank was unavailable ~1.5 h on 9 May and ~2 h on 10 May. 15 May: ~85,000-host botnet hit government sites from noon to midnight; SEB Eesti Ühispank was offline ~1.5 h. 18 May: final strong wave against government sites. Peak external traffic to government institutions was ~400 times normal.",
+        "techniques": [
+          "T1498.001"
+        ],
+        "uses": [
+          "estonia-ddos-botnets"
+        ],
+        "layer": "network-edge",
+        "when": "2007-05-04 to 05-18",
+        "amplifier": true,
+        "amplifier_note": "Attack timing was tied to Moscow-time Victory Day and the political calendar for maximum symbolic effect; banks (95-97% of transactions electronic) amplified the societal impact",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Defender response: bandwidth, filtering, foreign cut-off",
+        "description": "CERT-EE coordinated; defenders raised bandwidth of government networks to several times normal by 9-10 May, filtered malicious traffic at ISP level (Estonian and foreign providers), and in cooperation with ISPs reduced the capacity of incoming international connections. This blocked part of the attack but also genuine traffic, so users outside Estonia felt the effect most. Some sites were switched to lightweight one-page mode.",
+        "techniques": [
+          "T1498"
+        ],
+        "layer": "network-edge",
+        "when": "2007-05-04 to 05-18",
+        "amplifier": true,
+        "amplifier_note": "Blocking foreign traffic to survive meant the attack still achieved its isolation effect abroad",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Forum mobs + rented botnets",
+        "components": [
+          "ping-flood-bat-scripts",
+          "estonia-ddos-botnets"
+        ],
+        "why_it_worked": "Volunteer ping floods produced noisy, hard-to-attribute traffic that kept targets saturated and defenders busy, while the botnets supplied concentrated, precisely timed volume at DNS, banks and ministries. Together the campaign kept pressure for three weeks and made attribution of any single flow meaningless."
+      },
+      {
+        "name": "Infrastructure targeting + online-banking dependence",
+        "components": [
+          "estonia-ddos-botnets",
+          "comment-spam-bots"
+        ],
+        "why_it_worked": "Floods on ISP DNS and routers, spam on published official mailboxes and attacks on the two largest banks hit the shared channels the e-state depended on; with 95-97% of banking electronic, hours of downtime translated directly into economic effect."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Crowd-sourced attack instructions in Russian-language media",
+        "explanation": "Copy-and-run .bat files and posted target lists let non-experts contribute; this scaled attacker count without a botnet in the first days.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Timing to political symbolism",
+        "explanation": "Waves were synchronised with the Victory Day date in Moscow time and with real-world protest news, concentrating traffic when attention and tension were highest.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Digital-society dependence and shared DNS/ISP choke points",
+        "explanation": "E-banking, e-government and published official mail addresses concentrated risk in a few upstream providers (Elion, Hansapank, SEB).",
+        "stages": [
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "Mitigation that cuts foreign traffic",
+        "explanation": "Reducing international capacity limited the attack's reach but also isolated Estonia from foreign customers and users.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Little spare bandwidth and no anycast/CDN for government sites at the time; capacity was raised only reactively after the first waves",
+      "ISP DNS servers and routers not hardened against volumetric floods (Elion attacked repeatedly)",
+      "Published, unfiltered contact e-mail addresses of all public-service employees left government mail open to spam floods",
+      "No pre-agreed international procedure for tracing botnet C&C in uncooperative jurisdictions; Russia refused legal assistance under the MLAT"
+    ]
+  },
   "sources": [
     {"title": "International Cyber Incidents: Legal Considerations (Tikk, Kaska, Vihul)", "publisher": "NATO CCDCOE", "url": "https://ccdcoe.org/library/publications/international-cyber-incidents-legal-considerations/", "type": "government", "date": "2010", "supports": ["summary", "kill_chain", "response.policy_changes", "attribution"]},
     {"title": "Estonia blamed Russia for backing 2007 cyberattacks, says leaked cable", "publisher": "Computerworld (Gregg Keizer)", "url": "https://www.computerworld.com/article/1549581/estonia-blamed-russia-for-backing-2007-cyberattacks-says-leaked-cable.html", "type": "journalism", "date": "2010-12-09", "supports": ["impact.economic_loss_usd", "attribution", "dates", "targets.organizations"]},
     {"title": "Russian Group's Claims Reopen Debate On Estonian Cyberattacks", "publisher": "RFE/RL (Chloe Arnold)", "url": "https://www.rferl.org/a/Russian_Groups_Claims_Reopen_Debate_On_Estonian_Cyberattacks_/1564694.html", "type": "journalism", "date": "2009-03-30", "supports": ["attribution", "disputed"]},
     {"title": "Estonia fines man for 'cyber war'", "publisher": "BBC News", "url": "http://news.bbc.co.uk/2/hi/technology/7208511.stm", "type": "journalism", "date": "2008-01-25", "supports": ["response.indictments"]},
-    {"title": "2007 Cyber Attacks on Estonia (Hybrid Threats case study)", "publisher": "NATO Strategic Communications Centre of Excellence", "url": "https://stratcomcoe.org/cuploads/pfiles/cyber_attacks_estonia.pdf", "type": "government", "supports": ["dates", "summary"]}
+    {"title": "2007 Cyber Attacks on Estonia (Hybrid Threats case study)", "publisher": "NATO Strategic Communications Centre of Excellence", "url": "https://stratcomcoe.org/cuploads/pfiles/cyber_attacks_estonia.pdf", "type": "government", "supports": ["dates", "summary"]},
+    {"title": "International Cyber Incidents: Legal Considerations (full PDF, Estonia 2007 and Georgia 2008 case studies)", "publisher": "NATO CCD COE (Tikk, Kaska, Vihul)", "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf", "type": "government", "date": "2010", "supports": ["attack_chain", "timeline", "impact"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["No national cost estimate.", "Traffic-volume measurements (e.g., Arbor Networks' attack counts) not captured.", "BBC and NATO StratCom PDF reachable but not parsed by fetch tool; Galushkevich details corroborated by secondary search excerpts."],
+    "gaps": ["No national cost estimate.", "Traffic-volume measurements (e.g., Arbor Networks' attack counts) not captured.", "BBC and NATO StratCom PDF reachable but not parsed by fetch tool; Galushkevich details corroborated by secondary search excerpts.", "Attack chain: botnet families/malware used in phase II are not named in the public record; the chain follows Tikk et al. (CCDCOE), which relays CERT-EE, Arbor and Ottis overviews rather than packet-level data", "Attack chain: who rented or operated the botnets and C&C is unattributed; the C&C servers were reported moved to jurisdictions that avoided cooperation (e.g. Transdniester)"],
     "last_reviewed": "2026-11-30"
   }
 }

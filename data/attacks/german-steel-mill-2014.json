@@ -93,6 +93,104 @@
     "vulnerabilities": [],
     "infrastructure_notes": "No malware, tooling or indicators were published. The incident is known only from a short passage in the BSI Lagebericht 2014 and secondary analyses."
   },
+  "attack_chain": {
+    "summary": "The only primary technical statement is three paragraphs in the BSI Lagebericht 2014: attackers used spear-phishing and sophisticated social engineering to gain initial access to the steel mill's office network, then worked their way successively into the production networks. Control components and then whole plants began failing, so a blast furnace could not be shut down in a controlled manner and was left in an undefined state, causing massive damage. BSI judged the attackers' capabilities very advanced, with deep knowledge of both classic IT security and the specific industrial control systems and production processes. No malware, CVEs, dates or actor were published, so the chain below is necessarily coarse.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Spear-phishing and social engineering into the office network",
+        "description": "BSI: 'Mittels Spear-Phishing und ausgefeiltem Social Engineering erlangten Angreifer initialen Zugriff auf das Büronetz des Stahlwerks.' Lure content, attachment/link type and malware are not published.",
+        "techniques": [
+          "T1566"
+        ],
+        "layer": "email-collaboration",
+        "when": "2014 (exact date unpublished)",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "lateral-movement",
+        "title": "Successive pivot from office to production networks",
+        "description": "BSI: attackers 'arbeiteten sich sukzessive bis in die Produktionsnetze vor'; the compromise extended across many different internal systems up to industrial components. Credentials, protocols and tools used are unpublished. BSI notes the attackers combined IT-security skill with detailed knowledge of the installed control systems and production processes.",
+        "layer": "ics-supervisory",
+        "amplifier": true,
+        "amplifier_note": "A connected office-to-production path meant a phishing foothold reached plant control systems.",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "impair-process-control",
+        "title": "Control components fail, then whole plants",
+        "description": "BSI: failures of individual control components or entire plants accumulated. The DOE/INL CyOTE precursor analysis (summary page only) describes the ICS-ATT&CK sequence as software run in the OT environment causing denial of service, then denial of control, then loss of control, but the underlying steps are not public.",
+        "techniques": [
+          "T0814",
+          "T0813",
+          "T0827"
+        ],
+        "layer": "ics-field",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Blast furnace cannot be shut down in a controlled manner",
+        "description": "The failures left a blast furnace unable to be shut down in a regulated way and in an undefined state, resulting in 'massive Beschädigungen der Anlage' (BSI). Plant name, date and cost were not published; a later DOE report titles the case as Thyssenkrupp but BSI did not name the victim.",
+        "techniques": [
+          "T0831"
+        ],
+        "layer": "physical-process",
+        "amplifier": true,
+        "amplifier_note": "Loss of control of a process that must be shut down in sequence turned an IT intrusion into physical destruction.",
+        "confidence": "confirmed",
+        "source_refs": [
+          3
+        ]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Reachable path from office network to production control",
+        "explanation": "The attackers moved 'successively' from a phished office host to industrial components; the plant did not stop that progression.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Process that cannot simply be stopped",
+        "explanation": "A blast furnace requires controlled shutdown; control failures left it in an undefined state, which is what produced physical damage.",
+        "stages": [
+          3,
+          4
+        ]
+      },
+      {
+        "factor": "Attacker ICS expertise",
+        "explanation": "BSI assessed very advanced skills and detailed knowledge of the industrial control systems and production processes.",
+        "stages": [
+          2,
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Office-to-production network segmentation was insufficient to stop the pivot (inferred from BSI's description)",
+      "User-level phishing and social-engineering defences did not stop initial access",
+      "No independent safe-shutdown protection prevented the undefined furnace state (assessed from BSI's description)"
+    ]
+  },
   "impact": {
     "economic_loss_usd": {
       "low": null,
@@ -200,6 +298,16 @@
         "targets.organizations",
         "disputed"
       ]
+    },
+    {
+      "title": "Die Lage der IT-Sicherheit in Deutschland 2014 (BSI Lagebericht), section 3.3.1 'APT-Angriff auf Industrieanlagen in Deutschland'",
+      "publisher": "BSI (German Federal Office for Information Security)",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Lageberichte/Lagebericht2014.pdf?__blob=publicationFile",
+      "type": "government",
+      "date": "2014-12-17",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -207,7 +315,9 @@
     "gaps": [
       "BSI Lagebericht 2014 primary PDF could not be retrieved (403); BSI wording taken from SANS analysis",
       "No actor, malware, date or cost information",
-      "Victim identification only from a later US DOE report title"
+      "Victim identification only from a later US DOE report title",
+      "Attack chain: BSI primary text was retrieved (source 3, section 3.3.1) and supersedes the earlier retrieval gap; it still contains no tooling, dates or victim name",
+      "Attack chain: stage 3's denial-of-service/denial-of-control/loss-of-control sequence comes only from the CyOTE summary page; the report's step list was not read"
     ],
     "last_reviewed": "2026-11-30"
   }

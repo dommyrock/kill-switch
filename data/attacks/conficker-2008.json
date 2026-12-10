@@ -53,10 +53,13 @@
   "tooling": {
     "malware": [
       {"id": "conficker", "name": "Conficker / Downadup", "kind": "worm", "role": "Self-propagating botnet worm", "mitre_software": "S0608"},
-      {"id": "waledac", "name": "Waledac", "kind": "botnet", "role": "Spam botnet payload pushed via Conficker.E (April 2009)"}
+      {"id": "waledac", "name": "Waledac", "kind": "botnet", "role": "Spam botnet payload pushed via Conficker.E (April 2009)"},
+      {"id": "spyprotect-2009", "name": "SpyProtect 2009 / Spyware Protect 2009 rogue antivirus", "kind": "other", "role": "Scareware pushed via the Conficker P2P update (Conficker.E), $49.95 fake clean-up"}
     ],
     "vulnerabilities": [
-      {"id": "CVE-2008-4250", "name": "Windows Server service RPC vulnerability (MS08-067)", "vendor": "Microsoft", "product": "Windows 2000/XP/Server 2003/Vista/Server 2008", "zero_day": false}
+      {"id": "CVE-2008-4250", "name": "Windows Server service RPC vulnerability (MS08-067)", "vendor": "Microsoft", "product": "Windows 2000/XP/Server 2003/Vista/Server 2008", "zero_day": false},
+      {"id": "tech-autorun-usb-propagation", "name": "Windows AutoRun/AutoPlay on removable media", "vendor": "Microsoft", "product": "Windows autorun.inf handling", "zero_day": false},
+      {"id": "tech-weak-admin-share-passwords", "name": "Weak/common administrator passwords on network shares", "vendor": "Microsoft", "product": "Windows ADMIN$/IPC$ shares", "zero_day": false}
     ],
     "infrastructure_notes": "Updates RSA-signed (1024-bit A, 4096-bit B) and RC4-encrypted; used Ron Rivest's MD6 hash shortly after its publication. DGA domains pre-registered/blocked by CWG with ICANN, Verisign, Neustar, Afilias, CNNIC and others."
   },
@@ -112,15 +115,231 @@
     "Reports that Conficker grounded French Navy Rafale jets were denied by the French Navy and Ministry of Defence.",
     "Attribution to Ukrainian criminals is circumstantial only."
   ],
+  "attack_chain": {
+    "summary": "Conficker exploited MS08-067 (a crafted RPC request over TCP/445 triggering a path-canonicalisation overflow in the Server service) on unpatched Windows machines and then, to keep rivals out, patched the hole in memory while leaving a path for its own reinfection. Variant B added a dictionary of 240+ common passwords against network shares and an autorun.inf USB vector, which took the worm into patched but weakly protected networks. Compromised hosts rendezvoused with the authors through a pseudo-random domain generator (250 domains per 3 h in A, 2 h in B, then 50,000 domains a day across 110 TLDs with 500 queried in C), accepted only payloads signed with 1024-bit (A) and 4096-bit (B/C) RSA keys, and added a P2P channel in C. It disabled Windows Defender, Windows Update, BITS and error reporting, killed 23 security tools and hooked the DNS API so security vendor domains failed to resolve. After the 1 April 2009 DGA activation, the only seen use was a P2P-delivered update (Conficker.E) that pushed a Waledac trojan and the SpyProtect 2009 rogue AV.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Patched flaw and signing infrastructure",
+        "description": "MS08-067 was released out-of-band on 23 October 2008. The authors prepared signed-update logic with RSA (1024-bit in A, 4096-bit in B) and adopted the MD6 hash soon after its publication, then fixed their implementation when a buffer overflow in the reference code was found.",
+        "techniques": [
+          "T1588.006",
+          "T1587.002"
+        ],
+        "uses": [
+          "CVE-2008-4250",
+          "conficker"
+        ],
+        "layer": "identity-auth",
+        "when": "2008-10 to 2008-11",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "MS08-067 exploit over TCP/445",
+        "description": "Variant A (propagating from ~21 Nov 2008, rendezvous from 26 Nov) targets hosts over TCP/445 with a crafted RPC request exploiting the Server service flaw. It avoids Ukrainian IP addresses (GeoIP) and exits if the keyboard layout is Ukrainian. Infected hosts open a high-numbered port usable as a binary upload backdoor; observed traffic was limited to UDP/53, TCP/80 and TCP/445.",
+        "techniques": [
+          "T1210",
+          "T1190"
+        ],
+        "uses": [
+          "conficker",
+          "CVE-2008-4250"
+        ],
+        "layer": "endpoint-os",
+        "when": "2008-11-21 onward",
+        "amplifier": true,
+        "amplifier_note": "Systems unpatched a month after an out-of-band emergency patch",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "Share password dictionary and USB autorun (B)",
+        "description": "Variant B (propagating from ~29 Dec 2008, rendezvous from 1 Jan 2009) also spreads through network shares by trying a dictionary of 240+ common passwords, and through removable media via a malicious autorun.inf. This reached hosts that were patched against MS08-067 and made the worm effective inside enterprise networks; the existing file notes the brute-forcing caused account lockouts.",
+        "techniques": [
+          "T1110.001",
+          "T1021.002",
+          "T1091"
+        ],
+        "uses": [
+          "conficker",
+          "tech-weak-admin-share-passwords",
+          "tech-autorun-usb-propagation"
+        ],
+        "layer": "identity-auth",
+        "when": "2008-12-29 onward",
+        "amplifier": true,
+        "amplifier_note": "Weak passwords and AutoRun bypassed the patch for MS08-067 and the network perimeter",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "Patch the hole, disable defences, poison DNS",
+        "description": "After infection Conficker patches NetpwPathCanonicalize/netapi32 in memory so other malware cannot re-exploit the flaw while Conficker reinfection remains possible (B++ also adds a named pipe accepting download URLs). C stops and disables Windows Defender, Windows Update, BITS and error reporting, terminates 23 named security and removal tools, and patches DnsQuery/SendTo/NtQueryInformationProcess so lookups for security vendors fail (garbage strings on Vista, timeouts on XP).",
+        "techniques": [
+          "T1562.001",
+          "T1562.004",
+          "T1568"
+        ],
+        "uses": [
+          "conficker"
+        ],
+        "layer": "endpoint-os",
+        "when": "2008-11 to 2009-03",
+        "amplifier": true,
+        "amplifier_note": "Cut off patching and AV updates, making cleaning slow and reinfection likely",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "command-and-control",
+        "title": "Signed update via DGA rendezvous",
+        "description": "A/B generate 250 pseudo-random domains every 3 h (A) or 2 h (B), seeded by UTC date, resolve them and request a file over HTTP/80; downloads are RC4-encrypted with the key from the payload hash and must carry a valid RSA signature (1024-bit A, 4096-bit B) before execution. C moves to ~50,000 candidate domains per day across 110 TLDs, queries 500 of them per 24 h, filters suspicious IP responses, and activated on 1 April 2009. Defenders (Conficker Working Group) pre-registered or blocked these domains.",
+        "techniques": [
+          "T1568.002",
+          "T1071.001",
+          "T1553"
+        ],
+        "uses": [
+          "conficker"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2008-11-26 to 2009-04-01",
+        "amplifier": true,
+        "amplifier_note": "Signed payloads and a huge DGA prevented takeover/sinkholing without registrars' coordinated blocking",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "command-and-control",
+        "title": "Peer-to-peer channel (C)",
+        "description": "Variant C scans for peers over UDP and TCP and acts as both client and server for signed files without an embedded peer list, creating an update path independent of DNS domains.",
+        "techniques": [
+          "T1095",
+          "T1090.001"
+        ],
+        "uses": [
+          "conficker"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2009-03 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "E variant: Waledac and SpyProtect 2009",
+        "description": "About a week after the C algorithm became active, hosts updated via P2P to Conficker.E (an EXE with a May 3, 2009 self-destruct), which downloaded an encrypted Waledac trojan and the SpyProtect 2009 rogue antivirus. This was the only visible monetisation; no large-scale attack followed.",
+        "techniques": [
+          "T1105",
+          "T1583.005"
+        ],
+        "uses": [
+          "waledac",
+          "spyprotect-2009"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2009-04-08/09",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "MS08-067 + share brute-force + USB autorun",
+        "components": [
+          "CVE-2008-4250",
+          "tech-weak-admin-share-passwords",
+          "tech-autorun-usb-propagation"
+        ],
+        "why_it_worked": "Each vector fit a different victim: the exploit hit unpatched hosts, the password dictionary hit patched hosts on Windows networks, and autorun crossed segments and air gaps. Combined with disabling updates and AV, a single reinfectable foothold per network persisted."
+      },
+      {
+        "name": "DGA + signed payloads + P2P",
+        "components": [
+          "conficker",
+          "waledac"
+        ],
+        "why_it_worked": "The DGA gave a changing rendezvous the authors could register in advance, RSA/MD6 signing ensured only the authors could push code, and the C variant's P2P channel added a path that domain blocking could not cut off; takedown required registries to block thousands of domains per day."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Slow patching of MS08-067",
+        "explanation": "Millions of hosts, including French Navy and UK military networks, were unpatched weeks to months after an out-of-band fix.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Weak admin passwords and enabled AutoRun",
+        "explanation": "Gave Conficker a way into patched hosts and isolated networks.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Defence disablement and DNS poisoning",
+        "explanation": "Updates and security tooling were blocked, preventing remediation.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Cryptographically signed updates and a high-volume DGA",
+        "explanation": "Prevented hijack of the botnet and forced an international domain-blocking effort of ICANN, registries and ccTLD operators.",
+        "stages": [
+          5,
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MS08-067 not deployed in the month after the out-of-band patch",
+      "SMB/445 reachable between internal segments",
+      "Weak/default administrator passwords on shares; AutoRun enabled on removable media",
+      "No central registry-level mechanism for blocking tens of thousands of DGA domains per day"
+    ]
+  },
   "sources": [
     {"title": "An Analysis of Conficker's Logic and Rendezvous Points (Porras, Saidi, Yegneswaran)", "publisher": "SRI International", "url": "http://www.csl.sri.com/users/vinod/papers/Conficker/", "type": "academic", "date": "2009-03", "supports": ["kill_chain", "impact.systems_affected", "attribution", "tooling"]},
     {"title": "Microsoft Security Bulletin MS08-067", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2008/ms08-067", "type": "company-disclosure", "date": "2008-10-23", "supports": ["tooling.vulnerabilities"]},
     {"title": "Microsoft Collaborates With Industry to Disrupt Conficker Worm", "publisher": "Microsoft News Center", "url": "https://news.microsoft.com/2009/02/12/microsoft-collaborates-with-industry-to-disrupt-conficker-worm/", "type": "company-disclosure", "date": "2009-02-12", "supports": ["response", "timeline"]},
-    {"title": "Conficker worm sinks French Navy network", "publisher": "Computerworld (Robert McMillan)", "url": "https://www.computerworld.com/article/1479818/conficker-worm-sinks-french-navy-network.html", "type": "journalism", "date": "2009-02-09", "supports": ["targets.organizations", "disputed"]}
+    {"title": "Conficker worm sinks French Navy network", "publisher": "Computerworld (Robert McMillan)", "url": "https://www.computerworld.com/article/1479818/conficker-worm-sinks-french-navy-network.html", "type": "journalism", "date": "2009-02-09", "supports": ["targets.organizations", "disputed"]},
+    {"title": "An Analysis of Conficker C (SRI addendum)", "publisher": "SRI International (Porras, Saidi, Yegneswaran)", "url": "https://www.csl.sri.com/users/vinod/papers/Conficker/addendumC/index.html", "type": "vendor-report", "date": "2009-03-18", "supports": ["attack_chain"]},
+    {"title": "Conficker.E appears (April 9, 2009)", "publisher": "SonicWall Threat Research", "url": "https://www.sonicwall.com/blog/conficker-e-appears-april-9-2009", "type": "vendor-report", "date": "2009-04-09", "supports": ["attack_chain"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["CWG Lessons Learned PDF unreachable at time of review (connection refused); its findings cited via secondary coverage only and not listed as a source.", "No sound economic estimate.", "Variant C/E details (50,000 domains, Waledac) from widely documented vendor analyses not re-fetched."],
+    "gaps": ["CWG Lessons Learned PDF unreachable at time of review (connection refused); its findings cited via secondary coverage only and not listed as a source.", "No sound economic estimate.", "Variant C/E details (50,000 domains, Waledac) from widely documented vendor analyses not re-fetched.", "Attack chain: the existing kill_chain mentions a 'service DLL registered under svchost' and an 'Open folder to view files' autorun lure; neither was confirmed in the SRI pages read for this chain", "Attack chain: Waledac/SpyProtect push is from the SonicWall note (a vendor blog that other vendors disputed on the Waledac link); the Conficker authors' purpose and identity remain unknown"],
     "last_reviewed": "2026-11-30"
   }
 }

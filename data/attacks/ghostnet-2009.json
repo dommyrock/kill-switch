@@ -219,9 +219,23 @@
         "kind": "rat-backdoor",
         "role": "Primary remote access trojan",
         "mitre_software": "S0032"
+      },
+      {
+        "id": "ghostnet-first-stage-trojan",
+        "name": "GhostNet first-stage trojan",
+        "kind": "rat-backdoor",
+        "role": "Document-dropped backdoor that checks in over HTTP to PHP/CGI scripts and fetches commands hidden in JPEG-named files"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-office-document-exploit-unspecified",
+        "name": "Unspecified Microsoft Word/PDF document exploit used in spear-phishing",
+        "vendor": "Microsoft / Adobe",
+        "product": "Word, PDF reader",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "Investigators found insecure web interfaces to four control servers and six command servers, mostly on PRC IP space (including Hainan Island), which exposed victim lists."
   },
   "impact": {
@@ -337,14 +351,184 @@
       "supports": [
         "tooling.malware"
       ]
+    },
+    {
+      "title": "Tracking GhostNet: Investigating a Cyber Espionage Network (full report, PDF)",
+      "publisher": "Information Warfare Monitor (Citizen Lab & SecDev Group)",
+      "url": "https://citizenlab.ca/wp-content/uploads/2025/12/iwm-ghostnet.pdf",
+      "type": "academic",
+      "date": "2009-03-29",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "medium",
     "gaps": [
       "Control-server geography and webcam/microphone capability taken from the full report as widely summarised; the Citizen Lab landing page did not include them.",
-      "Start date of intrusions approximate."
+      "Start date of intrusions approximate.",
+      "attack_chain: the report redacts the exploited CVEs and C2 addresses; the exploited Word vulnerability is not identified.",
+      "attack_chain: the report does not show the attacker's own use of webcam/microphone on the Dalai Lama office; capabilities are those of gh0st RAT."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "GhostNet operators sent spear-phishing emails with Word or PDF attachments, or lured victims to drive-by pages, which installed a small first-stage trojan. That trojan checked in over HTTP to PHP/CGI scripts on control servers, which delivered commands embedded in JPEG-named files and, through a 'send command' web interface, told the host to download gh0st RAT from a command server. The attackers then toggled gh0st RAT by changing the callback address (setting it to 127.0.0.1 when idle) and used its file manager, keylogger, screen/webcam/audio capture and shell. Infected machines at Tibetan offices were used to impersonate contacts and infect others.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Spear-phish with exploit documents",
+        "description": "Contextually relevant emails, e.g. sent 25 July 2008 pretending to be campaigns@freetibet.org with 'Translation of Freedom Movement ID Book for Tibetans in Exile.doc', carried a Word exploit; the document opened normally while a trojan installed. Only 11 of 34 AV engines flagged the sample. Drive-by web pages were also used.",
+        "techniques": [
+          "T1566.001",
+          "T1189"
+        ],
+        "uses": [
+          "tech-office-document-exploit-unspecified",
+          "ghostnet-first-stage-trojan"
+        ],
+        "layer": "email-collaboration",
+        "when": "2008",
+        "amplifier": true,
+        "amplifier_note": "Messages impersonated trusted contacts and reused stolen content, giving high click rates among Tibetan organizations.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "command-and-control",
+        "title": "HTTP check-in and JPEG-hidden commands",
+        "description": "The first-stage trojan used HTTP to request PHP files on Hainan-hosted control servers, reporting status and receiving where to fetch commands; commands were embedded in files that looked like JPEG images. A second malware family used HTTP POST to CGI scripts and port 8000 to upload content.",
+        "techniques": [
+          "T1071.001",
+          "T1001.002"
+        ],
+        "uses": [
+          "ghostnet-first-stage-trojan"
+        ],
+        "layer": "network-edge",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "discovery",
+        "title": "Acquire system information",
+        "description": "The operator used an 'acquire system information' command to have the host upload hardware stats, installed programs, recent documents and network connections, and web interfaces added WHOIS, port scan and geoIP lookups to select targets.",
+        "techniques": [
+          "T1082",
+          "T1083"
+        ],
+        "uses": [
+          "ghostnet-first-stage-trojan"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "execution",
+        "title": "Deploy gh0st RAT via 'send command'",
+        "description": "The attacker pasted a link to gh0st RAT on a command server into the control interface; at the next check-in the host downloaded and executed it and reported completion.",
+        "techniques": [
+          "T1105"
+        ],
+        "uses": [
+          "gh0st-rat"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          3
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "collection",
+        "title": "Interactive RAT collection",
+        "description": "With gh0st RAT live the attacker could use file manager, screen capture, keylogger, remote shell, webcam view and audio capture. The callback IP was set to 127.0.0.1 when the operator was not present to limit suspicious outbound traffic.",
+        "techniques": [
+          "T1113",
+          "T1056.001",
+          "T1123",
+          "T1125"
+        ],
+        "uses": [
+          "gh0st-rat"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "Document theft and onward infection",
+        "description": "Infected hosts uploaded documents to control servers (Wireshark captured a sensitive document leaving the Office of the Dalai Lama), and stolen content and contacts fed new phishing to the targets' contacts, so the network grew organically (1,295 hosts, 103 countries).",
+        "techniques": [
+          "T1041",
+          "T1534"
+        ],
+        "uses": [
+          "gh0st-rat"
+        ],
+        "layer": "email-collaboration",
+        "amplifier": true,
+        "amplifier_note": "Compromised accounts and recycled documents were used to infect contacts at embassies and ministries.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Spear-phish + HTTP check-in + gh0st RAT",
+        "components": [
+          "tech-office-document-exploit-unspecified",
+          "ghostnet-first-stage-trojan",
+          "gh0st-rat"
+        ],
+        "why_it_worked": "A small first-stage trojan with ordinary HTTP traffic stayed hidden, while gh0st RAT was installed only on targets chosen by the operator."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Trust-based social engineering",
+        "explanation": "Attackers impersonated known contacts and reused stolen content.",
+        "stages": [
+          1,
+          6
+        ]
+      },
+      {
+        "factor": "Low AV detection",
+        "explanation": "Only 11 of 34 engines detected the document malware.",
+        "stages": [
+          1
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Unpatched Office/PDF software",
+      "No egress filtering or HTTP anomaly detection for beaconing",
+      "Low awareness of spear-phishing among NGOs and offices",
+      "Weak AV coverage for targeted samples"
+    ]
   }
 }

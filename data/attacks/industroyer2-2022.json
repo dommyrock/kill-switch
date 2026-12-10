@@ -1,7 +1,11 @@
 {
   "id": "industroyer2-2022",
   "name": "Industroyer2 attack on Ukrainian energy company",
-  "aliases": ["Industroyer2", "INDUSTROYER.V2", "Sandworm April 2022 grid attack"],
+  "aliases": [
+    "Industroyer2",
+    "INDUSTROYER.V2",
+    "Sandworm April 2022 grid attack"
+  ],
   "summary": "In April 2022 Sandworm attempted to cut power to a region of Ukraine by deploying Industroyer2 — a new, IEC 60870-5-104-only variant of the 2016 Industroyer ICS malware — against high-voltage substations of a Ukrainian energy company, scheduled to fire on 8 April 2022 at 16:10 UTC. CaddyWiper was set to wipe the substation workstations and Linux/Solaris wipers (ORCSHRED, SOLOSHRED, AWFULSHRED) to destroy servers. CERT-UA, with ESET and Microsoft, says the attack was detected and prevented before the blackout took effect.",
   "why_it_matters": "The first observed reuse of a purpose-built grid-attack capability, showing Russia's GRU had retained and adapted Industroyer for wartime use; its disruption is one of the clearest public examples of defenders stopping a cyber-physical attack in progress.",
   "dates": {
@@ -11,13 +15,19 @@
     "disclosed": "2022-04-12",
     "precision": "month"
   },
-  "categories": ["sabotage", "destruction-wiper"],
+  "categories": [
+    "sabotage",
+    "destruction-wiper"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "sandworm",
         "name": "Sandworm (GRU Unit 74455)",
-        "aliases": ["UAC-0082 (CERT-UA)", "Seashell Blizzard"],
+        "aliases": [
+          "UAC-0082 (CERT-UA)",
+          "Seashell Blizzard"
+        ],
         "type": "nation-state",
         "sponsor_country": "RU",
         "unit": "GRU Unit 74455",
@@ -25,44 +35,320 @@
       }
     ],
     "confidence": "high",
-    "attributed_by": ["CERT-UA", "ESET", "Mandiant"],
-    "motive": ["military"],
+    "attributed_by": [
+      "CERT-UA",
+      "ESET",
+      "Mandiant"
+    ],
+    "motive": [
+      "military"
+    ],
     "notes": "ESET assessed with high confidence that Sandworm was responsible, based on code reuse from Industroyer (2016). CERT-UA tracked the activity as UAC-0082 and linked it to Sandworm."
   },
   "geography": {
-    "origin_countries": ["RU"],
+    "origin_countries": [
+      "RU"
+    ],
     "target_countries": [
-      {"country": "UA", "role": "primary"}
+      {
+        "country": "UA",
+        "role": "primary"
+      }
     ],
     "countries_affected_count": 1,
     "global": false
   },
   "targets": {
-    "sectors": ["energy-electric"],
+    "sectors": [
+      "energy-electric"
+    ],
     "organizations": [
-      {"name": "Unnamed Ukrainian regional energy company (high-voltage substations)", "country": "UA", "sector": "energy-electric", "impact": "Industroyer2 and wipers deployed; CERT-UA says the planned outage was prevented."}
+      {
+        "name": "Unnamed Ukrainian regional energy company (high-voltage substations)",
+        "country": "UA",
+        "sector": "energy-electric",
+        "impact": "Industroyer2 and wipers deployed; CERT-UA says the planned outage was prevented."
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["ics-field", "ics-supervisory", "endpoint-os", "physical-process"],
+  "layers": [
+    "ics-field",
+    "ics-supervisory",
+    "endpoint-os",
+    "physical-process"
+  ],
   "kill_chain": {
-    "initial_access": ["Compromise no later than February 2022 (CERT-UA); vector not disclosed"],
-    "propagation": ["Lateral movement into OT network; Industroyer2 and CaddyWiper deployed via Group Policy / scheduled tasks"],
-    "persistence": ["Scheduled task set to execute Industroyer2 at 2022-04-08 16:10 UTC"],
-    "payload_effect": ["Industroyer2 sends IEC-104 commands to RTUs/protection devices to open breakers on hard-coded IOAs", "CaddyWiper scheduled to wipe workstations to hamper recovery and erase traces", "ORCSHRED/SOLOSHRED/AWFULSHRED shell-script wipers for Linux and Solaris servers"],
-    "mitre_techniques": ["T1053.005", "T1484.001", "T1485", "T1561.002", "T0855", "T0831", "T0813", "T0816"]
+    "initial_access": [
+      "Compromise no later than February 2022 (CERT-UA); vector not disclosed"
+    ],
+    "propagation": [
+      "Lateral movement into OT network; Industroyer2 and CaddyWiper deployed via Group Policy / scheduled tasks"
+    ],
+    "persistence": [
+      "Scheduled task set to execute Industroyer2 at 2022-04-08 16:10 UTC"
+    ],
+    "payload_effect": [
+      "Industroyer2 sends IEC-104 commands to RTUs/protection devices to open breakers on hard-coded IOAs",
+      "CaddyWiper scheduled to wipe workstations to hamper recovery and erase traces",
+      "ORCSHRED/SOLOSHRED/AWFULSHRED shell-script wipers for Linux and Solaris servers"
+    ],
+    "mitre_techniques": [
+      "T1053.005",
+      "T1484.001",
+      "T1485",
+      "T1561.002",
+      "T0855",
+      "T0831",
+      "T0813",
+      "T0816"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "industroyer2", "name": "Industroyer2", "kind": "ics-malware", "role": "IEC 60870-5-104 breaker-manipulation payload with target-specific hard-coded configuration", "mitre_software": "S1072"},
-      {"id": "caddywiper", "name": "CaddyWiper", "kind": "wiper", "role": "Windows wiper to hinder recovery", "mitre_software": "S0693"},
-      {"id": "awfulshred", "name": "AWFULSHRED", "kind": "wiper", "role": "Linux bash wiper"},
-      {"id": "soloshred", "name": "SOLOSHRED", "kind": "wiper", "role": "Solaris wiper"},
-      {"id": "orcshred", "name": "ORCSHRED", "kind": "worm", "role": "Linux/Solaris spreader for the wipers"},
-      {"id": "arguepatch", "name": "ArguePatch", "kind": "loader-dropper", "role": "Patched IDA Pro remote-debugger used to launch CaddyWiper"}
+      {
+        "id": "industroyer2",
+        "name": "Industroyer2",
+        "kind": "ics-malware",
+        "role": "IEC 60870-5-104 breaker-manipulation payload with target-specific hard-coded configuration",
+        "mitre_software": "S1072"
+      },
+      {
+        "id": "caddywiper",
+        "name": "CaddyWiper",
+        "kind": "wiper",
+        "role": "Windows wiper to hinder recovery",
+        "mitre_software": "S0693"
+      },
+      {
+        "id": "awfulshred",
+        "name": "AWFULSHRED",
+        "kind": "wiper",
+        "role": "Linux bash wiper"
+      },
+      {
+        "id": "soloshred",
+        "name": "SOLOSHRED",
+        "kind": "wiper",
+        "role": "Solaris wiper"
+      },
+      {
+        "id": "orcshred",
+        "name": "ORCSHRED",
+        "kind": "worm",
+        "role": "Linux/Solaris spreader for the wipers"
+      },
+      {
+        "id": "arguepatch",
+        "name": "ArguePatch",
+        "kind": "loader-dropper",
+        "role": "Patched IDA Pro remote-debugger used to launch CaddyWiper"
+      }
     ],
     "vulnerabilities": [],
     "infrastructure_notes": "Unlike Industroyer (2016), which was modular and supported four ICS protocols, Industroyer2 is a single compiled binary with victim-specific IP addresses and IOAs hard-coded, indicating it was built for this exact target."
+  },
+  "attack_chain": {
+    "summary": "Sandworm prepared a destructive package against a Ukrainian electricity provider: Industroyer2, a single-purpose IEC 60870-5-104 binary compiled on 23 March 2022 with the victim's substation IPs and object addresses hard-coded, plus wipers for every layer around it (CaddyWiper for Windows via an IDA-debugger-impersonating loader, a Linux worm with a bash wiper and a Solaris wiper). The wipers were scheduled for 14:58 UTC on 8 April to degrade the operators' systems and tools, Industroyer2 was launched by a scheduled task at 16:10 UTC to send IEC-104 commands to substation devices, and CaddyWiper then ran on the Industroyer2 host at 16:20 UTC to erase traces. How the attackers entered the IT network and reached the OT side is unknown. CERT-UA and ESET detected the operation and the blackout was prevented.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Compromise of the energy company IT network (vector unknown)",
+        "description": "The file records an initial compromise in Feb 2022 from CERT-UA's advisory (that page could not be rendered here). ESET states it does not know how the victim was compromised or how the attackers moved from IT to the ICS network; the use of GPO-style deployment for CaddyWiper elsewhere suggests prior control of the target network.",
+        "layer": "enterprise-application",
+        "when": "2022-02 (per CERT-UA, unverified here)",
+        "confidence": "assessed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "resource-development",
+        "title": "Target-specific Industroyer2 built",
+        "description": "Industroyer2 (108_100.exe) was compiled on 23 Mar 2022, more than two weeks before use. It implements only IEC-104, built from the same source as the 2016 Industroyer 104.dll, with its configuration as a hard-coded string (station IPs and ports, ASDU addresses, IOAs, timeouts, process-kill and file-rename settings, ON/OFF state), so each target needs a recompile. One sample listed eight device IPs, a second three; output used numeric error codes (probably anti-analysis).",
+        "techniques": [
+          "T1587.001"
+        ],
+        "uses": [
+          "industroyer2"
+        ],
+        "layer": "ics-field",
+        "when": "2022-03-23",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "discovery",
+        "title": "Internal reconnaissance of IEDs and OT reachability",
+        "description": "Mandiant assesses the actor performed internal reconnaissance to identify specific IEDs and how to reach them: the targeted devices span subnets, implying the actor had penetrated surrounding networks, and the chosen IOAs show good knowledge of IEC-104 and the victim environment. The method used is not public.",
+        "techniques": [
+          "T1018"
+        ],
+        "layer": "ics-supervisory",
+        "confidence": "assessed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "execution",
+        "title": "Staging wipers across Windows, Linux and Solaris",
+        "description": "CaddyWiper was prepared behind ArguePatch (zrada.exe), a trojanised IDA Pro remote debugger (win32_remote.exe) that decrypts shellcode from a file using a command-line key; ESET believes, as at an earlier bank victim, it was pushed via GPO (a PowerShell script, link.ps1, enumerated GPOs through ADSI) and run by scheduled tasks. The Linux/Solaris worm sc.sh (ORCSHRED) added a cron job for 14:58 UTC, read routes or interfaces, assumed each address sat in a /24, and tried SSH on ports 22, 2468, 24687 and 522 with a built-in credential list, copying itself to new hosts; ESET believes the attackers already held credentials.",
+        "techniques": [
+          "T1484.001",
+          "T1053",
+          "T1021.004",
+          "T1110.001"
+        ],
+        "uses": [
+          "arguepatch",
+          "caddywiper",
+          "orcshred"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-04 (before 8 Apr 14:58 UTC)",
+        "amplifier": true,
+        "amplifier_note": "Credential-driven SSH spread and domain-wide deployment covered every OS layer around the substation controls.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "14:58 UTC: wipers hit servers and operator systems",
+        "description": "On 8 Apr at 14:58 UTC the Linux wiper (wobf.sh, AWFULSHRED) overwrote disks with shred or dd from /dev/random in parallel, disabled and deleted the unit files of HTTP and SSH services, deleted /boot, /home and /var/log, and forced a SysRq reboot. The Solaris wiper (wsol.sh, SOLOSHRED) stopped ssh/http/apache/ora_/oracle services, removed database files, deleted /boot, /home and /var/log, shredded /dev/dsk devices and deleted itself. ESET says the service shutdowns aimed to stop operators regaining control and to undo Industroyer2's actions. CaddyWiper also began on some Windows machines.",
+        "techniques": [
+          "T1485",
+          "T1561.002",
+          "T1489"
+        ],
+        "uses": [
+          "awfulshred",
+          "soloshred",
+          "caddywiper"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-04-08 14:58 UTC",
+        "amplifier": true,
+        "amplifier_note": "Wiping SCADA-side servers removes operators' view, tools and recovery path just as the breaker commands fire.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impair-process-control",
+        "title": "16:10 UTC: Industroyer2 sends IEC-104 commands to substations",
+        "description": "A scheduled task created at 15:02:22 UTC ran Industroyer2 at 16:10:00 UTC (it accepts -t for a delay and -o for debug output). It killed a hard-coded process and an operator-specified one and, if enabled, renamed that application with '.MZ' so it could not restart; then for each configuration entry a thread sent TESTFR, STARTDT and a General Interrogation, followed by Single or Double Commands (Select/Execute) setting chosen IOAs ON or OFF. Mandiant notes IOA meanings are vendor- and user-specific, so the exact physical effect (circuit-breaker opening) is inferred, not confirmed. CERT-UA and ESET report the attack was prevented before the outage took effect.",
+        "techniques": [
+          "T1569.002",
+          "T0855"
+        ],
+        "uses": [
+          "industroyer2"
+        ],
+        "layer": "ics-field",
+        "when": "2022-04-08 16:10 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "16:20 UTC: CaddyWiper erases traces and bricks hosts",
+        "description": "CaddyWiper ran on the Industroyer2 host at 16:20 UTC. It overwrites C:\\Users and drives from D: with zeros and calls DeviceIoControl IOCTL_DISK_SET_DRIVE_LAYOUT_EX with a zeroed buffer on PHYSICALDRIVE9 down to 0, destroying partition metadata so the machine cannot boot. It did not wipe the domain controller.",
+        "techniques": [
+          "T1561.002",
+          "T1070"
+        ],
+        "uses": [
+          "caddywiper",
+          "arguepatch"
+        ],
+        "layer": "boot",
+        "when": "2022-04-08 16:20 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Protocol-level breaker commands + wipers on SCADA servers",
+        "components": [
+          "industroyer2",
+          "awfulshred",
+          "soloshred",
+          "caddywiper"
+        ],
+        "why_it_worked": "Industroyer2 supplies the physical effect via IEC-104 commands, while the Linux, Solaris and Windows wipers destroy the servers, services and workstations operators would use to see and reverse it; ESET describes the service shutdowns as preventing operators from regaining control."
+      },
+      {
+        "name": "Debugger-masquerade loader + wiper",
+        "components": [
+          "arguepatch",
+          "caddywiper"
+        ],
+        "why_it_worked": "ArguePatch, a patched copy of a legitimate IDA remote debugger, carries encrypted CaddyWiper shellcode, so the wiper is not in the file on disk and the launched process looks like a debugging tool."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Target-specific hard-coded configuration",
+        "explanation": "Victim IPs and IOAs baked into the binary make the payload precise and reduce runtime noise.",
+        "stages": [
+          2,
+          6
+        ]
+      },
+      {
+        "factor": "Cross-platform wiper coverage",
+        "explanation": "Windows, Linux and Solaris wipers aimed at workstations, SCADA servers and databases made recovery harder.",
+        "stages": [
+          4,
+          5,
+          7
+        ]
+      },
+      {
+        "factor": "Timed execution",
+        "explanation": "Wipers at 14:58 UTC, breaker commands at 16:10 UTC and trace removal at 16:20 UTC form a sequence that degrades operators before the effect and removes evidence after it.",
+        "stages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Prior deep access",
+        "explanation": "Domain-wide deployment, SSH credentials and knowledge of substation IPs imply long-standing access to IT and OT.",
+        "stages": [
+          1,
+          3,
+          4
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Substation IEDs reachable by IEC-104 from compromised hosts (IEC-104 has no built-in authentication); segmentation failure inferred",
+      "Initial access and IT-to-OT pivot went undetected until the wiping stage (detection credited to CERT-UA/ESET)",
+      "SSH credentials usable by a worm across Linux/Solaris hosts (a built-in credential list was used)",
+      "GPO and scheduled-task abuse not alerted on"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -87,26 +373,62 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 0, "physical": 1, "scale": 1, "societal": 1, "strategic": 3, "novelty": 3},
+    "dimensions": {
+      "economic": 0,
+      "physical": 1,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 3,
+      "novelty": 3
+    },
     "rationale": "Economic 0: no material losses known. Physical 1: attempted breaker manipulation; no confirmed outage. Scale 1: single large utility. Societal 1: a regional outage was threatened but averted. Strategic 3: demonstrated GRU wartime grid-attack capability retained since 2016; prominent in Western defensive posture. Novelty 3: adaptation of a dedicated grid-attack tool with multi-OS wipers; second-generation of a rare ICS malware family."
   },
   "response": {
     "indictments": [],
     "sanctions": [],
-    "policy_changes": ["Publication of IoCs by CERT-UA and ESET; CISA/FBI and international partners amplified detection guidance for IEC-104 abuse"],
+    "policy_changes": [
+      "Publication of IoCs by CERT-UA and ESET; CISA/FBI and international partners amplified detection guidance for IEC-104 abuse"
+    ],
     "takedowns": []
   },
   "timeline": [
-    {"date": "2022-02", "event": "Initial compromise of the energy company (CERT-UA)."},
-    {"date": "2022-03-23", "event": "Industroyer2 sample compile timestamp."},
-    {"date": "2022-04-08", "event": "Scheduled execution time of Industroyer2 (16:10 UTC) and CaddyWiper (16:20 UTC); attack prevented."},
-    {"date": "2022-04-12", "event": "CERT-UA and ESET publish findings."},
-    {"date": "2022-04-25", "event": "Mandiant publishes INDUSTROYER.V2 analysis."}
+    {
+      "date": "2022-02",
+      "event": "Initial compromise of the energy company (CERT-UA)."
+    },
+    {
+      "date": "2022-03-23",
+      "event": "Industroyer2 sample compile timestamp."
+    },
+    {
+      "date": "2022-04-08",
+      "event": "Scheduled execution time of Industroyer2 (16:10 UTC) and CaddyWiper (16:20 UTC); attack prevented."
+    },
+    {
+      "date": "2022-04-12",
+      "event": "CERT-UA and ESET publish findings."
+    },
+    {
+      "date": "2022-04-25",
+      "event": "Mandiant publishes INDUSTROYER.V2 analysis."
+    }
   ],
   "relations": [
-    {"target": "industroyer-2016", "type": "code-lineage", "note": "Industroyer2 was built from the Industroyer/CrashOverride source code."},
-    {"target": "ukraine-grid-2015", "type": "successor", "note": "Third known Sandworm attempt to black out Ukrainian electricity."},
-    {"target": "ukraine-wipers-2022", "type": "same-campaign", "note": "CaddyWiper deployed alongside Industroyer2."}
+    {
+      "target": "industroyer-2016",
+      "type": "code-lineage",
+      "note": "Industroyer2 was built from the Industroyer/CrashOverride source code."
+    },
+    {
+      "target": "ukraine-grid-2015",
+      "type": "successor",
+      "note": "Third known Sandworm attempt to black out Ukrainian electricity."
+    },
+    {
+      "target": "ukraine-wipers-2022",
+      "type": "same-campaign",
+      "note": "CaddyWiper deployed alongside Industroyer2."
+    }
   ],
   "notable_facts": [
     "Industroyer2 contained hard-coded IP addresses of specific substation devices, implying detailed reconnaissance.",
@@ -118,14 +440,60 @@
     "Claimed population at risk (~2 million) comes from Ukrainian officials and is unverified."
   ],
   "sources": [
-    {"title": "Industroyer2: Industroyer reloaded", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/", "type": "vendor-report", "date": "2022-04-12", "supports": ["tooling", "attribution", "kill_chain", "timeline"]},
-    {"title": "Cyberattack by Sandworm group (UAC-0082) on energy facilities of Ukraine using malware INDUSTROYER2 and CADDYWIPER (CERT-UA#4435)", "publisher": "CERT-UA", "url": "https://cert.gov.ua/article/39518", "type": "government", "date": "2022-04-12", "supports": ["attribution", "kill_chain", "impact"]},
-    {"title": "INDUSTROYER.V2: Old Malware Learns New Tricks", "publisher": "Mandiant", "url": "https://cloud.google.com/blog/topics/threat-intelligence/industroyer-v2-old-malware-new-tricks", "type": "vendor-report", "date": "2022-04-25", "supports": ["tooling"]},
-    {"title": "Industroyer2 Variant Surfaces in Foiled Attack Against Ukraine Electricity Provider", "publisher": "Claroty Team82", "url": "https://www.claroty.com/team82/blog/industroyer2-variant-surfaces-in-foiled-attack-against-ukraine-electricity-provider", "type": "vendor-report", "date": "2022-04", "supports": ["tooling"]}
+    {
+      "title": "Industroyer2: Industroyer reloaded",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/",
+      "type": "vendor-report",
+      "date": "2022-04-12",
+      "supports": [
+        "tooling",
+        "attribution",
+        "kill_chain",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Cyberattack by Sandworm group (UAC-0082) on energy facilities of Ukraine using malware INDUSTROYER2 and CADDYWIPER (CERT-UA#4435)",
+      "publisher": "CERT-UA",
+      "url": "https://cert.gov.ua/article/39518",
+      "type": "government",
+      "date": "2022-04-12",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "impact"
+      ]
+    },
+    {
+      "title": "INDUSTROYER.V2: Old Malware Learns New Tricks",
+      "publisher": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/industroyer-v2-old-malware-new-tricks",
+      "type": "vendor-report",
+      "date": "2022-04-25",
+      "supports": [
+        "tooling"
+      ]
+    },
+    {
+      "title": "Industroyer2 Variant Surfaces in Foiled Attack Against Ukraine Electricity Provider",
+      "publisher": "Claroty Team82",
+      "url": "https://www.claroty.com/team82/blog/industroyer2-variant-surfaces-in-foiled-attack-against-ukraine-electricity-provider",
+      "type": "vendor-report",
+      "date": "2022-04",
+      "supports": [
+        "tooling"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Victim name and initial access not disclosed", "Whether partial effects occurred is unclear"],
+    "gaps": [
+      "Victim name and initial access not disclosed",
+      "Whether partial effects occurred is unclear",
+      "Attack chain: built from ESET (source 0) and Mandiant (source 2); the CERT-UA advisory (source 1) could not be rendered by the fetcher, so its Feb 2022 initial-compromise statement is unverified here",
+      "Attack chain: IEC-104 breaker-opening effect is inferred; Mandiant notes IOA meanings are vendor/user specific"
+    ],
     "last_reviewed": "2026-11-30"
   }
 }

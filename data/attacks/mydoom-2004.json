@@ -122,7 +122,10 @@
         "role": "Follow-on worm propagating via MyDoom backdoors (Feb 2004)"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {"id": "tech-user-executed-email-attachment", "name": "User-executed executable attachment in email, no vulnerability exploited", "vendor": "Microsoft", "product": "Windows / mail clients", "zero_day": false},
+      {"id": "tech-kazaa-shared-folder", "name": "KaZaA shared-folder copies under innocuous names", "product": "KaZaA P2P client", "zero_day": false}
+    ],
     "infrastructure_notes": "No exploit; relied on user execution. MyDoom.A programmed to stop spreading on 12 Feb 2004 while leaving the backdoor active."
   },
   "impact": {
@@ -211,6 +214,240 @@
     "Whether the SCO DDoS reflected anti-SCO sentiment from the Linux community or was a distraction by spam-botnet operators is unresolved.",
     "Infection counts vary widely between vendors (hundreds of thousands to millions)."
   ],
+  "attack_chain": {
+    "summary": "MyDoom needed no vulnerability: it mailed itself as an executable attachment (.exe, .scr, .pif, .cmd or .bat, possibly zipped) under mail-error-looking subjects, harvested addresses from files on each infected host and forged the sender, and copied itself into KaZaA shared folders. Run by the user, it installed a copy in the Windows system folder with a Run-key entry and dropped a backdoor component that opened a range of TCP ports, allowing the host to be used as a proxy or to run uploaded programs. Every host was also preprogrammed to flood www.sco.com from 1 February 2004 (MyDoom.B added microsoft.com and edited the hosts file to block antivirus sites), and to stop mass-mailing after 12 February while keeping the backdoor. Doomjuice then used the 3127 backdoor on MyDoom.A hosts for a second-stage infection.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Email as mail delivery error with executable attachment",
+        "description": "Infected messages carry an attachment with a generic name such as body, doc, text, document, data, file, readme or message, with extension .exe, .bat, .scr, .cmd or .pif (or inside a zip). Subjects include 'hello', 'Error' and 'Returned mail'; bodies are random characters or a short message like 'test'. Sender addresses are forged.",
+        "techniques": [
+          "T1566.001",
+          "T1204.002"
+        ],
+        "uses": [
+          "mydoom",
+          "tech-user-executed-email-attachment"
+        ],
+        "layer": "email-collaboration",
+        "when": "2004-01-26 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "KaZaA shared-folder copies",
+        "description": "MyDoom also copies itself into KaZaA shared folders under innocuous-sounding names, so peers downloading files run it. US-CERT notes this is a common method for building networks of DDoS agents.",
+        "techniques": [
+          "T1091"
+        ],
+        "uses": [
+          "mydoom",
+          "tech-kazaa-shared-folder"
+        ],
+        "layer": "email-collaboration",
+        "when": "2004-01-26 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "Install copy and Run-key",
+        "description": "The worm installs a copy in the Windows system folder and registers it to run at startup. MyDoom.B per US-CERT drops explorer.exe and ctfmon.dll in system32 (names similar to legitimate files) and adds an 'Explorer' value in HKLM\\...\\Run pointing at C:\\WINDOWS\\system32\\explorer.exe.",
+        "techniques": [
+          "T1547.001",
+          "T1036.005"
+        ],
+        "uses": [
+          "mydoom"
+        ],
+        "layer": "endpoint-os",
+        "when": "2004-01-26 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "collection",
+        "title": "Harvest addresses from local files",
+        "description": "The worm collects recipient addresses from address books and from certain files on disk, then uses its own mailing routine; this gives mails a plausible known recipient list and a forged sender, which also generated bounce storms.",
+        "techniques": [
+          "T1114.001",
+          "T1534"
+        ],
+        "uses": [
+          "mydoom"
+        ],
+        "layer": "email-collaboration",
+        "when": "2004-01-26 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          3
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "command-and-control",
+        "title": "Backdoor proxy on TCP ports",
+        "description": "MyDoom drops a component that opens a range of TCP ports (3127-3198 per the file's existing kill_chain; Doomjuice confirms 3127), letting a remote attacker use the host as a proxy or upload and run programs. This became the spam-relay/botnet base.",
+        "techniques": [
+          "T1090",
+          "T1105",
+          "T1584.005"
+        ],
+        "uses": [
+          "mydoom"
+        ],
+        "layer": "endpoint-os",
+        "when": "2004-01-26 onward",
+        "amplifier": true,
+        "amplifier_note": "Backdoor kept access alive after the mail worm itself stopped on 12 Feb",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "defense-evasion",
+        "title": "Hosts file edit to block AV sites",
+        "description": "MyDoom.B overwrote the Windows hosts file so lookups for antivirus vendor sites (and some others) pointed to 0.0.0.0; an infected hosts file shows multiple lines beginning with 0.0.0.0.",
+        "techniques": [
+          "T1562.001",
+          "T1565.001"
+        ],
+        "uses": [
+          "mydoom"
+        ],
+        "layer": "endpoint-os",
+        "when": "2004-01-28 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Scheduled DDoS against SCO (A) and Microsoft (B)",
+        "description": "Infected hosts were programmed to start a denial-of-service attack on www.sco.com on 1 February 2004 and the worm stopped spreading after 12 February without uninstalling itself. MyDoom.B added www.microsoft.com (3 February per the file's timeline). SCO's site was knocked offline.",
+        "techniques": [
+          "T1498.001"
+        ],
+        "uses": [
+          "mydoom"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2004-02-01 to 02-12",
+        "amplifier": true,
+        "amplifier_note": "Hard-coded date and target allowed a coordinated flood without any C&C server",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "propagation",
+        "title": "Doomjuice via the MyDoom backdoor",
+        "description": "Doomjuice (MyDoom.C, found 9 Feb 2004) scans random IPs for open TCP/3127 on MyDoom.A hosts, sends a crafted package so that host runs it, copies itself as intrenat.exe with 'Gremlin' Run keys, floods microsoft.com with 16-96 threads after 8 Feb and drops the MyDoom.A source in sync-src-1.00.tbz.",
+        "techniques": [
+          "T1210",
+          "T1105"
+        ],
+        "uses": [
+          "doomjuice",
+          "mydoom"
+        ],
+        "layer": "endpoint-os",
+        "when": "2004-02-09 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Social engineering + mail harvesting + KaZaA",
+        "components": [
+          "mydoom",
+          "tech-user-executed-email-attachment",
+          "tech-kazaa-shared-folder"
+        ],
+        "why_it_worked": "Fake bounce-style mails with generic file names plus P2P copies reached users who would not open a love letter, while local address harvesting and forged senders spread it through contact graphs; no vulnerability meant patching offered no protection."
+      },
+      {
+        "name": "Backdoor + hard-coded DDoS",
+        "components": [
+          "mydoom",
+          "doomjuice"
+        ],
+        "why_it_worked": "The backdoor on 3127+ gave remote control and a second-stage vector for Doomjuice, while the embedded SCO/Microsoft schedule meant the flood worked even after the mail spread had stopped."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "No vulnerability to patch",
+        "explanation": "The worm relied purely on users running executable attachments disguised as mail errors.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Address harvesting from local files",
+        "explanation": "Spread along real contact lists, forged senders and random subjects defeated simple subject-line filters.",
+        "stages": [
+          1,
+          4
+        ]
+      },
+      {
+        "factor": "Backdoor survives the worm's stop date",
+        "explanation": "Mass-mailing stopped on 12 February but the backdoor remained, enabling later spam relay and Doomjuice.",
+        "stages": [
+          5,
+          8
+        ]
+      },
+      {
+        "factor": "Hard-coded date-triggered DDoS",
+        "explanation": "Coordinated flood without live C&C and a built-in kill date to limit exposure.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Blocking of AV vendor sites (B)",
+        "explanation": "Hosts-file edits slowed removal.",
+        "stages": [
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Mail gateways allowing .exe/.scr/.pif/.cmd/.bat and zipped executables from outside",
+      "User awareness of 'mail delivery' lures",
+      "P2P software (KaZaA) permitted on corporate hosts",
+      "No egress filtering of the backdoor port range or SMTP from workstations",
+      "No integrity monitoring of the hosts file"
+    ]
+  },
   "sources": [
     {
       "title": "US-CERT Alert SA04-028A: W32/MyDoom.B Virus",
@@ -244,13 +481,17 @@
         "impact.effects",
         "attribution.notes"
       ]
-    }
+    },
+    {"title": "F-Secure Virus Description: Mydoom (Novarg)", "publisher": "F-Secure", "url": "https://www.f-secure.com/v-descs/novarg.shtml", "type": "vendor-report", "supports": ["attack_chain"]},
+    {"title": "F-Secure Virus Description: Doomjuice (Mydoom.C)", "publisher": "F-Secure", "url": "https://www.f-secure.com/v-descs/doomjuice.shtml", "type": "vendor-report", "supports": ["attack_chain"]}
   ],
   "data_quality": {
     "confidence": "medium",
     "gaps": [
       "No credible damage figure.",
-      "Backdoor port range and 'andy' string from vendor write-ups recalled, not re-fetched."
+      "Backdoor port range and 'andy' string from vendor write-ups recalled, not re-fetched.",
+      "Attack chain: backdoor port range (3127-3198), 'andy' text, shimgapi.dll/TaskMon and exact DoS mechanics come from the existing file and were not verified in the F-Secure/US-CERT pages read (F-Secure says only 'a range of TCP ports'; Doomjuice page confirms port 3127; SA04-028A page confirms ctfmon.dll/explorer.exe for MyDoom.B)",
+      "Attack chain: how many SCO requests/infected hosts actually took part in the 1 February flood is not documented in the sources read"
     ],
     "last_reviewed": "2026-11-30"
   }

@@ -144,7 +144,14 @@
     ]
   },
   "tooling": {
-    "malware": [],
+    "malware": [
+      {
+        "id": "titan-rain-trojan",
+        "name": "Unnamed trojan (DoD alert, Nov 2003)",
+        "kind": "rat-backdoor",
+        "role": "Trojan allowing remote control of penetrated DoD hosts; family never publicly identified"
+      }
+    ],
     "vulnerabilities": [],
     "infrastructure_notes": "Traffic traced to three routers in Guangdong province serving as first internet hop from a local network."
   },
@@ -290,8 +297,117 @@
   "data_quality": {
     "confidence": "medium",
     "gaps": [
-      "Technical tooling never publicly documented."
+      "Technical tooling never publicly documented.",
+      "attack_chain: initial access vector and exact tools were not disclosed in the sources read (TIME, CFR); chain stages 1 and 3 are assessed from the DoD alert as reported by TIME."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Titan Rain intrusions hit defense contractors, military bases, labs and NASA starting around September 2003. Per TIME, each intrusion lasted about 10 to 30 minutes: the attackers took over a hidden part of the disk, zipped as many files as possible, sent the archives through waypoints in South Korea, Hong Kong or Taiwan, erased their traces and left a nearly undetectable beacon for re-entry. Sandia analyst Shawn Carpenter followed the traffic to three routers in Guangdong. Entry method and malware were never publicly documented.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Compromise of defense and lab networks (vector undisclosed)",
+        "description": "A Nov 2003 DoD alert said hundreds of DoD systems had been penetrated by a trojan program that could allow control or shutdown. How the trojan arrived is not disclosed.",
+        "uses": [
+          "titan-rain-trojan"
+        ],
+        "layer": "endpoint-os",
+        "when": "2003-09 onward",
+        "confidence": "assessed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Beacon for re-entry",
+        "description": "Intruders left a nearly undetectable beacon so they could re-enter the machine at will.",
+        "techniques": [
+          "T1543"
+        ],
+        "uses": [
+          "titan-rain-trojan"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "collection",
+        "title": "Rapid hidden-partition staging and zip",
+        "description": "Each intrusion took about 10 to 30 minutes; they took over a hidden section of the disk and compressed as many files as possible, mainly unclassified but export-controlled data (e.g. Redstone Arsenal helicopter mission-planning specs, FalconView 3.2, NASA Mars Reconnaissance Orbiter schematics).",
+        "techniques": [
+          "T1074.001",
+          "T1560"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "exfiltration",
+        "title": "Relay through South Korea, Hong Kong, Taiwan",
+        "description": "Archives were sent to way stations (zombie servers) in South Korea, Hong Kong or Taiwan before being moved on to mainland China.",
+        "techniques": [
+          "T1090"
+        ],
+        "layer": "internet-infrastructure",
+        "amplifier": true,
+        "amplifier_note": "Multi-country relays obscured origin and complicated law-enforcement response.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "Trace erasure",
+        "description": "The attackers erased traces after each operation and made no wrong keystrokes, in Carpenter's account, suggesting scripted or practised operations.",
+        "techniques": [
+          "T1070"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [],
+    "amplifiers": [
+      {
+        "factor": "Speed and scripted precision",
+        "explanation": "10-30 minute operations left little time for defenders to react.",
+        "stages": [
+          3,
+          5
+        ]
+      },
+      {
+        "factor": "Unclassified networks holding export-controlled data",
+        "explanation": "Contractor and lab networks had weaker controls than classified systems, yet held valuable material.",
+        "stages": [
+          1,
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No detection of persistent beacons",
+      "Sensitive export-controlled data on poorly monitored unclassified systems",
+      "Weak coordination between private-sector analysts and law enforcement (Carpenter was fired for sharing with FBI)"
+    ]
   }
 }

@@ -1,49 +1,134 @@
 {
   "id": "kudankulam-2019",
   "name": "Kudankulam Nuclear Power Plant DTrack intrusion",
-  "aliases": ["KKNPP cyberattack", "Kudankulam malware incident"],
+  "aliases": [
+    "KKNPP cyberattack",
+    "Kudankulam malware incident"
+  ],
   "summary": "In 2019 a variant of DTrack, a backdoor associated with North Korea's Lazarus Group, was found on the administrative network of the Kudankulam Nuclear Power Plant in Tamil Nadu, India's largest nuclear plant. CERT-In alerted the operator NPCIL on 4 September 2019 after analyst Pukhraj Singh relayed a third-party tip that Kudankulam and the Indian Space Research Organisation had been targeted. After a public denial on 29 October, NPCIL confirmed on 30 October that malware was found on an internet-connected administrative computer and said the reactor control network was isolated and unaffected.",
   "why_it_matters": "A rare publicly confirmed intrusion into a nuclear power operator's network, by a state-linked espionage toolkit, in a country with nuclear weapons. The botched denial-then-admission exposed weaknesses in Indian critical-infrastructure incident disclosure and spurred debate on air-gap assumptions and nuclear-sector cyber governance in India.",
-  "dates": {"start": "2019", "end": "2019-09", "discovered": "2019-09-04", "disclosed": "2019-10-30", "precision": "approx"},
-  "categories": ["espionage"],
+  "dates": {
+    "start": "2019",
+    "end": "2019-09",
+    "discovered": "2019-09-04",
+    "disclosed": "2019-10-30",
+    "precision": "approx"
+  },
+  "categories": [
+    "espionage"
+  ],
   "attribution": {
     "actors": [
-      {"id": "lazarus", "name": "Lazarus Group (suspected)", "aliases": ["Andariel (suspected sub-group)"], "type": "nation-state", "sponsor_country": "KP", "mitre_group": "G0032"}
+      {
+        "id": "lazarus",
+        "name": "Lazarus Group (suspected)",
+        "aliases": [
+          "Andariel (suspected sub-group)"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "KP",
+        "mitre_group": "G0032"
+      }
     ],
     "confidence": "medium",
-    "attributed_by": ["Security researchers via DTrack malware-family overlap (Kaspersky tracks DTrack as Lazarus)", "Indian officials did not attribute"],
-    "motive": ["espionage"],
+    "attributed_by": [
+      "Security researchers via DTrack malware-family overlap (Kaspersky tracks DTrack as Lazarus)",
+      "Indian officials did not attribute"
+    ],
+    "motive": [
+      "espionage"
+    ],
     "notes": "Attribution rests on the DTrack malware family, which Kaspersky attributes to Lazarus and found targeting Indian financial institutions and research centres in 2019. A DTrack sample uploaded to VirusTotal reportedly contained hard-coded credentials for the KKNPP network, showing it was compiled for the target. The Indian government and NPCIL did not name an actor; Arms Control Today reports attribution was undetermined. Some researchers speculated about interest in India's thorium-based reactor research."
   },
   "geography": {
-    "origin_countries": ["KP"],
-    "target_countries": [{"country": "IN", "role": "primary", "note": "NPCIL Kudankulam; ISRO also reportedly targeted."}],
+    "origin_countries": [
+      "KP"
+    ],
+    "target_countries": [
+      {
+        "country": "IN",
+        "role": "primary",
+        "note": "NPCIL Kudankulam; ISRO also reportedly targeted."
+      }
+    ],
     "countries_affected_count": 1,
     "global": false
   },
   "targets": {
-    "sectors": ["nuclear", "energy-electric", "government", "education-research"],
+    "sectors": [
+      "nuclear",
+      "energy-electric",
+      "government",
+      "education-research"
+    ],
     "organizations": [
-      {"name": "Nuclear Power Corporation of India Ltd (NPCIL) - Kudankulam NPP", "country": "IN", "sector": "nuclear", "impact": "Malware on an administrative network computer; NPCIL says plant control systems unaffected."},
-      {"name": "Indian Space Research Organisation (ISRO)", "country": "IN", "sector": "government", "impact": "Reportedly targeted (Pukhraj Singh's alert); no confirmed details."}
+      {
+        "name": "Nuclear Power Corporation of India Ltd (NPCIL) - Kudankulam NPP",
+        "country": "IN",
+        "sector": "nuclear",
+        "impact": "Malware on an administrative network computer; NPCIL says plant control systems unaffected."
+      },
+      {
+        "name": "Indian Space Research Organisation (ISRO)",
+        "country": "IN",
+        "sector": "government",
+        "impact": "Reportedly targeted (Pukhraj Singh's alert); no confirmed details."
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["endpoint-os", "identity-auth"],
+  "layers": [
+    "endpoint-os",
+    "identity-auth"
+  ],
   "kill_chain": {
-    "initial_access": ["Unknown; possibly phishing of a user on the administrative network (speculative)"],
-    "propagation": ["Claims by Singh of domain-controller-level access on the administrative network; NPCIL acknowledged only one infected internet-connected computer"],
-    "persistence": ["DTrack RAT"],
-    "payload_effect": ["Reconnaissance and data collection (keylogging, browser history, host/network info, file listing)"],
-    "mitre_techniques": ["T1056.001", "T1082", "T1016", "T1083", "T1005", "T1560", "T1071.002"]
+    "initial_access": [
+      "Unknown; possibly phishing of a user on the administrative network (speculative)"
+    ],
+    "propagation": [
+      "Claims by Singh of domain-controller-level access on the administrative network; NPCIL acknowledged only one infected internet-connected computer"
+    ],
+    "persistence": [
+      "DTrack RAT"
+    ],
+    "payload_effect": [
+      "Reconnaissance and data collection (keylogging, browser history, host/network info, file listing)"
+    ],
+    "mitre_techniques": [
+      "T1056.001",
+      "T1082",
+      "T1016",
+      "T1083",
+      "T1005",
+      "T1560",
+      "T1071.002"
+    ]
   },
   "tooling": {
-    "malware": [{"id": "dtrack", "name": "DTrack", "kind": "rat-backdoor", "role": "Espionage backdoor", "mitre_software": "S0567"}],
-    "vulnerabilities": [],
+    "malware": [
+      {
+        "id": "dtrack",
+        "name": "DTrack",
+        "kind": "rat-backdoor",
+        "role": "Espionage backdoor",
+        "mitre_software": "S0567"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "tech-hardcoded-domain-admin-staging",
+        "name": "Domain-admin credentials reused over SMB admin shares for staging"
+      }
+    ],
     "infrastructure_notes": "Sample reportedly compiled with hard-coded local credentials and IPs of the KKNPP network."
   },
   "impact": {
-    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "None reported."},
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "None reported."
+    },
     "ransom_paid_usd": null,
     "stolen_usd": null,
     "systems_affected": 1,
@@ -59,27 +144,288 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 0, "physical": 0, "scale": 1, "societal": 1, "strategic": 2, "novelty": 2},
+    "dimensions": {
+      "economic": 0,
+      "physical": 0,
+      "scale": 1,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 2
+    },
     "rationale": "Economic 0: none reported. Physical 0: control network reportedly untouched. Scale 1: one large operator (plus ISRO). Societal 1: public concern about nuclear safety; no service effect. Strategic 2: notable national policy debate and nuclear cyber governance scrutiny, no sanctions. Novelty 2: target-tailored espionage implant inside a nuclear operator - notable but not a new technique."
   },
-  "response": {"indictments": [], "sanctions": [], "policy_changes": ["DAE/NPCIL investigation and review of network segregation; cited in later Indian national cybersecurity strategy discussions."], "takedowns": []},
+  "response": {
+    "indictments": [],
+    "sanctions": [],
+    "policy_changes": [
+      "DAE/NPCIL investigation and review of network segregation; cited in later Indian national cybersecurity strategy discussions."
+    ],
+    "takedowns": []
+  },
   "timeline": [
-    {"date": "2019-09-03", "event": "Pukhraj Singh alerts India's National Cyber Coordination Centre that KKNPP and ISRO were targeted."},
-    {"date": "2019-09-04", "event": "CERT-In informs NPCIL of the malware."},
-    {"date": "2019-09-23", "event": "Kaspersky publishes 'Hello! My name is Dtrack' on Indian-focused DTrack campaigns."},
-    {"date": "2019-10-28", "event": "VirusTotal sample and Singh tweets bring the incident to public attention."},
-    {"date": "2019-10-29", "event": "KKNPP official denies any cyberattack on the plant control system."},
-    {"date": "2019-10-30", "event": "NPCIL confirms malware on an administrative network computer."}
+    {
+      "date": "2019-09-03",
+      "event": "Pukhraj Singh alerts India's National Cyber Coordination Centre that KKNPP and ISRO were targeted."
+    },
+    {
+      "date": "2019-09-04",
+      "event": "CERT-In informs NPCIL of the malware."
+    },
+    {
+      "date": "2019-09-23",
+      "event": "Kaspersky publishes 'Hello! My name is Dtrack' on Indian-focused DTrack campaigns."
+    },
+    {
+      "date": "2019-10-28",
+      "event": "VirusTotal sample and Singh tweets bring the incident to public attention."
+    },
+    {
+      "date": "2019-10-29",
+      "event": "KKNPP official denies any cyberattack on the plant control system."
+    },
+    {
+      "date": "2019-10-30",
+      "event": "NPCIL confirms malware on an administrative network computer."
+    }
   ],
   "relations": [],
-  "notable_facts": ["NPCIL's initial denial addressed the reactor control system, which was not what the reports claimed was infected."],
-  "disputed": ["Extent of compromise: Singh alleged domain-controller access; NPCIL stated only one PC was infected.", "Attribution to North Korea rests on malware-family overlap only."],
-  "sources": [
-    {"title": "Cyberattack Hits Indian Nuclear Plant", "publisher": "Arms Control Association (Arms Control Today)", "url": "https://www.armscontrol.org/act/2019-12/news/cyberattack-hits-indian-nuclear-plant", "type": "journalism", "date": "2019-12", "supports": ["timeline", "attribution", "targets.organizations"]},
-    {"title": "Malware Discovered at Nuclear Plant in India", "publisher": "POWER Magazine", "url": "https://www.powermag.com/malware-discovered-at-nuclear-plant-in-india/", "type": "journalism", "date": "2019-11", "supports": ["tooling", "timeline"]},
-    {"title": "NPCIL admits to presence of malware in Kudankulam plant", "publisher": "Deccan Herald", "url": "https://www.deccanherald.com/india/npcil-admits-to-presence-of-malware-in-kudankulam-plant-772079.html", "type": "journalism", "date": "2019-10-30", "supports": ["dates.disclosed"]},
-    {"title": "Hello! My name is Dtrack", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/my-name-is-dtrack/93338/", "type": "vendor-report", "date": "2019-09-23", "supports": ["tooling.malware", "attribution"]},
-    {"title": "Dtrack, Software S0567", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0567/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
+  "notable_facts": [
+    "NPCIL's initial denial addressed the reactor control system, which was not what the reports claimed was infected."
   ],
-  "data_quality": {"confidence": "medium", "gaps": ["NPCIL press release PDF no longer online.", "Hard-coded credential claim from researcher reporting, not re-verified.", "Initial access unknown."], "last_reviewed": "2026-11-30"}
+  "disputed": [
+    "Extent of compromise: Singh alleged domain-controller access; NPCIL stated only one PC was infected.",
+    "Attribution to North Korea rests on malware-family overlap only."
+  ],
+  "sources": [
+    {
+      "title": "Cyberattack Hits Indian Nuclear Plant",
+      "publisher": "Arms Control Association (Arms Control Today)",
+      "url": "https://www.armscontrol.org/act/2019-12/news/cyberattack-hits-indian-nuclear-plant",
+      "type": "journalism",
+      "date": "2019-12",
+      "supports": [
+        "timeline",
+        "attribution",
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Malware Discovered at Nuclear Plant in India",
+      "publisher": "POWER Magazine",
+      "url": "https://www.powermag.com/malware-discovered-at-nuclear-plant-in-india/",
+      "type": "journalism",
+      "date": "2019-11",
+      "supports": [
+        "tooling",
+        "timeline"
+      ]
+    },
+    {
+      "title": "NPCIL admits to presence of malware in Kudankulam plant",
+      "publisher": "Deccan Herald",
+      "url": "https://www.deccanherald.com/india/npcil-admits-to-presence-of-malware-in-kudankulam-plant-772079.html",
+      "type": "journalism",
+      "date": "2019-10-30",
+      "supports": [
+        "dates.disclosed"
+      ]
+    },
+    {
+      "title": "Hello! My name is Dtrack",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/my-name-is-dtrack/93338/",
+      "type": "vendor-report",
+      "date": "2019-09-23",
+      "supports": [
+        "tooling.malware",
+        "attribution"
+      ]
+    },
+    {
+      "title": "Dtrack, Software S0567",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0567/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques"
+      ]
+    },
+    {
+      "title": "Dtrack RAT found at Kudankulam: analysis",
+      "publisher": "K7 Computing Labs",
+      "url": "https://labs.k7computing.com/?p=19305",
+      "type": "vendor-report",
+      "date": "2019-11",
+      "supports": [
+        "tooling.malware",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Dtrack APT malware found in nuclear power plant",
+      "publisher": "Cyberbit",
+      "url": "https://www.cyberbit.com/endpoint-security/dtrack-apt-malware-found-in-nuclear-power-plant/",
+      "type": "vendor-report",
+      "date": "2019-11",
+      "supports": [
+        "tooling.malware",
+        "kill_chain"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "medium",
+    "gaps": [
+      "NPCIL press release PDF no longer online.",
+      "Hard-coded credential claim from researcher reporting, not re-verified.",
+      "Initial access unknown.",
+      "NPCIL and Kudankulam statements contradict each other on 29-30 Oct; Singh's 'domain controller-level access' claim is disputed by plant officials and unverified.",
+      "K7 describes the hard-coded KKNPP\\administrator link as the main tie of the sample to the plant, and calls it 'allegedly' related; the Arms Control Today article does not name DTrack.",
+      "Initial access, persistence and who received the staged data are unknown; Cyberbit and K7 analysed a single sample.",
+      "Rappler suggested the infection could be accidental (not opened); Cyberbit and K7 read it as targeted."
+    ],
+    "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "A DTrack-family backdoor sample with the hard-coded account KKNPP\\administrator and internal IPs was found on the Kudankulam administrative network; NPCIL says one internet-connected administrative PC was affected and the reactor control network is isolated. Public analysis shows a stripped-down collector that harvests network, process and browser data, lists files, packs them in a password-protected zip and copies them to an internal staging share using hard-coded domain-admin credentials. The hard-coded credentials and IPs indicate that the operators already held a foothold and credentials, so this appears to be a later phase; the initial access is unknown.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Foothold on the administrative network (vector unknown)",
+        "description": "The access path was not published. Cyberbit judged the hard-coded credentials and internal IPs mean this was probably a second phase after a prior foothold. NPCIL said the malware was found on a personal computer connected to the internet servers of the administrative network. Singh's claim of 'domain controller-level access' was called false by plant officials and Singh later said he did not know whether OT was compromised.",
+        "techniques": [
+          "T1078"
+        ],
+        "layer": "enterprise-application",
+        "when": "by 2019-09-04",
+        "confidence": "assessed",
+        "source_refs": [
+          1,
+          0,
+          6
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "execution",
+        "title": "DTrack variant runs on the host",
+        "description": "DTrack droppers normally carry an encrypted overlay payload and hollow a System32 process (Kaspersky), but the Kudankulam sample was analysed unpacked with the RAT capabilities stripped down; its persistence method is not described. K7 notes the sample shares 'CCS_'-prefixed API strings with earlier DTrack and waits about 10 seconds as a weak anti-sandbox check.",
+        "techniques": [
+          "T1055.012",
+          "T1497.003"
+        ],
+        "uses": [
+          "dtrack"
+        ],
+        "layer": "endpoint-os",
+        "when": "by 2019-09-04",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          6,
+          5
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "discovery",
+        "title": "Host and network reconnaissance",
+        "description": "The sample builds an 8-hex-character machine ID from registered owner/organization, install date, computer name and MACs, runs ipconfig /all, tasklist, netstat and netsh, and probes four internal IPs (172.22.22.156, 10.2.114.1, 172.22.22.5, 10.2.4.1), logging results in browser.his.",
+        "techniques": [
+          "T1016",
+          "T1057",
+          "T1049",
+          "T1082"
+        ],
+        "uses": [
+          "dtrack"
+        ],
+        "layer": "enterprise-application",
+        "when": "2019-09",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "collection",
+        "title": "Browser history and file inventories",
+        "description": "Chrome and Firefox History databases are copied to a temp file and queried via SQLite; file listings (name, size, modified date) are made for each removable, fixed and network volume and zipped with a hard-coded password.",
+        "techniques": [
+          "T1217",
+          "T1083",
+          "T1560.001"
+        ],
+        "uses": [
+          "dtrack"
+        ],
+        "layer": "endpoint-os",
+        "when": "2019-09",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5,
+          3
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "exfiltration",
+        "title": "Archive moved to an internal share with hard-coded admin credentials",
+        "description": "The result archive (~$[ID]MT.tmp) is copied with `net use` and `move` to \\\\10.38.1.35\\C$\\Windows\\Temp\\MpLogs using hard-coded domain-administrator credentials. No external C2 is described in either analysis, so the data went to an internal staging host from which another tool would have to carry it out.",
+        "techniques": [
+          "T1021.002",
+          "T1074.002"
+        ],
+        "uses": [
+          "dtrack"
+        ],
+        "layer": "enterprise-application",
+        "when": "2019-09",
+        "amplifier": true,
+        "amplifier_note": "Valid domain-admin credentials already in the attackers' hands imply earlier credential theft and broad access on the administrative network.",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Prior domain-admin credentials + stripped DTrack collector",
+        "components": [
+          "dtrack",
+          "tech-hardcoded-domain-admin-staging"
+        ],
+        "why_it_worked": "The operators embedded working credentials and internal addresses, so the tool needed no exploits or external C2; it used legitimate SMB administrative shares."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Domain-admin access on the administrative network",
+        "explanation": "Embedded domain-admin credentials show the actor could write to hosts via admin shares; reach was limited by the isolation of the control network.",
+        "stages": [
+          1,
+          5
+        ]
+      },
+      {
+        "factor": "Delayed and contradictory disclosure",
+        "explanation": "A VirusTotal sample surfaced on 27-28 October; the plant denied any attack on 29 October and NPCIL confirmed malware on 30 October, nearly two months after CERT-In's 4 September notice.",
+        "stages": [
+          1
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Internet-connected PCs on an administrative network holding domain-admin-level credentials",
+      "Admin shares (C$) reachable between hosts",
+      "No egress or lateral-movement alerting; infection found only after a third-party tip",
+      "Public denial before investigation completed"
+    ]
+  }
 }

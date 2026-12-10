@@ -49,7 +49,8 @@
   "tooling": {
     "malware": [
       {"id": "blaster", "name": "Blaster / MSBlast / Lovsan", "kind": "worm", "role": "Self-propagating RPC worm with DDoS payload"},
-      {"id": "welchia", "name": "Welchia / Nachi", "kind": "worm", "role": "Counter-worm (from 18 Aug 2003) that removed Blaster and patched, but itself flooded networks"}
+      {"id": "welchia", "name": "Welchia / Nachi", "kind": "worm", "role": "Counter-worm (from 18 Aug 2003) that removed Blaster and patched, but itself flooded networks"},
+      {"id": "dcom-c-exploit", "name": "dcom.c public exploit (July 2003)", "kind": "exploit", "role": "Public DCOM RPC exploit posted to Full Disclosure; Blaster copied its code and its TCP/4444 backdoor-and-fetch mechanism"}
     ],
     "vulnerabilities": [
       {"id": "CVE-2003-0352", "name": "DCOM RPC interface buffer overflow (MS03-026)", "vendor": "Microsoft", "product": "Windows NT 4.0 / 2000 / XP / Server 2003", "zero_day": false}
@@ -106,6 +107,229 @@
     "Speculation (including by Bruce Schneier) that Blaster contributed to the 14 August 2003 Northeast blackout by degrading FirstEnergy's systems was not supported by the US–Canada Power System Outage Task Force.",
     "Infection total: 8 million (cleanup-tool runs) vs 16+ million (Windows Update detections, possible double counting)."
   ],
+  "attack_chain": {
+    "summary": "Blaster reused the public dcom.c exploit for the DCOM RPC interface overflow (CVE-2003-0352, MS03-026, patched 16 July) almost verbatim: scan TCP/135, send an RPC bind plus the overflow request, get a shell on TCP/4444, then command the new host to pull msblast.exe from the sender over TFTP (UDP/69). Each host picked a starting address (60% random, 40% local /16), ran 20 threads over sequential addresses, chose a Windows 2000 or XP offset (80% XP bias) and persisted via a 'windows auto update' Run key. The exploit often crashed the RPC service, causing shutdown/reboot loops that also betrayed infection, and on 16 August the worm started a SYN flood on windowsupdate.com. More than 100,000 systems were infected in the first week; Welchia/Nachi counter-worm traffic later added further network disruption.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Patch and public exploit appear",
+        "description": "Microsoft released MS03-026 on 16 July 2003 (vulnerability reported by Last Stage of Delirium); a working public exploit dcom.c was posted to Full Disclosure in late July, with scattered reuse over several weeks before Blaster.",
+        "techniques": [
+          "T1588.006"
+        ],
+        "uses": [
+          "CVE-2003-0352",
+          "dcom-c-exploit"
+        ],
+        "layer": "os-kernel",
+        "when": "2003-07-16 to 08-10",
+        "amplifier": true,
+        "amplifier_note": "Weaponisable exploit published within weeks, four weeks before Blaster",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "propagation",
+        "title": "Start address selection and scanning",
+        "description": "On launch the worm picks a start address in its local /16, draws a random number to choose between that local address and a completely random one (60% random), and randomly chooses an exploit offset for Windows 2000 or XP (80% XP). It scans 20 sequential addresses on TCP/135 with 20 threads, then the next 20, indefinitely. Poor seeding of the random generator (reseeded with milliseconds since boot) shows the author's weak grasp of PRNGs.",
+        "techniques": [
+          "T1046",
+          "T1210"
+        ],
+        "uses": [
+          "blaster"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2003-08-11 onward",
+        "amplifier": true,
+        "amplifier_note": "Local-/16 bias let one infected host quickly saturate the unfiltered network around it",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "DCOM RPC overflow on TCP/135",
+        "description": "On a successful connect to TCP/135 the worm sends an RPC bind then an RPC request containing the buffer overflow and exploit code. The vulnerable interface was reachable on Windows NT 4.0, 2000, XP and Server 2003; the exploit works for Win2k and XP offsets.",
+        "techniques": [
+          "T1210"
+        ],
+        "uses": [
+          "blaster",
+          "CVE-2003-0352"
+        ],
+        "layer": "os-kernel",
+        "when": "2003-08-11 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "execution",
+        "title": "Backdoor shell on TCP/4444 and TFTP fetch",
+        "description": "The exploit opens a shell listener on TCP/4444. The infecting host connects to it and issues a TFTP GET so the new host downloads the worm binary (msblast.exe, ~6 KB UPX-packed) from a TFTP server on the infecting host over UDP/69 and runs it.",
+        "techniques": [
+          "T1105",
+          "T1059.003"
+        ],
+        "uses": [
+          "blaster"
+        ],
+        "layer": "endpoint-os",
+        "when": "2003-08-11 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "persistence",
+        "title": "'windows auto update' Run key",
+        "description": "msblast.exe adds the value 'windows auto update' under HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run, so the worm restarts on reboot and re-scans.",
+        "techniques": [
+          "T1547.001"
+        ],
+        "uses": [
+          "blaster"
+        ],
+        "layer": "endpoint-os",
+        "when": "2003-08-11 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "RPC crash and reboot loops",
+        "description": "The overflow and the scan load frequently crashed the RPC service on affected hosts (shutdown countdown / repeated reboots). This was the visible symptom for many users; in practice (inference) the reboot loop also hindered patching. Bailey et al. report average recovery costs of $299,579 per university over five weeks.",
+        "techniques": [
+          "T1529"
+        ],
+        "uses": [
+          "blaster"
+        ],
+        "layer": "endpoint-os",
+        "when": "2003-08-11 onward",
+        "amplifier": true,
+        "amplifier_note": "Crash/reboot loops were the visible symptom and plausibly hindered patching",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "SYN flood against windowsupdate.com",
+        "description": "On certain system dates the worm starts a DoS thread against windowsupdate.com (SYN flood on TCP/80). The ISC diary gives 16 August as the start; Microsoft removed the windowsupdate.com DNS record so the flood largely fizzled (file timeline).",
+        "techniques": [
+          "T1498.001"
+        ],
+        "uses": [
+          "blaster"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2003-08-16",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Welchia/Nachi counter-worm",
+        "description": "From 18 August Welchia used the same DCOM flaw, removed Blaster and tried to patch the host, but its own scanning and reboots caused significant network disruption. The Blaster worm itself was still infecting hosts a year later.",
+        "techniques": [
+          "T1210",
+          "T1046"
+        ],
+        "uses": [
+          "welchia",
+          "CVE-2003-0352"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2003-08-18 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          3
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Public exploit + remote shell + TFTP fetch",
+        "components": [
+          "dcom-c-exploit",
+          "blaster",
+          "CVE-2003-0352"
+        ],
+        "why_it_worked": "Copying a public exploit with its shell-and-fetch mechanism meant the worm needed no payload channel of its own: any infected host also became a TFTP server, so a single TCP/135 request was enough to infect a new one, and the worm required only TCP/135, TCP/4444 and UDP/69 to be reachable."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Patch gap of four weeks on a ubiquitous Windows service",
+        "explanation": "MS03-026 existed but was not deployed on many desktops; RPC/DCOM was listening on every Windows host.",
+        "stages": [
+          1,
+          3
+        ]
+      },
+      {
+        "factor": "Local /16 bias",
+        "explanation": "40% of targets were in the infected host's own /16, so an infected host concentrated its scanning on the network around it (inference: including intranets behind a perimeter).",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Reboot loops from RPC crashes",
+        "explanation": "Infected machines kept restarting, preventing users from patching and flooding networks with traffic.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Counter-worm collateral",
+        "explanation": "Welchia's scanning added further outages even as it tried to fix hosts.",
+        "stages": [
+          8
+        ]
+      },
+      {
+        "factor": "Scheduled flood against a patch-delivery site",
+        "explanation": "The DoS trigger targeted windowsupdate.com, the main route to the fix.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MS03-026 not applied within four weeks",
+      "TCP/135, TCP/4444 and UDP/69 not blocked at perimeters or between internal segments",
+      "Remote laptops allowed onto networks without patch/health checks",
+      "No ability to push patches to rebooting hosts; no outbound scan detection"
+    ]
+  },
   "sources": [
     {"title": "Microsoft Security Bulletin MS03-026: Buffer Overrun in RPC Interface Could Allow Code Execution", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2003/ms03-026", "type": "company-disclosure", "date": "2003-07-16", "supports": ["tooling.vulnerabilities"]},
     {"title": "Minneapolis Man Sentenced to Prison for Releasing Blaster Computer Worm Variant", "publisher": "US Department of Justice", "url": "https://www.justice.gov/archive/criminal/cybercrime/press-releases/2005/parsonSent.htm", "type": "court-indictment", "date": "2005-01-28", "supports": ["attribution", "response.indictments"]},
@@ -115,7 +339,7 @@
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["No reliable global cost estimate.", "Original author unidentified.", "IEEE S&P paper PDF retrieved but not machine-parsed; figure taken from search excerpt."],
+    "gaps": ["No reliable global cost estimate.", "Original author unidentified.", "IEEE S&P paper PDF retrieved but not machine-parsed; figure taken from search excerpt.", "Attack chain: the file's kill_chain says 'sequential/random scanning of /24 networks'; the IEEE S&P paper (Bailey et al.) describes a local /16 start with 60% random / 40% local choice and 20 threads over sequential addresses; the chain follows the paper", "Attack chain: 'windows auto update' Run key and the 16 August trigger come from the ISC diary; the paper only says the DoS starts 'on certain system dates'"],
     "last_reviewed": "2026-11-30"
   }
 }

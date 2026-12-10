@@ -139,6 +139,12 @@
         "kind": "rat-backdoor",
         "role": "Remote access implant planted by the Flash exploit",
         "mitre_software": "S0012"
+      },
+      {
+        "id": "ftp-rar-staging",
+        "name": "FTP + password-protected RAR staging",
+        "kind": "legit-tool-abused",
+        "role": "Data aggregated, compressed and encrypted internally, then FTP'd to an external staging server"
       }
     ],
     "vulnerabilities": [
@@ -284,6 +290,26 @@
       "supports": [
         "tooling.malware"
       ]
+    },
+    {
+      "title": "Phishing and Flash flaw bagged RSA (iTnews, reporting Uri Rivner's RSA blog)",
+      "publisher": "iTnews",
+      "url": "https://www.itnews.com.au/news/phishing-and-flash-flaw-bagged-rsa-253224",
+      "type": "journalism",
+      "date": "2011-04",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "RSA/EMC: Anatomy of a compromise",
+      "publisher": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary.html?date=2011-04-02",
+      "type": "journalism",
+      "date": "2011-04-02",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -291,8 +317,167 @@
     "gaps": [
       "No official attribution or technical report published by RSA",
       "Full remediation cost and number of customers whose tokens were replaced not disclosed",
-      "Extent of success of follow-on intrusions at defense contractors unknown"
+      "Extent of success of follow-on intrusions at defense contractors unknown",
+      "attack_chain: RSA's own 'Anatomy of an Attack' blog (blogs.rsa.com) did not resolve and Adobe's APSA11-01 returned 403; details rely on iTnews/ISC summaries of it.",
+      "attack_chain: how the follow-on use of seeds against Lockheed Martin worked is reported in the Wired feature (not opened in this pass).",
+      "attack_chain: the Poison Ivy to GhostNet link in iTnews is the outlet's phrasing, not verified."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Attackers sent two small waves of phishing emails titled '2011 Recruitment Plan' to low-level staff; one recipient pulled the message from the junk folder and opened the Excel attachment, which exploited an Adobe Flash zero-day (CVE-2011-0609) to install a Poison Ivy RAT. The attacker then escalated privileges, harvested domain admin and service account credentials, and moved to servers of process owners and administrators. Data was copied to internal staging servers, compressed and encrypted, and pushed by FTP as password-protected RAR files to a compromised external host at a hosting provider, then removed. RSA detected the intrusion during the extraction stage.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Spear-phish with Excel/Flash zero-day",
+        "description": "Two emails with a '2011 Recruitment Plan' Excel attachment went to small groups of low-profile employees; one user retrieved it from junk and opened it. Embedded Flash exploited CVE-2011-0609.",
+        "techniques": [
+          "T1566.001",
+          "T1203"
+        ],
+        "uses": [
+          "CVE-2011-0609"
+        ],
+        "layer": "email-collaboration",
+        "when": "2011-03",
+        "amplifier": true,
+        "amplifier_note": "A zero-day gave AV and patching no chance; target selection used social-network data.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Poison Ivy RAT",
+        "description": "The exploit installed a Poison Ivy remote administration backdoor that connected out to the attacker's C2.",
+        "techniques": [
+          "T1219",
+          "T1071"
+        ],
+        "uses": [
+          "poison-ivy"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5,
+          3
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Harvest domain and service credentials",
+        "description": "The attacker escalated privileges on non-admin users' systems and harvested domain administrator and service account credentials.",
+        "techniques": [
+          "T1003",
+          "T1068"
+        ],
+        "layer": "identity-auth",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Move to high-value servers",
+        "description": "With harvested credentials the attacker reached servers of process experts and IT and non-IT administrators, including those holding SecurID data.",
+        "techniques": [
+          "T1078",
+          "T1021"
+        ],
+        "layer": "identity-auth",
+        "amplifier": true,
+        "amplifier_note": "Credential reuse and weak server segmentation let a junior user's PC lead to crown-jewel servers.",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5,
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "collection",
+        "title": "Stage, compress and encrypt data",
+        "description": "Data was copied from target servers to internal staging servers where it was aggregated, compressed and encrypted.",
+        "techniques": [
+          "T1074.002",
+          "T1560.001"
+        ],
+        "uses": [
+          "ftp-rar-staging"
+        ],
+        "layer": "database-data-store",
+        "confidence": "reported",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "FTP of RAR archives to compromised external host",
+        "description": "Password-protected RAR files were FTP'd from the RSA file server to a compromised hosting-provider machine, retrieved by the attacker and deleted; RSA noticed during this stage. Stolen material included SecurID seeds, later reported used against defense contractors.",
+        "techniques": [
+          "T1048.003",
+          "T1070.004"
+        ],
+        "uses": [
+          "ftp-rar-staging"
+        ],
+        "layer": "network-edge",
+        "amplifier": true,
+        "amplifier_note": "Seed theft undermined the two-factor product protecting RSA's customers.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Flash zero-day + Poison Ivy + credential harvesting",
+        "components": [
+          "CVE-2011-0609",
+          "poison-ivy"
+        ],
+        "why_it_worked": "The zero-day delivered a commodity RAT past defences; credentials harvested from that foothold opened paths to hardened servers."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Seed theft affects downstream customers",
+        "explanation": "Seeds for SecurID tokens let attackers weaken second factors at other organizations.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Detection only at exfiltration",
+        "explanation": "Intrusion was noticed in the extraction stage after earlier steps went unseen.",
+        "stages": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Phishing email in junk folder still opened and Flash not blocked in Office",
+      "Desktop LAN not segregated from servers holding seeds",
+      "No data-loss or egress monitoring for FTP of encrypted archives",
+      "Privileged credentials harvestable from compromised user machines"
+    ]
   }
 }

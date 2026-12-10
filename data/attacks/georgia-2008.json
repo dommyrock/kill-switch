@@ -55,9 +55,13 @@
   "tooling": {
     "malware": [
       {"id": "doshttp", "name": "DoSHTTP", "kind": "legit-tool-abused", "role": "HTTP flood tool distributed to volunteers via StopGeorgia.ru"},
-      {"id": "machbot", "name": "Machbot / BlackEnergy-family botnets", "kind": "botnet", "role": "Botnets observed in the floods (per Shadowserver/Arbor reporting)"}
+      {"id": "machbot", "name": "Machbot / BlackEnergy-family botnets", "kind": "botnet", "role": "Botnets observed in the floods (per Shadowserver/Arbor reporting)"},
+      {"id": "war-bat-ping-script", "name": "war.bat Windows batch ping-flood script", "kind": "legit-tool-abused", "role": "Compressed archive containing an executable war.bat distributed on Russian blogs/forums to ping-flood Georgian sites"},
+      {"id": "stopgeorgia-target-list", "name": "StopGeorgia.ru / stopgeorgia.info target list and tool hub", "kind": "other", "role": "Site providing DDoS tool downloads and a list of 36 priority .ge targets (per Swedish National Defence University and Project Grey Goose analyses)"}
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {"id": "tech-sql-injection-georgian-websites", "name": "SQL-injectable Georgian web sites listed on Russian forums", "product": "Georgian web applications", "zero_day": false}
+    ],
     "infrastructure_notes": "July flood command-and-control reported in the US; StopGeorgia.ru hosted in Russia with links to RBN-associated infrastructure. US-CCU found HTTP-based floods more efficient than the ICMP floods used against Estonia in 2007."
   },
   "impact": {
@@ -103,16 +107,213 @@
     "Degree of Russian state or GRU coordination is contested: US-CCU found no direct state involvement but implied advance coordination.",
     "Machbot/BlackEnergy botnet attribution of traffic is from vendor tracking summarized in secondary sources."
   ],
+  "attack_chain": {
+    "summary": "Georgia's cyber campaign began weeks before the war with a 19 July 2008 multi-vector flood (TCP, ICMP, HTTP) on president.gov.ge from a web-based C&C server, then on 8 August (the day fighting began) multiple C&C servers hit presidential, parliament, ministry, bank and news sites with HTTP floods, in parallel with defacement (Saakashvili/Hitler collage) and SQL-injection-driven site takeovers from target lists posted on Russian forums. Seen from Shadowserver and Arbor, the attacks were globally sourced and coordinated from the start, with StopGeorgia.ru serving tools and a short priority target list. When Georgia moved sites abroad to Estonia, Poland, Google Blogger and US hosting, the botnet floods subsided on 12 August and gave way to volunteer ICMP traffic from a war.bat batch file, with a last HTTP flood on mfa.gov.ge on 27 August. Georgia's few, partly Russia-routed international links and war-zone fibre damage made the country easy to isolate.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Pre-war probe and target preparation",
+        "description": "On 19 July 2008, weeks before hostilities, president.gov.ge went offline for more than 24 hours; Shadowserver saw at least one web-based C&C server hitting it with simultaneous TCP, ICMP and HTTP floods. Target lists (including SQL-injection-vulnerable Georgian sites) and the StopGeorgia.ru hub were prepared; analyses by Swedish National Defence University and Project Grey Goose pointed at StopGeorgia.ru providing DDoS tools and 36 priority targets.",
+        "techniques": [
+          "T1583",
+          "T1498.001",
+          "T1595"
+        ],
+        "uses": [
+          "stopgeorgia-target-list",
+          "machbot"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2008-07-19 to 08-07",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "impact",
+        "title": "8 August: C&C-driven floods start with the war",
+        "description": "Shadowserver's first incident was recorded at 14:40 on 8 August. Multiple C&C servers (including an HTTP-based Machbot controller with Russia-linked fraudulent domain registration) hit the sites of the President, central government, MFA, MoD and later Parliament, TBC Bank (9 August), plus Georgia-sympathetic news sites and forums (civil.ge, news.ge, apsny.ge). Arbor saw global source distribution; average attack 211.66 Mbps, maximum 814.33 Mbps, average duration 2 h 15 min, longest 6 h. Coordination was visible from the first hours.",
+        "techniques": [
+          "T1498.001",
+          "T1498.002"
+        ],
+        "uses": [
+          "machbot"
+        ],
+        "layer": "network-edge",
+        "when": "2008-08-08 onward",
+        "amplifier": true,
+        "amplifier_note": "Floods began on the same day as the military operation, silencing Georgia's official channels when information mattered most",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "Mass SQL-injection and defacement of sites",
+        "description": "Lists of Georgian sites vulnerable to remote SQL injection were posted on Russian-language sites to enable automatic defacement. The President's and MFA sites were replaced with a collage of Saakashvili and Hitler, the National Bank site with a gallery of 20th-century dictators; Azerbaijani media sites carrying neutral/pro-Georgia coverage were also defaced.",
+        "techniques": [
+          "T1190",
+          "T1491.002"
+        ],
+        "uses": [
+          "tech-sql-injection-georgian-websites"
+        ],
+        "layer": "web-application",
+        "when": "2008-08-08 to 08-11",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Targeting the thin international connectivity",
+        "description": "Georgian traffic reaches the world through few links: nearly half of 13 links via Russia, most of the 309 prefixes via Turkish or Azerbaijani providers. United Telecom of Georgia's Cisco 7206 router sat at 100% CPU for days (apparently BGP-related) and Caucasus Network Tbilisi was flooded; its fibre ran through the war zone and was physically cut. Tikk notes reports that traffic was redirected via Russian/Turkish servers and dropped, but treats a 'cyber blockade' as uncertain.",
+        "techniques": [
+          "T1498.002",
+          "T1584.005"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2008-08-08 to 08-12",
+        "amplifier": true,
+        "amplifier_note": "Limited and partly Russia-dependent routing diversity made isolation feasible",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "Defender workaround: hosting abroad",
+        "description": "On 9 August, Tulip Systems (Atlanta) took over president.gov.ge and rustavi2.com; the MFA moved to Google Blogger; Poland's presidential site carried government releases; Estonia hosted the MFA and sent two CERT-EE specialists. By 11 August the president's site was back, while ministry sites stayed down.",
+        "techniques": [
+          "T1498"
+        ],
+        "layer": "cloud-saas",
+        "when": "2008-08-09 to 08-11",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Shift to volunteer batch-file and ICMP floods",
+        "description": "By 12 August most botnet attacks on .ge sites subsided and attackers switched to a Windows batch file (a compressed download containing war.bat) circulated on Russian blogs and forums; on 13 August Shadowserver reported large ICMP/ping traffic from Russian dial-up and broadband hosts across several ISPs to government sites.",
+        "techniques": [
+          "T1498.001",
+          "T1204"
+        ],
+        "uses": [
+          "war-bat-ping-script"
+        ],
+        "layer": "network-edge",
+        "when": "2008-08-12 to 08-13",
+        "amplifier": true,
+        "amplifier_note": "Public tooling kept attack volume up after the botnets were blocked or failed",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Last large wave and wind-down",
+        "description": "The last big attack began on the afternoon of 27 August with HTTP queries overloading mfa.gov.ge and other sites; attacks wound down from 28 August as most attackers were blocked, with residual traffic indistinguishable from ordinary users.",
+        "techniques": [
+          "T1498.001"
+        ],
+        "layer": "web-application",
+        "when": "2008-08-27 to 08-28",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "C&C botnet floods + web defacement via SQLi",
+        "components": [
+          "machbot",
+          "tech-sql-injection-georgian-websites"
+        ],
+        "why_it_worked": "DDoS took official channels offline while SQL-injected defacements replaced content on sites that stayed up, so Georgia lost both availability and message control; neither alone would have achieved that."
+      },
+      {
+        "name": "Botnet first, volunteers second",
+        "components": [
+          "machbot",
+          "war-bat-ping-script",
+          "stopgeorgia-target-list"
+        ],
+        "why_it_worked": "A priority target list plus downloadable tools let volunteers re-use the same targets once the C&C floods were blocked, preserving pressure for ~3 weeks."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Synchronisation with the military operation",
+        "explanation": "Floods started 8 August, the day of the ground war, and were coordinated from the beginning (unlike Estonia).",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Few, partly Russia-routed international links and war damage",
+        "explanation": "Georgia had a small number of upstream paths; fibre ran through the war zone and Caucasus Network/UTG infrastructure failed under load.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Public attack tooling and target lists",
+        "explanation": "StopGeorgia.ru and forum posts distributed war.bat, DoSHTTP and SQLi target lists to anyone.",
+        "stages": [
+          1,
+          3,
+          6
+        ]
+      },
+      {
+        "factor": "Reliance on government websites as the main information channel",
+        "explanation": "Sites had to be relocated to Estonia, Poland, Google and US hosts to restore communications.",
+        "stages": [
+          2,
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Government sites hosted on single, local infrastructure with no CDN or DDoS scrubbing",
+      "SQL-injectable public web applications on government, bank and media sites",
+      "Dependence on a few upstream links (Russia, Turkey, Azerbaijan) and no pre-arranged failover hosting",
+      "Georgian routers (UTG Cisco 7206) overwhelmed by BGP/flood load with console access lost"
+    ]
+  },
   "sources": [
     {"title": "Cyberwar Case Study: Georgia 2008", "publisher": "Small Wars Journal (David Hollis)", "url": "https://smallwarsjournal.com/jrnl/art/cyberwar-case-study-georgia-2008", "type": "academic", "date": "2011-01-06", "supports": ["summary", "dates"]},
     {"title": "Georgia cyberattacks linked to Russian organized crime (US-CCU report)", "publisher": "Computerworld (Jeremy Kirk)", "url": "https://www.computerworld.com/article/1554815/georgia-cyberattacks-linked-to-russian-organized-crime.html", "type": "journalism", "date": "2009-08-17", "supports": ["attribution", "impact.organizations_affected", "impact.effects"]},
     {"title": "The Cyber Dimension of Russia's Attack on Georgia", "publisher": "Jamestown Foundation, Eurasia Daily Monitor (Alexander Melikishvili)", "url": "https://jamestown.org/the-cyber-dimension-of-russias-attack-on-georgia/", "type": "other", "date": "2008-09-12", "supports": ["targets.organizations", "timeline", "tooling"]},
     {"title": "Georgian president's website hit by DDoS attack", "publisher": "The Register", "url": "https://www.theregister.com/2008/07/21/georgia_presidential_site_ddos/", "type": "journalism", "date": "2008-07-21", "supports": ["timeline", "dates"]},
-    {"title": "Georgia–Russia conflict (2008) — International Cyber Law: Interactive Toolkit", "publisher": "NATO CCDCOE", "url": "https://cyberlaw.ccdcoe.org/wiki/Georgia-Russia_conflict_(2008)", "type": "academic", "supports": ["summary", "attribution"]}
+    {"title": "Georgia–Russia conflict (2008) — International Cyber Law: Interactive Toolkit", "publisher": "NATO CCDCOE", "url": "https://cyberlaw.ccdcoe.org/wiki/Georgia-Russia_conflict_(2008)", "type": "academic", "supports": ["summary", "attribution"]},
+    {"title": "International Cyber Incidents: Legal Considerations (full PDF, Estonia 2007 and Georgia 2008 case studies)", "publisher": "NATO CCD COE (Tikk, Kaska, Vihul)", "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf", "type": "government", "date": "2010", "supports": ["attack_chain", "timeline", "impact"]}
   ],
   "data_quality": {
     "confidence": "medium",
-    "gaps": ["Full US-CCU report is restricted; only summary public.", "Exact end date of activity approximate.", "Botnet family attribution (Machbot/BlackEnergy) not verified against primary Arbor/Shadowserver data."],
+    "gaps": ["Full US-CCU report is restricted; only summary public.", "Exact end date of activity approximate.", "Botnet family attribution (Machbot/BlackEnergy) not verified against primary Arbor/Shadowserver data.", "Attack chain: botnet family identification (Machbot controller) relies on Shadowserver/Arbor reporting relayed by Tikk et al.; no malware samples or traffic captures were reviewed", "Attack chain: reports of traffic redirected via Russian/Turkish servers (RBN/Armin, Danchev) are single-source and called uncertain by the CCDCOE authors; the Shadowserver reading is that RBN only provided hosting for C&Cs"],
     "last_reviewed": "2026-11-30"
   }
 }

@@ -146,6 +146,18 @@
         "kind": "wiper",
         "role": "MIPS ELF wiper for modems/routers",
         "mitre_software": "S1125"
+      },
+      {
+        "id": "tor",
+        "name": "Tor network",
+        "kind": "legit-tool-abused",
+        "role": "Anonymised the VPN logon to the Turin control centre (per Viasat's Black Hat/DEF CON account as summarised by MITRE/Virus Bulletin)"
+      },
+      {
+        "id": "ka-sat-management-commands",
+        "name": "Legitimate KA-SAT modem management commands",
+        "kind": "management-plane-abused",
+        "role": "Used to run the AcidRain executable on SurfBeam2/2+ modems at scale"
       }
     ],
     "vulnerabilities": [
@@ -154,6 +166,12 @@
         "name": "Misconfigured VPN appliance (no CVE disclosed)",
         "vendor": "Viasat / Skylogic",
         "product": "VPN appliance (KA-SAT management)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-dhcp-nak-release-abuse",
+        "name": "DHCP NAK/DECLINE/RELEASE abuse from authenticated terminals (no CVE)",
+        "product": "KA-SAT DHCP relay/server design",
         "zero_day": false
       }
     ],
@@ -308,8 +326,227 @@
     "gaps": [
       "Unit-level attribution not public",
       "Full country list of affected users not public",
-      "Military impact unclear"
+      "Military impact unclear",
+      "Viasat KA-SAT attack_chain: SentinelLabs' AcidRain analysis returned HTTP 429 on every attempt (including the Japanese mirror), so AcidRain mechanics are cited from BleepingComputer and the MITRE/Virus Bulletin paper, which quote it; SentinelLabs' own page was not read.",
+      "The exact delivery path of AcidRain to modems is unresolved: SentinelOne hypothesised a supply-chain push, Viasat says a legitimate management command ran the executable and that standard firmware distribution was not used; the VB paper adds an FTP server that could transfer files to modems.",
+      "Details of the VPN logon (Tor node, possibly valid credentials, Turin control centre) come from Viasat's Black Hat / DEF CON presentations as summarised by Joe Slowik (MITRE) in the VB2024 paper, not from a Viasat document read directly; the VPN product and the nature of the misconfiguration are unpublished.",
+      "The concurrent DHCP-based DDoS from authenticated terminals is unattributed; the VB paper argues it may be a different Russian actor than the AcidRain operator."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Attackers used a misconfigured VPN appliance (logon reportedly via a Tor node, possibly with valid credentials) to enter the trusted management network of the KA-SAT service at its Turin control centre around midnight UTC on 24 February 2022. They reached servers that held modem telemetry and file-transfer facilities, then used legitimate management commands to run the AcidRain wiper on tens of thousands of SurfBeam2/2+ modems at once. AcidRain brute-forced device files, overwrote flash and rebooted the modem, so units dropped off the network from about 04:15 UTC. A separate DHCP-based DDoS, launched from authenticated terminals from about 03:02 UTC, added disruption. The satellite and ground station were not compromised; the shared management plane gave one foothold reach over a whole customer base across Europe.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "AcidRain wiper built for MIPS modems",
+        "description": "AcidRain is a 32-bit MIPS ELF that brute-forces device names, wipes every device file it can open (flash, MMC, virtual block devices) and reboots. SentinelOne found ioctl and code overlaps with the VPNFilter 'dstr' wiper plugin attributed to Sandworm/GRU, rated medium confidence and inconclusive; NCSC attributes the attack to Russia as 'almost certainly'. The first known sample was uploaded to VirusTotal from Italy on 15 March 2022 under the name 'ukrop'.",
+        "techniques": [
+          "T1587.001"
+        ],
+        "uses": [
+          "acidrain"
+        ],
+        "layer": "firmware-hardware",
+        "when": "before 2022-02-24",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "VPN appliance misconfiguration into the management network",
+        "description": "The attacker exploited a misconfiguration in a VPN appliance to obtain remote access to the trusted management segment of the KA-SAT network. Viasat's Black Hat / DEF CON accounts, summarised by MITRE, describe a logon to the VPN concentrator of the Turin, Italy control centre from a Tor node, potentially with captured valid credentials. The appliance product and the misconfiguration are not public.",
+        "techniques": [
+          "T1133",
+          "T1078",
+          "T1090.003"
+        ],
+        "uses": [
+          "viasat-vpn-misconfiguration",
+          "tor"
+        ],
+        "layer": "network-edge",
+        "when": "2022-02-23/24, around 00:00 UTC",
+        "amplifier": true,
+        "amplifier_note": "Single entry point into a network that managed an entire fleet of consumer modems",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "discovery",
+        "title": "Lateral move to the operating and management segment",
+        "description": "From the VPN the attacker moved laterally to a network segment used to manage and operate the network, reaching servers that gather modem telemetry (number of active devices and per-device information) and an FTP server that allows file transfer to networked modems. This reconnaissance and staging took place in the hours before the invasion.",
+        "techniques": [
+          "T1021",
+          "T1018",
+          "T1083"
+        ],
+        "uses": [
+          "viasat-vpn-misconfiguration"
+        ],
+        "layer": "telecom-core",
+        "when": "2022-02-24 ~00:00-03:00 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "execution",
+        "title": "Legitimate management commands run AcidRain on modems",
+        "description": "Using valid management commands against residential SurfBeam2 and SurfBeam2+ modems, the attacker executed the destructive executable on a large number of them simultaneously. Viasat says there was no tampering with firmware or software and no evidence that standard distribution or update processes were used; SentinelOne's early supply-chain hypothesis was disputed by Viasat. Deployment took roughly three to four hours.",
+        "techniques": [
+          "T1072",
+          "T1569"
+        ],
+        "uses": [
+          "ka-sat-management-commands",
+          "acidrain"
+        ],
+        "layer": "telecom-core",
+        "when": "2022-02-24 ~00:00-04:15 UTC",
+        "amplifier": true,
+        "amplifier_note": "Trusted management plane could execute code on every modem in a partition; no per-device compromise was needed",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Parallel DHCP-based DDoS from authenticated terminals",
+        "description": "From about 03:02 UTC focused malicious traffic came from SurfBeam2/2+ modems in one Ukrainian partition. Per the VB paper, waves of DHCP abuse crafted by devices behind authenticated terminals caused the DHCP server to issue NAKs (or used DHCPDECLINE and DHCPRELEASE) that removed targeted terminals from the network; variants appeared as defenders mitigated. Viasat and Skylogic tried to force the malicious modems offline for hours without lasting success. Whether the DDoS and the wiper were run by the same actor is unknown.",
+        "techniques": [
+          "T1498"
+        ],
+        "uses": [
+          "tech-dhcp-nak-release-abuse"
+        ],
+        "layer": "space-satellite",
+        "when": "2022-02-24 ~03:02 UTC onward",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "AcidRain overwrites flash and reboots modems",
+        "description": "On each modem AcidRain, if root, first recursively overwrites and deletes non-standard files, then wipes flash/MMC/virtual block devices by overwriting up to 0x40000 bytes per device and by MEMGETINFO/MEMUNLOCK/MEMERASE/MEMWRITEOOB ioctls, then reboots, leaving the modem unable to boot or reconnect. Ruben Santamarta's flash dump of a corrupted modem matched the overwrite pattern. Viasat says the modems were not permanently bricked: a factory reset or over-the-air update restored many, while others had to be replaced.",
+        "techniques": [
+          "T1561.001",
+          "T1485"
+        ],
+        "uses": [
+          "acidrain"
+        ],
+        "layer": "firmware-hardware",
+        "when": "2022-02-24 from ~04:15 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Tens of thousands of terminals lost, knock-on to wind farms",
+        "description": "After 04:15 UTC large numbers of modems across Europe dropped off over about 45 minutes and did not reconnect: the majority of active modems in Ukraine plus tens of thousands of other fixed-broadband customers. Remote monitoring and control links to more than 5,000 Enercon turbines (about 11 GW) in central Europe were lost; BSI reported no operational impact thanks to redundant communications, and Enercon said the turbines switched to autonomous operation. Viasat shipped nearly 30,000 replacement modems. The satellite and core ground infrastructure were not directly compromised.",
+        "techniques": [
+          "T1499"
+        ],
+        "uses": [
+          "acidrain"
+        ],
+        "layer": "space-satellite",
+        "when": "2022-02-24 04:15-05:00 UTC",
+        "amplifier": true,
+        "amplifier_note": "Collateral to European consumers and remote-monitoring users of the same network",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3,
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "VPN access + legitimate management plane + wiper",
+        "components": [
+          "viasat-vpn-misconfiguration",
+          "ka-sat-management-commands",
+          "acidrain"
+        ],
+        "why_it_worked": "The VPN misconfiguration got the attacker inside the trusted segment; the management commands then ran the wiper at fleet scale as ordinary administration, without needing firmware signing bypass or per-modem exploits."
+      },
+      {
+        "name": "Wiper plus DHCP abuse",
+        "components": [
+          "acidrain",
+          "tech-dhcp-nak-release-abuse"
+        ],
+        "why_it_worked": "The DDoS degraded service and consumed defenders' attention from about 03:02 UTC while the wipe was being deployed; per the VB paper the two could be separate operations that overlapped, so their combination is an assessment."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "One trusted management plane for a whole customer base",
+        "explanation": "Compromise of one control-centre VPN gave command reach over every SurfBeam2/2+ modem in a partition, so one operator action hit tens of thousands of terminals across several countries.",
+        "stages": [
+          2,
+          4
+        ]
+      },
+      {
+        "factor": "Timing with the invasion",
+        "explanation": "Active disruption began about ten minutes after Putin's announcement at 02:50 UTC and about an hour before the invasion, maximising military communication loss.",
+        "stages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Fragmented ownership and operation",
+        "explanation": "Viasat had bought the network in April 2021 while Eutelsat's Skylogic still operated the ground segment under a transition agreement.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Dependence of remote monitoring on one satellite link",
+        "explanation": "Enercon turbine monitoring relied on the KA-SAT link; redundancy limited the physical impact.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Misconfigured internet-facing VPN appliance on the management network",
+      "Management plane allowed command execution and flash overwrite on consumer modems at fleet scale with no per-command safeguards",
+      "Insufficient segmentation between VPN access, telemetry servers and the FTP/modem management path",
+      "DHCP relay/server accepted NAK/DECLINE/RELEASE abuse from customer-side devices",
+      "Transitional operating arrangement between Viasat and Skylogic with split responsibility"
+    ]
   }
 }

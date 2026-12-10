@@ -118,13 +118,79 @@
     ]
   },
   "tooling": {
-    "malware": [],
+    "malware": [
+      {
+        "id": "diginotar-aspx-stepping-stone",
+        "name": "ASPX file-manager scripts (b.aspx, settings.aspx, up.aspx)",
+        "kind": "rat-backdoor",
+        "role": "Web-shell stepping stones on DMZ web servers for file transfer, port scanning and port mapping"
+      },
+      {
+        "id": "pwdump-cachedump",
+        "name": "pwdump / cachedump",
+        "kind": "credential-stealer",
+        "role": "Dumped local and cached domain password hashes from compromised servers"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential extraction (mimi.zip, sekurlsa.dll) staged on the stepping stone",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "cain-and-abel",
+        "name": "Cain & Abel",
+        "kind": "legit-tool-abused",
+        "role": "Hash cracking and Kerberos/NTLM capture via man-in-the-middle on the CCV-CA server"
+      },
+      {
+        "id": "diginotar-xuda-scripts",
+        "name": "XUDA scripts abusing the CA software API",
+        "kind": "other",
+        "role": "Scripts using the Xcert Universal Database API to submit batches of signing requests to the CA software"
+      },
+      {
+        "id": "diginotar-svchost-uploader",
+        "name": "svchost.exe uploader on Public-CA",
+        "kind": "other",
+        "role": "Packed issued certificates into jobsdone.zip and uploaded it to the stepping stone via /beurs/up.aspx"
+      }
+    ],
     "vulnerabilities": [
       {
         "id": "diginotar-unpatched-dmz-web-servers",
         "name": "Outdated software on DigiNotar public web servers",
         "vendor": "DigiNotar",
         "product": "Public web servers",
+        "zero_day": false
+      },
+      {
+        "id": "tech-hardcoded-db-credentials-web-config",
+        "name": "Database credentials stored in clear in web.config on an internet-facing server",
+        "vendor": "DigiNotar",
+        "product": "Main-web / BAPI-db",
+        "zero_day": false
+      },
+      {
+        "id": "tech-weak-admin-password",
+        "name": "Weak administrator password recoverable from a cached domain hash",
+        "vendor": "DigiNotar",
+        "product": "Windows domain accounts",
+        "zero_day": false
+      },
+      {
+        "id": "tech-ca-flat-admin-domain-local-logging",
+        "name": "All CA servers in one Windows domain; CA audit logging on the same servers",
+        "vendor": "DigiNotar",
+        "product": "CA servers (Secure-net)",
+        "zero_day": false
+      },
+      {
+        "id": "tech-dns-cache-poisoning",
+        "name": "DNS cache poisoning / traffic redirection of users to a rogue server (most likely MITM method per Fox-IT)",
+        "vendor": "Various",
+        "product": "ISP DNS resolvers in Iran",
         "zero_day": false
       }
     ],
@@ -230,6 +296,243 @@
     "Whether Comodohacker acted alone or on behalf of Iranian state organs remains unproven.",
     "The exact number of rogue certificates is a non-exhaustive minimum (531) because DigiNotar's logs were incomplete or altered."
   ],
+  "attack_chain": {
+    "summary": "An intruder broke into DigiNotar through outdated DotNetNuke web servers in the external DMZ on 17 June 2011, planted ASPX file-manager scripts as stepping stones and used database credentials found in web.config to reach the Office network. Pass-the-hash style tooling (pwdump, cachedump, Mimikatz, Cain & Abel) yielded domain-admin credentials, and by 1 July the intruder had tunnelled into the Secure-net segment, where all CA servers shared one Windows domain. The attacker experimented with the CA management interface and XUDA scripts, then on 10 July issued 198 rogue certificates in four hours, starting with *.google.com; in total at least 531 were found. DigiNotar revoked some on 19 July but did not disclose, so the wildcard Google certificate was later used for a mass man-in-the-middle attack, most likely via DNS redirection, against about 298,000 unique IPs, 95% in Iran. The CA servers' own logs were on compromised hosts and had been tampered with, so the true scope was never fully known.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Outdated DotNetNuke web servers compromised",
+        "description": "On 17 June 2011 the intruder compromised at least two internet-facing web servers in DMZ-ext-net (Docproof2 and Main-web) that ran outdated versions of the DotNetNuke CMS with known vulnerabilities; the incident-response investigation that preceded Fox-IT concluded these flaws were exploited for first entry. ASPX file-manager scripts were dropped within hours (b.aspx on Docproof2 at 02:33 UTC, settings.aspx on Main-web at 05:26 UTC).",
+        "techniques": [
+          "T1190",
+          "T1505.003"
+        ],
+        "uses": [
+          "diginotar-unpatched-dmz-web-servers",
+          "diginotar-aspx-stepping-stone"
+        ],
+        "layer": "web-application",
+        "when": "2011-06-17",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "command-and-control",
+        "title": "Web servers turned into stepping stones with 443 tunnels",
+        "description": "The ASPX scripts (settings.aspx, up.aspx) let the intruder upload and download files and offered port scanning and port mapping. Internal hosts fetched tools through the /beurs directory (12 internal systems likely compromised, 125 file names recovered) while the intruder connected from 26 external IPs, 21 of which Fox-IT deems abused proxies. Custom tunnelling tools sent RDP traffic out over port 443 so that servers without internet access could be driven interactively.",
+        "techniques": [
+          "T1090",
+          "T1572",
+          "T1071.001"
+        ],
+        "uses": [
+          "diginotar-aspx-stepping-stone"
+        ],
+        "layer": "enterprise-application",
+        "when": "2011-06-17 to 2011-07-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "web.config credentials open the Office network",
+        "description": "A web.config on Main-web held a clear-text connection string for the BAPI-db Microsoft SQL server in Office-net. The intruder used it (from 17 June, under the MSSQL service account, which was a local administrator) to execute programs on BAPI-db; the firewall permitted the traffic. Scanning and RDP/terminal-service brute-force tools appeared on the stepping stone on 18 June, and from 29 June tunnelled remote-desktop sessions from DMZ servers into Office-net hosts were visible in firewall logs.",
+        "techniques": [
+          "T1078",
+          "T1021.001",
+          "T1110"
+        ],
+        "uses": [
+          "tech-hardcoded-db-credentials-web-config",
+          "diginotar-aspx-stepping-stone"
+        ],
+        "layer": "database-data-store",
+        "when": "2011-06-17 to 2011-06-29",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Hash dumping and cracking yields domain administrator",
+        "description": "pwdump (earliest trace 17 June on BAPI-db), Mimikatz (20 June, mimi.zip with sekurlsa.dll) and cachedump (21 June) were run, and Cain & Abel with WinPcap was installed on the CCV-CA server and used to capture Kerberos tickets and NTLM challenge-responses via MITM. Deleted pwdump output for the Qualified-CA, Public-CA and Root-CA servers was found, and a cached administrator hash could easily be brute-forced because the password was weak.",
+        "techniques": [
+          "T1003",
+          "T1110.002",
+          "T1557"
+        ],
+        "uses": [
+          "pwdump-cachedump",
+          "mimikatz",
+          "cain-and-abel",
+          "tech-weak-admin-password"
+        ],
+        "layer": "identity-auth",
+        "when": "2011-06-17 to 2011-07-01",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Into Secure-net: all eight CA servers share one domain",
+        "description": "The Secure-net segment hosting the CA servers and netHSMs was not directly reachable from the internet, but the firewall contained many exception rules for compromised systems. First activity there was on 1 July 2011 at 22:14 UTC on Taxi-CA, and the DNPRODUCTIE domain administrator account was used at 23:48 on Qualified-CA. Because every CA server sat in that one domain, the intruder compromised all eight servers that managed Certificate Authorities, including Qualified-CA, which issued accredited qualified and Dutch government (PKIoverheid) certificates.",
+        "techniques": [
+          "T1021",
+          "T1078.002",
+          "T1018"
+        ],
+        "uses": [
+          "tech-ca-flat-admin-domain-local-logging"
+        ],
+        "layer": "pki-trust",
+        "when": "2011-07-01",
+        "amplifier": true,
+        "amplifier_note": "One shared Windows domain and firewall exceptions meant a single domain-admin credential reached every CA, including the qualified and government ones.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "resource-development",
+        "title": "Rogue certificates issued through the CA software API",
+        "description": "The intruder first experimented with the CA web interface (many manual PKCS#10 requests on Relation-CA, 2 July) and then with XUDA scripts (get.xuda; x-select-settings.xuda on Public-CA, 3 July, holding two lists of 113 signing requests). Issuing needed the CA's private key to be active on the nCipher netHSM; some CAs ran continuously (automatic CRL generation proves the keys were active), so no extra exploit against the HSM was needed. The first rogue certificate, *.google.com, was issued on Public-CA on 10 July at 19:55 UTC and 198 more followed within four hours. Fox-IT identified 531 rogue certificates (446 on Public-CA, 85 on Relation-CA) with 140 distinct DNs; 198 log entries had no recoverable certificate.",
+        "techniques": [
+          "T1649",
+          "T1588.004"
+        ],
+        "uses": [
+          "diginotar-xuda-scripts",
+          "diginotar-svchost-uploader"
+        ],
+        "layer": "pki-trust",
+        "when": "2011-07-02 to 2011-07-20",
+        "amplifier": true,
+        "amplifier_note": "A CA is a trust root: every rogue certificate was valid in all major browsers and operating systems.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "Tampering with CA logs and records",
+        "description": "The CA management application logged to the same servers the intruder administered. Database records on these servers were deleted or manipulated and a log gap of about six and a half hours followed the first mass issuance; web-server logs on Main-web were deleted. Fox-IT therefore treated absence of suspicious log entries as meaningless and found certificate serials that did not match DigiNotar's records, including on Qualified-CA, so additional rogue certificates cannot be ruled out. The intruder left the signature 'Janam Fadaye Rahbar' in a script, as at the Comodo breach in March 2011.",
+        "techniques": [
+          "T1070",
+          "T1565.001"
+        ],
+        "uses": [
+          "tech-ca-flat-admin-domain-local-logging"
+        ],
+        "layer": "pki-trust",
+        "when": "2011-07",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "collection",
+        "title": "Mass MITM on Gmail users in Iran",
+        "description": "Rogue certificates had been found and revoked from 19 July, but DigiNotar told no browser vendor, and a wildcard *.google.com certificate whose serial was absent from the management software stayed valid. It was served in a large man-in-the-middle attack in August 2011. OCSP requests for it came from 298,140 unique IPs, 95% in Iran (143 ASes, 60% of requests from just four); Fox-IT calls DNS cache poisoning the most likely method. Traffic meant for Google could be redirected to look-alike sites and credentials harvested. Chrome's pinning of Google certificates flagged it, and a user report on 28 August led to revocation on 29 August.",
+        "techniques": [
+          "T1557",
+          "T1056.003"
+        ],
+        "uses": [
+          "tech-dns-cache-poisoning"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2011-07-19 detection; MITM in August; reported 2011-08-28",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ],
+        "amplifier": true,
+        "amplifier_note": "About six weeks of non-disclosure after detection on 19 July left the unrevoked Google certificate usable until an Iranian Chrome user reported it."
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Web-server foothold + clear-text DB credentials + weak admin hash",
+        "components": [
+          "diginotar-unpatched-dmz-web-servers",
+          "tech-hardcoded-db-credentials-web-config",
+          "tech-weak-admin-password",
+          "pwdump-cachedump"
+        ],
+        "why_it_worked": "The DotNetNuke flaw gave only a DMZ web server. The web.config password reached the SQL server, which ran as a local admin; hash dumps from there recovered a weak administrator password. Each step used a configuration weakness rather than a new exploit, so nothing on the path was detected or blocked."
+      },
+      {
+        "name": "Domain admin + live HSM keys + CA software API",
+        "components": [
+          "tech-ca-flat-admin-domain-local-logging",
+          "diginotar-xuda-scripts",
+          "mimikatz"
+        ],
+        "why_it_worked": "Domain-admin rights on the CA servers allowed the CA application to be driven by script, and the netHSM keys were already activated by smartcards for routine CRL issuance. The attacker needed no key theft: it asked the legitimate CA software to sign certificates, and the logs recording this sat on the same compromised servers."
+      },
+      {
+        "name": "Rogue Google certificate + DNS redirection + OCSP-visible lifetime",
+        "components": [
+          "tech-dns-cache-poisoning",
+          "diginotar-xuda-scripts"
+        ],
+        "why_it_worked": "A browser-trusted certificate for *.google.com made redirected TLS sessions look valid to every client except those with pinning (Chrome), so the interception worked against ordinary users for weeks."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "A CA is a trust anchor",
+        "explanation": "Rogue certificates from DigiNotar were accepted by all major browsers and operating systems, so one breach allowed interception of any domain. Removing trust later broke Dutch e-government services that depended on DigiNotar and bankrupted the company.",
+        "stages": [
+          6,
+          8
+        ]
+      },
+      {
+        "factor": "Flat CA network with shared domain and local logs",
+        "explanation": "All eight CA servers sat in one domain with one admin credential; the audit trail lived on those servers and was manipulated, so scope could never be bounded and all certificates had to be treated as suspect.",
+        "stages": [
+          5,
+          7
+        ]
+      },
+      {
+        "factor": "Slow and non-public response",
+        "explanation": "Rogue certificates were found 19 July, but no browser vendor was told and one wildcard certificate was missed until it was discovered by an end user on 28 August, after a mass MITM campaign.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Public web servers ran outdated DotNetNuke with known vulnerabilities",
+      "Clear-text database credentials in web.config; DMZ-to-Office-net SQL traffic allowed by the firewall",
+      "Weak administrator passwords, crackable from cached hashes",
+      "Firewall zones not strictly defined or enforced; many exception rules for compromised systems, including the CA servers; the 'isolated' Secure-net was reachable via tunnels",
+      "All CA servers in one Windows domain; audit logs stored on the same servers",
+      "No central log collection or alerting on the unusual issuance of 198 certificates in four hours",
+      "No record of when smartcards activating the netHSM keys were used",
+      "Breach not disclosed to browser vendors after 19 July; one rogue wildcard certificate missed because its serial was absent from the management software"
+    ]
+  },
   "sources": [
     {
       "title": "Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach",
@@ -293,7 +596,8 @@
     "confidence": "high",
     "gaps": [
       "No economic loss estimate",
-      "State sponsorship of the attacker unconfirmed"
+      "State sponsorship of the attacker unconfirmed",
+      "Attack chain: initial exploit of DotNetNuke is stated by the earlier incident-response work cited in Fox-IT's report, not demonstrated from logs; the specific CVE is not named. Number of rogue certificates (531) is a non-exhaustive minimum; additional ones may exist. Fox-IT calls DNS cache poisoning the 'most likely' MITM mechanism, inferred from OCSP data."
     ],
     "last_reviewed": "2026-11-30"
   }

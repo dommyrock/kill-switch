@@ -1,7 +1,11 @@
 {
   "id": "albania-2022",
   "name": "Iranian destructive attacks on the Albanian government",
-  "aliases": ["HomeLand Justice attacks on Albania", "Albania cyberattack 2022", "ROADSWEEP / ZeroCleare Albania"],
+  "aliases": [
+    "HomeLand Justice attacks on Albania",
+    "Albania cyberattack 2022",
+    "ROADSWEEP / ZeroCleare Albania"
+  ],
   "summary": "Iranian state actors, operating behind the 'HomeLand Justice' persona, deployed ROADSWEEP ransomware and a ZeroCleare-variant wiper against Albanian government networks on 15-18 July 2022, knocking out the e-Albania portal and many state websites and services, after having been inside some networks for about 14 months. The timing targeted a planned conference of the exiled Iranian opposition group MEK, hosted in Albania. Albania severed diplomatic relations with Iran on 7 September 2022; a second wave on 9 September hit the border-control (TIMS) system.",
   "why_it_matters": "The first time a state is known to have cut diplomatic relations with another state over a cyberattack, and a test of NATO's collective response to destructive state cyber operations against a member.",
   "dates": {
@@ -11,57 +15,194 @@
     "disclosed": "2022-07-17",
     "precision": "month"
   },
-  "categories": ["destruction-wiper", "ransomware", "espionage", "hacktivism", "influence-operation"],
+  "categories": [
+    "destruction-wiper",
+    "ransomware",
+    "espionage",
+    "hacktivism",
+    "influence-operation"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "homeland-justice",
         "name": "HomeLand Justice (Iranian MOIS-linked persona)",
-        "aliases": ["DEV-0861/DEV-0166/DEV-0133/DEV-0842 (Microsoft)", "Hazel Sandstorm / Void Manticore overlap"],
+        "aliases": [
+          "DEV-0861/DEV-0166/DEV-0133/DEV-0842 (Microsoft)",
+          "Hazel Sandstorm / Void Manticore overlap"
+        ],
         "type": "nation-state",
         "sponsor_country": "IR",
         "unit": "Ministry of Intelligence and Security (MOIS)"
       }
     ],
     "confidence": "confirmed",
-    "attributed_by": ["Government of Albania", "US White House/NSC", "US Treasury", "CISA/FBI", "Microsoft", "Mandiant", "NATO", "UK", "European Union"],
-    "motive": ["retaliation", "geopolitical", "political-influence"],
+    "attributed_by": [
+      "Government of Albania",
+      "US White House/NSC",
+      "US Treasury",
+      "CISA/FBI",
+      "Microsoft",
+      "Mandiant",
+      "NATO",
+      "UK",
+      "European Union"
+    ],
+    "motive": [
+      "retaliation",
+      "geopolitical",
+      "political-influence"
+    ],
     "notes": "Microsoft assessed with high confidence that multiple Iranian state actors were involved: DEV-0861 (initial access, email exfiltration), DEV-0166 (data theft), DEV-0133 (reconnaissance) and DEV-0842 (ransomware and wiper deployment), with links to MOIS. CISA/FBI confirmed initial access ~14 months before the attack. Albania cited motive: hosting the MEK. Iran denied involvement."
   },
   "geography": {
-    "origin_countries": ["IR"],
+    "origin_countries": [
+      "IR"
+    ],
     "target_countries": [
-      {"country": "AL", "role": "primary"}
+      {
+        "country": "AL",
+        "role": "primary"
+      }
     ],
     "countries_affected_count": 1,
     "global": false
   },
   "targets": {
-    "sectors": ["government", "elections-political"],
+    "sectors": [
+      "government",
+      "elections-political"
+    ],
     "organizations": [
-      {"name": "National Agency for Information Society (AKSHI) / e-Albania", "country": "AL", "sector": "government", "impact": "Government online portal and many websites taken offline for days."},
-      {"name": "Total Information Management System (TIMS) border control", "country": "AL", "sector": "government", "impact": "Second wave on 9 Sept 2022 disrupted border-crossing systems."},
-      {"name": "Albanian State Police", "country": "AL", "sector": "government", "impact": "Data leaked by HomeLand Justice."}
+      {
+        "name": "National Agency for Information Society (AKSHI) / e-Albania",
+        "country": "AL",
+        "sector": "government",
+        "impact": "Government online portal and many websites taken offline for days."
+      },
+      {
+        "name": "Total Information Management System (TIMS) border control",
+        "country": "AL",
+        "sector": "government",
+        "impact": "Second wave on 9 Sept 2022 disrupted border-crossing systems."
+      },
+      {
+        "name": "Albanian State Police",
+        "country": "AL",
+        "sector": "government",
+        "impact": "Data leaked by HomeLand Justice."
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["web-application", "enterprise-application", "email-collaboration", "endpoint-os", "boot", "database-data-store"],
+  "layers": [
+    "web-application",
+    "enterprise-application",
+    "email-collaboration",
+    "endpoint-os",
+    "boot",
+    "database-data-store"
+  ],
   "kill_chain": {
-    "initial_access": ["Exploitation of internet-facing Microsoft SharePoint (CVE-2019-0604) around May 2021 (Microsoft, CISA)"],
-    "propagation": ["Web shells and RDP/SMB lateral movement; Mimikatz credential dumping", "Mailbox exfiltration via Exchange web services for over a year"],
-    "persistence": ["Web shells", "Compromised accounts"],
-    "payload_effect": ["ROADSWEEP ransomware (no decryption intended)", "ZeroCleare-variant wiper using signed EldoS RawDisk driver", "Leak of government data and propaganda on Telegram/website"],
-    "mitre_techniques": ["T1190", "T1505.003", "T1003.001", "T1114.002", "T1486", "T1561.002", "T1485", "T1021.001"]
+    "initial_access": [
+      "Exploitation of internet-facing Microsoft SharePoint (CVE-2019-0604) around May 2021 (Microsoft, CISA)"
+    ],
+    "propagation": [
+      "Web shells and RDP/SMB lateral movement; Mimikatz credential dumping",
+      "Mailbox exfiltration via Exchange web services for over a year"
+    ],
+    "persistence": [
+      "Web shells",
+      "Compromised accounts"
+    ],
+    "payload_effect": [
+      "ROADSWEEP ransomware (no decryption intended)",
+      "ZeroCleare-variant wiper using signed EldoS RawDisk driver",
+      "Leak of government data and propaganda on Telegram/website"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1505.003",
+      "T1003.001",
+      "T1114.002",
+      "T1486",
+      "T1561.002",
+      "T1485",
+      "T1021.001"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "roadsweep", "name": "ROADSWEEP", "kind": "ransomware", "role": "Pseudo-ransomware with political message"},
-      {"id": "chimneysweep", "name": "CHIMNEYSWEEP", "kind": "rat-backdoor", "role": "Backdoor (Mandiant)"},
-      {"id": "zerocleare", "name": "ZeroCleare", "kind": "wiper", "role": "Disk wiper abusing EldoS RawDisk driver"},
-      {"id": "mimikatz", "name": "Mimikatz", "kind": "credential-stealer", "role": "Credential dumping", "mitre_software": "S0002"}
+      {
+        "id": "roadsweep",
+        "name": "ROADSWEEP",
+        "kind": "ransomware",
+        "role": "Pseudo-ransomware with political message"
+      },
+      {
+        "id": "chimneysweep",
+        "name": "CHIMNEYSWEEP",
+        "kind": "rat-backdoor",
+        "role": "Backdoor (Mandiant)"
+      },
+      {
+        "id": "zerocleare",
+        "name": "ZeroCleare",
+        "kind": "wiper",
+        "role": "Disk wiper abusing EldoS RawDisk driver"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz",
+        "kind": "credential-stealer",
+        "role": "Credential dumping",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "aspx-webshells",
+        "name": "ASPX web shells (Pickers.aspx, ClientBin.aspx)",
+        "kind": "rat-backdoor",
+        "role": "Persistence and web proxy on SharePoint"
+      },
+      {
+        "id": "impacket",
+        "name": "Impacket",
+        "kind": "legit-tool-abused",
+        "role": "Lateral movement"
+      },
+      {
+        "id": "jason-exe",
+        "name": "Jason.exe",
+        "kind": "other",
+        "role": "Mail exfiltration tool reportedly used by MOIS-affiliated actors"
+      },
+      {
+        "id": "disable-defender",
+        "name": "disable-defender.exe",
+        "kind": "other",
+        "role": "Disables Windows Defender and tamper protection"
+      },
+      {
+        "id": "mellona",
+        "name": "Mellona.exe (MassExecuter.exe)",
+        "kind": "other",
+        "role": "SMB copy and remote-execution tool distributing GoXml.exe"
+      },
+      {
+        "id": "goxml",
+        "name": "GoXml.exe",
+        "kind": "ransomware",
+        "role": "Ransom:Win32/Eagle encryptor (.lck), no decryption intended"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2019-0604", "name": "SharePoint remote code execution", "vendor": "Microsoft", "product": "SharePoint Server", "zero_day": false}
+      {
+        "id": "CVE-2019-0604",
+        "name": "SharePoint remote code execution",
+        "vendor": "Microsoft",
+        "product": "SharePoint Server",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "Microsoft noted the wiper was signed with a certificate previously used against a Saudi victim of DEV-0861 in 2021."
   },
@@ -90,7 +231,14 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 1, "physical": 0, "scale": 3, "societal": 3, "strategic": 4, "novelty": 2},
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 3,
+      "societal": 3,
+      "strategic": 4,
+      "novelty": 2
+    },
     "rationale": "Economic 1: costs not disclosed, likely modest in absolute terms. Physical 0. Scale 3: national government infrastructure of a NATO member. Societal 3: national e-government and border services disrupted. Strategic 4: first diplomatic break over a cyberattack; NATO and US public backing; US sanctions on MOIS. Novelty 2: known Iranian wiper lineage, notable for persona-driven political targeting."
   },
   "response": {
@@ -106,14 +254,38 @@
     "takedowns": []
   },
   "timeline": [
-    {"date": "2021-05", "event": "Initial access to Albanian government networks."},
-    {"date": "2022-07-15", "event": "ROADSWEEP/wiper deployment; e-Albania and sites go down."},
-    {"date": "2022-07-18", "event": "HomeLand Justice claims attack."},
-    {"date": "2022-08-04", "event": "Mandiant publishes ROADSWEEP analysis."},
-    {"date": "2022-09-07", "event": "Albania severs diplomatic ties with Iran."},
-    {"date": "2022-09-08", "event": "Microsoft publishes investigation."},
-    {"date": "2022-09-09", "event": "Second attack on TIMS border system; US sanctions MOIS."},
-    {"date": "2022-09-21", "event": "CISA/FBI advisory AA22-264A."}
+    {
+      "date": "2021-05",
+      "event": "Initial access to Albanian government networks."
+    },
+    {
+      "date": "2022-07-15",
+      "event": "ROADSWEEP/wiper deployment; e-Albania and sites go down."
+    },
+    {
+      "date": "2022-07-18",
+      "event": "HomeLand Justice claims attack."
+    },
+    {
+      "date": "2022-08-04",
+      "event": "Mandiant publishes ROADSWEEP analysis."
+    },
+    {
+      "date": "2022-09-07",
+      "event": "Albania severs diplomatic ties with Iran."
+    },
+    {
+      "date": "2022-09-08",
+      "event": "Microsoft publishes investigation."
+    },
+    {
+      "date": "2022-09-09",
+      "event": "Second attack on TIMS border system; US sanctions MOIS."
+    },
+    {
+      "date": "2022-09-21",
+      "event": "CISA/FBI advisory AA22-264A."
+    }
   ],
   "relations": [],
   "notable_facts": [
@@ -125,16 +297,348 @@
     "Exact allocation of roles among Iranian clusters differs between vendors (Microsoft vs Mandiant vs later Check Point 'Void Manticore')."
   ],
   "sources": [
-    {"title": "Iranian State Actors Conduct Cyber Operations Against the Government of Albania (AA22-264A)", "publisher": "CISA / FBI", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a", "type": "government", "date": "2022-09-21", "supports": ["attribution", "kill_chain", "timeline"]},
-    {"title": "Microsoft investigates Iranian attacks against the Albanian government", "publisher": "Microsoft", "url": "https://www.microsoft.com/en-us/security/blog/2022/09/08/microsoft-investigates-iranian-attacks-against-the-albanian-government/", "type": "vendor-report", "date": "2022-09-08", "supports": ["attribution", "kill_chain", "tooling"]},
-    {"title": "Likely Iranian Threat Actor Conducts Politically Motivated Disruptive Activity Against Albanian Government Organizations", "publisher": "Mandiant", "url": "https://cloud.google.com/blog/topics/threat-intelligence/likely-iranian-threat-actor-conducts-politically-motivated-disruptive-activity-against/", "type": "vendor-report", "date": "2022-08-04", "supports": ["tooling"]},
-    {"title": "Treasury Sanctions Iranian Ministry of Intelligence and Minister for Malign Cyber Activities", "publisher": "US Treasury", "url": "https://home.treasury.gov/news/press-releases/jy0941", "type": "government", "date": "2022-09-09", "supports": ["response.sanctions"]},
-    {"title": "Homeland Justice operations against Albania (2022)", "publisher": "NATO CCDCOE Cyber Law Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Homeland_Justice_operations_against_Albania_(2022)", "type": "academic", "supports": ["response.policy_changes", "disputed"]},
-    {"title": "CISA: Iranian hackers spent 14 months in Albanian gov't network before launching ransomware", "publisher": "The Record", "url": "https://therecord.media/cisa-iranian-hackers-spent-14-months-in-albanian-govt-network-before-launching-ransomware/", "type": "journalism", "date": "2022-09-21", "supports": ["timeline"]}
+    {
+      "title": "Iranian State Actors Conduct Cyber Operations Against the Government of Albania (AA22-264A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a",
+      "type": "government",
+      "date": "2022-09-21",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Microsoft investigates Iranian attacks against the Albanian government",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/09/08/microsoft-investigates-iranian-attacks-against-the-albanian-government/",
+      "type": "vendor-report",
+      "date": "2022-09-08",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Likely Iranian Threat Actor Conducts Politically Motivated Disruptive Activity Against Albanian Government Organizations",
+      "publisher": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/likely-iranian-threat-actor-conducts-politically-motivated-disruptive-activity-against/",
+      "type": "vendor-report",
+      "date": "2022-08-04",
+      "supports": [
+        "tooling"
+      ]
+    },
+    {
+      "title": "Treasury Sanctions Iranian Ministry of Intelligence and Minister for Malign Cyber Activities",
+      "publisher": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy0941",
+      "type": "government",
+      "date": "2022-09-09",
+      "supports": [
+        "response.sanctions"
+      ]
+    },
+    {
+      "title": "Homeland Justice operations against Albania (2022)",
+      "publisher": "NATO CCDCOE Cyber Law Toolkit",
+      "url": "https://cyberlaw.ccdcoe.org/wiki/Homeland_Justice_operations_against_Albania_(2022)",
+      "type": "academic",
+      "supports": [
+        "response.policy_changes",
+        "disputed"
+      ]
+    },
+    {
+      "title": "CISA: Iranian hackers spent 14 months in Albanian gov't network before launching ransomware",
+      "publisher": "The Record",
+      "url": "https://therecord.media/cisa-iranian-hackers-spent-14-months-in-albanian-govt-network-before-launching-ransomware/",
+      "type": "journalism",
+      "date": "2022-09-21",
+      "supports": [
+        "timeline"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Costs and number of affected institutions not public"],
+    "gaps": [
+      "Costs and number of affected institutions not public",
+      "CISA does not say how VPN accounts were compromised or whether MFA existed",
+      "Mapping of GoXml.exe to Mandiant's ROADSWEEP name rests on the existing file; Mandiant was not re-read for this chain",
+      "CISA lists ZeroCleare but not ROADSWEEP; Microsoft calls cl.exe the wiper, so naming differs across sources"
+    ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "DEV-0861 exploited an unpatched SharePoint server (CVE-2019-0604) in May 2021 and planted web shells, then used a misconfigured admin service account, Mimikatz and RDP to move through the network. From October 2021 it stole mail via Exchange web services under a spoofed health-mailbox identity, and later used compromised VPN accounts. On 2022-07-15 DEV-0842 stripped EDR and Defender, pushed the GoXml.exe pseudo-ransomware with Mellona.exe, and when defenders responded used the cl.exe RawDisk wiper. HomeLand Justice then leaked data; a second wave followed in September.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "SharePoint exploited via CVE-2019-0604",
+        "description": "DEV-0861 exploited an unpatched Internet-facing SharePoint server (Collab-Web2) with CVE-2019-0604, a SharePoint remote code execution flaw patched in April 2019, and implanted web shells (Pickers.aspx, error4.aspx, ClientBin.aspx; evaluatesiteupgrade.cs.aspx per Microsoft) in LAYOUTS and ProgramData paths. CISA places this about 14 months before the destructive stage.",
+        "techniques": [
+          "T1190",
+          "T1505.003"
+        ],
+        "uses": [
+          "CVE-2019-0604",
+          "aspx-webshells"
+        ],
+        "layer": "web-application",
+        "when": "2021-05",
+        "amplifier": true,
+        "amplifier_note": "A 2-year-old patch missing on an exposed server gave 14 months of access.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Service account and web proxy foothold",
+        "description": "A misconfigured service account in the local administrators group strengthened access May-July 2021. ClientBin.aspx loaded a Base64 .NET DLL by reflection and acted as a web proxy (opening a second socket to an operator-supplied IP/port), while RDP, SMB and FTP were used for movement.",
+        "techniques": [
+          "T1078.003",
+          "T1090",
+          "T1021.001"
+        ],
+        "uses": [
+          "aspx-webshells"
+        ],
+        "layer": "endpoint-os",
+        "when": "2021-05 to 2021-07",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Credential harvesting and discovery",
+        "description": "Mimikatz and LSASS dumping, Impacket and RDP with the built-in administrator account, plus scanners (advanced_port_scanner, IPGeter, FindUser, NetE) and custom executables mapped the network.",
+        "techniques": [
+          "T1003.001",
+          "T1018",
+          "T1021.001"
+        ],
+        "uses": [
+          "mimikatz",
+          "impacket"
+        ],
+        "layer": "identity-auth",
+        "when": "2021 to 2022-06",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "collection",
+        "title": "Exchange mailbox theft",
+        "description": "A decoy mailbox identity (HealthMailbox55x2yq, mimicking an Exchange health account) was added to the Organization Management role group and given Application Impersonation. A custom tool used Exchange Web Services to collect mail from Oct 2021 to Jan 2022; DEV-0166 (reportedly using Jason.exe) continued Nov 2021 to May 2022. CISA saw thousands of HTTP POSTs to Exchange and New-MailboxSearch/Get-Recipient use, with 3-20 GB returned by the server.",
+        "techniques": [
+          "T1114.002",
+          "T1136.002",
+          "T1098.002"
+        ],
+        "uses": [
+          "jason-exe"
+        ],
+        "layer": "email-collaboration",
+        "when": "2021-10 to 2022-05",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "command-and-control",
+        "title": "VPN access with compromised accounts",
+        "description": "About two months before the wiping, actors connected to the victim VPN appliance, mostly through two compromised accounts. CISA does not say how they were compromised or whether MFA existed.",
+        "techniques": [
+          "T1133",
+          "T1078"
+        ],
+        "uses": [],
+        "layer": "network-edge",
+        "when": "~2022-05 to 2022-07",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "defense-evasion",
+        "title": "EDR agents removed and Defender disabled",
+        "description": "Using administrative access to the EDR console, agent libraries were removed enterprise-wide. disable-defender.exe impersonated winlogon.exe then TrustedInstaller, killed smartscreen.exe, set WinDefend to DemandLoad, set TamperProtection to 0 and changed MpPreference via WMI; tools and logs were deleted.",
+        "techniques": [
+          "T1562.001",
+          "T1070"
+        ],
+        "uses": [
+          "disable-defender"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-07-15",
+        "amplifier": true,
+        "amplifier_note": "Blinding EDR and Defender before detonation let both payloads run unhindered.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "propagation",
+        "title": "Mellona.exe pushes GoXml.exe and win.bat",
+        "description": "From an RDP session on a print server, Mellona.exe (formerly MassExecuter.exe, an SMB file-copy tool) copied GoXml.exe and win.bat to internal machines and remotely invoked them; win.bat placed the binary in the All Users Startup folder.",
+        "techniques": [
+          "T1021.002",
+          "T1547.001"
+        ],
+        "uses": [
+          "mellona",
+          "goxml"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-07-15",
+        "amplifier": true,
+        "amplifier_note": "One custom push tool reached many hosts at once.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "GoXml.exe pseudo-ransomware",
+        "description": "GoXml.exe (signed with a Kuwait Telecommunications certificate, Ransom:Win32/Eagle) encrypted only the first 1,048,576 bytes of files into .lck, skipped exe/dll/sys/lnk, and dropped Albanian ransom notes (How_To_Unlock_MyFiles.txt). An embedded batch script had a typo (missing backslash), so shadow-copy deletion and service stops failed. The file lists tie it to ROADSWEEP via Mandiant, which was not reopened here.",
+        "techniques": [
+          "T1486",
+          "T1490"
+        ],
+        "uses": [
+          "goxml",
+          "roadsweep"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-07-15",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "impact",
+        "title": "Raw-disk wiper after defenders responded",
+        "description": "When defenders reacted to the ransomware, DEV-0842 deployed cl.exe, which installs the EldoS RawDisk driver rwdsk.sys as service RawDisk3 and wipes PHYSICALDRIVE0 (commands in, un, wp); the RawDisk licence key matches ZeroCleare (IBM X-Force). CISA reports wiping ran about eight hours. Microsoft assessed total impact at under 10% of the victim environment.",
+        "techniques": [
+          "T1561.002",
+          "T1014"
+        ],
+        "uses": [
+          "zerocleare"
+        ],
+        "layer": "boot",
+        "when": "2022-07-15",
+        "amplifier": true,
+        "amplifier_note": "Dropping a wiper when ransomware was noticed turned an extortion-look event into destruction.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "monetization",
+        "title": "HomeLand Justice leaks and September second wave",
+        "description": "The persona launched in June 2022, claimed the attack 2022-07-18, posted videos 23 July and ran polls and leaks of stolen data through mid-August. A second wave in September with similar TTPs and malware followed the public attribution and the diplomatic break.",
+        "techniques": [
+          "T1491.001",
+          "T1657"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2022-06 to 2022-09",
+        "amplifier": true,
+        "amplifier_note": "Public leaks of the exfiltrated mail multiplied the political damage.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "SharePoint webshell + service-account admin + Mimikatz",
+        "components": [
+          "CVE-2019-0604",
+          "aspx-webshells",
+          "mimikatz"
+        ],
+        "why_it_worked": "One unpatched edge server gave code execution; a misconfigured admin service account and harvested credentials let the actors move to Exchange and print servers."
+      },
+      {
+        "name": "Mellona push + GoXml ransomware + RawDisk wiper",
+        "components": [
+          "mellona",
+          "goxml",
+          "zerocleare"
+        ],
+        "why_it_worked": "Ransomware made the event look financial while defenders responded; the wiper then used a signed legitimate raw-disk driver to destroy disks."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "14 months of undetected access",
+        "explanation": "Long dwell time allowed mail theft, EDR console access and VPN footholds before the destructive stage.",
+        "stages": [
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Centralised e-government platform",
+        "explanation": "AKSHI-run shared infrastructure hosted nearly all public services, so one network's loss took down e-Albania.",
+        "stages": [
+          7,
+          9
+        ]
+      },
+      {
+        "factor": "Persona-driven leaks and timing",
+        "explanation": "HomeLand Justice leaked stolen data and tied the attack to the MEK conference.",
+        "stages": [
+          10
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "SharePoint CVE-2019-0604 unpatched for about two years",
+      "Service account in local admin group; EDR admin console reachable for sabotage",
+      "No evident phishing-resistant MFA on VPN and remote access",
+      "No micro-segmentation, so RDP/SMB reached print servers and others",
+      "Defender tamper protection not enforced"
+    ]
   }
 }

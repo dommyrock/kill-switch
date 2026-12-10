@@ -46,10 +46,12 @@
   },
   "tooling": {
     "malware": [
-      {"id": "mirai", "name": "Mirai", "kind": "botnet", "role": "IoT DDoS botnet"}
+      {"id": "mirai", "name": "Mirai", "kind": "botnet", "role": "IoT DDoS botnet"},
+      {"id": "mirai-loader", "name": "Mirai report server and loader", "kind": "loader-dropper", "role": "Receives victim IP and credentials from scanning bots, logs in, identifies the CPU architecture and installs the matching binary"}
     ],
     "vulnerabilities": [
-      {"id": "iot-default-credentials", "name": "Factory-default Telnet credentials on IoT devices", "vendor": "Various (incl. Hangzhou XiongMai)", "product": "IP cameras, DVRs, routers", "zero_day": false}
+      {"id": "iot-default-credentials", "name": "Factory-default Telnet credentials on IoT devices", "vendor": "Various (incl. Hangzhou XiongMai)", "product": "IP cameras, DVRs, routers", "zero_day": false},
+      {"id": "tech-iot-firmware-hardcoded-credentials", "name": "Hard-coded Telnet/SSH credentials in IoT firmware that users cannot change", "vendor": "Various (incl. Hangzhou XiongMai components)", "product": "IP cameras, DVRs", "zero_day": false}
     ],
     "infrastructure_notes": "C2 written in Go; bots in C. Source released on HackForums 30 Sept 2016, spawning many competing Mirai botnets. Dyn estimated up to ~100,000 malicious endpoints in the attack."
   },
@@ -97,11 +99,238 @@
     "Mirai's creators were later credited with helping the FBI on other cases as part of their sentence."
   ],
   "disputed": ["Who directed the Dyn attack and why remains unknown.", "Botnet size estimates vary (Dyn: up to 100,000 endpoints in the Dyn attack; USENIX: ~600,000 peak overall)."],
+  "attack_chain": {
+    "summary": "Mirai spread by statelessly SYN-scanning random IPv4 addresses for Telnet on TCP 23 and 2323, trying 10 username/password pairs drawn from a built-in list of 62 factory defaults, and reporting hits to a report server whose loader then installed an architecture-specific bot. Bots hid by deleting their binary and renaming their process, killed rival malware and exposed Telnet/SSH ports, then waited for commands from a C2 while continuing to scan, reaching a transient peak of about 600,000 devices. After the 620 Gbps-class attack on KrebsOnSecurity and the OVH attack, the source code was released on 30 September 2016, spawning many independent botnets. On 21 October 2016 one of them, a different C2 cluster from the Krebs/OVH botnet, issued 23 attack commands against Dyn's DNS servers between 11:07 and 16:55 UTC, mostly short SYN floods on TCP/53 followed by hour-long ones; because thousands of sites depended on Dyn for name resolution, they became unreachable.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Botnet developed as a BASHLITE descendant",
+        "description": "Mirai evolved from BASHLITE (Gafgyt/Lizard Stresser), which also brute-forced default credentials. First C2 lookups date to 1 August 2016; between 7 August and 30 September 24 distinct Mirai binaries reached VirusTotal. In mid-September the C2 moved from hard-coded IPs to domains, the bot began deleting its binary and obfuscating its process name, and by 29 September it closed ports 23/2323 and aggressively killed competing malware.",
+        "techniques": [
+          "T1583.001",
+          "T1587.001"
+        ],
+        "uses": [
+          "mirai"
+        ],
+        "layer": "iot-embedded",
+        "when": "2016-08 to 2016-09",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Stateless Telnet scan and default-credential brute force",
+        "description": "Each bot sent stateless TCP SYN probes to pseudorandom public IPv4 addresses on TCP/23 and TCP/2323, skipping a hard-coded blacklist (which included US DoD ranges). For each responder it tried 10 username/password pairs randomly picked from a list of 62 vendor defaults (for example vizxv on Dahua cameras, 888888 on Dahua DVRs, 123456 on ACTi cameras) and on first success sent the IP and credentials to the report server. Flashpoint found the XiongMai components hard-coded a password in firmware that could not be changed and left Telnet/SSH reachable even after the web password was changed; it counted over 515,000 vulnerable systems on 6 October.",
+        "techniques": [
+          "T1110.001",
+          "T1595.001",
+          "T1078.001",
+          "T1133"
+        ],
+        "uses": [
+          "mirai",
+          "iot-default-credentials",
+          "tech-iot-firmware-hardcoded-credentials"
+        ],
+        "layer": "iot-embedded",
+        "when": "2016-08 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Loader fingerprints the device and installs the bot",
+        "description": "A separate loader program, fed asynchronously by the report server, logged into the device, determined the underlying system environment (architecture) and downloaded and executed the matching bot binary, decoupling scanning from infection so a scanning bot spent no time on payload delivery.",
+        "techniques": [
+          "T1105",
+          "T1059.004"
+        ],
+        "uses": [
+          "mirai-loader",
+          "mirai"
+        ],
+        "layer": "iot-embedded",
+        "when": "2016-08 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "Hide, close the door and evict rivals",
+        "description": "After infection Mirai deleted the downloaded binary and replaced its process name with a pseudorandom alphanumeric string, so it left no file and did not survive a reboot. It killed processes bound to TCP/22 and TCP/23 and those of competing infections (other Mirai variants, anime, Qbot), keeping the device for itself while making remote administration harder for its owner.",
+        "techniques": [
+          "T1070.004",
+          "T1036.004",
+          "T1489"
+        ],
+        "uses": [
+          "mirai"
+        ],
+        "layer": "iot-embedded",
+        "when": "2016-08 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "command-and-control",
+        "title": "Bots await C2 attack commands while scanning",
+        "description": "Infected devices accepted DDoS commands from a Go-written C2 over a custom bot-to-C2 protocol while continuing to scan, so the population kept growing. The population fluctuated between 200,000 and 300,000 devices with a brief peak near 600,000; 141 honeypot-collected binaries yielded 67 C2 domains. Akamai observed 64,000 attack commands from 484 C2 servers, using HTTP floods, UDP/UDP-plain, SYN, ACK, ACK-STOMP, GRE-IP/GRE-ETH, DNS and VSE floods.",
+        "techniques": [
+          "T1071",
+          "T1095",
+          "T1498",
+          "T1583.001"
+        ],
+        "uses": [
+          "mirai"
+        ],
+        "layer": "iot-embedded",
+        "when": "2016-08 to 2017-02",
+        "amplifier": true,
+        "amplifier_note": "Hundreds of thousands of always-on devices with fat residential uplinks gave a self-growing, cheap, geographically spread flood capacity.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Test shots: KrebsOnSecurity and OVH",
+        "description": "The original botnet (C2 cluster 1) hit KrebsOnSecurity with a flood exceeding 600 Gbps on 20 September 2016 and OVH with an attack reported at about 1 Tbps in September. The USENIX study did not observe the attack commands for these two events but tied cluster 1 to Krebs. These attacks demonstrated the botnet's scale and brought Mirai to public attention.",
+        "techniques": [
+          "T1498.001",
+          "T1498.002"
+        ],
+        "uses": [
+          "mirai"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2016-09-20",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "resource-development",
+        "title": "Source code released; competing botnets proliferate",
+        "description": "On 30 September 2016 the Mirai source code was posted on hackforums.net. The USENIX study then found many independent C2 clusters (the largest with 112 C2 domains and 92 IP addresses), variants that added scanning of other ports such as TCP/7547 and TCP/5555, DGA, and hardened binaries. The botnet that attacked Dyn (cluster 6) shared no infrastructure with the Krebs/OVH botnet, so the Dyn attack cannot be tied to the original authors on technical grounds.",
+        "techniques": [
+          "T1587.001"
+        ],
+        "uses": [
+          "mirai"
+        ],
+        "layer": "iot-embedded",
+        "when": "2016-09-30 onward",
+        "amplifier": true,
+        "amplifier_note": "Public source turned a single operator's botnet into a commodity: anyone could rebuild it and point it at a new target.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Floods against Dyn's DNS servers",
+        "description": "On 21 October 2016 Akamai-visible C2 logs show 23 attack commands against Dyn infrastructure from 11:07 to 16:55 UTC: 21 short (about 25-second) SYN floods against port 53, a few ACK and GRE-IP floods, then sustained 1-hour and 5-hour SYN floods on TCP/53. Dyn supplied 107.5K attacking IPs, 71% of which matched Mirai scanning seen by the network telescope, so other hosts may have been involved. Later commands also hit PlayStation name servers, which resolve to Dyn-hosted addresses, and a final 10-hour attack started at 22:17 UTC; the study judges the attacker was probably after gaming infrastructure and the Dyn outage was a side effect. Twitter, Netflix, Reddit, GitHub, Spotify, PayPal and others using Dyn Managed DNS became unreachable for hours.",
+        "techniques": [
+          "T1498.001",
+          "T1499.002",
+          "T1584.005"
+        ],
+        "uses": [
+          "mirai"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2016-10-21 11:07-16:55 UTC (and 22:17 UTC)",
+        "amplifier": true,
+        "amplifier_note": "Many major sites relied on one managed-DNS provider, so a flood against one provider's name servers cut off dozens of unrelated services.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Default credentials + stateless scanning + separate loader",
+        "components": [
+          "iot-default-credentials",
+          "mirai",
+          "mirai-loader"
+        ],
+        "why_it_worked": "Devices had factory credentials that users could not or did not change, so no exploit was needed; stateless SYN scanning made probing very cheap, and the loader split meant scanning speed was never bound by payload delivery."
+      },
+      {
+        "name": "Residential-device flood capacity + DNS single point of failure",
+        "components": [
+          "mirai",
+          "tech-iot-firmware-hardcoded-credentials"
+        ],
+        "why_it_worked": "Hundreds of thousands of camera/DVR uplinks produced short, repeated TCP/53 SYN floods that were enough to degrade one managed-DNS provider whose customers had no secondary DNS."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Unfixable default credentials in widely shared components",
+        "explanation": "A hard-coded firmware password in XiongMai components, white-labelled into many brands, put hundreds of thousands of devices in reach and left most users unable to secure them.",
+        "stages": [
+          2,
+          5
+        ]
+      },
+      {
+        "factor": "Public source code release",
+        "explanation": "Release on 30 September 2016 produced dozens of independent botnets; the one that hit Dyn was not the original.",
+        "stages": [
+          7,
+          8
+        ]
+      },
+      {
+        "factor": "DNS concentration",
+        "explanation": "Dyn was the single managed-DNS provider for many large sites; outages of name resolution made them unreachable even though their own servers were healthy.",
+        "stages": [
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Telnet and SSH exposed to the internet on cameras and DVRs, with default or hard-coded credentials",
+      "Device vendors shipping fixed firmware passwords and no update mechanism",
+      "ISPs not filtering outbound DDoS traffic or scanning from customer devices",
+      "Websites relying on a single DNS provider with no secondary",
+      "Many bots not removed after a reboot because users never knew they were infected"
+    ]
+  },
   "sources": [
     {"title": "Understanding the Mirai Botnet (USENIX Security 2017)", "publisher": "Antonakakis et al., USENIX", "url": "https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis", "type": "academic", "date": "2017-08", "supports": ["impact.systems_affected", "kill_chain", "timeline"]},
     {"title": "Heightened DDoS Threat Posed by Mirai and Other Botnets (TA16-288A)", "publisher": "US-CERT / CISA", "url": "https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets", "type": "government", "date": "2016-10-14", "supports": ["kill_chain", "response.policy_changes"]},
     {"title": "Hacked Cameras, DVRs Powered Today's Massive Internet Outage", "publisher": "KrebsOnSecurity", "url": "https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/", "type": "journalism", "date": "2016-10-21", "supports": ["targets.organizations", "tooling"]},
     {"title": "'Smart' home devices used as weapons in website attack", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-37738823", "type": "journalism", "date": "2016-10-22", "supports": ["targets.organizations"]}
   ],
-  "data_quality": {"confidence": "medium", "gaps": ["DOJ press release on guilty pleas and Dyn's own analysis page blocked automated fetch.", "No economic estimate.", "Actor id 'mirai-authors' is new."], "last_reviewed": "2026-11-30"}
+  "data_quality": {"confidence": "medium", "gaps": ["DOJ press release on guilty pleas and Dyn's own analysis page blocked automated fetch.", "No economic estimate.", "Actor id 'mirai-authors' is new.", "Attack chain: Dyn's own analysis summary could not be opened, so wave timings come from the USENIX paper's measurements of C2 commands (Dyn's own report is cited there). The OVH ~1 Tbps figure is not sourced beyond the existing timeline. Who commanded the cluster that attacked Dyn is unknown; Krebs/Flashpoint did not rule out multiple botnets."], "last_reviewed": "2026-11-30"}
 }

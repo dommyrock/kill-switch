@@ -106,15 +106,233 @@
     "'Hacked By Chinese!' is sometimes cited as Chinese attribution; it is a defacement string, not forensic evidence.",
     "Computer Economics' $2.6B figure is widely cited but unaudited."
   ],
+  "attack_chain": {
+    "summary": "Code Red sent an HTTP GET for /default.ida with a long run of 'N' characters plus shellcode, overflowing the IIS Indexing Service ISAPI filter (CVE-2001-0500, MS01-033, patched 18 June 2001) and executing the worm directly in memory. A single infected process ran 100 threads: 99 scanned TCP/80 for new IIS hosts, the 100th checked the OS language (0x409, US English) and, if English, hooked the web server to serve 'Hacked by Chinese !'. Version 1 (12 July) used a static random seed, so every host scanned the same address list and spread was slow; version 2 (19 July) fixed the seed and infected more than 359,000 hosts in about 14 hours. Each cycle ended with a scheduled flood against the White House web server, and the traffic crashed some web-managed routers, DSL modems and printers.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Vulnerability disclosed and patched",
+        "description": "eEye disclosed the .ida ISAPI overflow publicly and Microsoft released MS01-033 on 18 June 2001. The worm attacked unpatched IIS 4.0/5.0 hosts with Indexing Service enabled a month later; eEye analysts named it after Code Red Mountain Dew.",
+        "techniques": [
+          "T1588.006"
+        ],
+        "uses": [
+          "CVE-2001-0500"
+        ],
+        "layer": "enterprise-application",
+        "when": "2001-06-18 to 07-12",
+        "amplifier": true,
+        "amplifier_note": "Patch window of a month, and many IIS servers shipped with the vulnerable extension enabled by default",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Overflow via GET /default.ida",
+        "description": "A crafted HTTP/1.0 GET to /default.ida with a long string of 'N' bytes and encoded shellcode overflows a stack buffer in the .ida handler; the return address is overwritten with a msvcrt.dll address that executes call ebx, redirecting execution to the worm code in the request. IIS logs requests only after processing, so infected servers may leave no log trace.",
+        "techniques": [
+          "T1190"
+        ],
+        "uses": [
+          "code-red",
+          "CVE-2001-0500"
+        ],
+        "layer": "web-application",
+        "when": "2001-07-12 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Resolve APIs, kill-switch check, spawn 100 threads",
+        "description": "The worm finds GetProcAddress and LoadLibraryA through IIS's own RVA, then loads needed functions from kernel32, infocomm and ws2_32. Threads check for c:\\notworm (if present the worm goes dormant). It spawns up to 100 threads: the first 99 spread, the 100th checks the system language (code page 0x409) and either defaces or joins the spreading. The worm lives in memory only; a reboot clears it, but reinfection follows quickly.",
+        "techniques": [
+          "T1106",
+          "T1620"
+        ],
+        "uses": [
+          "code-red"
+        ],
+        "layer": "endpoint-os",
+        "when": "2001-07-12 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "propagation",
+        "title": "Scanning TCP/80 (v1 static seed, v2 random seed)",
+        "description": "Infected hosts probe TCP/80 at generated addresses. In v1 every host used the same static seed and therefore the same address sequence, causing repeated infections and slow spread; v2 (appearing ~10:00 UTC on 19 July) used a random seed and infected more than 359,000 hosts in about 14 hours with 2,000+ new infections per minute at peak. Propagation runs from the 1st to the 19th of the month.",
+        "techniques": [
+          "T1210",
+          "T1046"
+        ],
+        "uses": [
+          "code-red"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2001-07-12 to 07-19",
+        "amplifier": true,
+        "amplifier_note": "Seed fix turned a slow worm into an exponential one; latency-limited TCP threads still sufficed to saturate the IIS population in hours",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Defacement of English-language sites",
+        "description": "About two hours after start, the worm patches a TcpSockSend function pointer in w3svc.dll so the web server returns a replacement page reading 'Hacked by Chinese !' for 10 hours, then restores it. Only hosts with a US English code page (0x409) get the defacement routine. The slogan is a string, not forensic attribution.",
+        "techniques": [
+          "T1491.002",
+          "T1565.001"
+        ],
+        "uses": [
+          "code-red"
+        ],
+        "layer": "web-application",
+        "when": "2001-07-12 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Scheduled flood against the White House",
+        "description": "The worm stops spreading and floods the White House web server (198.137.240.91 in eEye's analysis; www1.whitehouse.gov per CAIDA) on port 80. Triggers are stated differently: eEye's disassembly reads time-of-day, with threads sending ~100 kB to the target between 20:00 and 23:59 UTC then sleeping ~4.5 hours (and notes its own wording is inconsistent); CAIDA's archive describes a calendar schedule where infection stops on the 20th and the DoS runs from the 20th to the 28th of each month. The White House changed its IP address ahead of the 20 July flood.",
+        "techniques": [
+          "T1498.001"
+        ],
+        "uses": [
+          "code-red"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2001-07-20 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Collateral damage on network devices",
+        "description": "Some routers, switches, DSL modems and printers with web-management interfaces on port 80 crashed or rebooted when probed by infected hosts. Losses were later put at $2.6 billion in widely cited, unaudited industry reporting (Pinsent Masons).",
+        "techniques": [
+          "T1499"
+        ],
+        "layer": "network-edge",
+        "when": "2001-07-19",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "persistence",
+        "title": "Code Red II: backdoor on the same vulnerability",
+        "description": "On 4 August 2001 a separate, unrelated worm (Code Red II) reused the idq.dll overflow to install a root-level backdoor (copy of cmd.exe as root.exe in the scripts directory, trojaned explorer.exe) and scanned preferentially in its own subnets. Details come from CAIDA's summary and the file's existing kill_chain; no CRII teardown was reviewed for this chain.",
+        "techniques": [
+          "T1505.003",
+          "T1210"
+        ],
+        "uses": [
+          "code-red-ii",
+          "CVE-2001-0500"
+        ],
+        "layer": "endpoint-os",
+        "when": "2001-08-04",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Unpatched IIS + default-enabled ISAPI .ida filter + random-seed scanning",
+        "components": [
+          "CVE-2001-0500",
+          "code-red"
+        ],
+        "why_it_worked": "A remotely exploitable, unauthenticated overflow in a default-installed IIS extension meant any reachable host on port 80 could be infected in one request; the v2 random-seed fix then spread that exploit exponentially."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Patch gap and default-on Indexing Service",
+        "explanation": "The flaw had been patched a month earlier but many IIS servers were unpatched and had the ISAPI extension enabled.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Random-seed fix between v1 and v2",
+        "explanation": "Static seed made v1 reinfect the same targets; v2 scanned independently and infected 359,000+ hosts in 14 hours.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Memory-only operation",
+        "explanation": "No files written; hard for file-based AV and no IIS log entry, leaving little for incident responders.",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Web-managed embedded devices exposed on port 80",
+        "explanation": "Routers, DSL modems and printers crashed under scan traffic, extending impact beyond Windows servers.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Calendar/time-triggered flood",
+        "explanation": "A pre-programmed global flood against a fixed target created a predictable, coordinated DDoS with no C&C.",
+        "stages": [
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MS01-033 not applied within the month between patch and worm",
+      "Unneeded ISAPI extensions (.ida/.idq) left mapped on IIS",
+      "No egress or ingress filtering of TCP/80 scan floods; management interfaces exposed",
+      "No mechanism to push emergency patches at scale; defence relied on advisories and the c:\\notworm-style knowledge only after the fact"
+    ]
+  },
   "sources": [
     {"title": "The Spread of the Code-Red Worm (CRv2) — CAIDA analysis archive", "publisher": "CAIDA / UC San Diego", "url": "https://www.caida.org/archive/code-red/", "type": "academic", "supports": ["impact.systems_affected", "geography", "kill_chain", "dates"]},
     {"title": "Code-Red: a case study on the spread and victims of an Internet worm (Moore, Shannon, Brown, IMW 2002)", "publisher": "CAIDA / ACM", "url": "https://www.caida.org/catalog/papers/2002_codered/", "type": "academic", "date": "2002-11", "supports": ["impact", "geography"]},
     {"title": "Microsoft Security Bulletin MS01-033: Unchecked Buffer in Index Server ISAPI Extension Could Enable Web Server Compromise", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033", "type": "company-disclosure", "date": "2001-06-18", "supports": ["tooling.vulnerabilities"]},
-    {"title": "Code Red cost $2.6 billion worldwide", "publisher": "Pinsent Masons Out-Law", "url": "https://www.pinsentmasons.com/out-law/news/code-red-cost-26-billion-worldwide", "type": "journalism", "date": "2001-08", "supports": ["impact.economic_loss_usd"]}
+    {"title": "Code Red cost $2.6 billion worldwide", "publisher": "Pinsent Masons Out-Law", "url": "https://www.pinsentmasons.com/out-law/news/code-red-cost-26-billion-worldwide", "type": "journalism", "date": "2001-08", "supports": ["impact.economic_loss_usd"]},
+    {"title": "All versions of Microsoft Internet Information Services Remote buffer overflow (.ida 'Code Red' Worm) - eEye analysis", "publisher": "eEye Digital Security / Bugtraq (seclists.org)", "url": "https://seclists.org/bugtraq/2001/Jul/359", "type": "vendor-report", "date": "2001-07-18", "supports": ["attack_chain"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Author never identified.", "Code Red II infection count not separately measured."],
+    "gaps": ["Author never identified.", "Code Red II infection count not separately measured.", "Attack chain: eEye and CAIDA disagree on when the White House flood starts (eEye: time-of-day window 20:00-23:59 UTC, with its own text internally inconsistent; CAIDA: days 20-28 of the month); both are stated in stage 6", "Attack chain: Code Red II internals (root.exe, explorer.exe trojan) rely on the file's existing kill_chain and a CAIDA one-line summary; no CRII teardown was opened"],
     "last_reviewed": "2026-11-30"
   }
 }

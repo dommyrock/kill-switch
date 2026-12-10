@@ -1,7 +1,11 @@
 {
   "id": "france-refrigeration-2026",
   "name": "French supermarket refrigeration sabotage",
-  "aliases": ["2026 European refrigerator hacks", "Supermarket fridge cyberattacks", "Danfoss controller attacks"],
+  "aliases": [
+    "2026 European refrigerator hacks",
+    "Supermarket fridge cyberattacks",
+    "Danfoss controller attacks"
+  ],
   "summary": "Overnight on 11-12 October 2026 attackers logged into internet-exposed commercial refrigeration controllers (mainly end-of-life Danfoss AK-SM800/AK-SC355 system managers) at about 700 French retail sites and forced continuous heating/defrost cycles, spoiling chilled and frozen stock and causing at least 15 fires. France's C4 crisis centre attributed the campaign to Shahid Kaveh, an offensive unit of the IRGC Electronic and Cyber Center, calling it the first cyber campaign conducted purely for sabotage on French territory. A further, unattributed wave in early November hit 115+ stores across several European countries and French blood-bank cold rooms.",
   "why_it_matters": "A state-attributed cyber-physical sabotage campaign against a NATO country's food-retail cold chain, executed through cheap, long-known weaknesses in commodity controllers. It produced real fires and food losses at hundreds of civilian sites in one night, and triggered a formal French attribution, ambassador summons and EU sanctions push.",
   "dates": {
@@ -11,72 +15,198 @@
     "disclosed": "2026-10-12",
     "precision": "day"
   },
-  "categories": ["sabotage", "hacktivism"],
+  "categories": [
+    "sabotage",
+    "hacktivism"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "cyberav3ngers",
         "name": "Shahid Kaveh (IRGC-CEC) / CyberAv3ngers",
-        "aliases": ["Shahid Kaveh", "CyberAveng3rs", "Soldiers of Solomon", "Mr. Soul", "Cyber Isnaad Front"],
+        "aliases": [
+          "Shahid Kaveh",
+          "CyberAveng3rs",
+          "Soldiers of Solomon",
+          "Mr. Soul",
+          "Cyber Isnaad Front"
+        ],
         "type": "nation-state",
         "sponsor_country": "IR",
         "unit": "Shahid Kaveh, IRGC Electronic and Cyber Center (CGRI-CEC)"
       }
     ],
     "confidence": "high",
-    "attributed_by": ["France Ministry for Europe and Foreign Affairs", "France C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI)", "Paris prosecutor"],
-    "motive": ["geopolitical", "retaliation"],
+    "attributed_by": [
+      "France Ministry for Europe and Foreign Affairs",
+      "France C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI)",
+      "Paris prosecutor"
+    ],
+    "motive": [
+      "geopolitical",
+      "retaliation"
+    ],
     "notes": "Formal French government attribution on 9 Nov 2026 citing reuse of unit infrastructure for Schneider Electric reconnaissance, FOFA usage, Farsi traces and publicity by unit-linked outlet CyberbanNews on 13 Oct. CERT-FR also names sister unit Shahid Shoostari in the broader IRGC activity report. Iran denied. France attributes only the October wave; the November European wave and EFS incident are unattributed. Some researchers suggested the trivial exploit fits non-state actors too."
   },
   "geography": {
-    "origin_countries": ["IR"],
+    "origin_countries": [
+      "IR"
+    ],
     "target_countries": [
-      {"country": "FR", "role": "primary", "note": "~700 retail sites, butchers, a slaughterhouse, food-processing co-ops; small hydro sites (Schneider) linked to same campaign"},
-      {"country": "BE", "role": "collateral", "note": "November wave (unattributed)"},
-      {"country": "LU", "role": "collateral", "note": "November wave (unattributed)"},
-      {"country": "NL", "role": "collateral", "note": "November wave (unattributed)"},
-      {"country": "IE", "role": "collateral", "note": "November wave: 13 SuperValu stores (unattributed)"},
-      {"country": "SE", "role": "collateral", "note": "November wave: ICA and Coop (unattributed)"},
-      {"country": "IT", "role": "collateral", "note": "November wave (unattributed)"},
-      {"country": "PT", "role": "collateral", "note": "November wave (unattributed)"},
-      {"country": "DE", "role": "collateral", "note": "November wave (unattributed)"}
+      {
+        "country": "FR",
+        "role": "primary",
+        "note": "~700 retail sites, butchers, a slaughterhouse, food-processing co-ops; small hydro sites (Schneider) linked to same campaign"
+      },
+      {
+        "country": "BE",
+        "role": "collateral",
+        "note": "November wave (unattributed)"
+      },
+      {
+        "country": "LU",
+        "role": "collateral",
+        "note": "November wave (unattributed)"
+      },
+      {
+        "country": "NL",
+        "role": "collateral",
+        "note": "November wave (unattributed)"
+      },
+      {
+        "country": "IE",
+        "role": "collateral",
+        "note": "November wave: 13 SuperValu stores (unattributed)"
+      },
+      {
+        "country": "SE",
+        "role": "collateral",
+        "note": "November wave: ICA and Coop (unattributed)"
+      },
+      {
+        "country": "IT",
+        "role": "collateral",
+        "note": "November wave (unattributed)"
+      },
+      {
+        "country": "PT",
+        "role": "collateral",
+        "note": "November wave (unattributed)"
+      },
+      {
+        "country": "DE",
+        "role": "collateral",
+        "note": "November wave (unattributed)"
+      }
     ],
     "countries_affected_count": null,
     "global": false
   },
   "targets": {
-    "sectors": ["retail", "food-agriculture", "healthcare", "energy-electric"],
+    "sectors": [
+      "retail",
+      "food-agriculture",
+      "healthcare",
+      "energy-electric"
+    ],
     "organizations": [
-      {"name": "Intermarché", "country": "FR", "sector": "retail", "impact": "Stores' refrigeration forced into defrost; stock discarded"},
-      {"name": "Coopérative U", "country": "FR", "sector": "retail", "impact": "Stores affected; CEO called attack 'unprecedented'"},
-      {"name": "E.Leclerc", "country": "FR", "sector": "retail", "impact": "Stores affected"},
-      {"name": "Carrefour", "country": "FR", "sector": "retail", "impact": "Stores affected"},
-      {"name": "Casino", "country": "FR", "sector": "retail", "impact": "Stores affected"},
-      {"name": "Metro", "country": "FR", "sector": "retail", "impact": "Sites affected"},
-      {"name": "Établissement français du sang (EFS)", "country": "FR", "sector": "healthcare", "impact": "2 Nov: cold-room thresholds raised at three sites via refrigeration supplier; no blood products lost (unattributed later wave)"}
+      {
+        "name": "Intermarché",
+        "country": "FR",
+        "sector": "retail",
+        "impact": "Stores' refrigeration forced into defrost; stock discarded"
+      },
+      {
+        "name": "Coopérative U",
+        "country": "FR",
+        "sector": "retail",
+        "impact": "Stores affected; CEO called attack 'unprecedented'"
+      },
+      {
+        "name": "E.Leclerc",
+        "country": "FR",
+        "sector": "retail",
+        "impact": "Stores affected"
+      },
+      {
+        "name": "Carrefour",
+        "country": "FR",
+        "sector": "retail",
+        "impact": "Stores affected"
+      },
+      {
+        "name": "Casino",
+        "country": "FR",
+        "sector": "retail",
+        "impact": "Stores affected"
+      },
+      {
+        "name": "Metro",
+        "country": "FR",
+        "sector": "retail",
+        "impact": "Sites affected"
+      },
+      {
+        "name": "Établissement français du sang (EFS)",
+        "country": "FR",
+        "sector": "healthcare",
+        "impact": "2 Nov: cold-room thresholds raised at three sites via refrigeration supplier; no blood products lost (unattributed later wave)"
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["iot-embedded", "ics-supervisory", "ics-field", "physical-process", "web-application"],
+  "layers": [
+    "iot-embedded",
+    "ics-supervisory",
+    "ics-field",
+    "physical-process",
+    "web-application"
+  ],
   "kill_chain": {
     "initial_access": [
       "Internet-exposed web interfaces of refrigeration system managers found via FOFA",
       "Weak/predictable credentials (reportedly 'admin' with a date-derived password) and/or authentication bypass in unpatched or end-of-life Danfoss AK-SM800/AK-SC355 units; Copeland/Dixell XWEB also cited"
     ],
-    "propagation": ["Mass, near-simultaneous logins to ~700 sites overnight"],
+    "propagation": [
+      "Mass, near-simultaneous logins to ~700 sites overnight"
+    ],
     "persistence": [],
     "payload_effect": [
       "Defrost/heating setpoints changed so cases ran continuous heat cycles; alarms did not trigger at many sites",
       "Cases reportedly reached ~50°C after six hours (one store reported 80°C); equipment melted, at least 15 fires, sprinkler water damage"
     ],
-    "mitre_techniques": ["T0883", "T0812", "T0836", "T0879", "T0828"]
+    "mitre_techniques": [
+      "T0883",
+      "T0812",
+      "T0836",
+      "T0879",
+      "T0828"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "fofa", "name": "FOFA", "kind": "legit-tool-abused", "role": "Internet device search used for target discovery (per French attribution)"}
+      {
+        "id": "fofa",
+        "name": "FOFA",
+        "kind": "legit-tool-abused",
+        "role": "Internet device search used for target discovery (per French attribution)"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2025-41450", "name": "Danfoss AK-SM 800A 'code of the day' authentication bypass", "vendor": "Danfoss", "product": "AK-SM 800A", "zero_day": false}
+      {
+        "id": "CVE-2025-41450",
+        "name": "Danfoss AK-SM 800A 'code of the day' authentication bypass",
+        "vendor": "Danfoss",
+        "product": "AK-SM 800A",
+        "zero_day": false
+      },
+      {
+        "id": "tech-default-or-predictable-credentials",
+        "name": "Default 'admin' account with date-derived or default password on refrigeration controllers (reported)",
+        "vendor": "Danfoss/Copeland/Dixell",
+        "product": "AK-SM800, AK-SC355, XWEB",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "Use of CVE-2025-41450 is hypothesised by third-party analysts, not confirmed by authorities; CISA's 5 Nov advisory cites authentication bypass, code injection and weak configurations generically. Danfoss patched AK-SM800A in R4.3.1 (Aug 2025); AK-SC355 and older AK-SM800 are end-of-life. ~4,500 Danfoss controllers were reportedly still internet-reachable after the attack."
   },
@@ -117,7 +247,9 @@
   },
   "response": {
     "indictments": [],
-    "sanctions": ["France proposed new EU sanctions against Iranian entities/individuals (Nov 2026); pending at review"],
+    "sanctions": [
+      "France proposed new EU sanctions against Iranian entities/individuals (Nov 2026); pending at review"
+    ],
     "policy_changes": [
       "Iranian ambassador summoned (Nov 2026)",
       "CERT-FR alert CERTFR-2026-ALE-012 (13 Oct) and threat report CERTFR-2026-CTI-009 on IRGC activity (9 Nov)",
@@ -127,13 +259,34 @@
     "takedowns": []
   },
   "timeline": [
-    {"date": "2025-03-24", "event": "Danfoss advisory on AK-SM800A vulnerabilities (reported by Claroty Team82)"},
-    {"date": "2025-08", "event": "Danfoss releases AK-SM800A R4.3.1 fix"},
-    {"date": "2026-10-11", "event": "Overnight: refrigeration controllers at ~700 French retail sites forced into heating/defrost"},
-    {"date": "2026-10-13", "event": "CERT-FR alert; unit-linked outlet CyberbanNews publicises attacks"},
-    {"date": "2026-11-02", "event": "Second, unattributed wave hits 115+ stores in several European countries; EFS cold rooms targeted"},
-    {"date": "2026-11-05", "event": "US agencies warn of attacks on cold-chain controllers worldwide"},
-    {"date": "2026-11-09", "event": "France attributes October attacks to IRGC unit Shahid Kaveh; Iran denies"}
+    {
+      "date": "2025-03-24",
+      "event": "Danfoss advisory on AK-SM800A vulnerabilities (reported by Claroty Team82)"
+    },
+    {
+      "date": "2025-08",
+      "event": "Danfoss releases AK-SM800A R4.3.1 fix"
+    },
+    {
+      "date": "2026-10-11",
+      "event": "Overnight: refrigeration controllers at ~700 French retail sites forced into heating/defrost"
+    },
+    {
+      "date": "2026-10-13",
+      "event": "CERT-FR alert; unit-linked outlet CyberbanNews publicises attacks"
+    },
+    {
+      "date": "2026-11-02",
+      "event": "Second, unattributed wave hits 115+ stores in several European countries; EFS cold rooms targeted"
+    },
+    {
+      "date": "2026-11-05",
+      "event": "US agencies warn of attacks on cold-chain controllers worldwide"
+    },
+    {
+      "date": "2026-11-09",
+      "event": "France attributes October attacks to IRGC unit Shahid Kaveh; Iran denies"
+    }
   ],
   "relations": [],
   "notable_facts": [
@@ -149,12 +302,73 @@
     "Some researchers (e.g. Pen Test Partners) suggested non-state amateurs could have done it given the trivial exploit"
   ],
   "sources": [
-    {"title": "Déclaration d'attribution à l'Iran de cyberattaques visant la France", "publisher": "Ministère de l'Europe et des Affaires étrangères", "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france", "type": "government", "date": "2026-11-09", "supports": ["attribution", "impact", "response"]},
-    {"title": "CERTFR-2026-CTI-009: Activités cyber offensives ciblant la France menées par des acteurs iraniens liés au CGRI", "publisher": "CERT-FR / ANSSI", "url": "https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/", "type": "government", "date": "2026-11-09", "supports": ["attribution", "dates"]},
-    {"title": "US Government Partners Urge Hardening Industrial Refrigeration and Cold Chain Monitoring Systems", "publisher": "CISA", "url": "https://www.cisa.gov/resources-tools/resources/us-government-partners-urge-hardening-industrial-refrigeration-and-cold-chain-monitoring-systems", "type": "government", "date": "2026-11-05", "supports": ["kill_chain", "response.policy_changes"]},
-    {"title": "France blames Iranian hackers for supermarket attacks that sparked fires", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/france-blames-iranian-hackers-for-supermarket-attacks-that-sparked-fires/", "type": "journalism", "date": "2026-11-09", "supports": ["targets.organizations", "attribution", "impact.effects"]},
-    {"title": "Danfoss AK-SM 800A CVE-2025-41450 analysis", "publisher": "Ironhackers", "url": "https://ironhackers.es/en/danfoss-ak-sm-800a-cve-2025-41450/", "type": "other", "date": "2026-10-14", "supports": ["tooling.vulnerabilities"]},
-    {"title": "2026 European refrigerator hacks", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_European_refrigerator_hacks", "type": "other", "supports": ["geography", "timeline", "disputed"]}
+    {
+      "title": "Déclaration d'attribution à l'Iran de cyberattaques visant la France",
+      "publisher": "Ministère de l'Europe et des Affaires étrangères",
+      "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france",
+      "type": "government",
+      "date": "2026-11-09",
+      "supports": [
+        "attribution",
+        "impact",
+        "response"
+      ]
+    },
+    {
+      "title": "CERTFR-2026-CTI-009: Activités cyber offensives ciblant la France menées par des acteurs iraniens liés au CGRI",
+      "publisher": "CERT-FR / ANSSI",
+      "url": "https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/",
+      "type": "government",
+      "date": "2026-11-09",
+      "supports": [
+        "attribution",
+        "dates"
+      ]
+    },
+    {
+      "title": "US Government Partners Urge Hardening Industrial Refrigeration and Cold Chain Monitoring Systems",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/resources-tools/resources/us-government-partners-urge-hardening-industrial-refrigeration-and-cold-chain-monitoring-systems",
+      "type": "government",
+      "date": "2026-11-05",
+      "supports": [
+        "kill_chain",
+        "response.policy_changes"
+      ]
+    },
+    {
+      "title": "France blames Iranian hackers for supermarket attacks that sparked fires",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/france-blames-iranian-hackers-for-supermarket-attacks-that-sparked-fires/",
+      "type": "journalism",
+      "date": "2026-11-09",
+      "supports": [
+        "targets.organizations",
+        "attribution",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Danfoss AK-SM 800A CVE-2025-41450 analysis",
+      "publisher": "Ironhackers",
+      "url": "https://ironhackers.es/en/danfoss-ak-sm-800a-cve-2025-41450/",
+      "type": "other",
+      "date": "2026-10-14",
+      "supports": [
+        "tooling.vulnerabilities"
+      ]
+    },
+    {
+      "title": "2026 European refrigerator hacks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_European_refrigerator_hacks",
+      "type": "other",
+      "supports": [
+        "geography",
+        "timeline",
+        "disputed"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "medium",
@@ -162,8 +376,199 @@
       "CERT-FR full PDF report not reviewed; technical vector unconfirmed",
       "No official count of fires, sites or consolidated euro losses",
       "Country list for the November wave comes from Wikipedia's compilation of press reports, not reviewed individually",
-      "Relationship between French October wave, November European wave and US commissary freezer incidents is unresolved"
+      "Relationship between French October wave, November European wave and US commissary freezer incidents is unresolved",
+      "Vector and per-site timeline come from Wikipedia's compilation and third-party analysis; CERT-FR PDF and French prosecutor material were not accessed",
+      "The FOFA discovery claim in tooling was not found in the reopened MFA, CERT-FR page, CISA fact sheet or Wikipedia; BleepingComputer returned HTTP 503",
+      "Whether any controller beyond Danfoss was compromised in the October wave is unclear"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Attackers found refrigeration system managers exposed to the internet and, using an unconfirmed authentication bypass or predictable credentials, logged into controllers at about 700 French retail sites overnight on 11-12 October 2026. They pushed continuous heating/defrost cycles; alarms did not fire at many sites, and stock spoiled, equipment melted and at least 15 fires started. France attributed the campaign to the IRGC unit Shahid Kaveh. The technical vector rests on third-party analysis of Danfoss CVE-2025-41450 and press compilations, since CERT-FR's full report was not reviewed.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "Finding internet-exposed refrigeration controllers",
+        "description": "The targeted Danfoss AK-SM800/AK-SM800A, AK-SC355 (and Copeland/Dixell XWEB) controllers expose a web management panel to the internet. A Shodan-style search found 4,764 AK-SM 800A panels, 2,850 of them in France. The existing file says French authorities cited FOFA for target discovery; that claim was not found on the pages reopened here.",
+        "techniques": [
+          "T1595.002",
+          "T1590"
+        ],
+        "uses": [
+          "fofa"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "before 2026-10-11",
+        "confidence": "assessed",
+        "source_refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Authentication bypass or predictable credentials",
+        "description": "No authority has confirmed the vector. Candidates: the AK-SM 800A 'code of the day' service-path login (CVE-2025-41450), whose code is derived from the public date with no per-device secret and gives Supervisor-level rights; and default 'admin' accounts reportedly accepting a date-derived password. CISA's 5 Nov fact sheet names authentication bypass, code injection and weak configurations generically. AK-SC355 and older AK-SM800 never got a fix (end-of-life 2016 and 2021); the AK-SM800A fix is R4.3.1 (Aug 2025).",
+        "techniques": [
+          "T1190",
+          "T1078.001"
+        ],
+        "uses": [
+          "CVE-2025-41450",
+          "tech-default-or-predictable-credentials"
+        ],
+        "layer": "network-edge",
+        "when": "2026-10-11 night",
+        "amplifier": true,
+        "amplifier_note": "Unpatchable end-of-life controllers with a fleet-wide, non-rotatable bypass.",
+        "confidence": "assessed",
+        "source_refs": [
+          4,
+          5,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "Mass simultaneous logins to ~700 sites",
+        "description": "Attackers logged into controllers at about 700 retail sites across France overnight on 11-12 October (Intermarche, Netto, Cooperative U, Carrefour, Monoprix and others named by press) in a coordinated campaign, rather than moving through one network.",
+        "techniques": [
+          "T1133"
+        ],
+        "uses": [],
+        "layer": "web-application",
+        "when": "2026-10-11 to 2026-10-12",
+        "amplifier": true,
+        "amplifier_note": "Scale: hundreds of independent sites hit in one night.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impair-process-control",
+        "title": "Forced continuous heating and defrost cycles",
+        "description": "Setpoints were changed so cases entered heating/defrost with stock inside. The press compilation reports units at about 50 C after six hours and 80 C at one Normandy store. CISA describes actors remotely altering settings to force continuous heating and defrost.",
+        "techniques": [
+          "T0836",
+          "T0831"
+        ],
+        "uses": [
+          "tech-default-or-predictable-credentials"
+        ],
+        "layer": "ics-field",
+        "when": "2026-10-11 night",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          5
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "inhibit-response-function",
+        "title": "No alarms and loss of visibility",
+        "description": "The compilation says alarms did not trigger and staff were mostly absent at night; CISA calls the effect 'denial-of-view', loss of visibility into current temperatures.",
+        "techniques": [
+          "T0815"
+        ],
+        "uses": [],
+        "layer": "ics-supervisory",
+        "when": "2026-10-11 night",
+        "amplifier": true,
+        "amplifier_note": "Overnight timing and suppressed alarms let damage run for hours.",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          5
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Spoiled stock, melted equipment and fires",
+        "description": "Food losses were put at several tens of millions of euros (French MFA); equipment melted, at least 15 fires were reported (about 20 per the prosecutor) and sprinkler water damaged stores. French MFA called it the first purely sabotage campaign on French territory and attributed it to Shahid Kaveh of the IRGC Electronic and Cyber Center; the report did not publish TTPs on the pages read.",
+        "techniques": [
+          "T0879"
+        ],
+        "uses": [],
+        "layer": "physical-process",
+        "when": "2026-10-12",
+        "amplifier": true,
+        "amplifier_note": "Heating, not just stopping, turned refrigeration into a fire hazard.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          5
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Unattributed follow-on wave in November",
+        "description": "On 2 Nov a second wave hit 115+ stores in several European countries and attempted to heat refrigerators at three French blood establishment sites to 110 C, which monitoring caught. No perpetrator is identified, and the supplier blamed a third-party component.",
+        "techniques": [
+          "T0836"
+        ],
+        "uses": [
+          "CVE-2025-41450"
+        ],
+        "layer": "ics-field",
+        "when": "2026-11-02",
+        "confidence": "assessed",
+        "source_refs": [
+          5,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Internet-exposed web panel + date-derived service login",
+        "components": [
+          "CVE-2025-41450",
+          "tech-default-or-predictable-credentials"
+        ],
+        "why_it_worked": "Not confirmed as the used path. If used, a public-date-derived code works on every device and every day, so no credential theft is needed; default accounts give the same result on units without the bypass."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "End-of-life controllers still exposed to the internet",
+        "explanation": "AK-SC355 (EOL 2016) and AK-SM800 (EOL 2021) cannot be patched; thousands remained reachable.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Unattended overnight timing and silent alarms",
+        "explanation": "Sites were mostly empty and alarms did not fire, so heating ran for hours.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Centralised vendor product across many chains",
+        "explanation": "The same few controller models spanned multiple retailers, so one weakness reached ~700 sites.",
+        "stages": [
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Refrigeration controller web interfaces reachable from the internet without VPN or allowlist",
+      "End-of-life Danfoss controllers (AK-SC355, AK-SM800) not replaced; AK-SM800A not updated to R4.3.1",
+      "Default or predictable credentials and date-derived service code not disabled",
+      "No independent over-temperature safety limits or alerting out of band",
+      "No OT segmentation between store networks and controllers"
+    ]
   }
 }
