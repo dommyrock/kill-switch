@@ -45,7 +45,7 @@ const countries = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [v.na
 // tooling id -> [display name, kind] for every tool/exploit/CVE id referenced by attacks
 const tk = {};
 rd('dist/tools.json').forEach((t) => { tk[t.id] = [t.name, t.kind]; });
-rd('dist/vulnerabilities.json').forEach((v) => { tk[v.id] = [v.name, 'cve']; });
+rd('dist/vulnerabilities.json').forEach((v) => { tk[v.id] = [v.name || v.id, 'cve']; });
 // attacker registry, compact for search: id -> [name, type, sponsor country, aliases]
 const REG = rd('data/shared/actors.json').actors;
 const used = new Set(attacks.flatMap((a) => a.ac));

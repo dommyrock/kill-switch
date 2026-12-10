@@ -41,6 +41,7 @@ function validate(node, v, at, errs) {
   }
   if (Array.isArray(v)) {
     if (node.minItems && v.length < node.minItems) errs.push(`${at}: needs >= ${node.minItems} items`);
+    if (node.maxItems !== undefined && v.length > node.maxItems) errs.push(`${at}: needs <= ${node.maxItems} items`);
     if (node.items) v.forEach((x, i) => validate(node.items, x, `${at}[${i}]`, errs));
   }
   if (typeOf(v) === 'object' && node.properties) {

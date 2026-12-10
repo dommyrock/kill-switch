@@ -303,6 +303,7 @@ export async function initMaze() {
     if (!n) return;
     selected = id;
     group = null;
+    $('q').value = n.a.n; // the box names what is shown (a stale attacker/tool term would reopen its suggestions)
     history.replaceState(null, '', `#${id}`);
     highlight(id);
     renderDossier(n);
@@ -376,7 +377,7 @@ export async function initMaze() {
     const list = e.ids.map((id) => byId.get(id)).sort((p, q) => p.y - q.y || q.s - p.s);
     const plural = (k) => `${k} ATTACK${k === 1 ? '' : 'S'}`;
     const dl = e.kind === 'attacker'
-      ? [['TYPE', e.meta[1]], ['SPONSOR', e.meta[2]]]
+      ? [['TYPE', e.meta[1]], ['SPONSOR', d.countries?.[e.meta[2]]?.[0] || e.meta[2]]]
       : [['TYPE', e.sub && e.sub !== 'cve' ? e.sub.replace(/-/g, ' ') : e.kind], ['ID', e.id]];
     $('dossier-body').scrollTop = 0;
     $('dossier-body').innerHTML = `
@@ -424,7 +425,8 @@ export async function initMaze() {
     entries.push({ kind: 'attacker', id, name: g[0], al: g[3], meta: g, ids, keys: [g[0], id, ...g[3]] });
   });
   invert((a) => [...a.tl, ...a.v]).forEach((ids, id) => {
-    const [name, k] = d.tk?.[id] ?? [id, 'tool'];
+    const [nm, k] = d.tk?.[id] ?? [id, 'tool'];
+    const name = nm || id; // some CVEs carry only an id
     const kind = k === 'cve' || k === 'exploit' ? 'exploit' : 'tool';
     entries.push({ kind, id, name, al: [], sub: k, ids, cve: /^cve-/i.test(id) ? id : '', keys: [name, id] });
   });

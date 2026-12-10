@@ -153,8 +153,7 @@
     "TigerRAT",
     "MagicRAT",
     "NukeSped",
-    "KaosRAT",
-    "Rifdoor"
+    "KaosRAT"
   ],
   "attribution_note": "Attribution to the RGB comes from ATT&CK and US government advisories (FBI on Bybit, CISA on TraderTraitor and Andariel). The name is an umbrella over units that share tooling and infrastructure: APT38/BlueNoroff (finance), TraderTraitor (crypto theft), Andariel (RGB 3rd Bureau: military espionage, ransomware, South Korea). ATT&CK calls Andariel a subset of Lazarus; CISA lists APT38, BlueNoroff and Stardust Chollima as TraderTraitor aliases, while vendors map the clusters differently. North Korea denies the operations.",
   "sources": [
