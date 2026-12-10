@@ -119,9 +119,148 @@
         "vendor": "Sky Mavis",
         "product": "Ronin Bridge",
         "zero_day": false
+      },
+      {
+        "id": "tech-ronin-axie-dao-allowlist",
+        "name": "Stale Axie DAO allow-list permission letting Sky Mavis obtain a signature from the Axie DAO validator (misconfiguration, no CVE)",
+        "vendor": "Sky Mavis / Axie DAO",
+        "product": "Ronin Bridge validator set",
+        "zero_day": false
       }
     ],
     "infrastructure_notes": "OFAC added the exploiter's Ethereum address to Lazarus Group's SDN entry on 14 April 2022. By September 2022 more than $30M of the stolen funds had been seized with law-enforcement and industry help (Chainalysis)."
+  },
+  "attack_chain": {
+    "summary": "A Lazarus Group operation (attributed by the FBI) reportedly began with fake recruiters on LinkedIn who walked a senior Sky Mavis engineer through several interview rounds and then sent a PDF 'offer' that delivered spyware. From Sky Mavis systems the attacker took control of four of the nine Ronin validator keys; the fifth came from the Axie DAO validator, whose signing permission for Sky Mavis had been allow-listed in November 2021 and never revoked after the arrangement ended in December 2021. With five of nine signatures the attacker forged two withdrawals that drained 173,600 ETH and 25.5M USDC from the bridge; the theft went unnoticed until 29 March.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Fake recruiter approach via LinkedIn",
+        "description": "People posing as recruiters for a fictitious company approached Sky Mavis staff on LinkedIn; after multiple interview rounds a senior engineer received an extremely generous job offer. The Block's reporting is based on unnamed sources; Sky Mavis declined to explain publicly how the hack was carried out.",
+        "techniques": [
+          "T1566.003"
+        ],
+        "layer": "human",
+        "when": "early 2022",
+        "confidence": "reported",
+        "source_refs": [
+          6
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "execution",
+        "title": "Spyware delivered inside the PDF 'offer'",
+        "description": "The 'offer' was a PDF; when the engineer downloaded it, spyware reached Ronin's systems. The malware family is not publicly named. The pattern matches the DPRK TraderTraitor playbook (recruitment lures delivering trojanised apps and the Manuscrypt RAT, CISA AA22-108A), but CISA does not mention Ronin and The Block notes an ESET report on Lazarus LinkedIn lures did not link the technique to this hack, so the tooling is unconfirmed.",
+        "techniques": [
+          "T1204.002"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "lateral-movement",
+        "title": "Takeover of four Sky Mavis validators",
+        "description": "Using the foothold inside Sky Mavis systems the attacker obtained control of four of the nine Ronin validator nodes (proof of authority, 5-of-9 signatures required). The exact path from the engineer's machine to the validator keys is unpublished.",
+        "techniques": [
+          "T1021"
+        ],
+        "uses": [
+          "ronin-validator-key-compromise"
+        ],
+        "layer": "financial-messaging",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Fifth signature via stale Axie DAO allow-list",
+        "description": "Axie DAO had allow-listed Sky Mavis to sign on its behalf in November 2021 during a load surge; this was discontinued in December 2021 but the access was never revoked. Once inside Sky Mavis systems the attacker obtained a signature from the Axie DAO validator (Sky Mavis' post-mortem is summarised as a 'gas-free signature' route), giving the fifth key.",
+        "techniques": [
+          "T1550"
+        ],
+        "uses": [
+          "tech-ronin-axie-dao-allowlist",
+          "ronin-validator-key-compromise"
+        ],
+        "layer": "identity-auth",
+        "when": "2022-03",
+        "amplifier": true,
+        "amplifier_note": "A single leftover permission supplied the one signature needed to cross the 5-of-9 threshold.",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Forged withdrawals drain the bridge",
+        "description": "On 23 Mar 2022, holding five of nine validator signatures, the attacker approved two withdrawals from the Ronin bridge contract on Ethereum totalling 173,600 ETH and 25.5M USDC (about $620M then).",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "ronin-validator-key-compromise"
+        ],
+        "layer": "financial-messaging",
+        "when": "2022-03-23",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Four Sky Mavis keys + stale Axie DAO permission",
+        "components": [
+          "ronin-validator-key-compromise",
+          "tech-ronin-axie-dao-allowlist"
+        ],
+        "why_it_worked": "Compromising Sky Mavis' own four validators alone was one signature short of the 5-of-9 threshold; the unrevoked Axie DAO allow-list supplied the fifth, turning a host compromise into full bridge control."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Concentrated validator control",
+        "explanation": "Sky Mavis ran four of nine validators itself, so one breached organisation was within one signature of majority.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Stale permission never revoked",
+        "explanation": "The Axie DAO allow-list ended in Dec 2021 in practice but not technically, leaving a ready fifth signer.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Slow detection",
+        "explanation": "The drain on 23 Mar was only noticed on 29 Mar when a user could not withdraw 5,000 ETH (per the file's timeline), giving the attacker six days to move funds.",
+        "stages": [
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Validator set too small and too concentrated (5-of-9 with four held by one company); Sky Mavis later raised it to 11 and then towards 21",
+      "Allow-listed signing permission not revoked after the arrangement ended",
+      "No real-time monitoring or alerting on large bridge withdrawals",
+      "Senior engineer's workstation could reach validator signing infrastructure, so one spear-phish gave key access"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -273,13 +412,36 @@
       "supports": [
         "response.sanctions"
       ]
+    },
+    {
+      "title": "Sky Mavis plans to become a 'zero-trust organization' after $600 million Ronin hack (The Block, 27 Apr 2022)",
+      "publisher": "The Block",
+      "url": "https://www.theblock.co/post/143821/sky-mavis-plans-to-become-a-zero-trust-organization-after-600-million-ronin-hack",
+      "type": "journalism",
+      "date": "2022-04-27",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "How a fake job offer took down the world's most popular crypto game (The Block, 6 Jul 2022)",
+      "publisher": "The Block",
+      "url": "https://www.theblock.co/amp/post/156038/how-a-fake-job-offer-took-down-the-worlds-most-popular-crypto-game",
+      "type": "journalism",
+      "date": "2022-07-06",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
       "Malware family used in the PDF lure not publicly named",
-      "No US indictment specific to Ronin"
+      "No US indictment specific to Ronin",
+      "Attack chain: Sky Mavis/Ronin post-mortem blog URLs return 404; the 'gas-free signature' mechanism and Axie DAO allow-list come from The Block's summaries only",
+      "Attack chain: fake-recruiter and PDF-spyware stages rest on unnamed-source reporting; The Block notes Sky Mavis declined to explain how the hack was done",
+      "Attack chain: the 29 Mar 2022 discovery date and six-day delay are from the file's own timeline; the pages read for this pass did not restate them"
     ],
     "last_reviewed": "2026-11-30"
   }

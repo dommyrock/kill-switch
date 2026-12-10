@@ -57,7 +57,10 @@
       {"id": "iloveyou", "name": "VBS/LoveLetter (ILOVEYOU)", "kind": "worm", "role": "Mass-mailer and file overwriter"},
       {"id": "win-bugsfix", "name": "WIN-BUGSFIX.exe (Barok password stealer)", "kind": "credential-stealer", "role": "Downloaded trojan stealing cached dial-up passwords"}
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {"id": "tech-wsh-vbs-auto-execution", "name": "Windows Script Host runs .vbs attachments with user privileges and no warning", "vendor": "Microsoft", "product": "Windows Script Host / Outlook", "zero_day": false},
+      {"id": "tech-hidden-file-extensions", "name": "Known file extensions hidden by default (LOVE-LETTER-FOR-YOU.TXT.vbs)", "vendor": "Microsoft", "product": "Windows / Outlook attachment display", "zero_day": false}
+    ],
     "infrastructure_notes": "Download URLs for WIN-BUGSFIX hosted on Philippine ISP Sky Internet web space, taken down within hours. No software vulnerability exploited; relied on Windows Script Host and hidden file extensions."
   },
   "impact": {
@@ -109,6 +112,221 @@
     "Damage estimates of $5.5–$10B are industry extrapolations with no published methodology.",
     "De Guzman claims accidental release; others note the WIN-BUGSFIX download and mass-mailing were deliberate design choices."
   ],
+  "attack_chain": {
+    "summary": "ILOVEYOU is a VBScript file, LOVE-LETTER-FOR-YOU.TXT.vbs, whose double extension was hidden by Windows defaults so that it looked like a text file; it exploited no software vulnerability, only that Windows Script Host runs .vbs files and that Outlook showed no warning when a script ran from mail. Run by the victim, it used Outlook to mail itself to every address-book contact, wrote an mIRC script.ini to send itself to IRC channel members, and infected shared drives. It overwrote scripts, images and other files with copies of itself (hiding MP3s), changed the Internet Explorer start page to download WIN-BUGSFIX.exe (a password stealer) and added Run keys. Trust in a known sender plus the personal subject line caused the first mass-mailing worm wave: thousands of infections on 4 May, 2.5 million reported by 9 May, and many companies shut down mail servers.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Email with double-extension .vbs attachment",
+        "description": "The mail carried LOVE-LETTER-FOR-YOU.TXT.vbs, typically with subject 'ILOVEYOU'. Windows hid known extensions, and Outlook displayed only the start of the long filename, so it appeared to be a text file from a known contact.",
+        "techniques": [
+          "T1566.001",
+          "T1036.007"
+        ],
+        "uses": [
+          "iloveyou",
+          "tech-hidden-file-extensions"
+        ],
+        "layer": "email-collaboration",
+        "when": "2000-05-04",
+        "amplifier": true,
+        "amplifier_note": "Sent from a trusted contact's own mailbox, so recipients opened it",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "execution",
+        "title": "User double-click runs VBScript under WSH",
+        "description": "Windows Script Host executed the VBScript with the user's privileges; the only weakness was that Outlook gave no warning when running a script attached to mail. Systems with WSH disabled (or Outlook updated, as Microsoft delivered on 8 June 2000) were protected.",
+        "techniques": [
+          "T1204.002",
+          "T1059.005"
+        ],
+        "uses": [
+          "iloveyou",
+          "tech-wsh-vbs-auto-execution"
+        ],
+        "layer": "endpoint-os",
+        "when": "2000-05-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "propagation",
+        "title": "Mail to every Outlook address-book entry",
+        "description": "Using Outlook, the worm sends itself to every entry in the address book, multiplying exponentially through contact graphs; this overloaded mail servers and prompted some to be shut down, within hours spreading from Manila through Hong Kong and Europe to the US.",
+        "techniques": [
+          "T1534",
+          "T1114.001"
+        ],
+        "uses": [
+          "iloveyou"
+        ],
+        "layer": "email-collaboration",
+        "when": "2000-05-04",
+        "amplifier": true,
+        "amplifier_note": "Used Outlook's own address book and the victim's identity; mail volume overwhelmed servers",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "propagation",
+        "title": "mIRC script.ini and file shares",
+        "description": "The worm writes an mIRC script.ini that sends copies to IRC channel members, and infected files on shared drives can reinfect other users who run them; CERT also lists possible USENET and web page spread.",
+        "techniques": [
+          "T1080",
+          "T1105"
+        ],
+        "uses": [
+          "iloveyou"
+        ],
+        "layer": "email-collaboration",
+        "when": "2000-05-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "persistence",
+        "title": "Run keys and IE start page change",
+        "description": "The worm modifies several registry Run keys so it restarts at each boot, changes the Internet Explorer start page, and registers WIN-BUGSFIX.exe to run at startup after downloading it.",
+        "techniques": [
+          "T1547.001",
+          "T1112"
+        ],
+        "uses": [
+          "iloveyou"
+        ],
+        "layer": "endpoint-os",
+        "when": "2000-05-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "credential-access",
+        "title": "WIN-BUGSFIX.exe password stealer",
+        "description": "The changed start page led to a download of WIN-BUGSFIX.exe, a trojan that stole cached dial-up passwords and mailed them to an address in the Philippines. Download locations were on a Philippine ISP's web space and taken down within hours.",
+        "techniques": [
+          "T1555",
+          "T1105"
+        ],
+        "uses": [
+          "win-bugsfix"
+        ],
+        "layer": "endpoint-os",
+        "when": "2000-05-04",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Overwriting user files",
+        "description": "The worm overwrote files with copies of itself (scripts and images such as .vbs, .js, .css, .jpg, and others) and hid MP3 files rather than overwriting them, making recovery difficult or impossible without backups. CERT notes this is data loss. The 19 May NewLove variant wiped drives entirely.",
+        "techniques": [
+          "T1485",
+          "T1565.001"
+        ],
+        "uses": [
+          "iloveyou"
+        ],
+        "layer": "endpoint-os",
+        "when": "2000-05-04",
+        "amplifier": true,
+        "amplifier_note": "Destruction of user data made the worm costly even after email servers were cleaned",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Social engineering + hidden extension + WSH auto-run",
+        "components": [
+          "tech-hidden-file-extensions",
+          "tech-wsh-vbs-auto-execution",
+          "iloveyou"
+        ],
+        "why_it_worked": "A text-looking filename from a known contact convinced recipients to double-click, and the OS and Outlook then ran the script without warning; none of the three alone gave code execution."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Mail from trusted contacts",
+        "explanation": "Outlook address books supplied real, trusted sender identities, making recipients far more likely to open.",
+        "stages": [
+          1,
+          3
+        ]
+      },
+      {
+        "factor": "Hidden file extensions by default",
+        "explanation": "The .vbs extension was invisible.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Windows Script Host enabled and no Outlook warning",
+        "explanation": "A user-launched script ran with full user rights and could automate Outlook.",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Mail server overload and shut-down",
+        "explanation": "Exponential mail volume overwhelmed mail infrastructure, forcing shutdowns.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Slow vendor fix",
+        "explanation": "Microsoft delivered an Outlook security update only on 8 June 2000, over a month later.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Destructive file overwrite",
+        "explanation": "Destruction of user data made the worm costly even after email servers were cleaned.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Mail gateways passing .vbs/.vbe attachments",
+      "Windows Script Host enabled on user desktops",
+      "File extensions hidden by default; no warning when Outlook attachments run scripts",
+      "Outlook object model allowing unattended bulk mailing from the address book",
+      "No tested offline backups of user documents and images"
+    ]
+  },
   "sources": [
     {"title": "CERT Advisory CA-2000-04 Love Letter Worm (archived copy)", "publisher": "CERT/CC (mirrored by attrition.org)", "url": "https://attrition.org/security/advisory/cert/cert-advisory/CA-00.04.windows", "type": "government", "date": "2000-05-04", "supports": ["kill_chain", "tooling", "impact.effects"]},
     {"title": "ILOVEYOU: the virus that loved everyone", "publisher": "Kaspersky Daily", "url": "https://www.kaspersky.com/blog/cybersecurity-history-iloveyou/45001/", "type": "vendor-report", "date": "2022-08", "supports": ["impact.economic_loss_usd", "attribution", "impact.effects"]},
@@ -117,7 +335,7 @@
   ],
   "data_quality": {
     "confidence": "medium",
-    "gaps": ["No rigorous infection count or loss estimate.", "GAO PDF retrieved via archive but text not machine-extracted; figures cited via secondary search snippets.", "BBC article accessible by HTTP but not parsed by fetch tool."],
+    "gaps": ["No rigorous infection count or loss estimate.", "GAO PDF retrieved via archive but text not machine-extracted; figures cited via secondary search snippets.", "BBC article accessible by HTTP but not parsed by fetch tool.", "Attack chain: Run key names (MSKernel32, Win32DLL), the specific overwritten extensions and the WIN-BUGSFIX mail-back of cached passwords come from the existing file; the CERT advisory read states only that Run keys were changed, WIN-BUGSFIX was registered to run, and the IE start page changed", "Attack chain: no infected-host count is established (CERT said more than 300,000 systems; Kaspersky cites 2.5 million by 9 May and up to 10% of connected computers); no technical teardown of VBS code beyond CERT/Kaspersky summaries was read"],
     "last_reviewed": "2026-11-30"
   }
 }

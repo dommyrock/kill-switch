@@ -1,56 +1,146 @@
 {
   "id": "equifax-2017",
   "name": "Equifax data breach",
-  "aliases": ["Equifax hack", "Equifax breach 2017"],
+  "aliases": [
+    "Equifax hack",
+    "Equifax breach 2017"
+  ],
   "summary": "Between 13 May and 30 July 2017, hackers from China's People's Liberation Army exploited an unpatched Apache Struts flaw (CVE-2017-5638) in Equifax's online dispute portal, moved through the credit bureau's network and ran thousands of database queries, stealing names, Social Security numbers and birth dates of about 147 million Americans plus data on UK and Canadian residents. A traffic-inspection device whose SSL certificate had expired roughly 19 months earlier left the encrypted exfiltration uninspected; Equifax detected the traffic on 29 July after renewing it and disclosed the breach on 7 September 2017.",
   "why_it_matters": "One of the largest and most sensitive identity-data thefts in history, affecting nearly half of all US adults, attributed to a state espionage effort that also fed China's bulk collection of US personal data (alongside OPM, Anthem and Marriott). It became the canonical case for patch-management failure and led to a record settlement, executive departures, Congressional reports and a 2020 indictment of PLA officers.",
-  "dates": {"start": "2017-05-13", "end": "2017-07-30", "discovered": "2017-07-29", "disclosed": "2017-09-07", "precision": "day"},
-  "categories": ["data-breach", "espionage"],
+  "dates": {
+    "start": "2017-05-13",
+    "end": "2017-07-30",
+    "discovered": "2017-07-29",
+    "disclosed": "2017-09-07",
+    "precision": "day"
+  },
+  "categories": [
+    "data-breach",
+    "espionage"
+  ],
   "attribution": {
     "actors": [
-      {"id": "pla-54th-research-institute", "name": "PLA 54th Research Institute", "type": "nation-state", "sponsor_country": "CN", "unit": "PLA 54th Research Institute (Wu Zhiyong, Wang Qian, Xu Ke, Liu Lei)"}
+      {
+        "id": "pla-54th-research-institute",
+        "name": "PLA 54th Research Institute",
+        "type": "nation-state",
+        "sponsor_country": "CN",
+        "unit": "PLA 54th Research Institute (Wu Zhiyong, Wang Qian, Xu Ke, Liu Lei)"
+      }
     ],
     "confidence": "confirmed",
-    "attributed_by": ["US DOJ (indictment, N.D. Georgia, Feb 2020)", "FBI"],
-    "motive": ["espionage"],
+    "attributed_by": [
+      "US DOJ (indictment, N.D. Georgia, Feb 2020)",
+      "FBI"
+    ],
+    "motive": [
+      "espionage"
+    ],
     "notes": "The stolen data never surfaced on criminal markets, consistent with intelligence collection. The indictment says hackers routed traffic through ~34 servers in nearly 20 countries and wiped log files daily. China denied involvement."
   },
   "geography": {
-    "origin_countries": ["CN"],
+    "origin_countries": [
+      "CN"
+    ],
     "target_countries": [
-      {"country": "US", "role": "primary", "note": "~145-148 million Americans."},
-      {"country": "GB", "role": "collateral", "note": "UK residents' data in Equifax US systems."},
-      {"country": "CA", "role": "collateral", "note": "Canadian residents (indictment: nearly a million UK and Canadian citizens combined)."}
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "~145-148 million Americans."
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "UK residents' data in Equifax US systems."
+      },
+      {
+        "country": "CA",
+        "role": "collateral",
+        "note": "Canadian residents (indictment: nearly a million UK and Canadian citizens combined)."
+      }
     ],
     "countries_affected_count": 3,
     "global": false
   },
   "targets": {
-    "sectors": ["finance-banking", "consumer"],
+    "sectors": [
+      "finance-banking",
+      "consumer"
+    ],
     "organizations": [
-      {"name": "Equifax", "country": "US", "sector": "finance-banking", "impact": "PII of ~147M people stolen; CEO, CIO and CSO departed; >US$1.4B in remediation and settlements."}
+      {
+        "name": "Equifax",
+        "country": "US",
+        "sector": "finance-banking",
+        "impact": "PII of ~147M people stolen; CEO, CIO and CSO departed; >US$1.4B in remediation and settlements."
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["web-application", "database-data-store", "identity-auth"],
+  "layers": [
+    "web-application",
+    "database-data-store",
+    "identity-auth"
+  ],
   "kill_chain": {
-    "initial_access": ["Exploitation of Apache Struts Jakarta Multipart parser RCE (CVE-2017-5638) on the ACIS online dispute portal; patch available since 7 Mar 2017 but not applied"],
-    "propagation": ["Web shells deployed; plaintext database credentials found in a file share used to query ~48 databases"],
-    "persistence": ["~30 web shells on the dispute portal servers"],
-    "payload_effect": ["~9,000 queries over 76 days; data staged, compressed and exfiltrated in small chunks over encrypted channels to evade detection"],
-    "mitre_techniques": ["T1190", "T1505.003", "T1552.001", "T1213", "T1560", "T1041", "T1070.004", "T1090.003"]
+    "initial_access": [
+      "Exploitation of Apache Struts Jakarta Multipart parser RCE (CVE-2017-5638) on the ACIS online dispute portal; patch available since 7 Mar 2017 but not applied"
+    ],
+    "propagation": [
+      "Web shells deployed; plaintext database credentials found in a file share used to query ~48 databases"
+    ],
+    "persistence": [
+      "~30 web shells on the dispute portal servers"
+    ],
+    "payload_effect": [
+      "~9,000 queries over 76 days; data staged, compressed and exfiltrated in small chunks over encrypted channels to evade detection"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1505.003",
+      "T1552.001",
+      "T1213",
+      "T1560",
+      "T1041",
+      "T1070.004",
+      "T1090.003"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "web-shell", "name": "Web shells", "kind": "rat-backdoor", "role": "Persistent access on ACIS portal servers"}
+      {
+        "id": "web-shell",
+        "name": "Web shells",
+        "kind": "rat-backdoor",
+        "role": "Persistent access on ACIS portal servers"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2017-5638", "name": "Apache Struts 2 Jakarta Multipart parser RCE", "vendor": "Apache", "product": "Struts 2", "zero_day": false}
+      {
+        "id": "CVE-2017-5638",
+        "name": "Apache Struts 2 Jakarta Multipart parser RCE",
+        "vendor": "Apache",
+        "product": "Struts 2",
+        "zero_day": false
+      },
+      {
+        "id": "tech-plaintext-credentials-file",
+        "name": "Unencrypted database service credentials stored in a file on the web tier"
+      },
+      {
+        "id": "tech-expired-ssl-inspection-cert",
+        "name": "Expired certificate disabled SSL traffic inspection on the ACIS monitoring device"
+      }
     ],
     "infrastructure_notes": "Expired SSL certificate on Equifax's traffic inspection device meant encrypted exfiltration went uninspected; detection came when the certificate was renewed on 29 July 2017."
   },
   "impact": {
-    "economic_loss_usd": {"low": 1400000000, "high": 2000000000, "best_estimate": 1700000000, "basis": "Equifax disclosed >US$1.4B in incremental technology/security spending plus the US$575-700M FTC/CFPB/states settlement (Jul 2019); combined ~US$1.7B+ reported. Excludes consumer losses."},
+    "economic_loss_usd": {
+      "low": 1400000000,
+      "high": 2000000000,
+      "best_estimate": 1700000000,
+      "basis": "Equifax disclosed >US$1.4B in incremental technology/security spending plus the US$575-700M FTC/CFPB/states settlement (Jul 2019); combined ~US$1.7B+ reported. Excludes consumer losses."
+    },
     "ransom_paid_usd": null,
     "stolen_usd": null,
     "systems_affected": null,
@@ -69,41 +159,358 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 4, "physical": 0, "scale": 3, "societal": 2, "strategic": 3, "novelty": 1},
+    "dimensions": {
+      "economic": 4,
+      "physical": 0,
+      "scale": 3,
+      "societal": 2,
+      "strategic": 3,
+      "novelty": 1
+    },
     "rationale": "Economic 4: >US$1.4B direct costs to Equifax. Physical 0. Scale 3: national scale (~147M people). Societal 2: widespread identity-theft risk and credit freezes but no essential service disruption. Strategic 3: PLA indictment and US policy focus on bulk PII as a national-security asset. Novelty 1: known, unpatched vulnerability; competent but unremarkable tradecraft."
   },
   "response": {
-    "indictments": ["US v. Wu Zhiyong, Wang Qian, Xu Ke, Liu Lei (N.D. Ga., returned 28 Jan 2020, announced 10 Feb 2020): computer fraud, economic espionage and wire fraud.", "Former Equifax executive Jun Ying convicted of insider trading (2019)."],
+    "indictments": [
+      "US v. Wu Zhiyong, Wang Qian, Xu Ke, Liu Lei (N.D. Ga., returned 28 Jan 2020, announced 10 Feb 2020): computer fraud, economic espionage and wire fraud.",
+      "Former Equifax executive Jun Ying convicted of insider trading (2019)."
+    ],
     "sanctions": [],
-    "policy_changes": ["FTC/CFPB/states settlement mandating security program and free credit monitoring (2019).", "US House Oversight Committee staff report (Dec 2018) and GAO report (2018).", "Free credit freezes nationwide by federal law (Economic Growth, Regulatory Relief, and Consumer Protection Act, 2018)."],
+    "policy_changes": [
+      "FTC/CFPB/states settlement mandating security program and free credit monitoring (2019).",
+      "US House Oversight Committee staff report (Dec 2018) and GAO report (2018).",
+      "Free credit freezes nationwide by federal law (Economic Growth, Regulatory Relief, and Consumer Protection Act, 2018)."
+    ],
     "takedowns": []
   },
   "timeline": [
-    {"date": "2017-03-07", "event": "Apache discloses and patches CVE-2017-5638."},
-    {"date": "2017-03-09", "event": "Equifax internally distributes patch alert; ACIS not patched."},
-    {"date": "2017-05-13", "event": "Attackers first exploit the ACIS portal."},
-    {"date": "2017-07-29", "event": "Equifax detects suspicious traffic after renewing an expired SSL certificate."},
-    {"date": "2017-07-30", "event": "ACIS taken offline."},
-    {"date": "2017-09-07", "event": "Equifax publicly discloses the breach."},
-    {"date": "2018-12-10", "event": "House Oversight Committee report: breach was 'entirely preventable'."},
-    {"date": "2019-07-22", "event": "US$575-700M settlement announced."},
-    {"date": "2020-02-10", "event": "DOJ announces indictment of four PLA officers."}
+    {
+      "date": "2017-03-07",
+      "event": "Apache discloses and patches CVE-2017-5638."
+    },
+    {
+      "date": "2017-03-09",
+      "event": "Equifax internally distributes patch alert; ACIS not patched."
+    },
+    {
+      "date": "2017-05-13",
+      "event": "Attackers first exploit the ACIS portal."
+    },
+    {
+      "date": "2017-07-29",
+      "event": "Equifax detects suspicious traffic after renewing an expired SSL certificate."
+    },
+    {
+      "date": "2017-07-30",
+      "event": "ACIS taken offline."
+    },
+    {
+      "date": "2017-09-07",
+      "event": "Equifax publicly discloses the breach."
+    },
+    {
+      "date": "2018-12-10",
+      "event": "House Oversight Committee report: breach was 'entirely preventable'."
+    },
+    {
+      "date": "2019-07-22",
+      "event": "US$575-700M settlement announced."
+    },
+    {
+      "date": "2020-02-10",
+      "event": "DOJ announces indictment of four PLA officers."
+    }
   ],
   "relations": [
-    {"target": "opm-2015", "type": "same-campaign", "note": "Both part of a pattern of Chinese state bulk collection of US personal data (per US officials)."},
-    {"target": "marriott-starwood-2018", "type": "same-campaign", "note": "Marriott/Starwood breach is also attributed by US officials to Chinese intelligence bulk data collection."}
+    {
+      "target": "opm-2015",
+      "type": "same-campaign",
+      "note": "Both part of a pattern of Chinese state bulk collection of US personal data (per US officials)."
+    },
+    {
+      "target": "marriott-starwood-2018",
+      "type": "same-campaign",
+      "note": "Marriott/Starwood breach is also attributed by US officials to Chinese intelligence bulk data collection."
+    }
   ],
   "notable_facts": [
     "An expired certificate on a monitoring device blinded Equifax to the exfiltration for the entire intrusion.",
     "Equifax's breach-response site initially used a separate domain (equifaxsecurity2017.com) that was easy to spoof; the company's own Twitter account linked to a phishing look-alike.",
     "The House report called the breach 'entirely preventable'."
   ],
-  "disputed": ["Exact count of affected Americans has been reported as 143M, 145.5M, 147M and 147.9M as the investigation progressed.", "China denied involvement."],
-  "sources": [
-    {"title": "United States v. Wu Zhiyong et al. - Indictment", "publisher": "US Department of Justice, N.D. Georgia", "url": "https://www.justice.gov/opa/press-release/file/1246891/download", "type": "court-indictment", "date": "2020-01-28", "supports": ["attribution", "kill_chain", "impact.records_exposed"]},
-    {"title": "The Equifax Data Breach - Majority Staff Report", "publisher": "US House Committee on Oversight and Government Reform", "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf", "type": "government", "date": "2018-12-10", "supports": ["kill_chain", "tooling.infrastructure_notes", "timeline"]},
-    {"title": "Equifax to Pay $575M to Settle with FTC, CFPB, US States for 2017 Breach", "publisher": "IAPP", "url": "https://iapp.org/news/a/equifax-to-pay-575m-to-settle-with-ftc-cfpb-us-states-for-2017-breach", "type": "journalism", "date": "2019-07-22", "supports": ["response.policy_changes", "impact.economic_loss_usd"]},
-    {"title": "Equifax settlement: what you need to know", "publisher": "Consumer Reports", "url": "https://www.consumerreports.org/credit-bureaus/equifax-settlement/", "type": "journalism", "supports": ["impact.effects"]}
+  "disputed": [
+    "Exact count of affected Americans has been reported as 143M, 145.5M, 147M and 147.9M as the investigation progressed.",
+    "China denied involvement."
   ],
-  "data_quality": {"confidence": "high", "gaps": ["FTC and GAO pages blocked automated fetch; settlement terms via IAPP/Consumer Reports.", "Actor id 'pla-54th-research-institute' is new (no canonical id for this PLA unit).", "Equifax 10-K cost figures not re-opened."], "last_reviewed": "2026-11-30"}
+  "sources": [
+    {
+      "title": "United States v. Wu Zhiyong et al. - Indictment",
+      "publisher": "US Department of Justice, N.D. Georgia",
+      "url": "https://www.justice.gov/opa/press-release/file/1246891/download",
+      "type": "court-indictment",
+      "date": "2020-01-28",
+      "supports": [
+        "attribution",
+        "kill_chain",
+        "impact.records_exposed"
+      ]
+    },
+    {
+      "title": "The Equifax Data Breach - Majority Staff Report",
+      "publisher": "US House Committee on Oversight and Government Reform",
+      "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf",
+      "type": "government",
+      "date": "2018-12-10",
+      "supports": [
+        "kill_chain",
+        "tooling.infrastructure_notes",
+        "timeline"
+      ]
+    },
+    {
+      "title": "Equifax to Pay $575M to Settle with FTC, CFPB, US States for 2017 Breach",
+      "publisher": "IAPP",
+      "url": "https://iapp.org/news/a/equifax-to-pay-575m-to-settle-with-ftc-cfpb-us-states-for-2017-breach",
+      "type": "journalism",
+      "date": "2019-07-22",
+      "supports": [
+        "response.policy_changes",
+        "impact.economic_loss_usd"
+      ]
+    },
+    {
+      "title": "Equifax settlement: what you need to know",
+      "publisher": "Consumer Reports",
+      "url": "https://www.consumerreports.org/credit-bureaus/equifax-settlement/",
+      "type": "journalism",
+      "supports": [
+        "impact.effects"
+      ]
+    }
+  ],
+  "data_quality": {
+    "confidence": "high",
+    "gaps": [
+      "FTC and GAO pages blocked automated fetch; settlement terms via IAPP/Consumer Reports.",
+      "Actor id 'pla-54th-research-institute' is new (no canonical id for this PLA unit).",
+      "Equifax 10-K cost figures not re-opened.",
+      "Attack chain: how long the inspection certificate was expired differs between sources - the House report says 19 months; the research notes record GAO as saying 10 months (GAO page not opened here)",
+      "Attack chain: Mandiant found no direct link between the 2017-03-10 probes and the intrusion that began 2017-05-13; the intruder's precise tooling beyond Struts/web shells is not public"
+    ],
+    "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Apache disclosed the Struts flaw CVE-2017-5638 on 2017-03-07 and US-CERT alerted Equifax the next day; Equifax's internal 48-hour patch request and two scans (one run on the wrong directory) missed the legacy ACIS dispute portal. On 2017-05-13 attackers exploited the flaw, dropped web shells, found a file of unencrypted database credentials and used it to reach 48 databases beyond ACIS. About 9,000 queries located PII 265 times; results were split, compressed and downloaded through roughly 34 servers in nearly 20 countries over encrypted channels that Equifax's traffic-inspection device could not see because its certificate had expired. The DOJ attributes the operation to four members of the PLA's 54th Research Institute.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "Flaw disclosed, ACIS left unpatched",
+        "description": "Apache announced the Struts remote-code-execution flaw on 2017-03-07; US-CERT alerted Equifax on 03-08 and Equifax's vulnerability team emailed 400+ people on 03-09 asking for a patch within 48 hours. The Automated Consumer Interview System (ACIS) dispute portal was not patched: a 03-15 scan checked 958 external IPs and found nothing (a component scan ran on the root directory, not the sub-directory where Struts lived). Mandiant found first evidence of Struts exploitation, a 'whoami' probe, on 2017-03-10, though it found no direct link to the May intrusion.",
+        "techniques": [
+          "T1595.002"
+        ],
+        "uses": [
+          "CVE-2017-5638"
+        ],
+        "layer": "web-application",
+        "when": "2017-03-07 to 2017-03-15",
+        "amplifier": true,
+        "amplifier_note": "The window between disclosure and exploitation was left open for 67 days on an internet-facing legacy system.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Struts exploit against the dispute portal",
+        "description": "On or about 2017-05-13 a conspirator began exploiting the Apache Struts vulnerability in Equifax's online dispute portal (ACIS) to execute code remotely.",
+        "techniques": [
+          "T1190"
+        ],
+        "uses": [
+          "CVE-2017-5638"
+        ],
+        "layer": "web-application",
+        "when": "2017-05-13",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "Web shells for back-door access",
+        "description": "The conspirators uploaded multiple web shells created through the Struts flaw; for example, on 2017-06-16 a conspirator on a China-based server logged in over RDP to a Taiwan server, copied 'jndi.txt', and a substantively identical web shell ('Jquery-1.3.2.min.jsp') was then uploaded to Equifax's network.",
+        "techniques": [
+          "T1505.003"
+        ],
+        "uses": [
+          "web-shell"
+        ],
+        "layer": "web-application",
+        "when": "2017-05-13 to 2017-07",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "discovery",
+        "title": "Weeks of database reconnaissance",
+        "description": "Using Struts commands, web shells and SQL, the attackers identified table and column names and record counts and sampled records in small segments, over several weeks, before extracting data.",
+        "techniques": [
+          "T1213",
+          "T1046"
+        ],
+        "layer": "database-data-store",
+        "when": "2017-05-13 to 2017-07",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "credential-access",
+        "title": "Unencrypted credentials open 48 databases",
+        "description": "The attackers found a file containing unencrypted usernames and passwords (database service credentials) on the ACIS system and used them to access 48 databases unrelated to ACIS. The House report notes ACIS needed only three databases but was connected to many more and the legacy Solaris environment lacked network segmentation.",
+        "techniques": [
+          "T1552.001",
+          "T1078"
+        ],
+        "uses": [
+          "tech-plaintext-credentials-file"
+        ],
+        "layer": "identity-auth",
+        "when": "2017-05 to 2017-07",
+        "amplifier": true,
+        "amplifier_note": "Plaintext service credentials plus a flat legacy network turned one web-app compromise into 48 databases.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "collection",
+        "title": "~9,000 queries; PII located 265 times",
+        "description": "The attackers ran about 9,000 queries; after finding a repository of names, addresses, SSNs and birth dates they ran further queries, wrote results to temporary files, and split and compressed them into manageable chunks. The House report says they located unencrypted PII 265 times.",
+        "techniques": [
+          "T1005",
+          "T1560"
+        ],
+        "layer": "database-data-store",
+        "when": "2017-05-13 to 2017-07-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "exfiltration",
+        "title": "Chunked downloads via ~34 servers in ~20 countries",
+        "description": "Compressed chunks were downloaded with HTTP commands, routed through about thirty-four servers in nearly twenty countries rented from reseller hosting services, using RDP, SSH and encrypted channels, and by reusing existing encrypted channels inside Equifax's network. The device that inspected ACIS traffic had been inactive for 19 months (House report) because its certificate had expired, so none of this was seen until the certificate was renewed on 2017-07-29.",
+        "techniques": [
+          "T1041",
+          "T1090.002",
+          "T1071.001"
+        ],
+        "layer": "network-edge",
+        "when": "2017-05-13 to 2017-07-30",
+        "amplifier": true,
+        "amplifier_note": "Outbound traffic to attacker servers passed through a monitoring device that had been blind since its certificate expired.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ],
+        "uses": [
+          "tech-expired-ssl-inspection-cert"
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "defense-evasion",
+        "title": "Deleted archives and wiped logs",
+        "description": "After download the compressed files were deleted, and settings on at least one leased server wiped log files daily, to remove records of the activity.",
+        "techniques": [
+          "T1070.004",
+          "T1070"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-05-13 to 2017-07-30",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Struts RCE + web shells + plaintext DB credentials",
+        "components": [
+          "CVE-2017-5638",
+          "web-shell",
+          "tech-plaintext-credentials-file"
+        ],
+        "why_it_worked": "The Struts bug gave code execution on the portal; web shells let the attackers return at will and run SQL; the plaintext credential file let them leave ACIS and reach 48 databases that held the consumer data."
+      },
+      {
+        "name": "Expired inspection certificate + encrypted egress",
+        "components": [
+          "tech-expired-ssl-inspection-cert",
+          "web-shell"
+        ],
+        "why_it_worked": "The attackers' outbound transfers and commands used encrypted channels; with the traffic-inspection certificate expired for 19 months, Equifax could not decrypt or analyse them."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Patch process failure on an internet-facing legacy system",
+        "explanation": "The alert reached 400+ people but ACIS was missed because the scan ran on the wrong directory and the asset was not inventoried; the flaw stayed exploitable for months.",
+        "stages": [
+          1,
+          2
+        ]
+      },
+      {
+        "factor": "Plaintext credentials and weak segmentation",
+        "explanation": "ACIS needed three databases but could reach many; a credential file gave the attackers 48.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Blind monitoring",
+        "explanation": "An expired SSL-inspection certificate on the ACIS traffic monitor meant 76 days of exfiltration went unseen.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Data concentration",
+        "explanation": "Names, SSNs, birth dates and licence numbers for 145M Americans sat in the compromised databases.",
+        "stages": [
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Apache Struts CVE-2017-5638 unpatched on ACIS despite the March 8-9 alerts",
+      "Vulnerability scans failed to find Struts (scan scope on root directory only) and no complete software inventory of the legacy environment",
+      "Database credentials stored unencrypted in a file",
+      "ACIS legacy environment not segmented from unrelated databases",
+      "Traffic-inspection device certificate expired for 19 months, leaving ACIS egress uninspected",
+      "No effective detection of ~9,000 queries and chunked downloads over 76 days"
+    ]
+  }
 }

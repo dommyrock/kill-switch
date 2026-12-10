@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-02T20:45:16.569Z",
+    "generated": "2026-12-10T21:01:46.019Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -1532,6 +1532,42 @@
       "toolKind": "credential-stealer"
     },
     {
+      "id": "tool:aspx-webshells",
+      "kind": "tool",
+      "label": "ASPX web shells (Pickers.aspx, ClientBin.aspx)",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:impacket",
+      "kind": "tool",
+      "label": "Impacket",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:jason-exe",
+      "kind": "tool",
+      "label": "Jason.exe",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:disable-defender",
+      "kind": "tool",
+      "label": "disable-defender.exe",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:mellona",
+      "kind": "tool",
+      "label": "Mellona.exe (MassExecuter.exe)",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:goxml",
+      "kind": "tool",
+      "label": "GoXml.exe",
+      "toolKind": "ransomware"
+    },
+    {
       "id": "tool:bad-rabbit",
       "kind": "tool",
       "label": "Bad Rabbit",
@@ -1562,6 +1598,24 @@
       "toolKind": "rat-backdoor"
     },
     {
+      "id": "tool:macktruck-faketls-backdoor",
+      "kind": "tool",
+      "label": "MACKTRUCK / FakeTLS backdoor",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:eip7702-sweeper-contract",
+      "kind": "tool",
+      "label": "EIP-7702 sweeper contract",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:tornado-cash",
+      "kind": "tool",
+      "label": "Tornado Cash",
+      "toolKind": "legit-tool-abused"
+    },
+    {
       "id": "tool:blaster",
       "kind": "tool",
       "label": "Blaster / MSBlast / Lovsan",
@@ -1572,6 +1626,12 @@
       "kind": "tool",
       "label": "Welchia / Nachi",
       "toolKind": "worm"
+    },
+    {
+      "id": "tool:dcom-c-exploit",
+      "kind": "tool",
+      "label": "dcom.c public exploit (July 2003)",
+      "toolKind": "exploit"
     },
     {
       "id": "tool:rhysida-ransomware",
@@ -1688,6 +1748,12 @@
       "toolKind": "ransomware"
     },
     {
+      "id": "tool:redline-infostealer",
+      "kind": "tool",
+      "label": "RedLine infostealer (per Hudson Rock)",
+      "toolKind": "infostealer"
+    },
+    {
       "id": "tool:darkside",
       "kind": "tool",
       "label": "DarkSide ransomware",
@@ -1704,6 +1770,12 @@
       "kind": "tool",
       "label": "Waledac",
       "toolKind": "botnet"
+    },
+    {
+      "id": "tool:spyprotect-2009",
+      "kind": "tool",
+      "label": "SpyProtect 2009 / Spyware Protect 2009 rogue antivirus",
+      "toolKind": "other"
     },
     {
       "id": "tool:conti",
@@ -1736,6 +1808,24 @@
       "toolKind": "legit-tool-abused"
     },
     {
+      "id": "tool:nltest",
+      "kind": "tool",
+      "label": "nltest",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:sharefinder",
+      "kind": "tool",
+      "label": "ShareFinder (PowerView)",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:adfind",
+      "kind": "tool",
+      "label": "AdFind",
+      "toolKind": "legit-tool-abused"
+    },
+    {
       "id": "tool:jokra",
       "kind": "tool",
       "label": "Jokra / DarkSeoul wiper (Trojan.Jokra)",
@@ -1752,6 +1842,42 @@
       "kind": "tool",
       "label": "Trojan.Castov",
       "toolKind": "botnet"
+    },
+    {
+      "id": "tool:putty-ssh-tools",
+      "kind": "tool",
+      "label": "UPX-packed PuTTY tools (alg.exe plink-style SSH, conime.exe SCP)",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:diginotar-aspx-stepping-stone",
+      "kind": "tool",
+      "label": "ASPX file-manager scripts (b.aspx, settings.aspx, up.aspx)",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:pwdump-cachedump",
+      "kind": "tool",
+      "label": "pwdump / cachedump",
+      "toolKind": "credential-stealer"
+    },
+    {
+      "id": "tool:cain-and-abel",
+      "kind": "tool",
+      "label": "Cain & Abel",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:diginotar-xuda-scripts",
+      "kind": "tool",
+      "label": "XUDA scripts abusing the CA software API",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:diginotar-svchost-uploader",
+      "kind": "tool",
+      "label": "svchost.exe uploader on Public-CA",
+      "toolKind": "other"
     },
     {
       "id": "tool:x-agent",
@@ -1772,10 +1898,40 @@
       "toolKind": "rat-backdoor"
     },
     {
+      "id": "tool:remcom",
+      "kind": "tool",
+      "label": "RemCOM",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:rar-exe",
+      "kind": "tool",
+      "label": "rar.exe",
+      "toolKind": "legit-tool-abused"
+    },
+    {
       "id": "tool:web-shell",
       "kind": "tool",
       "label": "Web shells",
       "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:ping-flood-bat-scripts",
+      "kind": "tool",
+      "label": "Forum-distributed ping command lines and .bat scripts",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:estonia-ddos-botnets",
+      "kind": "tool",
+      "label": "Rented/hijacked botnets (incl. ~85,000-host botnet reported by CERT-EE)",
+      "toolKind": "botnet"
+    },
+    {
+      "id": "tool:comment-spam-bots",
+      "kind": "tool",
+      "label": "Comment/e-mail spam robots",
+      "toolKind": "other"
     },
     {
       "id": "tool:china-chopper",
@@ -1832,6 +1988,18 @@
       "toolKind": "framework"
     },
     {
+      "id": "tool:flame-gadget-munch-snack",
+      "kind": "tool",
+      "label": "Gadget / Munch / Snack modules",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:flame-limbo-frog",
+      "kind": "tool",
+      "label": "Limbo / Frog modules",
+      "toolKind": "other"
+    },
+    {
       "id": "tool:fofa",
       "kind": "tool",
       "label": "FOFA",
@@ -1850,9 +2018,27 @@
       "toolKind": "botnet"
     },
     {
+      "id": "tool:war-bat-ping-script",
+      "kind": "tool",
+      "label": "war.bat Windows batch ping-flood script",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:stopgeorgia-target-list",
+      "kind": "tool",
+      "label": "StopGeorgia.ru / stopgeorgia.info target list and tool hub",
+      "toolKind": "other"
+    },
+    {
       "id": "tool:gh0st-rat",
       "kind": "tool",
       "label": "gh0st RAT",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:ghostnet-first-stage-trojan",
+      "kind": "tool",
+      "label": "GhostNet first-stage trojan",
       "toolKind": "rat-backdoor"
     },
     {
@@ -1896,6 +2082,42 @@
       "kind": "tool",
       "label": "SIPROTEC DoS tool",
       "toolKind": "exploit"
+    },
+    {
+      "id": "tool:industroyer-main-backdoor",
+      "kind": "tool",
+      "label": "Industroyer main backdoor",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:industroyer-notepad-backdoor",
+      "kind": "tool",
+      "label": "Trojanized Notepad backdoor",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:industroyer-launcher",
+      "kind": "tool",
+      "label": "Industroyer launcher",
+      "toolKind": "loader-dropper"
+    },
+    {
+      "id": "tool:industroyer-payload-101-104-61850-opc",
+      "kind": "tool",
+      "label": "Industroyer protocol payloads (IEC 101, IEC 104, IEC 61850, OPC DA)",
+      "toolKind": "ics-malware"
+    },
+    {
+      "id": "tool:industroyer-port-scanner",
+      "kind": "tool",
+      "label": "Industroyer custom port scanner",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:tor",
+      "kind": "tool",
+      "label": "Tor",
+      "toolKind": "legit-tool-abused"
     },
     {
       "id": "tool:industroyer2",
@@ -1994,10 +2216,64 @@
       "toolKind": "ransomware"
     },
     {
+      "id": "tool:jndi-exploit-kit",
+      "kind": "tool",
+      "label": "Public JNDI exploit kits (JNDIExploit, JNDI-Injection-Exploit)",
+      "toolKind": "framework"
+    },
+    {
+      "id": "tool:ngrok",
+      "kind": "tool",
+      "label": "Ngrok",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:nightsky",
+      "kind": "tool",
+      "label": "NightSky ransomware",
+      "toolKind": "ransomware"
+    },
+    {
+      "id": "tool:kinsing",
+      "kind": "tool",
+      "label": "Kinsing / BashMiner coin miners",
+      "toolKind": "botnet"
+    },
+    {
+      "id": "tool:hazyload",
+      "kind": "tool",
+      "label": "HazyLoad",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:ninerat",
+      "kind": "tool",
+      "label": "NineRAT",
+      "toolKind": "rat-backdoor"
+    },
+    {
       "id": "tool:dragonforce-ransomware",
       "kind": "tool",
       "label": "DragonForce ransomware",
       "toolKind": "ransomware"
+    },
+    {
+      "id": "tool:unnamed-rat",
+      "kind": "tool",
+      "label": "Unnamed remote access trojan(s)",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:memory-scraper",
+      "kind": "tool",
+      "label": "Memory-scraping malware",
+      "toolKind": "infostealer"
+    },
+    {
+      "id": "tool:medibank-infostealer",
+      "kind": "tool",
+      "label": "Unidentified information-stealing malware on contractor's home PC",
+      "toolKind": "infostealer"
     },
     {
       "id": "tool:alphv-blackcat",
@@ -2030,6 +2306,12 @@
       "toolKind": "botnet"
     },
     {
+      "id": "tool:mirai-loader",
+      "kind": "tool",
+      "label": "Mirai report server and loader",
+      "toolKind": "loader-dropper"
+    },
+    {
       "id": "tool:loki2",
       "kind": "tool",
       "label": "LOKI2 (modified)",
@@ -2040,6 +2322,12 @@
       "kind": "tool",
       "label": "Penquin Turla (ancestor)",
       "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:moonlight-maze-sniffers",
+      "kind": "tool",
+      "label": "Open-source sniffers and tasking scripts",
+      "toolKind": "other"
     },
     {
       "id": "tool:morris-worm",
@@ -2070,6 +2358,12 @@
       "kind": "tool",
       "label": "LockerGoga",
       "toolKind": "ransomware"
+    },
+    {
+      "id": "tool:ad-domain-controller-push",
+      "kind": "tool",
+      "label": "Manual push of ransomware from domain controllers (admin tooling)",
+      "toolKind": "management-plane-abused"
     },
     {
       "id": "tool:notpetya",
@@ -2138,9 +2432,33 @@
       "toolKind": "wiper"
     },
     {
+      "id": "tool:od-office-lure-powershell",
+      "kind": "tool",
+      "label": "Weaponised Office documents with PowerShell downloader",
+      "toolKind": "loader-dropper"
+    },
+    {
+      "id": "tool:od-meterpreter-powershell",
+      "kind": "tool",
+      "label": "Meterpreter and PowerShell scriptlets (TCP 4444 opener, downloader)",
+      "toolKind": "rat-backdoor"
+    },
+    {
       "id": "tool:itsoknoproblembro",
       "kind": "tool",
       "label": "itsoknoproblembro (Brobot) DDoS toolkit",
+      "toolKind": "botnet"
+    },
+    {
+      "id": "tool:kamikaze-ddos-script",
+      "kind": "tool",
+      "label": "Kamikaze HTTP/HTTPS DDoS PHP script",
+      "toolKind": "botnet"
+    },
+    {
+      "id": "tool:amos-ddos-script",
+      "kind": "tool",
+      "label": "Amos DDoS PHP script",
       "toolKind": "botnet"
     },
     {
@@ -2178,6 +2496,18 @@
       "kind": "tool",
       "label": "Dridex",
       "toolKind": "loader-dropper"
+    },
+    {
+      "id": "tool:emotet",
+      "kind": "tool",
+      "label": "Emotet",
+      "toolKind": "loader-dropper"
+    },
+    {
+      "id": "tool:process-hacker",
+      "kind": "tool",
+      "label": "Process Hacker (with kernel driver)",
+      "toolKind": "legit-tool-abused"
     },
     {
       "id": "tool:dynowiper",
@@ -2234,6 +2564,12 @@
       "toolKind": "wiper"
     },
     {
+      "id": "tool:ftp-rar-staging",
+      "kind": "tool",
+      "label": "FTP + password-protected RAR staging",
+      "toolKind": "legit-tool-abused"
+    },
+    {
       "id": "tool:trufflehog",
       "kind": "tool",
       "label": "TruffleHog",
@@ -2249,12 +2585,6 @@
       "id": "tool:github-workflows",
       "kind": "tool",
       "label": "GitHub Actions workflows / guest collaborator",
-      "toolKind": "legit-tool-abused"
-    },
-    {
-      "id": "tool:tor-network",
-      "kind": "tool",
-      "label": "Tor anonymity network",
       "toolKind": "legit-tool-abused"
     },
     {
@@ -2342,6 +2672,12 @@
       "toolKind": "legit-tool-abused"
     },
     {
+      "id": "tool:shamoon-reporter-netinit",
+      "kind": "tool",
+      "label": "Shamoon reporter / communication module (NETINIT.EXE)",
+      "toolKind": "other"
+    },
+    {
       "id": "tool:spinstall0-webshell",
       "kind": "tool",
       "label": "spinstall0.aspx web shell",
@@ -2352,12 +2688,6 @@
       "kind": "tool",
       "label": "Warlock ransomware",
       "toolKind": "ransomware"
-    },
-    {
-      "id": "tool:impacket",
-      "kind": "tool",
-      "label": "Impacket",
-      "toolKind": "legit-tool-abused"
     },
     {
       "id": "tool:sharphostinfo",
@@ -2432,6 +2762,12 @@
       "toolKind": "exploit"
     },
     {
+      "id": "tool:solar-sunrise-sniffer",
+      "kind": "tool",
+      "label": "Implanted network sniffer",
+      "toolKind": "other"
+    },
+    {
       "id": "tool:sunspot",
       "kind": "tool",
       "label": "SUNSPOT",
@@ -2471,6 +2807,18 @@
       "id": "tool:brambul",
       "kind": "tool",
       "label": "Brambul",
+      "toolKind": "worm"
+    },
+    {
+      "id": "tool:spe-flash-lure-backdoor",
+      "kind": "tool",
+      "label": "'Advertising Video Clips (Adobe Flash).exe' backdoor",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:dprk-smb-worm-tool",
+      "kind": "tool",
+      "label": "SMB Worm Tool (TA14-353A)",
       "toolKind": "worm"
     },
     {
@@ -2516,6 +2864,12 @@
       "toolKind": "credential-stealer"
     },
     {
+      "id": "tool:titan-rain-trojan",
+      "kind": "tool",
+      "label": "Unnamed trojan (DoD alert, Nov 2003)",
+      "toolKind": "rat-backdoor"
+    },
+    {
       "id": "tool:hellokitty",
       "kind": "tool",
       "label": "HelloKitty / Death Kitty ransomware",
@@ -2537,6 +2891,30 @@
       "id": "tool:plink",
       "kind": "tool",
       "label": "PLINK",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:exchange-webshells",
+      "kind": "tool",
+      "label": "Webshells on Outlook/Exchange servers (modified flogon.js / logoff.aspx)",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:sechack",
+      "kind": "tool",
+      "label": "SecHack",
+      "toolKind": "credential-stealer"
+    },
+    {
+      "id": "tool:netexec-osa",
+      "kind": "tool",
+      "label": "NetExec (custom, 'NetExec 2014 by OSA')",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:wmimplant",
+      "kind": "tool",
+      "label": "WMImplant (customised)",
       "toolKind": "legit-tool-abused"
     },
     {
@@ -2562,6 +2940,18 @@
       "kind": "tool",
       "label": "Malicious serial-to-Ethernet gateway firmware",
       "toolKind": "ics-malware"
+    },
+    {
+      "id": "tool:native-hmi-dms-remote-operation",
+      "kind": "tool",
+      "label": "Native DMS/HMI remote operation (no custom ICS malware)",
+      "toolKind": "management-plane-abused"
+    },
+    {
+      "id": "tool:ups-remote-management-interface",
+      "kind": "tool",
+      "label": "UPS remote management interface",
+      "toolKind": "management-plane-abused"
     },
     {
       "id": "tool:whispergate",
@@ -2606,10 +2996,34 @@
       "toolKind": "ransomware"
     },
     {
+      "id": "tool:powergap",
+      "kind": "tool",
+      "label": "POWERGAP",
+      "toolKind": "other"
+    },
+    {
+      "id": "tool:sdelete",
+      "kind": "tool",
+      "label": "SDelete / NikoWiper",
+      "toolKind": "legit-tool-abused"
+    },
+    {
+      "id": "tool:ransomboggs",
+      "kind": "tool",
+      "label": "RansomBoggs",
+      "toolKind": "ransomware"
+    },
+    {
       "id": "tool:acidrain",
       "kind": "tool",
       "label": "AcidRain",
       "toolKind": "wiper"
+    },
+    {
+      "id": "tool:ka-sat-management-commands",
+      "kind": "tool",
+      "label": "Legitimate KA-SAT modem management commands",
+      "toolKind": "management-plane-abused"
     },
     {
       "id": "tool:kv-botnet",
@@ -2630,10 +3044,16 @@
       "toolKind": "ransomware"
     },
     {
-      "id": "tool:tor",
+      "id": "tool:contopee",
       "kind": "tool",
-      "label": "Tor client",
-      "toolKind": "legit-tool-abused"
+      "label": "Backdoor.Contopee",
+      "toolKind": "rat-backdoor"
+    },
+    {
+      "id": "tool:bravonc",
+      "kind": "tool",
+      "label": "Backdoor.Bravonc / Trojan.Bravonc",
+      "toolKind": "loader-dropper"
     },
     {
       "id": "tool:xz-backdoor",
@@ -2662,6 +3082,11 @@
       "label": "Signing/build servers reachable with credentials harvested from an employee workstation"
     },
     {
+      "id": "vuln:tech-improper-network-segmentation",
+      "kind": "vulnerability",
+      "label": "Improper network segmentation between servers/applications"
+    },
+    {
       "id": "vuln:CVE-2019-0604",
       "kind": "vulnerability",
       "label": "SharePoint remote code execution"
@@ -2675,6 +3100,26 @@
       "id": "vuln:bangladesh-bank-swift-hygiene",
       "kind": "vulnerability",
       "label": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)"
+    },
+    {
+      "id": "vuln:tech-swift-operator-impersonation",
+      "kind": "vulnerability",
+      "label": "SWIFT message creation reachable from the compromised bank network with operator-level access"
+    },
+    {
+      "id": "vuln:tech-fake-job-interview-lure",
+      "kind": "vulnerability",
+      "label": "Fake job interview lure delivering malware to an engineer"
+    },
+    {
+      "id": "vuln:tech-eip-7702-delegation-abuse",
+      "kind": "vulnerability",
+      "label": "EIP-7702 account delegation with pre-signed authorizations across consecutive nonces"
+    },
+    {
+      "id": "vuln:tech-compromised-signing-infrastructure",
+      "kind": "vulnerability",
+      "label": "Compromised hot-wallet signing/withdrawal service path"
     },
     {
       "id": "vuln:CVE-2003-0352",
@@ -2722,6 +3167,11 @@
       "label": "IIS Indexing Service idq.dll buffer overflow (MS01-033)"
     },
     {
+      "id": "vuln:tech-unrotated-default-credentials",
+      "kind": "vulnerability",
+      "label": "Default-style FTP credentials never rotated after infostealer exposure"
+    },
+    {
       "id": "vuln:colonial-legacy-vpn-no-mfa",
       "kind": "vulnerability",
       "label": "Legacy VPN account without MFA (misconfiguration, no CVE)"
@@ -2732,9 +3182,19 @@
       "label": "Windows Server service RPC vulnerability (MS08-067)"
     },
     {
+      "id": "vuln:tech-weak-admin-share-passwords",
+      "kind": "vulnerability",
+      "label": "Weak/common administrator passwords on network shares"
+    },
+    {
       "id": "vuln:CVE-2020-1472",
       "kind": "vulnerability",
       "label": "Zerologon"
+    },
+    {
+      "id": "vuln:tech-av-patch-management-server-abuse",
+      "kind": "vulnerability",
+      "label": "Abuse of antivirus patch-management server as a push channel"
     },
     {
       "id": "vuln:diginotar-unpatched-dmz-web-servers",
@@ -2742,9 +3202,39 @@
       "label": "Outdated software on DigiNotar public web servers"
     },
     {
+      "id": "vuln:tech-hardcoded-db-credentials-web-config",
+      "kind": "vulnerability",
+      "label": "Database credentials stored in clear in web.config on an internet-facing server"
+    },
+    {
+      "id": "vuln:tech-weak-admin-password",
+      "kind": "vulnerability",
+      "label": "Weak administrator password recoverable from a cached domain hash"
+    },
+    {
+      "id": "vuln:tech-ca-flat-admin-domain-local-logging",
+      "kind": "vulnerability",
+      "label": "All CA servers in one Windows domain; CA audit logging on the same servers"
+    },
+    {
+      "id": "vuln:tech-dns-cache-poisoning",
+      "kind": "vulnerability",
+      "label": "DNS cache poisoning / traffic redirection of users to a rogue server (most likely MITM method per Fox-IT)"
+    },
+    {
       "id": "vuln:CVE-2017-5638",
       "kind": "vulnerability",
       "label": "Apache Struts 2 Jakarta Multipart parser RCE"
+    },
+    {
+      "id": "vuln:tech-plaintext-credentials-file",
+      "kind": "vulnerability",
+      "label": "Unencrypted database service credentials stored in a file on the web tier"
+    },
+    {
+      "id": "vuln:tech-expired-ssl-inspection-cert",
+      "kind": "vulnerability",
+      "label": "Expired certificate disabled SSL traffic inspection on the ACIS monitoring device"
     },
     {
       "id": "vuln:CVE-2021-26855",
@@ -2782,9 +3272,29 @@
       "label": "Print Spooler (MS10-061)"
     },
     {
+      "id": "vuln:tech-wpad-nbns-spoofing",
+      "kind": "vulnerability",
+      "label": "WPAD / NetBIOS name-resolution spoofing to impersonate the proxy for Windows Update traffic"
+    },
+    {
       "id": "vuln:CVE-2025-41450",
       "kind": "vulnerability",
       "label": "Danfoss AK-SM 800A 'code of the day' authentication bypass"
+    },
+    {
+      "id": "vuln:tech-default-or-predictable-credentials",
+      "kind": "vulnerability",
+      "label": "Default 'admin' account with date-derived or default password on refrigeration controllers (reported)"
+    },
+    {
+      "id": "vuln:tech-sql-injection-georgian-websites",
+      "kind": "vulnerability",
+      "label": "SQL-injectable Georgian web sites listed on Russian forums"
+    },
+    {
+      "id": "vuln:tech-office-document-exploit-unspecified",
+      "kind": "vulnerability",
+      "label": "Unspecified Microsoft Word/PDF document exploit used in spear-phishing"
     },
     {
       "id": "vuln:tech-hse-redacted-cvss10-exploit",
@@ -2792,9 +3302,24 @@
       "label": "Unpatched, widely publicised CVSS 10 vulnerability (name redacted in PwC report) used against two hospitals"
     },
     {
+      "id": "vuln:tech-wsh-vbs-auto-execution",
+      "kind": "vulnerability",
+      "label": "Windows Script Host runs .vbs attachments with user privileges and no warning"
+    },
+    {
+      "id": "vuln:tech-hidden-file-extensions",
+      "kind": "vulnerability",
+      "label": "Known file extensions hidden by default (LOVE-LETTER-FOR-YOU.TXT.vbs)"
+    },
+    {
       "id": "vuln:CVE-2015-5374",
       "kind": "vulnerability",
       "label": "Siemens SIPROTEC 4 / Compact EN100 DoS"
+    },
+    {
+      "id": "vuln:tech-unauthenticated-ics-protocols",
+      "kind": "vulnerability",
+      "label": "Unauthenticated, unencrypted grid protocols (IEC 60870-5-101/104, IEC 61850 MMS, OPC DA)"
     },
     {
       "id": "vuln:CVE-2025-31324",
@@ -2840,6 +3365,11 @@
       "id": "vuln:tech-kaseya-vsa-userfiltertablerpt-code-injection",
       "kind": "vulnerability",
       "label": "Kaseya VSA userFilterTableRpt.asp code injection via pageFilterSQLFile (CWE-94)"
+    },
+    {
+      "id": "vuln:tech-hardcoded-domain-admin-staging",
+      "kind": "vulnerability",
+      "label": "Domain-admin credentials reused over SMB admin shares for staging"
     },
     {
       "id": "vuln:tech-compromised-employee-account",
@@ -2902,6 +3432,11 @@
       "label": "Factory-default Telnet credentials on IoT devices"
     },
     {
+      "id": "vuln:tech-iot-firmware-hardcoded-credentials",
+      "kind": "vulnerability",
+      "label": "Hard-coded Telnet/SSH credentials in IoT firmware that users cannot change"
+    },
+    {
       "id": "vuln:sendmail-debug-1988",
       "kind": "vulnerability",
       "label": "sendmail DEBUG mode remote command execution"
@@ -2932,6 +3467,16 @@
       "label": "MOVEit Transfer web interface exposed directly to the internet"
     },
     {
+      "id": "vuln:tech-user-executed-email-attachment",
+      "kind": "vulnerability",
+      "label": "User-executed executable attachment in email, no vulnerability exploited"
+    },
+    {
+      "id": "vuln:tech-kazaa-shared-folder",
+      "kind": "vulnerability",
+      "label": "KaZaA shared-folder copies under innocuous names"
+    },
+    {
       "id": "vuln:CVE-2017-0144",
       "kind": "vulnerability",
       "label": "EternalBlue (MS17-010)"
@@ -2947,6 +3492,16 @@
       "label": "Flat VPN/MPLS trust links and shared admin credentials between Ukrainian subsidiaries and global corporate networks"
     },
     {
+      "id": "vuln:tech-it-provider-network-interconnect",
+      "kind": "vulnerability",
+      "label": "Trusted network interconnect between IT contractors and the Organising Committee"
+    },
+    {
+      "id": "vuln:tech-domain-admin-credential-exposure",
+      "kind": "vulnerability",
+      "label": "Domain administrator and thousands of cached credentials harvestable from workstations"
+    },
+    {
       "id": "vuln:CVE-2010-0249",
       "kind": "vulnerability",
       "label": "Internet Explorer HTML Object Memory Corruption / use-after-free (Aurora; Advisory 979352, MS10-002)"
@@ -2955,6 +3510,11 @@
       "id": "vuln:tech-engineer-scm-access",
       "kind": "vulnerability",
       "label": "Engineering workstations with broad, weakly monitored access to central source-code management (e.g. Perforce)"
+    },
+    {
+      "id": "vuln:tech-no-mfa-remote-access",
+      "kind": "vulnerability",
+      "label": "Remote access to the internal network without multi-factor authentication"
     },
     {
       "id": "vuln:private-apn-flat-network",
@@ -2982,9 +3542,19 @@
       "label": "FortiGate configuration previously stolen and published on a criminal forum"
     },
     {
+      "id": "vuln:tech-shared-industrial-it-provider",
+      "kind": "vulnerability",
+      "label": "Third-party industrial IT provider access (hypothesis)"
+    },
+    {
       "id": "vuln:ronin-validator-key-compromise",
       "kind": "vulnerability",
       "label": "Ronin 5-of-9 validator threshold with stale Axie DAO allow-list (design weakness, no CVE)"
+    },
+    {
+      "id": "vuln:tech-ronin-axie-dao-allowlist",
+      "kind": "vulnerability",
+      "label": "Stale Axie DAO allow-list permission letting Sky Mavis obtain a signature from the Axie DAO validator (misconfiguration, no CVE)"
     },
     {
       "id": "vuln:CVE-2011-0609",
@@ -3077,6 +3647,11 @@
       "label": "BENIGNCERTAIN"
     },
     {
+      "id": "vuln:tech-windows-admin-share-propagation",
+      "kind": "vulnerability",
+      "label": "Remote copy and execution over Admin$ / network shares with administrative credentials"
+    },
+    {
       "id": "vuln:CVE-2025-49706",
       "kind": "vulnerability",
       "label": "SharePoint spoofing / authentication bypass (ToolShell)"
@@ -3127,9 +3702,19 @@
       "label": "Outdated/unpatched server software on PSN infrastructure"
     },
     {
+      "id": "vuln:tech-psn-weak-password-protection",
+      "kind": "vulnerability",
+      "label": "Account passwords stored hashed but without 'appropriate' cryptographic controls (ICO finding, reported)"
+    },
+    {
       "id": "vuln:CVE-2002-0649",
       "kind": "vulnerability",
       "label": "SQL Server 2000 Resolution Service buffer overflow (MS02-039)"
+    },
+    {
+      "id": "vuln:tech-privileged-account-compromise",
+      "kind": "vulnerability",
+      "label": "Compromised privileged Intune/Entra administrator account (vector unknown)"
     },
     {
       "id": "vuln:CVE-2010-2743",
@@ -3162,6 +3747,11 @@
       "label": "S7-300/400 PLCs accept code downloads and Profibus drives accept parameter writes without authentication"
     },
     {
+      "id": "vuln:tech-third-party-vendor-network-access",
+      "kind": "vulnerability",
+      "label": "Third-party vendor credential with network reach and no strong authentication or segmentation"
+    },
+    {
       "id": "vuln:triconex-tricon-3008-firmware-zero-day",
       "kind": "vulnerability",
       "label": "Tricon MP 3008 firmware privilege escalation (v10.0-10.4)"
@@ -3177,9 +3767,29 @@
       "label": "Unauthenticated firmware update on serial-to-Ethernet converters"
     },
     {
+      "id": "vuln:tech-vpn-without-two-factor",
+      "kind": "vulnerability",
+      "label": "ICS VPN access from the business network without two-factor authentication (no CVE)"
+    },
+    {
+      "id": "vuln:tech-code-signing-cert-impersonation",
+      "kind": "vulnerability",
+      "label": "Code-signing certificate issued to impersonated company (Hermetica Digital)"
+    },
+    {
+      "id": "vuln:tech-signed-driver-abuse",
+      "kind": "vulnerability",
+      "label": "Legitimately signed EaseUS Partition Master driver abused for raw disk access"
+    },
+    {
       "id": "vuln:viasat-vpn-misconfiguration",
       "kind": "vulnerability",
       "label": "Misconfigured VPN appliance (no CVE disclosed)"
+    },
+    {
+      "id": "vuln:tech-dhcp-nak-release-abuse",
+      "kind": "vulnerability",
+      "label": "DHCP NAK/DECLINE/RELEASE abuse from authenticated terminals (no CVE)"
     },
     {
       "id": "vuln:CVE-2022-42475",
@@ -4869,6 +5479,13 @@
     },
     {
       "source": "albania-2022",
+      "target": "diginotar-2011",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "albania-2022",
       "target": "dnc-hack-2016",
       "type": "shared-tool",
       "via": "mimikatz",
@@ -4939,6 +5556,13 @@
     },
     {
       "source": "bad-rabbit-2017",
+      "target": "diginotar-2011",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "bad-rabbit-2017",
       "target": "dnc-hack-2016",
       "type": "shared-tool",
       "via": "mimikatz",
@@ -5002,6 +5626,13 @@
     },
     {
       "source": "cloud-hopper-2016",
+      "target": "diginotar-2011",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "cloud-hopper-2016",
       "target": "dnc-hack-2016",
       "type": "shared-tool",
       "via": "mimikatz",
@@ -5058,6 +5689,13 @@
     },
     {
       "source": "costa-rica-2022",
+      "target": "diginotar-2011",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "costa-rica-2022",
       "target": "dnc-hack-2016",
       "type": "shared-tool",
       "via": "mimikatz",
@@ -5107,6 +5745,62 @@
     },
     {
       "source": "costa-rica-2022",
+      "target": "volt-typhoon-2023",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "dnc-hack-2016",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "hse-ireland-2021",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "log4shell-2021",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "marriott-starwood-2018",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "notpetya-2017",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "sharepoint-toolshell-2025",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "triton-2017",
+      "type": "shared-tool",
+      "via": "mimikatz",
+      "derived": true
+    },
+    {
+      "source": "diginotar-2011",
       "target": "volt-typhoon-2023",
       "type": "shared-tool",
       "via": "mimikatz",
@@ -5309,6 +6003,48 @@
       "derived": true
     },
     {
+      "source": "albania-2022",
+      "target": "sharepoint-toolshell-2025",
+      "type": "shared-tool",
+      "via": "impacket",
+      "derived": true
+    },
+    {
+      "source": "albania-2022",
+      "target": "ukraine-wipers-2022",
+      "type": "shared-tool",
+      "via": "impacket",
+      "derived": true
+    },
+    {
+      "source": "albania-2022",
+      "target": "volt-typhoon-2023",
+      "type": "shared-tool",
+      "via": "impacket",
+      "derived": true
+    },
+    {
+      "source": "sharepoint-toolshell-2025",
+      "target": "ukraine-wipers-2022",
+      "type": "shared-tool",
+      "via": "impacket",
+      "derived": true
+    },
+    {
+      "source": "sharepoint-toolshell-2025",
+      "target": "volt-typhoon-2023",
+      "type": "shared-tool",
+      "via": "impacket",
+      "derived": true
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "volt-typhoon-2023",
+      "type": "shared-tool",
+      "via": "impacket",
+      "derived": true
+    },
+    {
       "source": "bad-rabbit-2017",
       "target": "notpetya-2017",
       "type": "shared-tool",
@@ -5505,10 +6241,59 @@
       "derived": true
     },
     {
+      "source": "industroyer-2016",
+      "target": "salesloft-drift-2025",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "viasat-kasat-2022",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "wannacry-2017",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "salesloft-drift-2025",
+      "target": "viasat-kasat-2022",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "salesloft-drift-2025",
+      "target": "wannacry-2017",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
+      "source": "viasat-kasat-2022",
+      "target": "wannacry-2017",
+      "type": "shared-tool",
+      "via": "tor",
+      "derived": true
+    },
+    {
       "source": "industroyer2-2022",
       "target": "ukraine-wipers-2022",
       "type": "shared-tool",
       "via": "caddywiper",
+      "derived": true
+    },
+    {
+      "source": "industroyer2-2022",
+      "target": "ukraine-wipers-2022",
+      "type": "shared-tool",
+      "via": "arguepatch",
       "derived": true
     },
     {
@@ -5568,13 +6353,6 @@
       "derived": true
     },
     {
-      "source": "sharepoint-toolshell-2025",
-      "target": "volt-typhoon-2023",
-      "type": "shared-tool",
-      "via": "impacket",
-      "derived": true
-    },
-    {
       "source": "sony-pictures-2014",
       "target": "wannacry-2017",
       "type": "shared-tool",
@@ -5600,6 +6378,13 @@
       "target": "shadow-brokers-2016",
       "type": "shared-exploit",
       "via": "CVE-2017-0145",
+      "derived": true
+    },
+    {
+      "source": "buckshot-yankee-2008",
+      "target": "conficker-2008",
+      "type": "shared-exploit",
+      "via": "windows-autorun-abuse",
       "derived": true
     },
     {
@@ -5803,6 +6588,16 @@
     },
     {
       "source": "wannacry-2017",
+      "target": "tool:contopee",
+      "type": "uses"
+    },
+    {
+      "source": "wannacry-2017",
+      "target": "tool:bravonc",
+      "type": "uses"
+    },
+    {
+      "source": "wannacry-2017",
       "target": "vuln:CVE-2017-0144",
       "type": "exploits"
     },
@@ -5938,7 +6733,22 @@
     },
     {
       "source": "viasat-kasat-2022",
+      "target": "tool:tor",
+      "type": "uses"
+    },
+    {
+      "source": "viasat-kasat-2022",
+      "target": "tool:ka-sat-management-commands",
+      "type": "uses"
+    },
+    {
+      "source": "viasat-kasat-2022",
       "target": "vuln:viasat-vpn-misconfiguration",
+      "type": "exploits"
+    },
+    {
+      "source": "viasat-kasat-2022",
+      "target": "vuln:tech-dhcp-nak-release-abuse",
       "type": "exploits"
     },
     {
@@ -6015,6 +6825,21 @@
       "source": "estonia-2007",
       "target": "actor:russian-patriotic-hackers",
       "type": "attributed-to"
+    },
+    {
+      "source": "estonia-2007",
+      "target": "tool:ping-flood-bat-scripts",
+      "type": "uses"
+    },
+    {
+      "source": "estonia-2007",
+      "target": "tool:estonia-ddos-botnets",
+      "type": "uses"
+    },
+    {
+      "source": "estonia-2007",
+      "target": "tool:comment-spam-bots",
+      "type": "uses"
     },
     {
       "source": "estonia-2007",
@@ -6153,6 +6978,16 @@
     },
     {
       "source": "iloveyou-2000",
+      "target": "vuln:tech-wsh-vbs-auto-execution",
+      "type": "exploits"
+    },
+    {
+      "source": "iloveyou-2000",
+      "target": "vuln:tech-hidden-file-extensions",
+      "type": "exploits"
+    },
+    {
+      "source": "iloveyou-2000",
       "target": "layer:email-collaboration",
       "type": "hits-layer"
     },
@@ -6193,7 +7028,42 @@
     },
     {
       "source": "industroyer-2016",
+      "target": "tool:industroyer-main-backdoor",
+      "type": "uses"
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "tool:industroyer-notepad-backdoor",
+      "type": "uses"
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "tool:industroyer-launcher",
+      "type": "uses"
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "tool:industroyer-payload-101-104-61850-opc",
+      "type": "uses"
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "tool:industroyer-port-scanner",
+      "type": "uses"
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "tool:tor",
+      "type": "uses"
+    },
+    {
+      "source": "industroyer-2016",
       "target": "vuln:CVE-2015-5374",
+      "type": "exploits"
+    },
+    {
+      "source": "industroyer-2016",
+      "target": "vuln:tech-unauthenticated-ics-protocols",
       "type": "exploits"
     },
     {
@@ -6348,7 +7218,22 @@
     },
     {
       "source": "conficker-2008",
+      "target": "tool:spyprotect-2009",
+      "type": "uses"
+    },
+    {
+      "source": "conficker-2008",
       "target": "vuln:CVE-2008-4250",
+      "type": "exploits"
+    },
+    {
+      "source": "conficker-2008",
+      "target": "vuln:windows-autorun-abuse",
+      "type": "exploits"
+    },
+    {
+      "source": "conficker-2008",
+      "target": "vuln:tech-weak-admin-share-passwords",
       "type": "exploits"
     },
     {
@@ -6398,12 +7283,27 @@
     },
     {
       "source": "ukraine-grid-2015",
+      "target": "tool:native-hmi-dms-remote-operation",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-grid-2015",
+      "target": "tool:ups-remote-management-interface",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-grid-2015",
       "target": "vuln:office-macro-abuse",
       "type": "exploits"
     },
     {
       "source": "ukraine-grid-2015",
       "target": "vuln:gateway-unauthenticated-firmware-update",
+      "type": "exploits"
+    },
+    {
+      "source": "ukraine-grid-2015",
+      "target": "vuln:tech-vpn-without-two-factor",
       "type": "exploits"
     },
     {
@@ -6499,6 +7399,21 @@
     {
       "source": "costa-rica-2022",
       "target": "tool:rclone",
+      "type": "uses"
+    },
+    {
+      "source": "costa-rica-2022",
+      "target": "tool:nltest",
+      "type": "uses"
+    },
+    {
+      "source": "costa-rica-2022",
+      "target": "tool:sharefinder",
+      "type": "uses"
+    },
+    {
+      "source": "costa-rica-2022",
+      "target": "tool:adfind",
       "type": "uses"
     },
     {
@@ -6624,6 +7539,11 @@
     {
       "source": "france-refrigeration-2026",
       "target": "vuln:CVE-2025-41450",
+      "type": "exploits"
+    },
+    {
+      "source": "france-refrigeration-2026",
+      "target": "vuln:tech-default-or-predictable-credentials",
       "type": "exploits"
     },
     {
@@ -6923,6 +7843,36 @@
     },
     {
       "source": "log4shell-2021",
+      "target": "tool:jndi-exploit-kit",
+      "type": "uses"
+    },
+    {
+      "source": "log4shell-2021",
+      "target": "tool:ngrok",
+      "type": "uses"
+    },
+    {
+      "source": "log4shell-2021",
+      "target": "tool:nightsky",
+      "type": "uses"
+    },
+    {
+      "source": "log4shell-2021",
+      "target": "tool:kinsing",
+      "type": "uses"
+    },
+    {
+      "source": "log4shell-2021",
+      "target": "tool:hazyload",
+      "type": "uses"
+    },
+    {
+      "source": "log4shell-2021",
+      "target": "tool:ninerat",
+      "type": "uses"
+    },
+    {
+      "source": "log4shell-2021",
       "target": "vuln:CVE-2021-44228",
       "type": "exploits"
     },
@@ -6994,6 +7944,26 @@
     {
       "source": "triton-2017",
       "target": "tool:plink",
+      "type": "uses"
+    },
+    {
+      "source": "triton-2017",
+      "target": "tool:exchange-webshells",
+      "type": "uses"
+    },
+    {
+      "source": "triton-2017",
+      "target": "tool:sechack",
+      "type": "uses"
+    },
+    {
+      "source": "triton-2017",
+      "target": "tool:netexec-osa",
+      "type": "uses"
+    },
+    {
+      "source": "triton-2017",
+      "target": "tool:wmimplant",
       "type": "uses"
     },
     {
@@ -7298,6 +8268,21 @@
     },
     {
       "source": "georgia-2008",
+      "target": "tool:war-bat-ping-script",
+      "type": "uses"
+    },
+    {
+      "source": "georgia-2008",
+      "target": "tool:stopgeorgia-target-list",
+      "type": "uses"
+    },
+    {
+      "source": "georgia-2008",
+      "target": "vuln:tech-sql-injection-georgian-websites",
+      "type": "exploits"
+    },
+    {
+      "source": "georgia-2008",
       "target": "layer:web-application",
       "type": "hits-layer"
     },
@@ -7538,6 +8523,11 @@
     },
     {
       "source": "opm-2015",
+      "target": "vuln:tech-no-mfa-remote-access",
+      "type": "exploits"
+    },
+    {
+      "source": "opm-2015",
       "target": "layer:identity-auth",
       "type": "hits-layer"
     },
@@ -7593,6 +8583,16 @@
     },
     {
       "source": "dnc-hack-2016",
+      "target": "tool:remcom",
+      "type": "uses"
+    },
+    {
+      "source": "dnc-hack-2016",
+      "target": "tool:rar-exe",
+      "type": "uses"
+    },
+    {
+      "source": "dnc-hack-2016",
       "target": "layer:email-collaboration",
       "type": "hits-layer"
     },
@@ -7629,6 +8629,16 @@
     {
       "source": "equifax-2017",
       "target": "vuln:CVE-2017-5638",
+      "type": "exploits"
+    },
+    {
+      "source": "equifax-2017",
+      "target": "vuln:tech-plaintext-credentials-file",
+      "type": "exploits"
+    },
+    {
+      "source": "equifax-2017",
+      "target": "vuln:tech-expired-ssl-inspection-cert",
       "type": "exploits"
     },
     {
@@ -7733,7 +8743,17 @@
     },
     {
       "source": "mirai-dyn-2016",
+      "target": "tool:mirai-loader",
+      "type": "uses"
+    },
+    {
+      "source": "mirai-dyn-2016",
       "target": "vuln:iot-default-credentials",
+      "type": "exploits"
+    },
+    {
+      "source": "mirai-dyn-2016",
+      "target": "vuln:tech-iot-firmware-hardcoded-credentials",
       "type": "exploits"
     },
     {
@@ -7803,6 +8823,41 @@
     },
     {
       "source": "ukraine-wipers-2022",
+      "target": "tool:impacket",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "tool:arguepatch",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "tool:powergap",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "tool:sdelete",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "tool:ransomboggs",
+      "type": "uses"
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "vuln:tech-code-signing-cert-impersonation",
+      "type": "exploits"
+    },
+    {
+      "source": "ukraine-wipers-2022",
+      "target": "vuln:tech-signed-driver-abuse",
+      "type": "exploits"
+    },
+    {
+      "source": "ukraine-wipers-2022",
       "target": "layer:boot",
       "type": "hits-layer"
     },
@@ -7853,6 +8908,11 @@
     },
     {
       "source": "blaster-2003",
+      "target": "tool:dcom-c-exploit",
+      "type": "uses"
+    },
+    {
+      "source": "blaster-2003",
       "target": "vuln:CVE-2003-0352",
       "type": "exploits"
     },
@@ -7880,6 +8940,16 @@
       "source": "mydoom-2004",
       "target": "tool:doomjuice",
       "type": "uses"
+    },
+    {
+      "source": "mydoom-2004",
+      "target": "vuln:tech-user-executed-email-attachment",
+      "type": "exploits"
+    },
+    {
+      "source": "mydoom-2004",
+      "target": "vuln:tech-kazaa-shared-folder",
+      "type": "exploits"
     },
     {
       "source": "mydoom-2004",
@@ -7915,6 +8985,16 @@
       "source": "shamoon-2012",
       "target": "tool:rawdisk",
       "type": "uses"
+    },
+    {
+      "source": "shamoon-2012",
+      "target": "tool:shamoon-reporter-netinit",
+      "type": "uses"
+    },
+    {
+      "source": "shamoon-2012",
+      "target": "vuln:tech-windows-admin-share-propagation",
+      "type": "exploits"
     },
     {
       "source": "shamoon-2012",
@@ -7963,6 +9043,36 @@
     },
     {
       "source": "albania-2022",
+      "target": "tool:aspx-webshells",
+      "type": "uses"
+    },
+    {
+      "source": "albania-2022",
+      "target": "tool:impacket",
+      "type": "uses"
+    },
+    {
+      "source": "albania-2022",
+      "target": "tool:jason-exe",
+      "type": "uses"
+    },
+    {
+      "source": "albania-2022",
+      "target": "tool:disable-defender",
+      "type": "uses"
+    },
+    {
+      "source": "albania-2022",
+      "target": "tool:mellona",
+      "type": "uses"
+    },
+    {
+      "source": "albania-2022",
+      "target": "tool:goxml",
+      "type": "uses"
+    },
+    {
+      "source": "albania-2022",
       "target": "vuln:CVE-2019-0604",
       "type": "exploits"
     },
@@ -8000,6 +9110,31 @@
       "source": "binance-2026",
       "target": "actor:lazarus",
       "type": "attributed-to"
+    },
+    {
+      "source": "binance-2026",
+      "target": "tool:eip7702-sweeper-contract",
+      "type": "uses"
+    },
+    {
+      "source": "binance-2026",
+      "target": "tool:tornado-cash",
+      "type": "uses"
+    },
+    {
+      "source": "binance-2026",
+      "target": "vuln:tech-fake-job-interview-lure",
+      "type": "exploits"
+    },
+    {
+      "source": "binance-2026",
+      "target": "vuln:tech-eip-7702-delegation-abuse",
+      "type": "exploits"
+    },
+    {
+      "source": "binance-2026",
+      "target": "vuln:tech-compromised-signing-infrastructure",
+      "type": "exploits"
     },
     {
       "source": "binance-2026",
@@ -8043,6 +9178,11 @@
     },
     {
       "source": "predatory-sparrow-steel-2022",
+      "target": "vuln:tech-shared-industrial-it-provider",
+      "type": "exploits"
+    },
+    {
+      "source": "predatory-sparrow-steel-2022",
       "target": "layer:ics-supervisory",
       "type": "hits-layer"
     },
@@ -8070,6 +9210,11 @@
       "source": "stryker-2026",
       "target": "tool:microsoft-intune",
       "type": "uses"
+    },
+    {
+      "source": "stryker-2026",
+      "target": "vuln:tech-privileged-account-compromise",
+      "type": "exploits"
     },
     {
       "source": "stryker-2026",
@@ -8108,7 +9253,17 @@
     },
     {
       "source": "bangladesh-bank-2016",
+      "target": "tool:macktruck-faketls-backdoor",
+      "type": "uses"
+    },
+    {
+      "source": "bangladesh-bank-2016",
       "target": "vuln:bangladesh-bank-swift-hygiene",
+      "type": "exploits"
+    },
+    {
+      "source": "bangladesh-bank-2016",
+      "target": "vuln:tech-swift-operator-impersonation",
       "type": "exploits"
     },
     {
@@ -8199,6 +9354,16 @@
     {
       "source": "marriott-starwood-2018",
       "target": "tool:mimikatz",
+      "type": "uses"
+    },
+    {
+      "source": "marriott-starwood-2018",
+      "target": "tool:unnamed-rat",
+      "type": "uses"
+    },
+    {
+      "source": "marriott-starwood-2018",
+      "target": "tool:memory-scraper",
       "type": "uses"
     },
     {
@@ -8339,6 +9504,11 @@
     {
       "source": "sony-psn-2011",
       "target": "vuln:psn-unpatched-server-software",
+      "type": "exploits"
+    },
+    {
+      "source": "sony-psn-2011",
+      "target": "vuln:tech-psn-weak-password-protection",
       "type": "exploits"
     },
     {
@@ -8583,6 +9753,16 @@
     },
     {
       "source": "sony-pictures-2014",
+      "target": "tool:spe-flash-lure-backdoor",
+      "type": "uses"
+    },
+    {
+      "source": "sony-pictures-2014",
+      "target": "tool:dprk-smb-worm-tool",
+      "type": "uses"
+    },
+    {
+      "source": "sony-pictures-2014",
       "target": "layer:endpoint-os",
       "type": "hits-layer"
     },
@@ -8625,6 +9805,11 @@
       "source": "target-2013",
       "target": "tool:citadel",
       "type": "uses"
+    },
+    {
+      "source": "target-2013",
+      "target": "vuln:tech-third-party-vendor-network-access",
+      "type": "exploits"
     },
     {
       "source": "target-2013",
@@ -8838,6 +10023,26 @@
     },
     {
       "source": "olympic-destroyer-2018",
+      "target": "tool:od-office-lure-powershell",
+      "type": "uses"
+    },
+    {
+      "source": "olympic-destroyer-2018",
+      "target": "tool:od-meterpreter-powershell",
+      "type": "uses"
+    },
+    {
+      "source": "olympic-destroyer-2018",
+      "target": "vuln:tech-it-provider-network-interconnect",
+      "type": "exploits"
+    },
+    {
+      "source": "olympic-destroyer-2018",
+      "target": "vuln:tech-domain-admin-credential-exposure",
+      "type": "exploits"
+    },
+    {
+      "source": "olympic-destroyer-2018",
       "target": "layer:managed-service-provider",
       "type": "hits-layer"
     },
@@ -8869,6 +10074,11 @@
     {
       "source": "rsa-securid-2011",
       "target": "tool:poison-ivy",
+      "type": "uses"
+    },
+    {
+      "source": "rsa-securid-2011",
+      "target": "tool:ftp-rar-staging",
       "type": "uses"
     },
     {
@@ -8988,6 +10198,16 @@
     },
     {
       "source": "operation-ababil-2012",
+      "target": "tool:kamikaze-ddos-script",
+      "type": "uses"
+    },
+    {
+      "source": "operation-ababil-2012",
+      "target": "tool:amos-ddos-script",
+      "type": "uses"
+    },
+    {
+      "source": "operation-ababil-2012",
       "target": "layer:web-application",
       "type": "hits-layer"
     },
@@ -9008,7 +10228,57 @@
     },
     {
       "source": "diginotar-2011",
+      "target": "tool:diginotar-aspx-stepping-stone",
+      "type": "uses"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "tool:pwdump-cachedump",
+      "type": "uses"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "tool:mimikatz",
+      "type": "uses"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "tool:cain-and-abel",
+      "type": "uses"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "tool:diginotar-xuda-scripts",
+      "type": "uses"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "tool:diginotar-svchost-uploader",
+      "type": "uses"
+    },
+    {
+      "source": "diginotar-2011",
       "target": "vuln:diginotar-unpatched-dmz-web-servers",
+      "type": "exploits"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "vuln:tech-hardcoded-db-credentials-web-config",
+      "type": "exploits"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "vuln:tech-weak-admin-password",
+      "type": "exploits"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "vuln:tech-ca-flat-admin-domain-local-logging",
+      "type": "exploits"
+    },
+    {
+      "source": "diginotar-2011",
+      "target": "vuln:tech-dns-cache-poisoning",
       "type": "exploits"
     },
     {
@@ -9043,6 +10313,16 @@
     },
     {
       "source": "flame-2012",
+      "target": "tool:flame-gadget-munch-snack",
+      "type": "uses"
+    },
+    {
+      "source": "flame-2012",
+      "target": "tool:flame-limbo-frog",
+      "type": "uses"
+    },
+    {
+      "source": "flame-2012",
       "target": "vuln:flame-md5-collision-ms-terminal-server-licensing",
       "type": "exploits"
     },
@@ -9054,6 +10334,11 @@
     {
       "source": "flame-2012",
       "target": "vuln:CVE-2010-2729",
+      "type": "exploits"
+    },
+    {
+      "source": "flame-2012",
+      "target": "vuln:tech-wpad-nbns-spoofing",
       "type": "exploits"
     },
     {
@@ -9128,6 +10413,16 @@
     },
     {
       "source": "ghostnet-2009",
+      "target": "tool:ghostnet-first-stage-trojan",
+      "type": "uses"
+    },
+    {
+      "source": "ghostnet-2009",
+      "target": "vuln:tech-office-document-exploit-unspecified",
+      "type": "exploits"
+    },
+    {
+      "source": "ghostnet-2009",
       "target": "layer:email-collaboration",
       "type": "hits-layer"
     },
@@ -9154,6 +10449,11 @@
     {
       "source": "moonlight-maze-1996",
       "target": "tool:penquin-turla",
+      "type": "uses"
+    },
+    {
+      "source": "moonlight-maze-1996",
+      "target": "tool:moonlight-maze-sniffers",
       "type": "uses"
     },
     {
@@ -9273,6 +10573,11 @@
     },
     {
       "source": "ronin-bridge-2022",
+      "target": "vuln:tech-ronin-axie-dao-allowlist",
+      "type": "exploits"
+    },
+    {
+      "source": "ronin-bridge-2022",
       "target": "layer:human",
       "type": "hits-layer"
     },
@@ -9323,6 +10628,11 @@
     },
     {
       "source": "medibank-2022",
+      "target": "tool:medibank-infostealer",
+      "type": "uses"
+    },
+    {
+      "source": "medibank-2022",
       "target": "vuln:medibank-vpn-no-mfa",
       "type": "exploits"
     },
@@ -9368,7 +10678,7 @@
     },
     {
       "source": "salesloft-drift-2025",
-      "target": "tool:tor-network",
+      "target": "tool:tor",
       "type": "uses"
     },
     {
@@ -9513,6 +10823,16 @@
     },
     {
       "source": "dark-seoul-2013",
+      "target": "tool:putty-ssh-tools",
+      "type": "uses"
+    },
+    {
+      "source": "dark-seoul-2013",
+      "target": "vuln:tech-av-patch-management-server-abuse",
+      "type": "exploits"
+    },
+    {
+      "source": "dark-seoul-2013",
       "target": "layer:boot",
       "type": "hits-layer"
     },
@@ -9628,6 +10948,11 @@
     },
     {
       "source": "norsk-hydro-2019",
+      "target": "tool:ad-domain-controller-push",
+      "type": "uses"
+    },
+    {
+      "source": "norsk-hydro-2019",
       "target": "layer:email-collaboration",
       "type": "hits-layer"
     },
@@ -9653,6 +10978,11 @@
     },
     {
       "source": "titan-rain-2003",
+      "target": "tool:titan-rain-trojan",
+      "type": "uses"
+    },
+    {
+      "source": "titan-rain-2003",
       "target": "layer:endpoint-os",
       "type": "hits-layer"
     },
@@ -9670,6 +11000,11 @@
       "source": "aiims-delhi-2022",
       "target": "actor:unknown",
       "type": "attributed-to"
+    },
+    {
+      "source": "aiims-delhi-2022",
+      "target": "vuln:tech-improper-network-segmentation",
+      "type": "exploits"
     },
     {
       "source": "aiims-delhi-2022",
@@ -9695,6 +11030,16 @@
       "source": "collins-aerospace-2025",
       "target": "tool:hardbit",
       "type": "uses"
+    },
+    {
+      "source": "collins-aerospace-2025",
+      "target": "tool:redline-infostealer",
+      "type": "uses"
+    },
+    {
+      "source": "collins-aerospace-2025",
+      "target": "vuln:tech-unrotated-default-credentials",
+      "type": "exploits"
     },
     {
       "source": "collins-aerospace-2025",
@@ -9724,6 +11069,11 @@
     {
       "source": "solar-sunrise-1998",
       "target": "tool:statd-exploit-1998",
+      "type": "uses"
+    },
+    {
+      "source": "solar-sunrise-1998",
+      "target": "tool:solar-sunrise-sniffer",
       "type": "uses"
     },
     {
@@ -9863,6 +11213,11 @@
     },
     {
       "source": "kudankulam-2019",
+      "target": "vuln:tech-hardcoded-domain-admin-staging",
+      "type": "exploits"
+    },
+    {
+      "source": "kudankulam-2019",
       "target": "layer:endpoint-os",
       "type": "hits-layer"
     },
@@ -9884,6 +11239,16 @@
     {
       "source": "pemex-2019",
       "target": "tool:dridex",
+      "type": "uses"
+    },
+    {
+      "source": "pemex-2019",
+      "target": "tool:emotet",
+      "type": "uses"
+    },
+    {
+      "source": "pemex-2019",
+      "target": "tool:process-hacker",
       "type": "uses"
     },
     {

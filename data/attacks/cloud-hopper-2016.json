@@ -372,6 +372,16 @@
         "attribution",
         "kill_chain.mitre_techniques"
       ]
+    },
+    {
+      "title": "APT10 - Operation Cloud Hopper (BAE Systems insight page)",
+      "publisher": "BAE Systems",
+      "url": "https://www.baesystems.com/en-uk/insight/apt10-operation-cloud-hopper",
+      "type": "vendor-report",
+      "date": "2017-04-04",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -379,8 +389,241 @@
     "gaps": [
       "PwC/BAE primary report could not be retrieved directly (access denied)",
       "Reuters 2019 investigation not retrievable; MSP names reported from prior knowledge",
-      "No impact quantification"
+      "No impact quantification",
+      "Attack chain: PwC/BAE full report and annex were still not retrievable (403 / saved page was an unrelated site); the chain uses the DOJ indictment, CISA TA17-117A, SecurityWeek's summary of the report, MITRE and BAE's short page",
+      "Attack chain: the indictment does not describe PsExec or WMI use in the MSP campaign and no source read here does; PsExec stays in tooling from the existing record but is not used in any stage",
+      "Attack chain: how the MSPs' initial spearphish content looked is not public beyond the Technology Theft Campaign example"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "APT10 (Zhu Hua, Zhang Shilong; Huaying Haitai, Tianjin) compromised managed service providers so that the MSPs' own trusted connectivity and administrator credentials became the path into their clients. Spearphishing delivered customised RATs (Poison Ivy earlier; from mid-2016 PlugX, RedLeaves, ChChes, QuasarRAT) with DLL-side-loaded, OS-masquerading files and dynamic-DNS C2; credential theft (keyloggers, Mimikatz) yielded MSP and client administrator accounts, which were then used over RDP to reach machines carrying no malware. Stolen data was compressed into encrypted archives, staged on other compromised MSP or client systems, and finally exfiltrated to APT10-controlled servers while the intermediate copies were deleted. The group rotated malware and domains after public reports.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Domain and C2 infrastructure",
+        "description": "The group registered about 1,300 unique malicious domains for the MSP campaign, some from accounts opened as early as 2010, hosted via dynamic-DNS providers so that IP addresses could be re-pointed without touching deployed malware.",
+        "techniques": [
+          "T1583.001",
+          "T1568"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2010-2017",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Spearphishing of MSP staff",
+        "description": "BAE/PwC describe well-researched spearphishing used to first compromise MSPs; the indictment says the MSP campaign followed the same stages as the earlier Technology Theft Campaign, in which customised emails with malicious attachments (for example a Word file 'Side Load Testing.doc' from a spoofed address) installed a RAT.",
+        "techniques": [
+          "T1566.001"
+        ],
+        "uses": [
+          "poison-ivy"
+        ],
+        "layer": "managed-service-provider",
+        "when": "2014-2017",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Implants masquerading as OS files",
+        "description": "After access to an MSP the group installed customised PlugX, RedLeaves and QuasarRAT on MSP computers worldwide, using malicious files that masqueraded as legitimate operating-system files to avoid antivirus. CISA describes PlugX/REDLEAVES running by DLL side-loading (legitimate executable + malicious DLL + encoded payload), RC4 C2 on port 443 to dynamic-DNS domains, with PlugX often memory-only.",
+        "techniques": [
+          "T1574.002",
+          "T1036",
+          "T1071"
+        ],
+        "uses": [
+          "plugx",
+          "redleaves",
+          "quasarrat",
+          "chches"
+        ],
+        "layer": "endpoint-os",
+        "when": "from ~2014; re-tooling mid-2016",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Harvesting administrator credentials",
+        "description": "The implants allowed monitoring and credential theft with various tools (keyloggers earlier). CISA reports harvesting of local and domain administrator credentials and certificates; MITRE records menuPass launching Mimikatz and PwDump6 through DLL side-loading. The stolen MSP administrator credentials were the pivot for everything that followed.",
+        "techniques": [
+          "T1003",
+          "T1574.001"
+        ],
+        "uses": [
+          "mimikatz"
+        ],
+        "layer": "identity-auth",
+        "when": "2014-2018",
+        "amplifier": true,
+        "amplifier_note": "MSP administrator credentials were valid on many client networks.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Pivot from the MSP into client networks",
+        "description": "Because MSPs are connected to their customers, the group used legitimate credentials and trust relationships to jump from the MSP into client environments (BAE: the connectivity between MSPs and customers 'provides a vector for attackers to jump through'). One MSP breach exposed clients in at least 12 countries across banking, telecom, healthcare, manufacturing, mining and other sectors.",
+        "techniques": [
+          "T1199",
+          "T1078"
+        ],
+        "layer": "managed-service-provider",
+        "when": "2014-2018",
+        "amplifier": true,
+        "amplifier_note": "One MSP compromise multiplied into many client breaches without attacking each client directly.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "lateral-movement",
+        "title": "RDP across MSP and client systems",
+        "description": "Using stolen administrative credentials the group opened Remote Desktop Protocol connections to other systems within the MSP and its clients' networks, compromising computers on which no malware had been installed. CISA also notes heavy PowerShell/PowerSploit use.",
+        "techniques": [
+          "T1021.001",
+          "T1059.001"
+        ],
+        "layer": "endpoint-os",
+        "when": "2014-2018",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "collection",
+        "title": "Compress, encrypt and stage data",
+        "description": "Once data of interest was found the group packaged it in encrypted archives (MITRE: TAR/RAR, often multi-part and kept in the Recycle Bin) and staged it on other compromised MSP or client computers, so that client data left the client network by an internal, trusted path first.",
+        "techniques": [
+          "T1560",
+          "T1074.002"
+        ],
+        "layer": "managed-service-provider",
+        "when": "2014-2018",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          3
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "exfiltration",
+        "title": "Exfiltration via the MSP, then cleanup",
+        "description": "The group moved client data to one or more other compromised MSP/client computers and then to IP addresses it controlled, usually deleting the stolen files afterwards to hinder identification of what was taken. BAE/PwC: data was compressed, moved back to the MSP, and then sent to a server under the attackers' control.",
+        "techniques": [
+          "T1041",
+          "T1070.004"
+        ],
+        "layer": "managed-service-provider",
+        "when": "2014-2018",
+        "amplifier": true,
+        "amplifier_note": "Exfiltration leaned on MSP-to-client paths that defenders saw as normal management traffic.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "defense-evasion",
+        "title": "Infrastructure rotation after exposure",
+        "description": "Following public reports naming its malware or domains (InfraGard Feb 2007; a private firm in Apr 2017) the group abandoned or modified infrastructure, using new malware variants and domains shortly after the April 2017 report.",
+        "techniques": [
+          "T1568"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2017-04",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Spearphish + side-loaded RAT + stolen admin credentials + RDP",
+        "components": [
+          "plugx",
+          "redleaves",
+          "mimikatz",
+          "quasarrat"
+        ],
+        "why_it_worked": "Side-loaded implants evaded antivirus long enough to harvest administrator credentials; those credentials then allowed RDP to systems with no implant at all, so removing malware alone did not remove the intruder's access."
+      },
+      {
+        "name": "MSP trust relationship + valid accounts",
+        "components": [
+          "plugx",
+          "mimikatz"
+        ],
+        "why_it_worked": "MSP accounts and network paths were valid and expected on client networks; stolen MSP credentials plus remote implants looked like administration, so clients had little signal."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "MSP as a one-to-many choke point",
+        "explanation": "MSPs hold privileged, always-on connectivity into many customers, so one compromise reached clients in at least 12 countries.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Internal staging through trusted MSP systems",
+        "explanation": "Moving data via other MSP or client machines before exfiltration disguised outbound transfers and kept evidence away from the original source.",
+        "stages": [
+          7,
+          8
+        ]
+      },
+      {
+        "factor": "Rapid retooling and dynamic DNS",
+        "explanation": "About 1,300 domains re-pointable via DDNS and variant malware kept the campaign ahead of published indicators.",
+        "stages": [
+          1,
+          9
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Administrator credentials from the MSP valid on customer networks, with no per-customer isolation or just-in-time access",
+      "No MFA or access restriction on MSP remote-access paths into client environments",
+      "Antivirus-only detection of RATs that use DLL side-loading and memory-only payloads",
+      "RDP between MSP and client systems and large archive creation not monitored",
+      "Clients had little visibility into MSP-side activity within their own environment"
+    ]
   }
 }

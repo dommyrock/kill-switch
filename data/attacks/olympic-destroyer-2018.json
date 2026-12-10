@@ -45,9 +45,14 @@
   "tooling": {
     "malware": [
       {"id": "olympic-destroyer", "name": "Olympic Destroyer", "kind": "wiper", "role": "Self-propagating wiper", "mitre_software": "S0365"},
-      {"id": "psexec", "name": "PsExec", "kind": "legit-tool-abused", "role": "Lateral movement", "mitre_software": "S0029"}
+      {"id": "psexec", "name": "PsExec", "kind": "legit-tool-abused", "role": "Lateral movement", "mitre_software": "S0029"},
+      {"id": "od-office-lure-powershell", "name": "Weaponised Office documents with PowerShell downloader", "kind": "loader-dropper", "role": "Spear-phishing attachments that, after 'enable content', ran PowerShell to fetch a second stage (templates-library.ml, msrole.com)"},
+      {"id": "od-meterpreter-powershell", "name": "Meterpreter and PowerShell scriptlets (TCP 4444 opener, downloader)", "kind": "rat-backdoor", "role": "Hands-on-keyboard access before the wiper; Kaspersky saw port-4444 openers and Meterpreter downloads"}
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {"id": "tech-it-provider-network-interconnect", "name": "Trusted network interconnect between IT contractors and the Organising Committee", "vendor": "PyeongChang Organising Committee / IT providers", "product": "Contractor-to-OCOG network links", "zero_day": false},
+      {"id": "tech-domain-admin-credential-exposure", "name": "Domain administrator and thousands of cached credentials harvestable from workstations", "vendor": "IT Company 1", "product": "Windows domain (Domain 1)", "zero_day": false}
+    ],
     "infrastructure_notes": "Embedded dozens of stolen credential sets for the pyeongchang2018.com domain; Rich header copied from Lazarus samples as a false flag."
   },
   "impact": {
@@ -96,6 +101,249 @@
     "Russian athletes competed only as 'Olympic Athletes from Russia'."
   ],
   "disputed": ["Initial attribution was split across North Korea, China and Russia; now settled on GRU by governments."],
+  "attack_chain": {
+    "summary": "GRU Unit 74455 spent two months before the Games spear-phishing Olympic partners and, by 19-21 December 2017, had begun compromising two IT providers to the PyeongChang Organising Committee (OCOG). Inside IT Company 1 they harvested credentials with an open-source tool, used a domain administrator account and dumped credentials from more than 16,000 hosts, read the Olympic network architecture and disaster-recovery documents, and took over a network architect's workstation to enter the 'Olympic environment'. A self-spreading wiper that carried stolen credentials (44 for the Olympic domain in the Talos sample) and spread via PsExec and WMI was uploaded at about 18:24 KST on 9 February and detonated from a deployer account at 19:42 during the opening ceremony, then pushed to 30 OCOG machines through an inter-provider network link. The binary carried a forged Rich header matching Lazarus samples, a deliberate false flag Kaspersky exposed in March 2018.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "Recon and phishing preparation around the Games",
+        "description": "From early November 2017 (about a month before the IOC suspended the Russian Olympic Committee on 5 December) the conspirators researched South Korea and the Olympics, listed Olympic partners on pyeongchang2018.com on 4 December, registered lure domains (jeojang.ga on 22 December, msrole.com in November) and tested spoofed-sender e-mail through a bulk mailing service. They also published fake apps ('Seoul Bus Tracker', 'HanMail') that app stores suspended.",
+        "techniques": [
+          "T1589",
+          "T1593",
+          "T1583.001",
+          "T1585.002"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2017-11 to 2017-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          3
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Spear-phishing of the OCOG and its partners",
+        "description": "On 28 November 2017 an e-mail 'List of Delegates' with a zip containing a malware-laced Word file went to 29 pyeongchang2018.com addresses; on 6-7 December about 28 'Further cooperation proposal' mails hit roughly 220 addresses at partners and the IOC; on 7 December ~78 Korean 'Breaking News - Earthquake' mails carried a Word file fetching content from templates-library.ml. Kaspersky saw such Office documents since December 2017; enabling content launched PowerShell that downloaded a second-stage backdoor. The indictment says the conspirators had begun compromising IT Company 2 by 19 December and IT Company 1 by 21 December, but the published sources do not name the exact lure that produced those first footholds, and Talos stated the initial vector was unknown.",
+        "techniques": [
+          "T1566.001",
+          "T1204.002",
+          "T1059.001"
+        ],
+        "uses": [
+          "od-office-lure-powershell"
+        ],
+        "layer": "email-collaboration",
+        "when": "2017-11-28 to 2017-12-21",
+        "confidence": "assessed",
+        "source_refs": [
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Credential harvesting inside IT Company 1",
+        "description": "From 21 December 2017 the conspirators moved laterally from a foothold ('Computer 1'). On 22 December they stole credentials with an open-source harvesting tool and staged a file with four plaintext credential sets (including a database developer's, used 4 January to 1 February). On 12 January 2018 stolen credentials gave access to a Domain 1 administrator account and full domain compromise; on 22 January a PowerShell script ran in-memory credential harvesting and collected RDP session data since 1 June 2017; on 23-24 January scripts dumped credentials from more than 16,000 computers and servers, including about 400 Domain 1 accounts.",
+        "techniques": [
+          "T1003",
+          "T1078.002",
+          "T1059.001",
+          "T1021.001"
+        ],
+        "uses": [
+          "od-meterpreter-powershell",
+          "tech-domain-admin-credential-exposure"
+        ],
+        "layer": "identity-auth",
+        "when": "2017-12-21 to 2018-01-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "discovery",
+        "title": "Reading the Olympic network design",
+        "description": "From 24 January the intruders used the domain administrator account and a network architect's workstation in the Major Events team to read 'PyeongChang 2018 - Network architecture.docx', the 'Disaster Recovery Master Plan', 'RnR_ServerManagement.docx', an 'OCOG Domain Account Creation Form' and 'PyeongChang LAN Network Diagram.vsd', and RDP connection files (Winter Olympics.rdg, Venues.rdg, Pyeongchang.rdg). They visited pyeongchang2018.com password-reset and extranet pages on 31 January, 2 and 7 February. Kaspersky separately describes manual PsExec movement and a Meterpreter backdoor (port 4444) in the lead-up, with telemetry showing an entry on 6 February 2018.",
+        "techniques": [
+          "T1083",
+          "T1087",
+          "T1018",
+          "T1021.002",
+          "T1105"
+        ],
+        "uses": [
+          "od-meterpreter-powershell",
+          "psexec"
+        ],
+        "layer": "enterprise-application",
+        "when": "2018-01-24 to 2018-02-09",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Pivot into the Olympic environment and the OCOG network",
+        "description": "With the network architect's credentials the conspirators reached IT Company 1's 'Olympic environment', and a connection between IT Company 2's network and the PyeongChang Organizing Committee's network was used to compromise key OCOG computers. Kaspersky identified at least three launch pads for the worm: Atos.net, ski-resort hotels and a server on pyeongchang2018.com, with the ski resort the patient zero of the main outbreak.",
+        "techniques": [
+          "T1078",
+          "T1199",
+          "T1021"
+        ],
+        "uses": [
+          "psexec",
+          "tech-it-provider-network-interconnect"
+        ],
+        "layer": "managed-service-provider",
+        "when": "2018-01 to 2018-02-09",
+        "amplifier": true,
+        "amplifier_note": "IT providers' trusted links and shared credentials let one compromised contractor reach the OCOG network, and Atos as a global provider gave several launch points.",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "resource-development",
+        "title": "Self-spreading wiper built around stolen credentials",
+        "description": "The malware's initial binary dropped obfuscated random-named stealers: a browser credential stealer (Internet Explorer, Firefox, Chrome via registry and SQLite files), an LSASS credential stealer similar to Mimikatz, and a signed PsExec. It carried 44 hard-coded accounts for the Pyeongchang domain and, before spreading, rewrote itself to include any new credentials, so each generation was more likely to succeed. It discovered targets via the ARP table (GetIPNetTable) and the WQL query 'SELECT ds_cn FROM ds_computer', copied itself to %ProgramData%\\%COMPUTERNAME%.exe through PsExec and WMI Win32_Process, and had no persistence and a kill-switch against re-infection. The DOJ says the BitLocker misconfiguration to hinder recovery was coded in January 2018.",
+        "techniques": [
+          "T1003.001",
+          "T1555.003",
+          "T1021.002",
+          "T1047",
+          "T1587.001"
+        ],
+        "uses": [
+          "olympic-destroyer",
+          "psexec"
+        ],
+        "layer": "endpoint-os",
+        "when": "2018-01 to 2018-02-09",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "False flag: forged Lazarus Rich header",
+        "description": "Kaspersky's similarity system matched the wiper's PE Rich header 100% to known Lazarus components with no overlap with other files, but hand checks showed the header did not fit the actual code, so it had been forged. A wiper sample with an original header was uploaded from France (location of victim Atos) with a compile timestamp of 2018-02-09 10:42:19. Kaspersky judged the header a deliberate false flag and noted North Korean involvement was unlikely (the malware used the weak password '123'); the existing record also lists code fragments resembling Chinese groups, which is not re-verified here.",
+        "techniques": [
+          "T1036",
+          "T1027"
+        ],
+        "uses": [
+          "olympic-destroyer"
+        ],
+        "layer": "endpoint-os",
+        "when": "2018-02-09 (discovered 2018-03-08)",
+        "amplifier": true,
+        "amplifier_note": "Pointed early public attribution toward North Korea (and, via code fragments, China) until Kaspersky's analysis in March 2018.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Wiper deployed during the opening ceremony",
+        "description": "On 9 February 2018 at about 18:24 KST the malware was uploaded to IT Company 1's network, and at 19:42 KST, during the opening ceremony, a 'Deployer Account' executed the wiper across Domain 1 with a mechanism for deploying software to many machines at once; from 19:33 to 22:23 KST it was pushed to 30 OCOG computers. It ran vssadmin delete shadows /all /quiet, wbadmin delete catalog -quiet, bcdedit with recoveryenabled no and bootstatuspolicy ignoreallfailures, wevtutil cl System and Security, set all services' start type to disabled, overwrote writable files on mapped shares, and shut the host down. Users saw BitLocker recovery-key prompts; thousands of IT Company 1 and OCOG computers were affected, taking down Wi-Fi, the website, ticket printing and press-centre IPTV for about 12 hours.",
+        "techniques": [
+          "T1485",
+          "T1490",
+          "T1529",
+          "T1070.001",
+          "T1489",
+          "T1561.002"
+        ],
+        "uses": [
+          "olympic-destroyer"
+        ],
+        "layer": "endpoint-os",
+        "when": "2018-02-09 19:42 KST",
+        "amplifier": true,
+        "amplifier_note": "Detonation at the opening ceremony maximised visibility; the attackers controlled the timing because they already held domain admin.",
+        "confidence": "confirmed",
+        "source_refs": [
+          3,
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Mass credential dump + self-updating worm + PsExec/WMI",
+        "components": [
+          "od-meterpreter-powershell",
+          "olympic-destroyer",
+          "psexec"
+        ],
+        "why_it_worked": "No exploit was needed: credentials harvested from 16,000 hosts and rewritten into each new worm generation let PsExec and WMI reach machines wherever a harvested account was valid, and the weakest links were the shared administrative accounts across contractors."
+      },
+      {
+        "name": "Contractor trust + domain admin + opening-ceremony timing",
+        "components": [
+          "tech-it-provider-network-interconnect",
+          "tech-domain-admin-credential-exposure"
+        ],
+        "why_it_worked": "Access to the IT provider's Olympic environment and a domain administrator let the attackers push the wiper centrally at a moment of their choosing, rather than relying on slow propagation."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "IT supply-chain concentration",
+        "explanation": "A few IT providers (IT Company 1 / Atos, IT Company 2) ran networks for the Games; compromising them reached the Organising Committee through trusted interconnects.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Dwell time before the Games",
+        "explanation": "About seven weeks of access inside IT Company 1 allowed the attackers to read design and recovery documents and craft a payload tuned to the target domain.",
+        "stages": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "factor": "Timing and false flag",
+        "explanation": "Detonation during the opening ceremony and a forged Lazarus Rich header magnified public impact and delayed attribution.",
+        "stages": [
+          7,
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Plaintext and cached credentials, including a domain administrator, harvestable across 16,000 hosts",
+      "No segmentation between IT provider networks and the Organising Committee's network",
+      "Architecture, disaster-recovery plans and RDP connection files stored on a single engineer's workstation",
+      "Office macro lures reaching partner staff; spoofed sender domains accepted",
+      "Central software-deployment rights obtainable with one stolen account",
+      "Recovery depended on the same systems and BitLocker keys that the wiper disabled"
+    ]
+  },
   "sources": [
     {"title": "Olympic Destroyer Takes Aim At Winter Olympics", "publisher": "Cisco Talos", "url": "https://blog.talosintelligence.com/2018/02/olympic-destroyer.html", "type": "vendor-report", "date": "2018-02-12", "supports": ["kill_chain", "tooling"]},
     {"title": "OlympicDestroyer is here to trick the industry", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295/", "type": "vendor-report", "date": "2018-03-08", "supports": ["attribution", "notable_facts"]},
@@ -105,5 +353,5 @@
     {"title": "Olympic Destroyer (2018)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Olympic_Destroyer_(2018)", "type": "academic", "supports": ["attribution"]},
     {"title": "Olympic Destroyer, Software S0365", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0365/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
   ],
-  "data_quality": {"confidence": "high", "gaps": ["No loss estimate.", "Exact number of compromised machines not public (DOJ: thousands)."], "last_reviewed": "2026-11-30"}
+  "data_quality": {"confidence": "high", "gaps": ["No loss estimate.", "Exact number of compromised machines not public (DOJ: thousands).", "Attack chain: the exact first foothold in IT Company 1 and IT Company 2 is not described in the sources read (Talos: initial vector unknown). Kaspersky's telemetry puts an attacker entry on 6 February 2018, while the DOJ indictment dates compromise of IT Company 1 to 21 December 2017; these probably concern different hosts. Code fragments resembling Chinese groups (existing summary) were not re-verified."], "last_reviewed": "2026-11-30"}
 }

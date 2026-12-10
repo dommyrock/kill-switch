@@ -130,7 +130,12 @@
         "role": "Stole Fazio Mechanical credentials (per Krebs)"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-third-party-vendor-network-access",
+        "name": "Third-party vendor credential with network reach and no strong authentication or segmentation"
+      }
+    ],
     "infrastructure_notes": "Target's FireEye sensors (monitored from Bangalore) alerted on the malware in late November/early December 2013, and Symantec endpoint tools flagged activity, but alerts were not acted on (Senate Commerce report). The US DOJ notified Target on December 12, 2013."
   },
   "impact": {
@@ -296,6 +301,36 @@
       "supports": [
         "impact.economic_loss_usd"
       ]
+    },
+    {
+      "title": "Email attack on vendor set up breach at Target",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2014/02/email-attack-on-vendor-set-up-breach-at-target/",
+      "type": "journalism",
+      "date": "2014-02-12",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "A first look at the Target intrusion, malware",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2014/01/a-first-look-at-the-target-intrusion-malware/",
+      "type": "journalism",
+      "date": "2014-01-15",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "Hearing: Protecting Personal Consumer Information from Cyber Attacks and Data Breaches (includes majority staff report 'A Kill Chain Analysis of the 2013 Target Data Breach')",
+      "publisher": "US Senate Committee on Commerce, Science, and Transportation / GPO",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-113shrg92594/html/CHRG-113shrg92594.htm",
+      "type": "government",
+      "date": "2014-03-26",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -303,8 +338,244 @@
     "gaps": [
       "Senate Commerce kill-chain report could not be retrieved directly (access denied); its findings cited via secondary reporting",
       "Perpetrators never identified or charged",
-      "FY2015 net figure ($39M) from 10-K as summarized in search results"
+      "FY2015 net figure ($39M) from 10-K as summarized in search results",
+      "Attack chain: the Senate Commerce kill-chain report PDF is blocked; it was read as reproduced in the GPO hearing record (first ~100k characters), which itself relies on public reporting (Bloomberg, SecureWorks, Seculert)",
+      "Attack chain: the pivot from vendor access to POS (Ariba/Active Directory) is speculation in Krebs and the Senate report; Citadel on Fazio was reported by two sources but unconfirmed; the existing 'Russia' drop-server claim was only reported, Krebs says Miami and Brazil",
+      "Attack chain: Krebs says Fazio's malware began 'at least two months' before the theft; the existing timeline's '2013-09' is therefore an estimate"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Attackers (never identified) phished Fazio Mechanical, a Pennsylvania HVAC vendor, and stole network credentials; on 2013-11-15 they used them to get into Target's network via the vendor-facing systems and, helped by weak segmentation, reached the corporate network and a control server. BlackPOS-type RAM-scraping malware was tested on a few registers, then pushed to most POS terminals in late November, harvesting card data at swipe before encryption; dumps were staged on an internal server and sent from 2013-12-02 by FTP to external drop servers. FireEye alerted on the malware installs and the exfiltration path but Target did not act until the DOJ called on 2013-12-12.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Phishing of vendor Fazio Mechanical",
+        "description": "Sources told Krebs the attackers likely used a malware-laced phishing email sent to Fazio Mechanical staff; the malware began at least two months before card theft. Two sources said the malware was Citadel, which investigators could not confirm. Fazio relied mainly on the free on-demand version of Malwarebytes Anti-Malware.",
+        "techniques": [
+          "T1566.001"
+        ],
+        "uses": [
+          "citadel"
+        ],
+        "layer": "email-collaboration",
+        "when": "~Sept 2013",
+        "confidence": "reported",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "credential-access",
+        "title": "Fazio's Target network credentials stolen",
+        "description": "Network credentials issued to Fazio for electronic billing, contract submission and project management were stolen; Fazio denied monitoring Target's HVAC systems.",
+        "techniques": [
+          "T1555",
+          "T1056"
+        ],
+        "uses": [
+          "citadel"
+        ],
+        "layer": "managed-service-provider",
+        "when": "~Sept-Nov 2013",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          5
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "Login to Target with the vendor credential",
+        "description": "On 2013-11-15 the attackers first entered Target's network using Fazio's stolen credentials. Krebs's sources and later reporting point to the vendor portals (Ariba / Partners Online); the precise system is unconfirmed. Most vendors had no token-based two-factor access; PCI standards call for it for remote third-party access.",
+        "techniques": [
+          "T1199",
+          "T1078"
+        ],
+        "uses": [
+          "tech-third-party-vendor-network-access"
+        ],
+        "layer": "managed-service-provider",
+        "when": "2013-11-15",
+        "amplifier": true,
+        "amplifier_note": "A vendor-level account led into Target's internal environment without a second factor.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          5,
+          7
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Vendor foothold to the payment environment",
+        "description": "The Senate staff report says attackers using a vendor credential moved from less sensitive areas into areas storing consumer data, indicating inadequate isolation. How is unconfirmed; a former Target employee theorised that Active Directory credentials at an application server bridged the segmentation, and an analyst said escalated AD privileges could have done so.",
+        "techniques": [
+          "T1021",
+          "T1078.002"
+        ],
+        "uses": [
+          "tech-third-party-vendor-network-access"
+        ],
+        "layer": "enterprise-application",
+        "when": "2013-11",
+        "amplifier": true,
+        "amplifier_note": "Weak network segmentation let the intruders connect vendor-facing systems to POS.",
+        "confidence": "assessed",
+        "source_refs": [
+          5,
+          7
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "execution",
+        "title": "POS malware tested, then installed on servers",
+        "description": "From 2013-11-15 to 11-28 card-stealing malware was uploaded to a small number of registers and tested. Dell SecureWorks (cited in the Senate report) says three variants were first installed on 2013-11-30. Sources tied the code to BlackPOS (Symantec: Reedum), a roughly 207 KB RAM scraper running as the Windows service POSWDS.",
+        "techniques": [
+          "T1055",
+          "T1543.003"
+        ],
+        "uses": [
+          "blackpos"
+        ],
+        "layer": "endpoint-os",
+        "when": "2013-11-15 to 2013-11-30",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "defense-evasion",
+        "title": "Customised malware, alerts not acted on",
+        "description": "The malware was reported customised to avoid detection (none of 40+ antivirus engines flagged it before the intrusion). The Senate report, citing Bloomberg Businessweek, says FireEye triggered urgent alerts with each installation of the exfiltration malware and Target's security team did not react; later alerts warned about the planned exfiltration routes.",
+        "techniques": [
+          "T1027"
+        ],
+        "layer": "endpoint-os",
+        "when": "2013-11-30 to 2013-12-02",
+        "amplifier": true,
+        "amplifier_note": "The intrusion was detected by the tooling but not acted upon for about two weeks.",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          7
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "collection",
+        "title": "RAM scraping on most POS terminals",
+        "description": "In late November the malware was pushed to most POS devices; it read card data from memory at swipe, before encryption. About 40 million debit and credit card accounts were exposed between Nov 27 and Dec 15.",
+        "techniques": [
+          "T1005",
+          "T1056"
+        ],
+        "uses": [
+          "blackpos"
+        ],
+        "layer": "endpoint-os",
+        "when": "late 2013-11 to 2013-12-15",
+        "amplifier": true,
+        "amplifier_note": "POS malware on most registers captured every swiped card nationwide.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          6
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "collection",
+        "title": "Staging on an internal control server",
+        "description": "Infected registers uploaded dumps to an internal share (using an account reported as Best1_user); the attackers kept remote access to the internal control server and logged in to collect the dumps manually. Krebs's sources linked the collection share to a Target data centre.",
+        "techniques": [
+          "T1074.001"
+        ],
+        "layer": "enterprise-application",
+        "when": "2013-11 to 2013-12",
+        "confidence": "reported",
+        "source_refs": [
+          6,
+          5
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "exfiltration",
+        "title": "FTP to external drop servers",
+        "description": "From 2013-12-02 (Seculert, cited in the Senate report) the malware sent stolen data to an external FTP server; the transfers were reported between 10:00 and 18:00 CST (Dell SecureWorks). Sources told Krebs the data went to several compromised 'drop' computers, one at a business in Miami and one in Brazil.",
+        "techniques": [
+          "T1048.003",
+          "T1041"
+        ],
+        "layer": "network-edge",
+        "when": "2013-12-02 to 2013-12-15",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          7
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Vendor credential + weak segmentation + POS RAM scraper",
+        "components": [
+          "citadel",
+          "tech-third-party-vendor-network-access",
+          "blackpos"
+        ],
+        "why_it_worked": "A stolen billing-vendor credential gave the first foothold; inadequate segmentation (assessed mechanism) let it reach POS and internal servers; a RAM scraper took card data before encryption, so network-level payment encryption never applied."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Third-party vendor access without two-factor authentication",
+        "explanation": "A small HVAC firm's credential was enough to enter Target; vendors seldom got tokens.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Weak network segmentation",
+        "explanation": "The Senate report says attackers moved from vendor-facing systems into areas with consumer data.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Ignored alarms",
+        "explanation": "FireEye alerted with each malware installation and on exfiltration routes; Target did not respond until the DOJ called on 2013-12-12.",
+        "stages": [
+          5,
+          6,
+          9
+        ]
+      },
+      {
+        "factor": "Holiday timing",
+        "explanation": "Mass card theft ran from the Black Friday period (Nov 27) to Dec 15.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Vendor credential accepted without a second factor and with access broader than billing and project management",
+      "Insufficient segmentation between vendor/corporate systems and POS",
+      "Free, non-real-time antimalware at the vendor (Fazio)",
+      "Urgent FireEye alerts not investigated or escalated",
+      "Default or reused credentials on internal systems (Senate report/commentary)",
+      "No egress filtering that would have blocked FTP from POS-connected servers to external hosts"
+    ]
   }
 }

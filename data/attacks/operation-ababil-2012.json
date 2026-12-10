@@ -144,10 +144,214 @@
         "name": "itsoknoproblembro (Brobot) DDoS toolkit",
         "kind": "botnet",
         "role": "PHP-based DDoS scripts on compromised web servers forming a high-bandwidth server botnet"
+      },
+      {
+        "id": "kamikaze-ddos-script",
+        "name": "Kamikaze HTTP/HTTPS DDoS PHP script",
+        "kind": "botnet",
+        "role": "PHP app-layer flood tool with multi-tier C&C 'runners' passing commands to other compromised servers (Arbor)"
+      },
+      {
+        "id": "amos-ddos-script",
+        "name": "Amos DDoS PHP script",
+        "kind": "botnet",
+        "role": "Kamikaze-related HTTP flood script with different request template and User-Agents (Arbor)"
       }
     ],
     "vulnerabilities": [],
     "infrastructure_notes": "Use of compromised data-center web servers rather than home PCs gave each bot far more bandwidth than typical botnets. Attacks ran in announced 'phases' with weekly target lists posted on Pastebin."
+  },
+  "attack_chain": {
+    "summary": "Operators tied to ITSec Team and Mersad (IRGC-linked contractors per the 2016 indictment) built a botnet out of compromised PHP/WordPress/Joomla web servers, not home PCs, and drove it with PHP attack kits (Brobot/itsoknoproblembro, Kamikaze, Amos) in announced 'phases' fronted by a hacktivist persona. Because each server had datacentre-class bandwidth, a few thousand bots produced very high per-source bps/pps; floods of HTTP/HTTPS GET/POST, SSL, malformed-DNS UDP and TCP SYN traffic were aimed first at the largest banks, then at mid-size ones, ISP/MSSP infrastructure and authoritative DNS. Attackers probed each bank, re-tuned vectors in real time when mitigation worked, and concentrated on brittle SSL login subsystems, where exhaustion caused middle-tier and database failures even when the flood itself was filtered.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Server-based botnet assembled from compromised web servers",
+        "description": "Operators compromised internet-facing PHP, WordPress and Joomla servers (largely in data centres) and installed PHP attack kits on them. The botnet started with a few hundred servers and peaked around 20,000 hosts; ~3,000 were blacklisted at the time of Arbor's analysis and the operators kept adding bots to stay ahead of blacklists and ISP clean-ups. Servers were chosen for far higher transit bandwidth, 24/7 uptime and weak monitoring. Brobot (itsoknoproblembro) was first seen in January 2012; how the servers were initially compromised (specific CVEs) is not documented in the sources used.",
+        "techniques": [
+          "T1584.004",
+          "T1584.005"
+        ],
+        "uses": [
+          "itsoknoproblembro",
+          "kamikaze-ddos-script",
+          "amos-ddos-script"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2011-12 to 2012-09",
+        "amplifier": true,
+        "amplifier_note": "Few thousand server-class bots delivered far more bandwidth per source than a conventional PC botnet, so a small number of sources overwhelmed bank edges.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "reconnaissance",
+        "title": "Bank-by-bank probing and tailored attack profiles",
+        "description": "Attackers probed the banks and customised each attack to the target: repeated downloads of large static files (PDFs, images) over HTTP/HTTPS, GET/POST floods against non-existent URIs, and hits on authentication subsystems and CGIs. Defenders saw attacks monitored for effectiveness in real time.",
+        "techniques": [
+          "T1595"
+        ],
+        "layer": "web-application",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "resource-development",
+        "title": "Hacktivist persona and pre-announced phases",
+        "description": "On 18 Sep 2012 a persona calling itself the Izz ad-Din al-Qassam Cyber Fighters posted on Pastebin demanding action against Bank of America and the NYSE over the 'Innocence of Muslims' video; later posts announced weekly target lists and phases (Phase 2 on 10 Dec 2012). The 2016 indictment attributes the campaign to Iran-based ITSec Team and Mersad Co. employees, i.e. the persona served as cover; the DOJ indictment itself could not be read directly here, attribution is via secondary coverage.",
+        "layer": "human",
+        "when": "2012-09-18",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Phase 1: multi-vector floods against the largest banks",
+        "description": "From Sep 2012 one to two of the largest banks at a time were hit with HTTP/HTTPS GET and POST application-layer floods combined with malformed-DNS UDP floods (sent at Web servers as a blunt instrument), with Brobot, Kamikaze runners (multi-tier C&C passing commands to other compromised hosts) and Amos. Attack volumes were far beyond what the brittle, non-scalable targets needed to fail.",
+        "techniques": [
+          "T1498",
+          "T1499.002"
+        ],
+        "uses": [
+          "itsoknoproblembro",
+          "kamikaze-ddos-script",
+          "amos-ddos-script"
+        ],
+        "layer": "network-edge",
+        "when": "2012-09",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Login-subsystem exhaustion breaks middle tier and databases",
+        "description": "The campaign focused on brute-force layer-4/layer-7 attacks against SSL login subsystems. Arbor observed in at least two attacks that the MSSP filtered the flood effectively yet the bank site still went down because exhausted login/session state overwhelmed middleware and apparently corrupted back-end data.",
+        "techniques": [
+          "T1499.003"
+        ],
+        "uses": [
+          "itsoknoproblembro"
+        ],
+        "layer": "enterprise-application",
+        "when": "2012-09 to 2013",
+        "amplifier": true,
+        "amplifier_note": "Application-layer exhaustion defeated network-level scrubbing: sites failed even after the traffic was mitigated.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Phases 2-3: widening to mid-size banks, ISPs and DNS",
+        "description": "Phase 2 (Dec 2012) hit 3-5 regional and mid-size banks at once with more SSL floods; Phase 3 (Feb 2013 per Arbor) attacked 6+ organisations simultaneously, added credit unions and non-customer-facing financial services, expanded to Europe, and began attacking ISP/MSSP network infrastructure directly. Concurrent targets strained shared upstream mitigation capacity.",
+        "techniques": [
+          "T1498"
+        ],
+        "uses": [
+          "itsoknoproblembro",
+          "kamikaze-ddos-script"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2012-12 to 2013-03",
+        "amplifier": true,
+        "amplifier_note": "Simultaneous multi-bank, multi-vector load and attacks on ISPs/MSSPs strained shared mitigation capacity.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "defense-evasion",
+        "title": "Real-time vector changes and bot turnover",
+        "description": "When mitigation worked, operators changed vectors, tinkered with bot code, rotated bots faster to outrun blacklists, and reverted to a conventional botnet for SYN floods and similar. Pre-announced attack windows were dropped once defenders mitigated consistently.",
+        "techniques": [
+          "T1583"
+        ],
+        "layer": "network-edge",
+        "confidence": "confirmed",
+        "source_refs": [
+          4
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Phase 4 and tail: DNS-focused attacks, campaign fades",
+        "description": "From 23 Jul 2013 a short phase used UDP/53 traffic against targets' authoritative DNS servers; activity was a few hours per week, one attack in mid-August, then little (Arbor notes a Jan 2014 burst possibly by another actor). The indictment separately alleges one defendant accessed the Bowman Avenue Dam SCADA in Aug-Sep 2013, a different operation not reconstructed here.",
+        "techniques": [
+          "T1498"
+        ],
+        "uses": [
+          "itsoknoproblembro"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2013-07 to 2013-08",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Server-class bots + application-layer floods on login pages",
+        "components": [
+          "itsoknoproblembro",
+          "kamikaze-ddos-script",
+          "amos-ddos-script"
+        ],
+        "why_it_worked": "Per-source bandwidth of compromised data-centre servers plus several kits (Brobot for TCP/UDP/ICMP/HTTP, Kamikaze/Amos for HTTP(S) with multi-tier C&C) let operators switch vectors when one was filtered; layer-7 hits on SSL login endpoints exhausted state that upstream scrubbing could not remove."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Server-based botnet bandwidth",
+        "explanation": "Servers have much higher transit bandwidth, run 24/7 and are rarely monitored, so a botnet of at most ~20,000 hosts generated overkill volumes (Arbor: targets would have failed at a tiny fraction of the traffic).",
+        "stages": [
+          1,
+          4
+        ]
+      },
+      {
+        "factor": "Brittle, non-scalable bank login stacks",
+        "explanation": "Login subsystem exhaustion cascaded into middleware and database failures, so availability was lost even while edge traffic was filtered.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Unprepared defenders and shared mitigation capacity",
+        "explanation": "Many targets and some ISPs/MSSPs had not rehearsed DDoS defence; multiple concurrent targets and direct attacks on ISP/MSSP infrastructure strained upstream capacity (Arbor).",
+        "stages": [
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No rehearsed DDoS response plans or availability planning at many targeted banks",
+      "Firewalls/IPS/load balancers deployed as if they protected against DDoS (they are state-exhaustion points)",
+      "UDP/53 allowed to Web servers",
+      "Lack of S/RTBH and slow adoption of mitigation options at some ISPs/MSSPs; mitigation capacity left idle",
+      "Poorly secured hosting servers (outdated PHP/WordPress/Joomla) available to be conscripted into the botnet"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -290,13 +494,25 @@
       "supports": [
         "summary"
       ]
+    },
+    {
+      "title": "An Analysis of the 2012-2014 'Operation Ababil' Financial Industry DDoS Attack Campaign (Breaking the Bank), Arbor ASERT",
+      "publisher": "Arbor Networks ASERT (Roland Dobbins), APNIC 37",
+      "url": "https://conference.apnic.net/data/37/breakingthebank.pdf",
+      "type": "vendor-report",
+      "date": "2014-02",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
       "DOJ press release could not be retrieved directly; figures (176 days, 46 institutions, tens of millions) via indictment and secondary reporting",
-      "No itemized loss figures"
+      "No itemized loss figures",
+      "Attack chain: Arbor/APNIC slides (source 4) are the technical basis; how the web servers were initially compromised (CVEs) and the indictment's operational detail were not retrievable",
+      "Attack chain: Arbor dates Phase 3 to Feb 2013 and a pause in May 2013; the existing timeline says 2013-03 for Phase 3"
     ],
     "last_reviewed": "2026-11-30"
   }

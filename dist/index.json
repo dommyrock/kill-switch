@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-02T20:45:16.569Z",
+    "generated": "2026-12-10T21:01:46.019Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -359,7 +359,9 @@
         "eternalblue",
         "doublepulsar",
         "brambul",
-        "tor"
+        "tor",
+        "contopee",
+        "bravonc"
       ],
       "vulnerabilities": [
         "CVE-2017-0144"
@@ -599,10 +601,13 @@
       ],
       "global": false,
       "tools": [
-        "acidrain"
+        "acidrain",
+        "tor",
+        "ka-sat-management-commands"
       ],
       "vulnerabilities": [
-        "viasat-vpn-misconfiguration"
+        "viasat-vpn-misconfiguration",
+        "tech-dhcp-nak-release-abuse"
       ],
       "economic_loss_usd": null,
       "physical_damage": true,
@@ -740,7 +745,11 @@
         "advanced"
       ],
       "global": false,
-      "tools": [],
+      "tools": [
+        "ping-flood-bat-scripts",
+        "estonia-ddos-botnets",
+        "comment-spam-bots"
+      ],
       "vulnerabilities": [],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -952,7 +961,10 @@
         "iloveyou",
         "win-bugsfix"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-wsh-vbs-auto-execution",
+        "tech-hidden-file-extensions"
+      ],
       "economic_loss_usd": 10000000000,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -1018,10 +1030,17 @@
       "tools": [
         "industroyer",
         "industroyer-wiper",
-        "siprotec-dos"
+        "siprotec-dos",
+        "industroyer-main-backdoor",
+        "industroyer-notepad-backdoor",
+        "industroyer-launcher",
+        "industroyer-payload-101-104-61850-opc",
+        "industroyer-port-scanner",
+        "tor"
       ],
       "vulnerabilities": [
-        "CVE-2015-5374"
+        "CVE-2015-5374",
+        "tech-unauthenticated-ics-protocols"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -1375,10 +1394,13 @@
       "global": true,
       "tools": [
         "conficker",
-        "waledac"
+        "waledac",
+        "spyprotect-2009"
       ],
       "vulnerabilities": [
-        "CVE-2008-4250"
+        "CVE-2008-4250",
+        "windows-autorun-abuse",
+        "tech-weak-admin-share-passwords"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -1451,11 +1473,14 @@
         "blackenergy-3",
         "killdisk",
         "dropbear-ssh-backdoor",
-        "malicious-serial-to-ethernet-firmware"
+        "malicious-serial-to-ethernet-firmware",
+        "native-hmi-dms-remote-operation",
+        "ups-remote-management-interface"
       ],
       "vulnerabilities": [
         "office-macro-abuse",
-        "gateway-unauthenticated-firmware-update"
+        "gateway-unauthenticated-firmware-update",
+        "tech-vpn-without-two-factor"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -1527,7 +1552,10 @@
         "mimikatz",
         "psexec",
         "atera",
-        "rclone"
+        "rclone",
+        "nltest",
+        "sharefinder",
+        "adfind"
       ],
       "vulnerabilities": [
         "CVE-2020-1472"
@@ -1797,7 +1825,8 @@
         "fofa"
       ],
       "vulnerabilities": [
-        "CVE-2025-41450"
+        "CVE-2025-41450",
+        "tech-default-or-predictable-credentials"
       ],
       "economic_loss_usd": null,
       "physical_damage": true,
@@ -2322,7 +2351,13 @@
         "xmrig",
         "cobalt-strike",
         "khonsari",
-        "mimikatz"
+        "mimikatz",
+        "jndi-exploit-kit",
+        "ngrok",
+        "nightsky",
+        "kinsing",
+        "hazyload",
+        "ninerat"
       ],
       "vulnerabilities": [
         "CVE-2021-44228",
@@ -2407,7 +2442,11 @@
         "triton",
         "mimikatz",
         "cryptcat",
-        "plink"
+        "plink",
+        "exchange-webshells",
+        "sechack",
+        "netexec-osa",
+        "wmimplant"
       ],
       "vulnerabilities": [
         "triconex-tricon-3008-firmware-zero-day"
@@ -2849,9 +2888,13 @@
       "global": false,
       "tools": [
         "doshttp",
-        "machbot"
+        "machbot",
+        "war-bat-ping-script",
+        "stopgeorgia-target-list"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-sql-injection-georgian-websites"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -3140,7 +3183,9 @@
         "hikit",
         "sakula"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-no-mfa-remote-access"
+      ],
       "economic_loss_usd": 1000000000,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -3209,7 +3254,9 @@
         "x-agent",
         "x-tunnel",
         "mimikatz",
-        "seaduke"
+        "seaduke",
+        "remcom",
+        "rar-exe"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": null,
@@ -3293,7 +3340,9 @@
         "web-shell"
       ],
       "vulnerabilities": [
-        "CVE-2017-5638"
+        "CVE-2017-5638",
+        "tech-plaintext-credentials-file",
+        "tech-expired-ssl-inspection-cert"
       ],
       "economic_loss_usd": 1700000000,
       "physical_damage": false,
@@ -3500,10 +3549,12 @@
       ],
       "global": true,
       "tools": [
-        "mirai"
+        "mirai",
+        "mirai-loader"
       ],
       "vulnerabilities": [
-        "iot-default-credentials"
+        "iot-default-credentials",
+        "tech-iot-firmware-hardcoded-credentials"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -3606,9 +3657,17 @@
         "isaacwiper",
         "caddywiper",
         "doublezero",
-        "prestige"
+        "prestige",
+        "impacket",
+        "arguepatch",
+        "powergap",
+        "sdelete",
+        "ransomboggs"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-code-signing-cert-impersonation",
+        "tech-signed-driver-abuse"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -3670,7 +3729,8 @@
       "global": true,
       "tools": [
         "blaster",
-        "welchia"
+        "welchia",
+        "dcom-c-exploit"
       ],
       "vulnerabilities": [
         "CVE-2003-0352"
@@ -3740,7 +3800,10 @@
         "mydoom",
         "doomjuice"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-user-executed-email-attachment",
+        "tech-kazaa-shared-folder"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -3812,9 +3875,12 @@
       "global": false,
       "tools": [
         "shamoon",
-        "rawdisk"
+        "rawdisk",
+        "shamoon-reporter-netinit"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-windows-admin-share-propagation"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -3885,7 +3951,13 @@
         "roadsweep",
         "chimneysweep",
         "zerocleare",
-        "mimikatz"
+        "mimikatz",
+        "aspx-webshells",
+        "impacket",
+        "jason-exe",
+        "disable-defender",
+        "mellona",
+        "goxml"
       ],
       "vulnerabilities": [
         "CVE-2019-0604"
@@ -3960,8 +4032,15 @@
         "emerging-developing"
       ],
       "global": true,
-      "tools": [],
-      "vulnerabilities": [],
+      "tools": [
+        "eip7702-sweeper-contract",
+        "tornado-cash"
+      ],
+      "vulnerabilities": [
+        "tech-fake-job-interview-lure",
+        "tech-eip-7702-delegation-abuse",
+        "tech-compromised-signing-infrastructure"
+      ],
       "economic_loss_usd": 6360000000,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -4028,7 +4107,9 @@
         "chaplin",
         "meteor"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-shared-industrial-it-provider"
+      ],
       "economic_loss_usd": null,
       "physical_damage": true,
       "critical_infrastructure": true,
@@ -4102,7 +4183,9 @@
       "tools": [
         "microsoft-intune"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-privileged-account-compromise"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -4192,10 +4275,12 @@
       "global": false,
       "tools": [
         "evtdiag-swift-malware",
-        "nestegg"
+        "nestegg",
+        "macktruck-faketls-backdoor"
       ],
       "vulnerabilities": [
-        "bangladesh-bank-swift-hygiene"
+        "bangladesh-bank-swift-hygiene",
+        "tech-swift-operator-impersonation"
       ],
       "economic_loss_usd": 66000000,
       "physical_damage": false,
@@ -4352,7 +4437,9 @@
       "global": true,
       "tools": [
         "web-shell",
-        "mimikatz"
+        "mimikatz",
+        "unnamed-rat",
+        "memory-scraper"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": 200000000,
@@ -4608,7 +4695,8 @@
       "global": true,
       "tools": [],
       "vulnerabilities": [
-        "psn-unpatched-server-software"
+        "psn-unpatched-server-software",
+        "tech-psn-weak-password-protection"
       ],
       "economic_loss_usd": 171000000,
       "physical_damage": false,
@@ -4984,7 +5072,9 @@
       "tools": [
         "destover",
         "rawdisk",
-        "brambul"
+        "brambul",
+        "spe-flash-lure-backdoor",
+        "dprk-smb-worm-tool"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": 35000000,
@@ -5055,7 +5145,9 @@
         "blackpos",
         "citadel"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-third-party-vendor-network-access"
+      ],
       "economic_loss_usd": 202000000,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -5314,9 +5406,14 @@
       "global": false,
       "tools": [
         "olympic-destroyer",
-        "psexec"
+        "psexec",
+        "od-office-lure-powershell",
+        "od-meterpreter-powershell"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-it-provider-network-interconnect",
+        "tech-domain-admin-credential-exposure"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -5392,7 +5489,8 @@
       ],
       "global": true,
       "tools": [
-        "poison-ivy"
+        "poison-ivy",
+        "ftp-rar-staging"
       ],
       "vulnerabilities": [
         "CVE-2011-0609"
@@ -5541,7 +5639,9 @@
       ],
       "global": false,
       "tools": [
-        "itsoknoproblembro"
+        "itsoknoproblembro",
+        "kamikaze-ddos-script",
+        "amos-ddos-script"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": 100000000,
@@ -5616,9 +5716,20 @@
         "emerging-developing"
       ],
       "global": false,
-      "tools": [],
+      "tools": [
+        "diginotar-aspx-stepping-stone",
+        "pwdump-cachedump",
+        "mimikatz",
+        "cain-and-abel",
+        "diginotar-xuda-scripts",
+        "diginotar-svchost-uploader"
+      ],
       "vulnerabilities": [
-        "diginotar-unpatched-dmz-web-servers"
+        "diginotar-unpatched-dmz-web-servers",
+        "tech-hardcoded-db-credentials-web-config",
+        "tech-weak-admin-password",
+        "tech-ca-flat-admin-domain-local-logging",
+        "tech-dns-cache-poisoning"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -5751,12 +5862,15 @@
       ],
       "global": false,
       "tools": [
-        "flame"
+        "flame",
+        "flame-gadget-munch-snack",
+        "flame-limbo-frog"
       ],
       "vulnerabilities": [
         "flame-md5-collision-ms-terminal-server-licensing",
         "CVE-2010-2568",
-        "CVE-2010-2729"
+        "CVE-2010-2729",
+        "tech-wpad-nbns-spoofing"
       ],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -6020,9 +6134,12 @@
       ],
       "global": true,
       "tools": [
-        "gh0st-rat"
+        "gh0st-rat",
+        "ghostnet-first-stage-trojan"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-office-document-exploit-unspecified"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": false,
@@ -6095,7 +6212,8 @@
       "global": false,
       "tools": [
         "loki2",
-        "penquin-turla"
+        "penquin-turla",
+        "moonlight-maze-sniffers"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": null,
@@ -6326,7 +6444,8 @@
       "global": true,
       "tools": [],
       "vulnerabilities": [
-        "ronin-validator-key-compromise"
+        "ronin-validator-key-compromise",
+        "tech-ronin-axie-dao-allowlist"
       ],
       "economic_loss_usd": 620000000,
       "physical_damage": false,
@@ -6451,7 +6570,9 @@
         "advanced"
       ],
       "global": false,
-      "tools": [],
+      "tools": [
+        "medibank-infostealer"
+      ],
       "vulnerabilities": [
         "medibank-vpn-no-mfa"
       ],
@@ -6539,7 +6660,7 @@
         "trufflehog",
         "salesforce-cli",
         "github-workflows",
-        "tor-network"
+        "tor"
       ],
       "vulnerabilities": [
         "tech-github-account-compromise",
@@ -6743,9 +6864,12 @@
       "tools": [
         "jokra",
         "troy-backdoor",
-        "castov"
+        "castov",
+        "putty-ssh-tools"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-av-patch-management-server-abuse"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -6961,7 +7085,8 @@
       ],
       "global": false,
       "tools": [
-        "lockergoga"
+        "lockergoga",
+        "ad-domain-controller-push"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": 71000000,
@@ -7058,7 +7183,9 @@
         "advanced"
       ],
       "global": false,
-      "tools": [],
+      "tools": [
+        "titan-rain-trojan"
+      ],
       "vulnerabilities": [],
       "economic_loss_usd": null,
       "physical_damage": false,
@@ -7119,7 +7246,9 @@
       ],
       "global": false,
       "tools": [],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-improper-network-segmentation"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -7212,9 +7341,12 @@
       ],
       "global": false,
       "tools": [
-        "hardbit"
+        "hardbit",
+        "redline-infostealer"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-unrotated-default-credentials"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -7296,7 +7428,8 @@
       ],
       "global": false,
       "tools": [
-        "statd-exploit-1998"
+        "statd-exploit-1998",
+        "solar-sunrise-sniffer"
       ],
       "vulnerabilities": [
         "CVE-1999-0018"
@@ -7548,7 +7681,9 @@
       "tools": [
         "dtrack"
       ],
-      "vulnerabilities": [],
+      "vulnerabilities": [
+        "tech-hardcoded-domain-admin-staging"
+      ],
       "economic_loss_usd": null,
       "physical_damage": false,
       "critical_infrastructure": true,
@@ -7609,7 +7744,9 @@
       "global": false,
       "tools": [
         "doppelpaymer",
-        "dridex"
+        "dridex",
+        "emotet",
+        "process-hacker"
       ],
       "vulnerabilities": [],
       "economic_loss_usd": null,

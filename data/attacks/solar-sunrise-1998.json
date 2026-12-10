@@ -1,7 +1,9 @@
 {
   "id": "solar-sunrise-1998",
   "name": "Solar Sunrise",
-  "aliases": ["SOLAR SUNRISE"],
+  "aliases": [
+    "SOLAR SUNRISE"
+  ],
   "summary": "Between 1 and 26 February 1998 intruders broke into unclassified US Department of Defense systems—mostly Air Force and Navy domain name servers—by exploiting the 'statd' vulnerability in Solaris 2.4, installing sniffers and backdoors. Because the intrusions coincided with a US military build-up against Iraq and were routed partly through the UAE's Emirnet, officials initially feared an Iraqi information-warfare attack. Investigators found the perpetrators were two California teenagers mentored by Israeli hacker Ehud 'The Analyzer' Tenenbaum.",
   "why_it_matters": "The 'cyber Pearl Harbor' false alarm that taught the Pentagon it could not quickly tell a nation-state from teenagers; it occurred as the FBI's National Infrastructure Protection Center was standing up and fed directly into PDD-63 and the creation of JTF-CND.",
   "dates": {
@@ -11,56 +13,155 @@
     "disclosed": "1998-02-25",
     "precision": "day"
   },
-  "categories": ["espionage"],
+  "categories": [
+    "espionage"
+  ],
   "attribution": {
     "actors": [
-      {"id": "ehud-tenenbaum", "name": "Ehud Tenenbaum ('The Analyzer')", "type": "individual", "sponsor_country": "IL"},
-      {"id": "cloverdale-teens", "name": "Two Cloverdale, California teenagers ('Makaveli' and 'TooShort')", "type": "individual", "sponsor_country": "US"}
+      {
+        "id": "ehud-tenenbaum",
+        "name": "Ehud Tenenbaum ('The Analyzer')",
+        "type": "individual",
+        "sponsor_country": "IL"
+      },
+      {
+        "id": "cloverdale-teens",
+        "name": "Two Cloverdale, California teenagers ('Makaveli' and 'TooShort')",
+        "type": "individual",
+        "sponsor_country": "US"
+      }
     ],
     "confidence": "confirmed",
-    "attributed_by": ["FBI", "US DOJ", "Israeli National Police", "US Air Force OSI", "NCIS", "NASA OIG"],
-    "motive": ["notoriety"],
+    "attributed_by": [
+      "FBI",
+      "US DOJ",
+      "Israeli National Police",
+      "US Air Force OSI",
+      "NCIS",
+      "NASA OIG"
+    ],
+    "motive": [
+      "notoriety"
+    ],
     "notes": "DOJ stated there was no indication the attacks were state-sponsored. Tenenbaum, who pleaded guilty in Israel in 2001, said he only wanted to show how insecure the systems were. Early suspicion of Iraq stemmed from routing through Emirnet (UAE) and timing with the Gulf deployment."
   },
   "geography": {
-    "origin_countries": ["US", "IL"],
+    "origin_countries": [
+      "US",
+      "IL"
+    ],
     "target_countries": [
-      {"country": "US", "role": "primary", "note": "DoD bases (Andrews, Columbus, Kirtland, Maxwell-Gunter, Kelly, Lackland, Shaw, MacDill AFBs; Naval Station Pearl Harbor; an Okinawa Marine base) plus universities and ISPs."},
-      {"country": "IL", "role": "secondary", "note": "DOJ said Israeli government computers were also accessed."},
-      {"country": "AE", "role": "collateral", "note": "Emirnet node used as a relay, raising suspicion of Iraqi origin."}
+      {
+        "country": "US",
+        "role": "primary",
+        "note": "DoD bases (Andrews, Columbus, Kirtland, Maxwell-Gunter, Kelly, Lackland, Shaw, MacDill AFBs; Naval Station Pearl Harbor; an Okinawa Marine base) plus universities and ISPs."
+      },
+      {
+        "country": "IL",
+        "role": "secondary",
+        "note": "DOJ said Israeli government computers were also accessed."
+      },
+      {
+        "country": "AE",
+        "role": "collateral",
+        "note": "Emirnet node used as a relay, raising suspicion of Iraqi origin."
+      }
     ],
     "countries_affected_count": null,
     "global": false
   },
   "targets": {
-    "sectors": ["military-defense", "government", "education-research", "internet-services"],
+    "sectors": [
+      "military-defense",
+      "government",
+      "education-research",
+      "internet-services"
+    ],
     "organizations": [
-      {"name": "US Air Force bases (Andrews, Columbus, Kirtland, Maxwell/Gunter Annex, Kelly, Lackland, Shaw, MacDill)", "country": "US", "sector": "military-defense", "impact": "Unclassified systems intruded or probed; logistics, administration and accounting systems accessed."},
-      {"name": "Naval Station Pearl Harbor", "country": "US", "sector": "military-defense"},
-      {"name": "Harvard University and Notre Dame", "country": "US", "sector": "education-research", "impact": "Used/affected during intrusions."},
-      {"name": "Maroon.com (ISP)", "country": "US", "sector": "internet-services"}
+      {
+        "name": "US Air Force bases (Andrews, Columbus, Kirtland, Maxwell/Gunter Annex, Kelly, Lackland, Shaw, MacDill)",
+        "country": "US",
+        "sector": "military-defense",
+        "impact": "Unclassified systems intruded or probed; logistics, administration and accounting systems accessed."
+      },
+      {
+        "name": "Naval Station Pearl Harbor",
+        "country": "US",
+        "sector": "military-defense"
+      },
+      {
+        "name": "Harvard University and Notre Dame",
+        "country": "US",
+        "sector": "education-research",
+        "impact": "Used/affected during intrusions."
+      },
+      {
+        "name": "Maroon.com (ISP)",
+        "country": "US",
+        "sector": "internet-services"
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["endpoint-os", "internet-infrastructure", "identity-auth"],
+  "layers": [
+    "endpoint-os",
+    "internet-infrastructure",
+    "identity-auth"
+  ],
   "kill_chain": {
-    "initial_access": ["Exploitation of rpc.statd buffer overflow in Solaris 2.4 on internet-facing servers (mostly DNS servers)"],
-    "propagation": ["Hopping between compromised university/ISP hosts and DoD systems"],
-    "persistence": ["Backdoors and packet sniffers installed with root access"],
-    "payload_effect": ["Credential harvesting and access to unclassified logistics, admin and accounting data; no classified systems penetrated"],
-    "mitre_techniques": ["T1190", "T1068", "T1040", "T1090", "T1005"]
+    "initial_access": [
+      "Exploitation of rpc.statd buffer overflow in Solaris 2.4 on internet-facing servers (mostly DNS servers)"
+    ],
+    "propagation": [
+      "Hopping between compromised university/ISP hosts and DoD systems"
+    ],
+    "persistence": [
+      "Backdoors and packet sniffers installed with root access"
+    ],
+    "payload_effect": [
+      "Credential harvesting and access to unclassified logistics, admin and accounting data; no classified systems penetrated"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1068",
+      "T1040",
+      "T1090",
+      "T1005"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "statd-exploit-1998", "name": "rpc.statd exploit", "kind": "exploit", "role": "Root on Solaris 2.4"}
+      {
+        "id": "statd-exploit-1998",
+        "name": "rpc.statd exploit",
+        "kind": "exploit",
+        "role": "Root on Solaris 2.4"
+      },
+      {
+        "id": "solar-sunrise-sniffer",
+        "name": "Implanted network sniffer",
+        "kind": "other",
+        "role": "Program implanted after root to collect passwords and traffic for later retrieval"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-1999-0018", "name": "rpc.statd arbitrary file / buffer overflow (Solaris)", "vendor": "Sun Microsystems", "product": "Solaris 2.4 rpc.statd", "zero_day": false}
+      {
+        "id": "CVE-1999-0018",
+        "name": "rpc.statd arbitrary file / buffer overflow (Solaris)",
+        "vendor": "Sun Microsystems",
+        "product": "Solaris 2.4 rpc.statd",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "Connections routed through US universities, ISPs and the UAE's Emirnet."
   },
   "impact": {
-    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate."},
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public estimate."
+    },
     "systems_affected": null,
     "organizations_affected": null,
     "physical_damage": false,
@@ -72,26 +173,64 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 1, "physical": 0, "scale": 2, "societal": 0, "strategic": 3, "novelty": 1},
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 2,
+      "societal": 0,
+      "strategic": 3,
+      "novelty": 1
+    },
     "rationale": "Minimal economic or physical effect; dozens of military sites plus some universities. Strategic weight comes from the policy aftermath: it was briefed to the President during an Iraq crisis, accelerated NIPC/PDD-63 and JTF-CND, and became the canonical lesson in attribution difficulty. Technically commodity (known Solaris exploit, sniffers)."
   },
   "response": {
-    "indictments": ["Two Cloverdale, California juveniles charged in US federal juvenile proceedings (1998)", "Ehud Tenenbaum arrested by Israeli police 18 March 1998; pleaded guilty in Israel in 2001"],
+    "indictments": [
+      "Two Cloverdale, California juveniles charged in US federal juvenile proceedings (1998)",
+      "Ehud Tenenbaum arrested by Israeli police 18 March 1998; pleaded guilty in Israel in 2001"
+    ],
     "sanctions": [],
-    "policy_changes": ["FBI National Infrastructure Protection Center (stood up Feb 1998) formalised by Presidential Decision Directive 63 (22 May 1998)", "DoD Joint Task Force–Computer Network Defense established December 1998, informed by Solar Sunrise and Eligible Receiver 97"],
+    "policy_changes": [
+      "FBI National Infrastructure Protection Center (stood up Feb 1998) formalised by Presidential Decision Directive 63 (22 May 1998)",
+      "DoD Joint Task Force–Computer Network Defense established December 1998, informed by Solar Sunrise and Eligible Receiver 97"
+    ],
     "takedowns": []
   },
   "timeline": [
-    {"date": "1998-02-01", "event": "Intrusions into DoD unclassified networks begin."},
-    {"date": "1998-02-25", "event": "FBI memo identifies statd exploitation of Solaris 2.4 DNS servers; FBI raids two homes in Cloverdale, California."},
-    {"date": "1998-02-26", "event": "Last recorded intrusion in the series."},
-    {"date": "1998-03-18", "event": "Israeli National Police arrest Ehud Tenenbaum; DOJ press release by Attorney General Janet Reno."},
-    {"date": "1998-05-22", "event": "PDD-63 signed, formalising NIPC."},
-    {"date": "1998-12", "event": "JTF-CND stood up."},
-    {"date": "2001", "event": "Tenenbaum pleads guilty in Israel."}
+    {
+      "date": "1998-02-01",
+      "event": "Intrusions into DoD unclassified networks begin."
+    },
+    {
+      "date": "1998-02-25",
+      "event": "FBI memo identifies statd exploitation of Solaris 2.4 DNS servers; FBI raids two homes in Cloverdale, California."
+    },
+    {
+      "date": "1998-02-26",
+      "event": "Last recorded intrusion in the series."
+    },
+    {
+      "date": "1998-03-18",
+      "event": "Israeli National Police arrest Ehud Tenenbaum; DOJ press release by Attorney General Janet Reno."
+    },
+    {
+      "date": "1998-05-22",
+      "event": "PDD-63 signed, formalising NIPC."
+    },
+    {
+      "date": "1998-12",
+      "event": "JTF-CND stood up."
+    },
+    {
+      "date": "2001",
+      "event": "Tenenbaum pleads guilty in Israel."
+    }
   ],
   "relations": [
-    {"target": "moonlight-maze-1996", "type": "same-target", "note": "Concurrent 1998 intrusions into DoD unclassified networks; together they motivated JTF-CND."}
+    {
+      "target": "moonlight-maze-1996",
+      "type": "same-target",
+      "note": "Concurrent 1998 intrusions into DoD unclassified networks; together they motivated JTF-CND."
+    }
   ],
   "notable_facts": [
     "Intrusions coincided with deployment of ~2,000 Marines to the Persian Gulf over Iraqi weapons-inspection tensions, prompting fears of Iraqi cyberwar.",
@@ -101,13 +240,174 @@
     "Sources differ on the exact Solaris version and the number of compromised systems (at least 11 DoD systems per FBI; 'hundreds' including non-DoD per DOJ; some secondary sources cite 500+)."
   ],
   "sources": [
-    {"title": "SOLAR SUNRISE After 25 Years: Are We 25 Years Wiser? (Briefing Book #822)", "publisher": "National Security Archive", "url": "https://nsarchive.gwu.edu/node/4144", "type": "government", "date": "2023-02-28", "supports": ["dates", "kill_chain", "targets", "response.policy_changes", "notable_facts"]},
-    {"title": "Israeli citizen arrested in Israel for hacking U.S. and Israeli government computers", "publisher": "US Department of Justice", "url": "https://www.justice.gov/archive/opa/pr/1998/March/125.htm.html", "type": "government", "date": "1998-03-18", "supports": ["attribution", "response.indictments", "impact.effects"]},
-    {"title": "Solar Sunrise", "publisher": "GlobalSecurity.org", "url": "https://www.globalsecurity.org/military/ops/solar-sunrise.htm", "type": "other", "supports": ["dates", "response.policy_changes"]}
+    {
+      "title": "SOLAR SUNRISE After 25 Years: Are We 25 Years Wiser? (Briefing Book #822)",
+      "publisher": "National Security Archive",
+      "url": "https://nsarchive.gwu.edu/node/4144",
+      "type": "government",
+      "date": "2023-02-28",
+      "supports": [
+        "dates",
+        "kill_chain",
+        "targets",
+        "response.policy_changes",
+        "notable_facts"
+      ]
+    },
+    {
+      "title": "Israeli citizen arrested in Israel for hacking U.S. and Israeli government computers",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/archive/opa/pr/1998/March/125.htm.html",
+      "type": "government",
+      "date": "1998-03-18",
+      "supports": [
+        "attribution",
+        "response.indictments",
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Solar Sunrise",
+      "publisher": "GlobalSecurity.org",
+      "url": "https://www.globalsecurity.org/military/ops/solar-sunrise.htm",
+      "type": "other",
+      "supports": [
+        "dates",
+        "response.policy_changes"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Juvenile proceedings outcomes for the US teens not public in detail.", "CVE mapping of the 1998 statd flaw is approximate (CVE-1999-0018 covers the Solaris rpc.statd issue)."],
+    "gaps": [
+      "Juvenile proceedings outcomes for the US teens not public in detail.",
+      "CVE mapping of the 1998 statd flaw is approximate (CVE-1999-0018 covers the Solaris rpc.statd issue).",
+      "attack_chain: the specific sniffer/backdoor binaries and the teens' tooling (e.g. scripts used for scanning) are not named in the sources read.",
+      "attack_chain: the sources read (NSArchive page, GlobalSecurity) give the four-step profile but not detection mechanics."
+    ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Intruders followed one four-step profile against Solaris 2.4 hosts, mostly DNS servers at Air Force, Navy and Marine bases: probe for the vulnerable statd service, exploit it for root, implant a sniffer, and return later to collect captured data. They routed through university and ISP hosts and foreign nodes including the UAE's Emirnet, which made the timing look like Iraqi information warfare. The actors turned out to be two California teenagers working under the direction of Israeli Ehud Tenenbaum.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "Probe for vulnerable statd",
+        "description": "The attackers first probed DoD hosts to determine whether the well-known Solaris 2.4 rpc.statd vulnerability was present.",
+        "techniques": [
+          "T1595.002"
+        ],
+        "layer": "network-edge",
+        "when": "1998-02-01 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Exploit rpc.statd for root",
+        "description": "The statd exploit gave root on Solaris 2.4 domain name servers and other hosts; at least 11 DoD attacks followed the same profile, with intrusions or attempts logged at Andrews, Columbus, Kirkland, Maxwell, Kelly, Lackland, Shaw and MacDill AFBs, Pearl Harbor and an Okinawa Marine base. The flaw was known and patchable.",
+        "techniques": [
+          "T1190",
+          "T1068"
+        ],
+        "uses": [
+          "statd-exploit-1998",
+          "CVE-1999-0018"
+        ],
+        "layer": "network-edge",
+        "when": "1998-02-01 to 02-26",
+        "amplifier": true,
+        "amplifier_note": "Unpatched Solaris 2.4 DNS servers sat in key support roles (transportation, finance, personnel, logistics, e-mail on unclassified networks).",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "collection",
+        "title": "Implant sniffer",
+        "description": "After exploitation a sniffer program was implanted to gather data (hundreds of network passwords were obtained).",
+        "techniques": [
+          "T1040"
+        ],
+        "uses": [
+          "solar-sunrise-sniffer"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "Obscure origin through hop points",
+        "description": "Connections passed through multiple nodes, including Harvard, Notre Dame, the ISP Maroon.com and the UAE ISP Emirnet, a gateway into Iraq, concealing the real source in California and Israel.",
+        "techniques": [
+          "T1090"
+        ],
+        "layer": "internet-infrastructure",
+        "amplifier": true,
+        "amplifier_note": "Emirnet routing coinciding with the Iraq build-up made officials suspect state-sponsored attack.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "exfiltration",
+        "title": "Return to collect sniffed data",
+        "description": "The attackers returned later to retrieve the sniffer's collected data; the profile suggested preparation for a follow-on attack on the DII.",
+        "techniques": [
+          "T1041"
+        ],
+        "layer": "endpoint-os",
+        "confidence": "confirmed",
+        "source_refs": [
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Known RPC bug + sniffer + foreign relays",
+        "components": [
+          "CVE-1999-0018",
+          "solar-sunrise-sniffer"
+        ],
+        "why_it_worked": "Root via statd allowed password-capturing sniffers on key servers, which unlocked further access, while relay hops made the activity look foreign-state driven."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Geopolitical timing",
+        "explanation": "Intrusions coincided with the Iraq deployment build-up, escalating response.",
+        "stages": [
+          2,
+          4
+        ]
+      },
+      {
+        "factor": "Unpatched hosts on critical unclassified networks",
+        "explanation": "Known statd patches had not been applied on DNS servers.",
+        "stages": [
+          2
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "statd patches not applied on Solaris 2.4",
+      "No effective indications and warning system or enough intrusion detection (per Eligible Receiver follow-on findings)",
+      "DoD not organized for information operations; attribution difficult"
+    ]
   }
 }

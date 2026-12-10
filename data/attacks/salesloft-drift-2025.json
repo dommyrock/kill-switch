@@ -173,7 +173,7 @@
         "role": "Workflows established and a guest user added in Salesloft's GitHub account during March-June 2025 access"
       },
       {
-        "id": "tor-network",
+        "id": "tor",
         "name": "Tor anonymity network",
         "kind": "legit-tool-abused",
         "role": "Source of much Salesforce API traffic (19 Tor exit nodes listed by GTIG) alongside AWS and DigitalOcean IPs"
@@ -291,7 +291,7 @@
         ],
         "uses": [
           "tech-connected-app-no-ip-restriction",
-          "tor-network"
+          "tor"
         ],
         "layer": "identity-auth",
         "when": "2025-08-08 to 2025-08-18",

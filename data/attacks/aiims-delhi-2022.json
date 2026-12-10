@@ -86,7 +86,12 @@
   },
   "tooling": {
     "malware": [],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-improper-network-segmentation",
+        "name": "Improper network segmentation between servers/applications"
+      }
+    ],
     "infrastructure_notes": "Media citing unnamed officials reported ransomware found on NIC and AIIMS servers by CERT-In and DRDO; strains not officially named."
   },
   "impact": {
@@ -201,6 +206,38 @@
         "kill_chain.initial_access",
         "impact"
       ]
+    },
+    {
+      "title": "How AIIMS is working to restore services after hackers crippled its computer systems",
+      "publisher": "Scroll.in",
+      "url": "https://scroll.in/latest/1038702/how-aiims-is-working-to-restore-services-after-hackers-crippled-its-computer-systems",
+      "type": "journalism",
+      "date": "2022-11-30",
+      "supports": [
+        "timeline",
+        "impact"
+      ]
+    },
+    {
+      "title": "Ransomware attack forces top Indian medical institute into manual mode",
+      "publisher": "CSO Online",
+      "url": "https://www.csoonline.com/article/3681091/ransomware-attack-forces-top-indian-medical-institute-into-manual-mode.html",
+      "type": "journalism",
+      "date": "2022-11-24",
+      "supports": [
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Cyber-attack Timeline: AIIMS",
+      "publisher": "CM-Alliance",
+      "url": "https://www.cm-alliance.com/aiims-attack-timeline-download",
+      "type": "other",
+      "date": "2022-12",
+      "supports": [
+        "timeline",
+        "disputed"
+      ]
     }
   ],
   "data_quality": {
@@ -208,8 +245,133 @@
     "gaps": [
       "No official technical report published",
       "Initial access and ransomware family unknown",
-      "Attribution unconfirmed"
+      "Attribution unconfirmed",
+      "Stage-level reconstruction is thin: no ransomware family, entry vector, dates of first compromise or technical report are public.",
+      "Server counts differ: government says five servers; Scroll describes the main e-Hospital server, two LIS servers and the UHID database.",
+      "Ransom demand reports conflict (Rs 200 crore, 30 BTC, or none per police).",
+      "Press-reported Hong Kong/China email origins and WannaCry/Mimikatz mentions were not verified from opened sources."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "The public record is thin: no ransomware family, entry vector or technical report has been published. Official statements say five servers (about 1.3 TB) of the NIC-run e-Hospital and lab systems were encrypted, and that CERT-In attributed the spread to improper network segmentation. Press reported files with changed extensions on the main e-Hospital and lab information system servers on the morning of 23 November, while two secondary-copy servers stayed uncorrupted because they were detached. The chain below is therefore mostly reported or assessed.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Entry vector unknown",
+        "description": "No official account of initial access exists. The Hindu (as relayed by CM-Alliance) reported possible weaknesses in Zimbra email software and staff using unofficial email addresses; CERT-In has not confirmed either.",
+        "techniques": [
+          "T1190",
+          "T1566"
+        ],
+        "layer": "enterprise-application",
+        "when": "before 2022-11-23",
+        "confidence": "assessed",
+        "source_refs": [
+          6,
+          3
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "lateral-movement",
+        "title": "Spread across servers through a poorly segmented network",
+        "description": "CERT-In's preliminary finding, given to Parliament, was that servers were compromised because the network was not properly segmented, letting the disruption reach critical applications.",
+        "techniques": [
+          "T1021"
+        ],
+        "uses": [
+          "tech-improper-network-segmentation"
+        ],
+        "layer": "enterprise-application",
+        "when": "2022-11-22 to 2022-11-23",
+        "amplifier": true,
+        "amplifier_note": "Missing segmentation let one compromised area reach the hospital's core e-Hospital, lab and identity databases.",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          3,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "impact",
+        "title": "e-Hospital and lab servers encrypted",
+        "description": "At about 06:45 on 23 November the emergency lab could not view reports in the NIC lab information system; the main e-Hospital database server's files were corrupted with changed extensions, two LIS database and application servers and the UHID database were also affected. The government told Parliament five servers and ~1.3 TB of data were encrypted.",
+        "techniques": [
+          "T1486"
+        ],
+        "layer": "database-data-store",
+        "when": "2022-11-23 ~06:45",
+        "amplifier": true,
+        "amplifier_note": "Centralised hosting of registration, billing, lab and admissions on a few servers meant their loss halted hospital operations.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Manual operations for about two weeks",
+        "description": "Registration, admission, billing and lab reporting went manual; the unaffected secondary database copies were detached from the network, backups started on 23 November, and online appointment and report services returned about 30 November to 6 December after the network was sanitised.",
+        "techniques": [
+          "T1489"
+        ],
+        "layer": "enterprise-application",
+        "when": "2022-11-23 to 2022-12-06",
+        "confidence": "reported",
+        "source_refs": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "monetization",
+        "title": "Ransom claims conflict",
+        "description": "Reports varied: PTI cited a Rs 200 crore crypto demand, a later email claimed 30 BTC with a 5 December deadline, while a police official told Reuters no ransom was demanded. A Delhi Police FIR cites extortion (IPC 385) and cyber-terrorism (IT Act 66F). There is no confirmation of payment.",
+        "techniques": [
+          "T1657"
+        ],
+        "layer": "enterprise-application",
+        "when": "2022-11 to 2022-12",
+        "confidence": "assessed",
+        "source_refs": [
+          6,
+          4
+        ]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Flat/inadequately segmented network",
+        "explanation": "CERT-In said improper segmentation let the compromise spread to critical applications.",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Centralised national hospital information system",
+        "explanation": "A few NIC-hosted servers served multiple AIIMS functions and the UHID patient database.",
+        "stages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Improper network segmentation between servers and applications (CERT-In)",
+      "Possible exposed or unpatched email server and unofficial staff email use (reported, unconfirmed)",
+      "Production and secondary database copies not isolated enough to avoid weeks of manual operation",
+      "No published incident report"
+    ]
   }
 }

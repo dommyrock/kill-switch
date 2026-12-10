@@ -9,7 +9,7 @@ import 'd3-transition';
 import { loadData, esc, fmtUsd, setStats, TIER_LABEL, DIMS } from './data.js';
 import { stepCount } from './steps.js';
 
-const COMMON_TOOLS = new Set(['mimikatz', 'psexec', 'cobalt-strike', 'powershell', 'wmi', 'wmic', 'rdp', 'remote-desktop', 'anydesk', 'teamviewer', 'rclone', 'adfind', 'ngrok', 'impacket']);
+const COMMON_TOOLS = new Set(['mimikatz', 'psexec', 'cobalt-strike', 'powershell', 'wmi', 'wmic', 'rdp', 'remote-desktop', 'anydesk', 'teamviewer', 'rclone', 'adfind', 'ngrok', 'impacket', 'tor']);
 const HUB_TIERS = new Set(['S', 'A']);
 const LABEL_MIN = 62; // only attacks scoring >= this show their name permanently; the rest on hover/focus
 const W_EXPLICIT = 5, W_ACTOR = 3, W_VULN = 2, W_TOOL = 2, W_TOOL_COMMON = 0.5;

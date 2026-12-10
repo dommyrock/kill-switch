@@ -1,7 +1,10 @@
 {
   "id": "binance-2026",
   "name": "Binance hot-wallet heist",
-  "aliases": ["2026 Binance hack", "Binance $6.3 billion theft"],
+  "aliases": [
+    "2026 Binance hack",
+    "Binance $6.3 billion theft"
+  ],
   "summary": "On 29 October 2026 attackers drained Binance hot wallets on ten blockchains of roughly US$6.3-6.4 billion in crypto-assets, most of it in about 20 minutes. Binance traced access to compromised engineer workstations (including a fake job interview lure) that yielded a deployment permission token, and on Ethereum the attacker abused pre-signed EIP-7702 authorizations to turn the hot wallet into an attacker-controlled sweeper. The FBI attributed the theft to North Korea's TraderTraitor cluster on 31 October; stablecoin issuers froze roughly US$2.7-3 billion and Binance covered user losses from its own reserves.",
   "why_it_matters": "The largest theft of any kind on record - about four times the Bybit heist eight months earlier - and proof that the DPRK's social-engineering-to-signing-infrastructure playbook scales from a single exchange wallet to an exchange's entire multi-chain hot-wallet estate. It also showed that issuer freezes (Tether, Circle, Ripple, WLF) and chain-governance intervention (Arbitrum Security Council) are now a material part of incident response for crypto theft.",
   "dates": {
@@ -11,13 +14,19 @@
     "disclosed": "2026-10-30",
     "precision": "approx"
   },
-  "categories": ["financial-theft"],
+  "categories": [
+    "financial-theft"
+  ],
   "attribution": {
     "actors": [
       {
         "id": "lazarus",
         "name": "Lazarus Group (TraderTraitor)",
-        "aliases": ["TraderTraitor", "Jade Sleet", "APT38"],
+        "aliases": [
+          "TraderTraitor",
+          "Jade Sleet",
+          "APT38"
+        ],
         "type": "nation-state",
         "sponsor_country": "KP",
         "unit": "TraderTraitor (RGB-linked crypto-theft cluster)",
@@ -25,29 +34,67 @@
       }
     ],
     "confidence": "high",
-    "attributed_by": ["US FBI", "TRM Labs", "Elliptic", "Chainalysis"],
-    "motive": ["financial"],
+    "attributed_by": [
+      "US FBI",
+      "TRM Labs",
+      "Elliptic",
+      "Chainalysis"
+    ],
+    "motive": [
+      "financial"
+    ],
     "notes": "FBI public alert (31 Oct 2026) named North Korea / TraderTraitor and published 628 laundering addresses. TRM Labs and Elliptic had independently assessed TraderTraitor on staging patterns shared with Bybit (2025), KelpDAO and Bitget (2026). North Korea, via a Kim Yo Jong statement on KCNA (3 Nov 2026), denied involvement. No indictment or sanctions as of 2026-11-30."
   },
   "geography": {
-    "origin_countries": ["KP"],
+    "origin_countries": [
+      "KP"
+    ],
     "target_countries": [
-      {"country": "AE", "role": "primary", "note": "Binance has no single declared HQ; its ADGM (Abu Dhabi) entities are its principal regulated group entities. Customers worldwide."},
-      {"country": "GB", "role": "collateral", "note": "UK FCA said it is investigating potential impact on UK users."}
+      {
+        "country": "AE",
+        "role": "primary",
+        "note": "Binance has no single declared HQ; its ADGM (Abu Dhabi) entities are its principal regulated group entities. Customers worldwide."
+      },
+      {
+        "country": "GB",
+        "role": "collateral",
+        "note": "UK FCA said it is investigating potential impact on UK users."
+      }
     ],
     "countries_affected_count": null,
     "global": true
   },
   "targets": {
-    "sectors": ["crypto", "finance-banking"],
+    "sectors": [
+      "crypto",
+      "finance-banking"
+    ],
     "organizations": [
-      {"name": "Binance", "sector": "crypto", "impact": "~US$6.3-6.4B drained from hot wallets on 10 chains; withdrawals suspended ~29 Oct-1 Nov; losses absorbed from SAFU, insurance fund, BTC reserve and treasury"},
-      {"name": "Tether", "sector": "crypto", "impact": "Froze ~US$1.77B USDT in attacker wallets"},
-      {"name": "Circle", "sector": "crypto", "impact": "Froze ~US$825M USDC"}
+      {
+        "name": "Binance",
+        "sector": "crypto",
+        "impact": "~US$6.3-6.4B drained from hot wallets on 10 chains; withdrawals suspended ~29 Oct-1 Nov; losses absorbed from SAFU, insurance fund, BTC reserve and treasury"
+      },
+      {
+        "name": "Tether",
+        "sector": "crypto",
+        "impact": "Froze ~US$1.77B USDT in attacker wallets"
+      },
+      {
+        "name": "Circle",
+        "sector": "crypto",
+        "impact": "Froze ~US$825M USDC"
+      }
     ],
     "critical_infrastructure": false
   },
-  "layers": ["human", "endpoint-os", "identity-auth", "software-supply-chain", "financial-messaging"],
+  "layers": [
+    "human",
+    "endpoint-os",
+    "identity-auth",
+    "software-supply-chain",
+    "financial-messaging"
+  ],
   "kill_chain": {
     "initial_access": [
       "June 2026: an engineer downloaded trojanised software; Binance detected and removed it but the actor learned roles and colleagues (per Binance post-mortem as reported)",
@@ -57,16 +104,55 @@
       "Actor took control of a further engineer's computer (reportedly via an internal AI tool) and recovered a deployment permission token",
       "Token used from a third engineer's machine to reach a service container that submits withdrawal transactions"
     ],
-    "persistence": ["Pre-signed EIP-7702 authorizations for ~50 consecutive nonces delegated the Ethereum hot wallet to an attacker sweeper contract, so halting Binance's own systems did not stop repeated sweeps"],
+    "persistence": [
+      "Pre-signed EIP-7702 authorizations for ~50 consecutive nonces delegated the Ethereum hot wallet to an attacker sweeper contract, so halting Binance's own systems did not stop repeated sweeps"
+    ],
     "payload_effect": [
       "Ordinary signed transfers drained hot wallets on Bitcoin, Tron, XRPL, Solana, Avalanche, Polygon, Arbitrum, Optimism, Base",
       "Rapid laundering: discounted stablecoin-to-ETH swaps via UniswapX market makers, Aave borrowing against stolen USDT, BTC peel chains"
     ],
-    "mitre_techniques": ["T1566.003", "T1204.002", "T1528", "T1078", "T1657"]
+    "mitre_techniques": [
+      "T1566.003",
+      "T1204.002",
+      "T1528",
+      "T1078",
+      "T1657"
+    ]
   },
   "tooling": {
-    "malware": [],
-    "vulnerabilities": [],
+    "malware": [
+      {
+        "id": "eip7702-sweeper-contract",
+        "name": "EIP-7702 sweeper contract",
+        "kind": "other",
+        "role": "Operator-controlled contract the hot wallet was delegated to"
+      },
+      {
+        "id": "tornado-cash",
+        "name": "Tornado Cash",
+        "kind": "legit-tool-abused",
+        "role": "Funding the operator wallet"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "tech-fake-job-interview-lure",
+        "name": "Fake job interview lure delivering malware to an engineer",
+        "zero_day": false
+      },
+      {
+        "id": "tech-eip-7702-delegation-abuse",
+        "name": "EIP-7702 account delegation with pre-signed authorizations across consecutive nonces",
+        "vendor": "Ethereum",
+        "product": "EIP-7702",
+        "zero_day": false
+      },
+      {
+        "id": "tech-compromised-signing-infrastructure",
+        "name": "Compromised hot-wallet signing/withdrawal service path",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "Operator wallet funded by small Tornado Cash withdrawals ~36h before the theft; code tested on three wallets before deployment. Malware families used on engineer endpoints have not been publicly named. FBI released 628 addresses (608 ETH, 19 BTC, 1 SOL)."
   },
   "impact": {
@@ -116,19 +202,54 @@
     ]
   },
   "timeline": [
-    {"date": "2026-06", "event": "Engineer A downloads infected software; detected and removed, but actor learns team structure (per Binance post-mortem)"},
-    {"date": "2026-09", "event": "Engineer B lured with fake job interview; malware undetected"},
-    {"date": "2026-10-28", "event": "Operator wallet funded via small Tornado Cash withdrawals"},
-    {"date": "2026-10-29", "event": "20:05-20:24 UTC: XRP, Solana, Optimism, Bitcoin, Ethereum and Tron hot wallets drained; further sweeps until ~23:56"},
-    {"date": "2026-10-29", "event": "21:01-22:10 UTC: Tether, Circle, Ripple and WLF freeze attacker stablecoins"},
-    {"date": "2026-10-30", "event": "Binance announces incident and suspends withdrawals on several networks"},
-    {"date": "2026-10-31", "event": "FBI attributes theft to North Korea's TraderTraitor; Binance reports 90% of losses replenished"},
-    {"date": "2026-11-01", "event": "Phased resumption of withdrawals"},
-    {"date": "2026-11-03", "event": "Binance post-mortem; Kim Yo Jong denies DPRK involvement"}
+    {
+      "date": "2026-06",
+      "event": "Engineer A downloads infected software; detected and removed, but actor learns team structure (per Binance post-mortem)"
+    },
+    {
+      "date": "2026-09",
+      "event": "Engineer B lured with fake job interview; malware undetected"
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Operator wallet funded via small Tornado Cash withdrawals"
+    },
+    {
+      "date": "2026-10-29",
+      "event": "20:05-20:24 UTC: XRP, Solana, Optimism, Bitcoin, Ethereum and Tron hot wallets drained; further sweeps until ~23:56"
+    },
+    {
+      "date": "2026-10-29",
+      "event": "21:01-22:10 UTC: Tether, Circle, Ripple and WLF freeze attacker stablecoins"
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Binance announces incident and suspends withdrawals on several networks"
+    },
+    {
+      "date": "2026-10-31",
+      "event": "FBI attributes theft to North Korea's TraderTraitor; Binance reports 90% of losses replenished"
+    },
+    {
+      "date": "2026-11-01",
+      "event": "Phased resumption of withdrawals"
+    },
+    {
+      "date": "2026-11-03",
+      "event": "Binance post-mortem; Kim Yo Jong denies DPRK involvement"
+    }
   ],
   "relations": [
-    {"target": "bybit-2025", "type": "successor", "note": "Same TraderTraitor cluster per FBI/TRM; same pre-staging and burst-signing pattern, ~4x the size of Bybit"},
-    {"target": "ronin-bridge-2022", "type": "same-actor", "note": "Earlier Lazarus/TraderTraitor-style crypto heist built on social engineering via fake job offers"}
+    {
+      "target": "bybit-2025",
+      "type": "successor",
+      "note": "Same TraderTraitor cluster per FBI/TRM; same pre-staging and burst-signing pattern, ~4x the size of Bybit"
+    },
+    {
+      "target": "ronin-bridge-2022",
+      "type": "same-actor",
+      "note": "Earlier Lazarus/TraderTraitor-style crypto heist built on social engineering via fake job offers"
+    }
   ],
   "notable_facts": [
     "Most of the US$6.3B left Binance in roughly 20 minutes",
@@ -143,10 +264,57 @@
     "North Korea denies responsibility; US President reportedly said 'We don't know if it's North Korea' on 31 Oct"
   ],
   "sources": [
-    {"title": "North Korea steals USD 6.36 billion from Binance in the largest hack in history", "publisher": "TRM Labs", "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history", "type": "vendor-report", "date": "2026-10-30", "supports": ["kill_chain", "impact.stolen_usd", "timeline", "attribution", "response.takedowns"]},
-    {"title": "The largest theft in history: North Korea likely behind the $6.4 billion Binance hack", "publisher": "Elliptic", "url": "https://www.elliptic.co/insights/binance-largest-hack-in-history/", "type": "vendor-report", "date": "2026-11", "supports": ["impact.economic_loss_usd", "attribution", "notable_facts", "disputed"]},
-    {"title": "FBI links $6.3 billion Binance crypto heist to North Korean hackers", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/", "type": "journalism", "date": "2026-11-01", "supports": ["attribution", "response.policy_changes", "impact.downtime"]},
-    {"title": "2026 Binance hack", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_Binance_hack", "type": "other", "supports": ["kill_chain.initial_access", "timeline", "impact.effects", "disputed"]}
+    {
+      "title": "North Korea steals USD 6.36 billion from Binance in the largest hack in history",
+      "publisher": "TRM Labs",
+      "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history",
+      "type": "vendor-report",
+      "date": "2026-10-30",
+      "supports": [
+        "kill_chain",
+        "impact.stolen_usd",
+        "timeline",
+        "attribution",
+        "response.takedowns"
+      ]
+    },
+    {
+      "title": "The largest theft in history: North Korea likely behind the $6.4 billion Binance hack",
+      "publisher": "Elliptic",
+      "url": "https://www.elliptic.co/insights/binance-largest-hack-in-history/",
+      "type": "vendor-report",
+      "date": "2026-11",
+      "supports": [
+        "impact.economic_loss_usd",
+        "attribution",
+        "notable_facts",
+        "disputed"
+      ]
+    },
+    {
+      "title": "FBI links $6.3 billion Binance crypto heist to North Korean hackers",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/",
+      "type": "journalism",
+      "date": "2026-11-01",
+      "supports": [
+        "attribution",
+        "response.policy_changes",
+        "impact.downtime"
+      ]
+    },
+    {
+      "title": "2026 Binance hack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Binance_hack",
+      "type": "other",
+      "supports": [
+        "kill_chain.initial_access",
+        "timeline",
+        "impact.effects",
+        "disputed"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "medium",
@@ -154,8 +322,242 @@
       "FBI alert and Binance post-mortem (X post) could not be fetched directly; their content is taken from BleepingComputer and Wikipedia summaries",
       "Malware used on engineer endpoints not publicly named; MITRE technique mapping is inferred from the described chain",
       "Final net loss depends on eventual release of frozen stablecoins and recovery of laundered ETH/BTC",
-      "Event is one month old at review; figures may still move"
+      "Event is one month old at review; figures may still move",
+      "Stages 1-4 come from the Binance post-mortem as relayed by Wikipedia; the original post-mortem and FBI alert were not opened",
+      "TRM and Elliptic differ on how Binance's wallet came to sign the authorizations (TRM: Binance signed 50; Elliptic: signed by hot wallet 'Binance 14'; no root cause published)",
+      "Wikipedia says the actor used the job platform's internal AI tool to take over engineer A's computer; the file says 'an internal AI tool' - the tool owner is unclear",
+      "Final stolen, frozen and recovered totals still moving"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Per Binance's post-mortem as relayed by secondary sources, the actor first compromised an engineer in June 2026 (cleaned but informative), then a second engineer via a fake job interview in September. A deployment permission token recovered through a hijacked machine was used to reach the service that submits withdrawals, and Binance's own signing systems produced valid transactions on ten chains. On 29 October the attacker swept hot wallets on nine blockchains in ordinary transfers and on Ethereum used 50 signed EIP-7702 authorizations to delegate the wallet to a sweeper contract that kept working after withdrawals were paused. Laundering was fast and largely automated; the FBI attributed the theft to TraderTraitor.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "June: trojanised software on a wallet-team engineer",
+        "description": "Engineer A downloaded infected software in June 2026. Binance detected and removed it, but per its post-mortem (as relayed by Wikipedia) the actor had already learned A's role and colleagues. The malware family is not named.",
+        "techniques": [
+          "T1204.002",
+          "T1592"
+        ],
+        "uses": [],
+        "layer": "endpoint-os",
+        "when": "2026-06",
+        "amplifier": true,
+        "amplifier_note": "A cleaned incident did not evict the intelligence the actor gathered.",
+        "confidence": "reported",
+        "source_refs": [
+          3
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "September: fake job interview on a second engineer",
+        "description": "Engineer B was approached on an external job platform with a fake interview; malware placed on B's computer went undetected. This matches TraderTraitor's DreamJob-style lures as described by BleepingComputer, which links the group to fake recruiter campaigns.",
+        "techniques": [
+          "T1566.003",
+          "T1204.002"
+        ],
+        "uses": [
+          "tech-fake-job-interview-lure"
+        ],
+        "layer": "email-collaboration",
+        "when": "2026-09",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "credential-access",
+        "title": "Control of engineer A's PC and deployment token theft",
+        "description": "Per the post-mortem as relayed, the attackers used the job platform's internal AI tool to take control of A's computer and found a deployment permission token. The wording differs from the file (an 'internal AI tool'), so the exact abuse is unclear.",
+        "techniques": [
+          "T1528",
+          "T1078"
+        ],
+        "uses": [],
+        "layer": "identity-auth",
+        "when": "2026-09 to 2026-10",
+        "confidence": "reported",
+        "source_refs": [
+          3
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Token from a third engineer's machine reaches withdrawals",
+        "description": "The token was used while controlling a third engineer's computer to reach a service container that submits withdrawal transactions. Elliptic found no evidence of stolen private keys and concluded Binance's own systems were made to sign malicious transactions; TRM assesses the actor controlled the hot-wallet signing system, since valid signatures for ten chains with different key types and schemes appeared within about 30 minutes. Binance later said it was not one person and found more breach points.",
+        "techniques": [
+          "T1078"
+        ],
+        "uses": [],
+        "layer": "cloud-saas",
+        "when": "2026-09 to 2026-10-29",
+        "amplifier": true,
+        "amplifier_note": "Signing infrastructure, not individual keys, was the single point of failure across ten blockchains.",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "resource-development",
+        "title": "Funding, sweeper deployment and rehearsal",
+        "description": "From 28 Oct three small Tornado Cash withdrawals funded the operator wallet. On 29 Oct code was tested on two wallets and the final sweeper (deployed 15:59 UTC per Elliptic) was rehearsed on a third wallet about four hours before the real attack, matching Bybit-style staging.",
+        "techniques": [
+          "T1583.006",
+          "T1587.001"
+        ],
+        "uses": [
+          "eip7702-sweeper-contract",
+          "tornado-cash"
+        ],
+        "layer": "financial-messaging",
+        "when": "2026-10-28 to 2026-10-29",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Multi-chain hot-wallet drain",
+        "description": "From about 20:05 UTC five XRPL wallets sent 233.46M XRP to one attacker address; Solana and Optimism followed (~20:10), a Bitcoin hot wallet sent 18,270 BTC at 20:20 (split into a peel chain), a Tron wallet sent 612.7M USDT within two minutes, and wallets on Base, Arbitrum, NEAR (per Elliptic), Avalanche and Polygon (~23:05) were drained in ordinary signed transfers. Roughly 20 minutes carried most of the value.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "tech-compromised-signing-infrastructure"
+        ],
+        "layer": "financial-messaging",
+        "when": "2026-10-29 20:05 to 23:05 UTC",
+        "amplifier": true,
+        "amplifier_note": "Parallel drains on ten chains outran Binance's ability to react.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "persistence",
+        "title": "EIP-7702 delegation sweeps Ethereum hot wallet",
+        "description": "At 20:20 UTC the attacker submitted one transaction carrying 50 authorizations, each signed by the Binance hot wallet for a consecutive nonce so one would match when executed, delegating the wallet to a sweeper contract that obeyed only the operator. About 3.5 minutes later the wallet was swept (167,464 ETH and 63 tokens, incl. 1.615B USDT per TRM). The delegation persisted until the wallet signed a new one, enabling six more sweeps through 23:56 and use of the wallet's owner rights to pull 823M USDC from a Binance smart account. Halting Binance's systems did not stop it.",
+        "techniques": [
+          "T1098"
+        ],
+        "uses": [
+          "tech-eip-7702-delegation-abuse",
+          "eip7702-sweeper-contract"
+        ],
+        "layer": "financial-messaging",
+        "when": "2026-10-29 20:20 to 23:56 UTC",
+        "amplifier": true,
+        "amplifier_note": "Delegation persisted on-chain after Binance paused withdrawals.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "monetization",
+        "title": "Automated laundering across DEXs, lending and bridges",
+        "description": "About 325M USDT was sold at discounts through UniswapX and other intent contracts for ~122,300 ETH (TRM; Elliptic cites 12-26% implied losses and Uniswap/1inch), 60M USDT was supplied to Aave to borrow ~19,760 ETH, Tron funds moved through DEXs and at least six bridges (1,113 transfers, 90 s median gap), and BTC went through a peel chain into 19 addresses. Tether, Circle, Ripple, World Liberty and the Arbitrum Security Council froze roughly $2.7-2.85B. The FBI attributed it to TraderTraitor on 31 Oct and Binance covered losses.",
+        "techniques": [
+          "T1657",
+          "T1565"
+        ],
+        "uses": [
+          "tornado-cash"
+        ],
+        "layer": "financial-messaging",
+        "when": "2026-10-29 to 2026-11-03",
+        "amplifier": true,
+        "amplifier_note": "Fast conversion of stablecoins before issuer freezes, at 10-26% discounts.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Developer-workstation compromise + deployment token + signing path",
+        "components": [
+          "tech-fake-job-interview-lure",
+          "tech-compromised-signing-infrastructure"
+        ],
+        "why_it_worked": "Reported chain: trojanised engineer endpoints yielded a deployment token that reached the service which submits withdrawals, so no key theft was needed and signatures were valid on all ten chains."
+      },
+      {
+        "name": "Pre-signed EIP-7702 authorizations + sweeper contract",
+        "components": [
+          "tech-eip-7702-delegation-abuse",
+          "eip7702-sweeper-contract"
+        ],
+        "why_it_worked": "Fifty authorizations for consecutive nonces guaranteed a match when executed; the delegation outlived Binance's own shutdown of withdrawal systems and allowed repeated sweeps."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Months-long staged access to multiple engineers",
+        "explanation": "June intelligence plus a September lure and the token let the actor choose the moment; code was rehearsed on test wallets hours earlier.",
+        "stages": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "factor": "Central signing/withdrawal path across ten chains",
+        "explanation": "A single compromised path produced valid transactions for every chain in about 30 minutes.",
+        "stages": [
+          4,
+          6
+        ]
+      },
+      {
+        "factor": "On-chain persistent delegation",
+        "explanation": "The EIP-7702 delegation stayed active, so pausing withdrawals did not stop six repeat sweeps.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Hot wallets holding billions",
+        "explanation": "Large balances sat in hot wallets, and discounted stablecoin sales beat the issuers' freezes for part of the haul.",
+        "stages": [
+          6,
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Engineer endpoints open to trojanised downloads and fake job approaches with no isolation from deployment secrets",
+      "Deployment permission token usable from an unrelated engineer machine",
+      "Withdrawal-submitting service container reachable with that token without independent transaction verification",
+      "Hot-wallet signing could be coerced to sign 50 delegation authorizations without out-of-band review",
+      "Hot wallets held far more than operational needs"
+    ]
   }
 }

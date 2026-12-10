@@ -109,7 +109,14 @@
     ]
   },
   "tooling": {
-    "malware": [],
+    "malware": [
+      {
+        "id": "medibank-infostealer",
+        "name": "Unidentified information-stealing malware on contractor's home PC",
+        "kind": "infostealer",
+        "role": "Harvested browser-saved Medibank credentials (OAIC allegation via press)"
+      }
+    ],
     "vulnerabilities": [
       {
         "id": "medibank-vpn-no-mfa",
@@ -120,6 +127,185 @@
       }
     ],
     "infrastructure_notes": "Data was published on a leak site ('Extortion Gang' blog) linked to former REvil infrastructure; the gang asked $10M, later offered at $9.7M, i.e. $1 per affected customer."
+  },
+  "attack_chain": {
+    "summary": "Per the OAIC's allegations as reported by BleepingComputer and The Record, a Medibank IT service-desk contractor saved his Medibank credentials, including an admin account, in a personal browser profile on his work computer, which synced them to his home computer. Information-stealing malware on that home machine harvested them around 7 August 2022; on 12 August the actor used them against Medibank's Exchange server and then the Palo Alto GlobalProtect VPN, which required no MFA. The admin account reached most systems; EDR alerts on 24-25 August were not triaged, and from 25 August to 13 October about 520 GB was exfiltrated from the MARS database and MPLFiler. The data was then used for extortion and published on a dark-web leak site; the US sanctioned Aleksandr Ermakov for the intrusion, exfiltration and release.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Credentials saved in a personal browser profile, synced home",
+        "description": "The contractor used a personal browser profile on his work computer and saved his Medibank credentials in it; they synced to his home computer. This is an OAIC allegation relayed by press; it has not been tested in court.",
+        "techniques": [
+          "T1555.003"
+        ],
+        "layer": "human",
+        "when": "before 2022-08-07",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "credential-access",
+        "title": "Infostealer harvests saved passwords",
+        "description": "Around 7 Aug 2022 information-stealing malware on the home computer harvested the saved browser passwords, including a standard and an admin account. The malware family and how it was delivered are unknown, and it is unclear whether the actor ran the infostealer or bought the logs.",
+        "techniques": [
+          "T1555.003",
+          "T1078"
+        ],
+        "uses": [
+          "medibank-infostealer"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-08-07",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "Stolen credentials used on Exchange then GlobalProtect VPN",
+        "description": "On 12 Aug 2022 the actor authenticated to Medibank's Microsoft Exchange server and then logged into the Palo Alto GlobalProtect VPN. The VPN accepted a device certificate or just a username and password; no MFA was enforced, so valid stolen credentials were sufficient.",
+        "techniques": [
+          "T1078",
+          "T1133"
+        ],
+        "uses": [
+          "medibank-vpn-no-mfa"
+        ],
+        "layer": "network-edge",
+        "when": "2022-08-12",
+        "amplifier": true,
+        "amplifier_note": "Single-factor remote access meant a stolen password was a full network login.",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Admin account reaches drives, consoles and jump boxes",
+        "description": "The compromised admin account reportedly had access to most Medibank systems, including network drives, management consoles and RDP to jump-box servers. Tools used for discovery and movement are not described in the sources read (no Active Directory detail).",
+        "techniques": [
+          "T1078.002",
+          "T1021.001"
+        ],
+        "layer": "identity-auth",
+        "when": "2022-08 to 2022-10",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "EDR alerts not triaged or escalated",
+        "description": "EDR flagged suspicious behaviour on 24-25 Aug 2022, but alerts were not appropriately triaged or escalated (OAIC). Exfiltration began the same period and ran about seven weeks unchallenged.",
+        "layer": "endpoint-os",
+        "when": "2022-08-24",
+        "amplifier": true,
+        "amplifier_note": "Missed early alerts let the intrusion run for roughly seven weeks.",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "exfiltration",
+        "title": "~520 GB taken from MARS database and MPLFiler",
+        "description": "Between about 25 Aug and 13 Oct 2022 roughly 520 GB was exfiltrated from the MARS database and MPLFiler systems: names, dates of birth, contact details, Medicare and passport numbers, health and claims data for ~9.7 million customers. The exfiltration tooling and channel are not described in the sources read.",
+        "techniques": [
+          "T1530",
+          "T1041"
+        ],
+        "layer": "database-data-store",
+        "when": "2022-08-25 to 2022-10-13",
+        "amplifier": true,
+        "amplifier_note": "Long-running bulk exfiltration of an entire customer and claims data set.",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          6,
+          0
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "monetization",
+        "title": "Extortion and publication on a leak site",
+        "description": "The actor demanded a ransom (about US$10M, i.e. $1 per customer, per the file) and, after Medibank refused to pay, released the data in stages on a dark-web blog from 9 Nov to 1 Dec 2022. The US Treasury sanctioned Ermakov for the exfiltration and release of 9.7 million records and links him and his associates to REvil.",
+        "techniques": [
+          "T1657"
+        ],
+        "layer": "email-collaboration",
+        "when": "2022-10-13 to 2022-12-01",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Browser credential sync + infostealer + MFA-less VPN",
+        "components": [
+          "medibank-infostealer",
+          "medibank-vpn-no-mfa"
+        ],
+        "why_it_worked": "A contractor's saved admin password synced to an unmanaged home machine, where commodity infostealer malware harvested it; with no MFA on GlobalProtect, the stolen password alone gave authenticated remote access without touching Medibank's perimeter defences."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Single-factor VPN",
+        "explanation": "Credentials without a second factor were enough for remote network access.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Over-privileged admin account",
+        "explanation": "One account reached most systems, so no further privilege escalation was needed.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Alerts not acted on",
+        "explanation": "EDR alerts on 24-25 Aug were not triaged; the intrusion continued about seven weeks.",
+        "stages": [
+          5,
+          6
+        ]
+      },
+      {
+        "factor": "Centralised data store",
+        "explanation": "MARS and MPLFiler held customer, claims and health records for ~9.7 million people, so one intrusion produced a national-scale breach.",
+        "stages": [
+          6,
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No MFA enforced on the GlobalProtect VPN (device certificate or username/password only)",
+      "Corporate credentials allowed in personal browser profiles that sync to unmanaged devices",
+      "Admin account with broad access to network drives, consoles and jump boxes (no least privilege/tiering)",
+      "EDR alerts not triaged or escalated appropriately",
+      "No detection of ~520 GB outbound transfer over seven weeks"
+    ]
   },
   "impact": {
     "economic_loss_usd": {
@@ -297,7 +483,9 @@
     "confidence": "high",
     "gaps": [
       "OAIC court outcome pending at time of review",
-      "ASD and OAIC pages blocked automated retrieval"
+      "ASD and OAIC pages blocked automated retrieval",
+      "Attack chain: built from press accounts of the OAIC's allegations (BleepingComputer, The Record) and the Treasury release; OAIC, ASD and Medibank pages returned HTTP 403 and were not read, and the allegations are unproven in court",
+      "Attack chain: infostealer family, its delivery, exfiltration tooling and Active Directory activity are not described in public sources read"
     ],
     "last_reviewed": "2026-11-30"
   }

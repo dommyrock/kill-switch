@@ -45,10 +45,52 @@
     "malware": [
       {"id": "industroyer", "name": "Industroyer / CrashOverride", "kind": "ics-malware", "role": "Modular grid-attack framework with protocol payloads", "mitre_software": "S0604"},
       {"id": "industroyer-wiper", "name": "Industroyer data wiper module", "kind": "wiper", "role": "Destroys ICS configuration files and system files"},
-      {"id": "siprotec-dos", "name": "SIPROTEC DoS tool", "kind": "exploit", "role": "Renders Siemens SIPROTEC relays unresponsive"}
+      {"id": "siprotec-dos", "name": "SIPROTEC DoS tool", "kind": "exploit", "role": "Renders Siemens SIPROTEC relays unresponsive"},
+      {
+        "id": "industroyer-main-backdoor",
+        "name": "Industroyer main backdoor",
+        "kind": "rat-backdoor",
+        "role": "HTTPS backdoor via a hard-coded internal proxy to Tor-hosted C2; controls all other components"
+      },
+      {
+        "id": "industroyer-notepad-backdoor",
+        "name": "Trojanized Notepad backdoor",
+        "kind": "rat-backdoor",
+        "role": "Secondary persistence if the main backdoor is found"
+      },
+      {
+        "id": "industroyer-launcher",
+        "name": "Industroyer launcher",
+        "kind": "loader-dropper",
+        "role": "Time-triggered launcher (17 or 20 Dec 2016) that loads protocol payload DLLs and, after 1-2 h, the wiper"
+      },
+      {
+        "id": "industroyer-payload-101-104-61850-opc",
+        "name": "Industroyer protocol payloads (IEC 101, IEC 104, IEC 61850, OPC DA)",
+        "kind": "ics-malware",
+        "role": "Send breaker/switch commands directly to RTUs and IEDs"
+      },
+      {
+        "id": "industroyer-port-scanner",
+        "name": "Industroyer custom port scanner",
+        "kind": "other",
+        "role": "Maps the substation network (IP and port ranges)"
+      },
+      {
+        "id": "tor",
+        "name": "Tor",
+        "kind": "legit-tool-abused",
+        "role": "Most C2 servers of the main backdoor ran Tor (ESET); two of three C2 IPs were active Tor nodes (Dragos)"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2015-5374", "name": "Siemens SIPROTEC 4 / Compact EN100 DoS", "vendor": "Siemens", "product": "SIPROTEC 4 and SIPROTEC Compact (EN100 module)", "zero_day": false}
+      {"id": "CVE-2015-5374", "name": "Siemens SIPROTEC 4 / Compact EN100 DoS", "vendor": "Siemens", "product": "SIPROTEC 4 and SIPROTEC Compact (EN100 module)", "zero_day": false},
+      {
+        "id": "tech-unauthenticated-ics-protocols",
+        "name": "Unauthenticated, unencrypted grid protocols (IEC 60870-5-101/104, IEC 61850 MMS, OPC DA)",
+        "product": "Substation automation protocols",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "C2 over HTTPS via Tor and internal proxies; activation time hard-coded. Industroyer's protocol modules were written from the specifications rather than using vendor libraries."
   },
@@ -114,5 +156,279 @@
     {"title": "2016 Ukraine Electric Power Attack, Campaign C0025", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/campaigns/C0025/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]},
     {"title": "Industroyer, Software S0604", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0604/", "type": "standards-body", "supports": ["tooling.malware"]}
   ],
-  "data_quality": {"confidence": "high", "gaps": ["ICS ATT&CK technique ids chosen from MITRE campaign page categories, not exhaustively re-checked.", "No economic estimate."], "last_reviewed": "2026-11-30"}
+  "data_quality": {"confidence": "high", "gaps": ["ICS ATT&CK technique ids chosen from MITRE campaign page categories, not exhaustively re-checked.", "No economic estimate.",
+      "Industroyer attack_chain: the initial access vector into the Ukrenergo network is unknown (ESET: 'infection vector remains unknown'; CISA: stage-one TTPs not described); the FBI indictment says the network had been compromised since about April 2016 but gives no method.",
+      "Whether the 101, 104, 61850 or OPC payload (or all) opened the breakers at Pivnichna on 17 Dec 2016, and whether the SIPROTEC DoS tool was run, is not confirmed publicly; Dragos called the 2016 effect closer to proof-of-concept than the malware's full capability, and ESET said it was 'not confirmed' as the direct cause, only very probable.",
+      "Dragos could not independently confirm the SIPROTEC DoS module (it had only independent evidence it exists); ESET and Dragos give different C2 IP lists (195.16.88.6 vs 95.16.88.6 for one address); both are cited as written in the respective reports.",
+      "The ESET welivesecurity blog (source 0) and the CCDCOE/MITRE pages were not opened for this chain; stage claims rely on the ESET white paper (1), Dragos (2), CISA (3) and the DOJ indictment (4)."
+    ], "last_reviewed": "2026-11-30"},
+  "attack_chain": {
+    "summary": "Sandworm (GRU Unit 74455) had access to the Ukrenergo transmission network from about April 2016. It maintained access with an HTTPS backdoor routed through a hard-coded internal proxy to Tor-hosted C2, a service-level upgrade and a trojanized Notepad, and mapped the substation network with a custom scanner and the OPC protocol. On 17 December 2016 a launcher with a hard-coded date started payload DLLs that speak IEC 101, IEC 104, IEC 61850 and OPC DA, sending valid select-and-execute commands to open circuit breakers at the Pivnichna substation, and one to two hours later a wiper that emptied service ImagePath values and overwrote ICS configuration files. A SIPROTEC relay DoS tool was found alongside but its use is unconfirmed. Power to part of Kyiv was cut for about an hour; the grid protocols' lack of authentication did the rest.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Protocol modules written from the standards for the target",
+        "description": "The authors wrote their own implementations of IEC 60870-5-101/104, IEC 61850 (MMS) and OPC DA rather than reusing vendor libraries, and tuned them to the victim: ABB MicroSCADA artefacts (SYS_BASCON.COM and .paf licence files in the wiper list, OPC item names such as ctlSelOn/ctlOperOn, the OPC group string 'Abdul'), the 104 payload's default target process D2MultiCommService.exe, and a SIPROTEC DoS tool for the Siemens relays in use. ESET judged it very unlikely such malware could be written and tested without access to the specific equipment. Dragos puts module compile time just after 02:30 on 18 December 2016 in an unknown time zone, with zeroed timestamps.",
+        "techniques": [
+          "T1587.001"
+        ],
+        "uses": [
+          "industroyer",
+          "industroyer-payload-101-104-61850-opc",
+          "siprotec-dos"
+        ],
+        "layer": "ics-field",
+        "when": "before 2016-12-17",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Compromise of the Ukrenergo network (vector unknown)",
+        "description": "The FBI indictment states that the transmission company's network had been compromised by the conspirators since about April 2016, eight months before the attack. How entry was achieved was never published; ESET says the infection vector remains unknown. For the sister 2015 and Treasury attacks the same unit used spearphishing, but that is not evidence for this intrusion.",
+        "techniques": [
+          "T1566"
+        ],
+        "uses": [],
+        "layer": "enterprise-application",
+        "when": "~2016-04",
+        "amplifier": true,
+        "amplifier_note": "Roughly eight months of dwell time before action",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "Backdoors: proxy-routed HTTPS, service, trojanized Notepad",
+        "description": "The main backdoor connects over HTTPS through a proxy hard-coded to an address in the victim LAN, so it works in one organisation only, to a C2 server (most run Tor; Dragos found two of three IPs listed as Tor nodes). It POSTs the hardware-profile GUID, version (1.1e) and a hard-coded host ID (DEF, DC-2, SRV_WSUS, SCE-WSUS01, CES and others), and runs 11 commands including run-as-user, download, stop service, and ImagePath replacement. With administrator rights the attacker upgrades it to a Windows service (v1.1s) by overwriting the ImagePath of a non-critical service. A backdoored Notepad with a different C2 downloads shellcode as a fallback. A time-of-day activity window is configurable but all samples run around the clock.",
+        "techniques": [
+          "T1543.003",
+          "T1071.001",
+          "T1090.001",
+          "T1090.003",
+          "T1554"
+        ],
+        "uses": [
+          "industroyer-main-backdoor",
+          "industroyer-notepad-backdoor",
+          "tor"
+        ],
+        "layer": "endpoint-os",
+        "when": "2016-04 to 2016-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "discovery",
+        "title": "Map the network and ICS endpoints",
+        "description": "A custom TCP port scanner takes IP and port ranges. The 61850 payload (when no config exists) enumerates all adapter subnets and probes port 102, then sends COTP connect, MMS InitiateRequest and getNameList requests, filtering for logical nodes CSW with Pos/stVal/Oper/SBO (circuit breakers and switches). The OPC DA payload enumerates OPC servers and items containing ctlSelOn, ctlOperOn, stVal. The 104 payload's range mode finds which Information Object Addresses are single-command points. Dragos notes the use of OPC to map the environment is a Havex-style approach.",
+        "techniques": [
+          "T1046",
+          "T1018"
+        ],
+        "uses": [
+          "industroyer-port-scanner",
+          "industroyer-payload-101-104-61850-opc"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2016-04 to 2016-12-17",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "execution",
+        "title": "Time-triggered launcher",
+        "description": "The launcher component holds hard-coded dates (17 December 2016 and 20 December 2016 in analysed samples). When reached it starts two high-priority threads: one loads the payload DLL named on its command line (each DLL exports 'Crash'), the second waits one or two hours and loads the wiper haslo.dat. The payload DLL and config are supplied through a shell command from the main backdoor.",
+        "techniques": [
+          "T1053",
+          "T1106"
+        ],
+        "uses": [
+          "industroyer-launcher",
+          "industroyer-main-backdoor"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2016-12-17 ~late evening",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impair-process-control",
+        "title": "Send breaker commands over IEC 101/104/61850/OPC",
+        "description": "The 101 payload kills the serial-communication process, takes over a COM port to the RTU, and sends single (C_SC_NA_1) and double (C_DC_NA_1) select-and-execute commands to IOA ranges in three phases (off, invert to on, off). The 104 payload kills D2MultiCommService.exe and loops select-and-execute packets to ASDU/IOAs over TCP in range, shift or sequence mode. The 61850 payload writes via MMS to circuit-breaker (CSW) positions, and the OPC DA payload writes 0x01 to ctlSel/ctlOper items. All send valid protocol commands that the devices accept. The attack opened the breakers at the Pivnichna 330 kV transmission substation; which payload did so is not public.",
+        "techniques": [
+          "T0855",
+          "T0831"
+        ],
+        "uses": [
+          "industroyer-payload-101-104-61850-opc",
+          "tech-unauthenticated-ics-protocols"
+        ],
+        "layer": "ics-field",
+        "when": "2016-12-17 ~23:00-24:00 local",
+        "amplifier": true,
+        "amplifier_note": "Valid commands over unauthenticated protocols; portable to any grid using these protocols (Dragos: scalable, not vendor specific)",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "inhibit-response-function",
+        "title": "SIPROTEC relay DoS (CVE-2015-5374)",
+        "description": "A separate tool sends an 18-byte UDP packet to port 50000 of hard-coded device IPs to exploit CVE-2015-5374, leaving Siemens SIPROTEC protective relays unresponsive until manually rebooted. Siemens patched it in July 2015. Dragos considered this would let a breaker-opening event widen by disabling protection, but could not confirm the module and noted such an attack would be hard to do at scale. Whether it was run on 17 December is not established.",
+        "techniques": [
+          "T0814",
+          "T0816"
+        ],
+        "uses": [
+          "siprotec-dos",
+          "CVE-2015-5374"
+        ],
+        "layer": "ics-field",
+        "when": "2016-12-17 (use unconfirmed)",
+        "confidence": "assessed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Wiper erases ICS config and unbootables hosts",
+        "description": "One or two hours after the payload launch the wiper (haslo.dat) sets the ImagePath of every service in HKLM\\SYSTEM\\CurrentControlSet\\Services to an empty string (making the OS unbootable), then overwrites the first 4-32 KB of files on all drives C: to Z: matching about 30 masks (SYS_BASCON.COM, .paf, .scd/.cid/.scl, .mdf, .bak, .exe, .dll and others), terminates all processes except its own, and the host crashes. The FBI indictment says it deleted key system files with common and ICS-brand-specific extensions, rendering operating systems inoperable.",
+        "techniques": [
+          "T1485",
+          "T1561",
+          "T1070"
+        ],
+        "uses": [
+          "industroyer-wiper",
+          "industroyer-launcher"
+        ],
+        "layer": "ics-supervisory",
+        "when": "2016-12-17/18, 1-2 h after payload",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "impact",
+        "title": "Power cut to part of Kyiv",
+        "description": "The deployment disrupted the supply of electricity to Kyiv for about one hour (FBI indictment). Dragos noted the wiper complicated restoration; the exact restoration steps and the substation's share of Kyiv demand are not detailed in the sources read here.",
+        "techniques": [
+          "T0827"
+        ],
+        "uses": [
+          "industroyer"
+        ],
+        "layer": "physical-process",
+        "when": "2016-12-17 late evening",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          4
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Multi-protocol breaker control",
+        "components": [
+          "industroyer-payload-101-104-61850-opc",
+          "tech-unauthenticated-ics-protocols"
+        ],
+        "why_it_worked": "Supporting four protocols let one framework adapt to whichever one the target's RTUs and IEDs spoke; each protocol accepts valid commands from anyone who can reach the device, so no exploit was needed."
+      },
+      {
+        "name": "Breaker commands + relay DoS + wiper",
+        "components": [
+          "industroyer-payload-101-104-61850-opc",
+          "siprotec-dos",
+          "industroyer-wiper"
+        ],
+        "why_it_worked": "Opening breakers causes the outage; disabling protective relays would have removed automatic protection and widened islanding; wiping the SCADA hosts and configs made quick remote re-closure and recovery harder. In 2016 only the first and last effects are documented."
+      },
+      {
+        "name": "Backdoor + hard-coded activation date",
+        "components": [
+          "industroyer-main-backdoor",
+          "industroyer-launcher"
+        ],
+        "why_it_worked": "The backdoor provided months of covert access via a proxy and Tor, and the launcher let the attackers time the effect to a pre-set date and run payloads that persist independently of the C2 channel."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Long dwell time",
+        "explanation": "About eight months from compromise to action allowed the attackers to learn the substation environment and customise payloads.",
+        "stages": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "factor": "Insecure-by-design grid protocols",
+        "explanation": "IEC 101/104/61850 and OPC DA have no authentication; ESET says any intrusion into a network using them should be considered 'game over'.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "IT-to-OT reachability",
+        "explanation": "A Windows host that could talk to RTUs (serial) and IEDs (TCP 102/2404) was reachable from the compromised corporate network.",
+        "stages": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "factor": "Reusable, modular framework",
+        "explanation": "Dragos judged the capability scalable beyond one vendor and one site, so the framework could be reused.",
+        "stages": [
+          1,
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No authentication or encryption on substation protocols; no protocol-aware firewall or allow-list of commanding hosts",
+      "Windows hosts with direct serial/IP reach to RTUs and relays on a network the attacker could access",
+      "Eight months of undetected presence with Tor-hosted C2 and a hard-coded proxy inside the LAN",
+      "Unpatched or unmitigated SIPROTEC relays (CVE-2015-5374, patched July 2015)",
+      "No offline gold images of SCADA configuration files, slowing recovery from the wiper"
+    ]
+  }
 }

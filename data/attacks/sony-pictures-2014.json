@@ -155,6 +155,18 @@
         "name": "Brambul",
         "kind": "worm",
         "role": "SMB brute-forcing worm used by the group for hop points (DOJ complaint)"
+      },
+      {
+        "id": "spe-flash-lure-backdoor",
+        "name": "'Advertising Video Clips (Adobe Flash).exe' backdoor",
+        "kind": "rat-backdoor",
+        "role": "First-stage implant from spear-phishing: beacons to five hard-coded IPs; collects host info, lists directories/processes, writes files, self-deletes"
+      },
+      {
+        "id": "dprk-smb-worm-tool",
+        "name": "SMB Worm Tool (TA14-353A)",
+        "kind": "worm",
+        "role": "Brute-forces SMB (port 445), copies itself to new hosts, reports to C2 every five minutes and takes new scan tasking"
       }
     ],
     "vulnerabilities": [],
@@ -292,6 +304,208 @@
     "Volume of stolen data (~100 TB) is the attackers' claim.",
     "Total cost to Sony is reported variously ($15M to well over $100M including lost revenue)."
   ],
+  "attack_chain": {
+    "summary": "Operators later charged as the Lazarus Group spear-phished Sony Pictures staff from September 2014: on 25 September a OneDrive link labelled 'Advertising Video Clips (Adobe Flash).exe' gave a backdoor that beaconed to hard-coded IPs between 26 September and 6 October. Over about two months they moved through the network with an SMB worm tool and other implants, learned the names of roughly 10,000 SPE hosts, and exfiltrated data from hundreds of servers. On 24 November a Destover wiper with SPE-specific configuration overwrote the master file table and MBR of machines worldwide, showing a '#GOP' skull and gunshot audio; SPE disconnected 7,500-8,000 workstations. The same actors then extorted SPE by e-mail, leaked films, e-mails and financial data, and threatened theaters showing 'The Interview'.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "reconnaissance",
+        "title": "Recon and throw-away accounts",
+        "description": "From September 2014 the actors created mailboxes through a proxy service (bluehotrain@hotmail.com on 3 September, using a fake address and name 'Jim Edward'), tested spear-phishing messages (for example a copied Facebook alert sent between their own accounts) and researched SPE staff and the actors of 'The Interview'. A North Korean IP address scanned an SPE web server on 22 September and browsed it intermittently until 30 October.",
+        "techniques": [
+          "T1589",
+          "T1595.002",
+          "T1585.002",
+          "T1583.006"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2014-09 to 2014-10",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Spear-phishing with a fake Flash advertising video",
+        "description": "On 25 September 2014 an e-mail from bluehotrain@hotmail.com, signed with the name of a real executive of a real business, told an SPE employee 'Here is the link' to http://1drv.ms/..., which led to an executable named '[business] Advertising Video Clips (Adobe Flash).exe'. Forensics found the file and seven beacons from SPE systems to a Chinese IP between 26 September and 6 October, six under the same employee account. A near-identical 'Getting Recruited By Sony Pictures' e-mail from lazarex@outlook.com reached another employee on 15 October. The DOJ concludes the recipient likely ran the file, giving the attackers access.",
+        "techniques": [
+          "T1566.002",
+          "T1204.002",
+          "T1036.007"
+        ],
+        "uses": [
+          "spe-flash-lure-backdoor"
+        ],
+        "layer": "email-collaboration",
+        "when": "2014-09-25 to 2014-10-15",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "command-and-control",
+        "title": "Implant beacons to hard-coded C2 addresses",
+        "description": "The executable, when run, connected to five hard-coded IP addresses (one of them the Chinese IP; another matched an address used to register a dynamic-DNS service) and accepted commands to collect host information, delete itself, list directories and processes, collect data in memory, write data to a file and set sleep intervals.",
+        "techniques": [
+          "T1071.001",
+          "T1105",
+          "T1033"
+        ],
+        "uses": [
+          "spe-flash-lure-backdoor"
+        ],
+        "layer": "endpoint-os",
+        "when": "2014-09-26 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Network spread and covert reconnaissance",
+        "description": "The record does not detail every hop (the wiper destroyed the evidence), but US-CERT TA14-353A describes the toolset: an SMB Worm Tool that brute-forced SMB, copied itself to new hosts and beaconed every five minutes with log data and new scan tasking, a listening implant (TCP 195 and 444), a lightweight service-DLL backdoor opening ports through UPnP, a TCP 443 proxy tool, and destructive tools. A Brambul-framework worm was recovered from SPE's network, and the destructive malware contained the names of about 10,000 SPE hostnames and nine scripts for Unix/Linux servers, five written specifically for SPE, which the FBI says indicates sustained covert reconnaissance beforehand.",
+        "techniques": [
+          "T1021.002",
+          "T1110",
+          "T1090",
+          "T1018",
+          "T1570"
+        ],
+        "uses": [
+          "dprk-smb-worm-tool",
+          "brambul"
+        ],
+        "layer": "endpoint-os",
+        "when": "2014-10 to 2014-11-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "exfiltration",
+        "title": "Data theft from hundreds of servers",
+        "description": "Before the wipe the attackers stole confidential data: the 24 November pop-up linked five very long directory listings of files on hundreds of SPE servers, which SPE confirmed matched its servers, and later e-mails and links exposed confidential financial documents and pre-release films (such as 'Annie'). Because the wiper overwrote the master file table and MBR, a complete reconstruction was impossible, but connection logs show when data left the network.",
+        "techniques": [
+          "T1041",
+          "T1567",
+          "T1005"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "2014-10 to 2014-11",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Destover wiper and defacement, 24 November",
+        "description": "Destover contained a dropper that spread the malicious service from network servers to hosts, a wiper that overwrote system executables and program files, and a web server that showed 'Hacked By #GOP' and played a .wav of gunshots and a scream. With administrator rights the disk tool overwrites up to the first four physical drives and the MBR on the next reboot via commercially available raw-disk drivers (the EldoS RawDisk family); with user rights it deletes files. SPE's first workstation reports came from the UK, then a Latin American call centre, and 7,500-8,000 workstations were disconnected to contain it. About 21 SPE Twitter accounts were also hijacked.",
+        "techniques": [
+          "T1485",
+          "T1561.001",
+          "T1561.002",
+          "T1529",
+          "T1491.001"
+        ],
+        "uses": [
+          "destover",
+          "rawdisk"
+        ],
+        "layer": "boot",
+        "when": "2014-11-24",
+        "amplifier": true,
+        "amplifier_note": "Worm-style spread plus a wiper meant the whole worldwide estate failed in hours, and the wipe also destroyed the forensic trail.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "monetization",
+        "title": "Extortion e-mails, staged leaks and theater threats",
+        "description": "The campaign went overt on 21 November with an e-mail from 'God'sApstls' demanding 'monetary compensations'. After the wipe the 'Guardians of Peace' emailed senior SPE staff on 26 November (announcing data releases) and 5 December (threatening staff and families), posted stolen financial data and pre-release films, and on 8 December posted a message on GitHub demanding that SPE stop showing 'The Interview'. The DOJ also describes spear-phishing of AMC Theatres employees on 3 December.",
+        "techniques": [
+          "T1657",
+          "T1491"
+        ],
+        "uses": [],
+        "layer": "human",
+        "when": "2014-11-21 to 2014-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "SMB worm tool + target-specific hostnames + raw-disk wiper",
+        "components": [
+          "dprk-smb-worm-tool",
+          "destover",
+          "rawdisk"
+        ],
+        "why_it_worked": "The worm tool provided Windows-share spread, the wiper carried SPE's hostnames and credentials for the target environment, and a signed raw-disk driver bypassed normal file protections to overwrite the MBR and file table, so recovery meant rebuilding rather than restoring."
+      },
+      {
+        "name": "Wipe + leak + extortion messaging",
+        "components": [
+          "destover",
+          "brambul"
+        ],
+        "why_it_worked": "Destruction removed forensic evidence and operational capacity at the same time as stolen data was released, forcing SPE to respond to both a continuity crisis and publicity pressure."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Months of unnoticed access",
+        "explanation": "About two months from first beacon (26 September) to wipe (24 November) gave time to map ~10,000 hosts and steal data from hundreds of servers.",
+        "stages": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Target-specific destructive payload",
+        "explanation": "Hostnames and scripts for Unix servers were written for SPE, making the wipe broader and quicker than generic malware.",
+        "stages": [
+          4,
+          6
+        ]
+      },
+      {
+        "factor": "Combined destruction and publication",
+        "explanation": "Leaks of e-mails, salaries and films continued for weeks, turning an IT outage into a reputational and political crisis.",
+        "stages": [
+          5,
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Employees able to run an executable from a cloud-storage link in e-mail; no detection of fake-Flash executables",
+      "Beaconing to a foreign IP (seven times in ten days) not investigated",
+      "Flat Windows network where SMB worm tools and admin credentials spread to worldwide hosts",
+      "Large volumes exfiltrated from hundreds of servers without alerts",
+      "No offline or immutable backups of workstations and servers; recovery required rebuilds"
+    ]
+  },
   "sources": [
     {
       "title": "Criminal Complaint: United States v. Park Jin Hyok",
@@ -343,7 +557,8 @@
     "gaps": [
       "FBI Dec 19, 2014 statement could not be retrieved directly (blocked); content via DOJ complaint",
       "Economic loss figures from press summaries of Sony disclosures, not the filings themselves",
-      "Number of wiped machines not officially published"
+      "Number of wiped machines not officially published",
+      "Attack chain: the lateral-movement path, credential theft and exfiltration channels between September and November 2014 are not described in the court record or TA14-353A because the wiper destroyed the forensic evidence. Hard-coded Sony credentials in Destover (existing tooling note) were not re-verified; TA14-353A says the wipers take credentials from a configuration file."
     ],
     "last_reviewed": "2026-11-30"
   }

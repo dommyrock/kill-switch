@@ -114,6 +114,12 @@
         "kind": "ransomware",
         "role": "Encryption payload",
         "mitre_software": "S0372"
+      },
+      {
+        "id": "ad-domain-controller-push",
+        "name": "Manual push of ransomware from domain controllers (admin tooling)",
+        "kind": "management-plane-abused",
+        "role": "Mechanism by which LockerGoga reached thousands of servers and PCs; exact tool not published"
       }
     ],
     "vulnerabilities": [],
@@ -272,6 +278,28 @@
       "supports": [
         "kill_chain.mitre_techniques"
       ]
+    },
+    {
+      "title": "LockerGoga ransomware (Talos analysis)",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/2019/03/lockergoga.html",
+      "type": "vendor-report",
+      "date": "2019-03",
+      "supports": [
+        "tooling.malware",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Update on cyber attack, 12 April",
+      "publisher": "Norsk Hydro",
+      "url": "https://www.hydro.com/en/global/media/news/2019/update-on-cyber-attack-april-12",
+      "type": "company-disclosure",
+      "date": "2019-04-12",
+      "supports": [
+        "impact",
+        "timeline"
+      ]
     }
   ],
   "data_quality": {
@@ -279,8 +307,192 @@
     "gaps": [
       "Europol page body did not render for automated fetch; details from memory.",
       "Number of affected machines not officially published.",
-      "Actor id 'lockergoga-megacortex-group' is new."
+      "Actor id 'lockergoga-megacortex-group' is new.",
+      "Credential-theft tooling, lateral-movement steps and the exact domain-controller push mechanism (GPO, PsExec, scripted copy) are not public; Microsoft says 'manual push from domain controllers'.",
+      "CyOTE case study PDF could not be read (encrypted) so it is not cited."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "In December 2018 an employee opened an attachment from a trusted customer's compromised account, installing a Trojan. Antivirus detected it days later but the attacker already had a foothold, escalated from user accounts to administrative credentials and eventually control of the IT infrastructure. Three months later they pushed signed LockerGoga builds manually from Hydro's own domain controllers. LockerGoga has no worm capability (Talos), so reach came from domain-admin control, not exploits.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Phishing attachment from a trusted customer",
+        "description": "In December 2018 a Hydro employee opened an email attachment sent from an employee of a trusted customer; it installed a Trojan on the PC. The Trojan family and the compromised customer are not named.",
+        "techniques": [
+          "T1566.001",
+          "T1199"
+        ],
+        "layer": "email-collaboration",
+        "when": "2018-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "persistence",
+        "title": "Foothold survives antivirus detection",
+        "description": "Hydro's antivirus found the Trojan a few days later, but by then the attacker had established an initial foothold on the network, which was not fully evicted.",
+        "techniques": [
+          "T1078"
+        ],
+        "layer": "endpoint-os",
+        "when": "2018-12 to 2019-03",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "privilege-escalation",
+        "title": "User accounts to domain-level administrative control",
+        "description": "The attackers compromised standard user accounts and then captured administrative credentials, giving control of the IT infrastructure including domain controllers. The credential-theft method and tools are not published (Mimikatz-style dumping is plausible but unconfirmed).",
+        "techniques": [
+          "T1078.002",
+          "T1003"
+        ],
+        "layer": "identity-auth",
+        "when": "2018-12 to 2019-03",
+        "amplifier": true,
+        "amplifier_note": "Domain-admin control of a single large AD domain meant every domain-joined server and PC could be reached by legitimate administration channels.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "resource-development",
+        "title": "Signed LockerGoga builds prepared",
+        "description": "Talos found LockerGoga samples signed with a certificate issued to ALISA LTD by Sectigo (later revoked), likely to reduce AV scrutiny. The binary is copied to %TEMP% and run from there; Talos found no C2 and no self-propagation.",
+        "techniques": [
+          "T1553.002",
+          "T1587.002"
+        ],
+        "uses": [
+          "lockergoga"
+        ],
+        "layer": "endpoint-os",
+        "when": "before 2019-03-19",
+        "confidence": "confirmed",
+        "source_refs": [
+          7
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "Ransomware pushed manually from domain controllers",
+        "description": "Once in control of the environment the attackers chose to deploy LockerGoga by a manual push from Hydro's own domain controllers, according to Microsoft. This one step delivered the payload to desktops, laptops and thousands of servers across 40 countries within hours.",
+        "techniques": [
+          "T1570",
+          "T1021"
+        ],
+        "uses": [
+          "ad-domain-controller-push",
+          "lockergoga"
+        ],
+        "layer": "identity-auth",
+        "when": "2019-03-19 early hours (CET)",
+        "amplifier": true,
+        "amplifier_note": "Delivery from the domain controllers used trusted administration paths, so exploit-based spread was unnecessary and the entire domain was hit overnight.",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          7
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "LockerGoga encrypts and locks out users",
+        "description": "LockerGoga targets common business file types, deletes the originals and writes encrypted copies with a .LOCKED extension (including the Recycle Bin), encrypting one file at a time. Later versions forcibly log users off and block re-logon so the ransom note (README_LOCKED.txt, email contacts only, no payment portal) may never be seen; some versions clear event logs.",
+        "techniques": [
+          "T1486",
+          "T1531",
+          "T1070.001"
+        ],
+        "uses": [
+          "lockergoga"
+        ],
+        "layer": "endpoint-os",
+        "when": "2019-03-19",
+        "confidence": "confirmed",
+        "source_refs": [
+          7
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Shutdown and manual operations across business areas",
+        "description": "Hydro shut down networks and servers to stop spread and switched to manual operation. By 12 April most operations were at or near normal; Extruded Solutions, the most affected business area, still relied on many workarounds at 85-90 percent value creation, and reporting, billing and invoicing were delayed. Hydro restored from trusted backup servers and refused to pay.",
+        "techniques": [
+          "T1489"
+        ],
+        "layer": "enterprise-application",
+        "when": "2019-03-19 to 2019-04-12",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          8
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Domain-admin control + domain-controller push of signed ransomware",
+        "components": [
+          "ad-domain-controller-push",
+          "lockergoga"
+        ],
+        "why_it_worked": "LockerGoga cannot spread itself. Months of quiet privilege escalation produced the domain-admin access needed to push it everywhere simultaneously, and valid code-signing helped it past endpoint controls."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Three months of undetected dwell after partial AV detection",
+        "explanation": "The Trojan was detected but the foothold remained, letting the attackers choose their moment (early Tuesday, CET).",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Domain-level admin control",
+        "explanation": "With domain controllers compromised, one manual push reached thousands of servers and PCs in 40 countries.",
+        "stages": [
+          3,
+          5
+        ]
+      },
+      {
+        "factor": "Trusted-partner phishing",
+        "explanation": "The email came from a real customer's account, defeating reputation-based filtering and employee suspicion.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Global, tightly coupled IT",
+        "explanation": "Business areas, especially Extruded Solutions, depended on IT for order handling and production planning, so plants slowed or stopped.",
+        "stages": [
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Foothold not evicted after the initial AV detection in December 2018",
+      "Standard and administrative credentials exposed to theft; no tiering to keep domain-admin credentials off ordinary workstations",
+      "Domain controllers able to push executables to the whole estate without alerting",
+      "No network segmentation between regions and business areas at the IT layer",
+      "Email filtering did not flag a compromised trusted-customer sender"
+    ]
   }
 }

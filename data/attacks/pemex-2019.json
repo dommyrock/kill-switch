@@ -104,6 +104,18 @@
         "kind": "loader-dropper",
         "role": "Commonly used initial loader for DoppelPaymer intrusions (not confirmed for Pemex)",
         "mitre_software": "S0384"
+      },
+      {
+        "id": "emotet",
+        "name": "Emotet",
+        "kind": "loader-dropper",
+        "role": "Typical first-stage loader in DoppelPaymer chains (Trend Micro); not confirmed for Pemex"
+      },
+      {
+        "id": "process-hacker",
+        "name": "Process Hacker (with kernel driver)",
+        "kind": "legit-tool-abused",
+        "role": "Dropped by DoppelPaymer to kill security, backup, mail and database processes"
       }
     ],
     "vulnerabilities": [],
@@ -203,6 +215,28 @@
         "attribution",
         "tooling"
       ]
+    },
+    {
+      "title": "CyOTE Precursor Analysis Report: DoppelPaymer Ransomware Attack on Petroleos Mexicanos (PEMEX) 2019",
+      "publisher": "Idaho National Laboratory / OSTI",
+      "url": "https://www.osti.gov/biblio/3030061",
+      "type": "government",
+      "date": "2022-12",
+      "supports": [
+        "kill_chain",
+        "impact"
+      ]
+    },
+    {
+      "title": "An Overview of the DoppelPaymer Ransomware",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/en_in/research/21/a/an-overview-of-the-doppelpaymer-ransomware.html",
+      "type": "vendor-report",
+      "date": "2021-01",
+      "supports": [
+        "tooling.malware",
+        "kill_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -210,8 +244,178 @@
     "gaps": [
       "No official Pemex technical report; initial access unknown.",
       "Actor id 'doppel-spider' is new.",
-      "Later DoppelPaymer law-enforcement action (Germany/Ukraine, 2023) not verified for this record."
+      "Later DoppelPaymer law-enforcement action (Germany/Ukraine, 2023) not verified for this record.",
+      "INL precursor report PDF (osti.gov/servlets/purl/3030061) was not machine-readable; only its abstract page was read, so stage-level methods, dates and tools are unavailable.",
+      "DoppelPaymer behaviour comes from CrowdStrike (July 2019) and Trend Micro (2021) analyses of other samples; whether the Pemex strain matches is not published.",
+      "No source ties Emotet/Dridex, Cobalt Strike, PsExec or Mimikatz to the Pemex intrusion."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "An Idaho National Laboratory precursor analysis says the intrusion began when a Pemex employee downloaded commodity malware, after which the actors escalated privileges, brought in tools, staged and exfiltrated data (including OT configuration data) and then deployed DoppelPaymer across the enterprise. DoppelPaymer, a BitPaymer fork, kills security, backup, email and database processes through a Process Hacker driver, encrypts with AES-256 keys wrapped in RSA-2048 and drops a Tor-portal ransom note. Pemex demanded 565 BTC; Pemex did not engage. Specific tools used inside Pemex are not public.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Employee downloads commodity malware",
+        "description": "INL's precursor analysis says an employee downloaded commodity malware that gave the actors access to Pemex's enterprise network. The family is not named; DoppelPaymer intrusions commonly start with Emotet installing Dridex (Trend Micro, CrowdStrike), but that is not confirmed for Pemex.",
+        "techniques": [
+          "T1204"
+        ],
+        "uses": [
+          "emotet",
+          "dridex"
+        ],
+        "layer": "email-collaboration",
+        "when": "before 2019-11-10",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "privilege-escalation",
+        "title": "Privilege escalation, tool ingress and staging",
+        "description": "INL lists privilege escalation, tool ingress and staging as precursor stages without naming methods. In general DoppelPaymer campaigns Dridex pulls PowerShell Empire, Cobalt Strike, PsExec and Mimikatz (Trend Micro), but no source ties those to Pemex.",
+        "techniques": [
+          "T1078"
+        ],
+        "uses": [
+          "dridex"
+        ],
+        "layer": "identity-auth",
+        "when": "weeks to days before 2019-11-10",
+        "confidence": "assessed",
+        "source_refs": [
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "exfiltration",
+        "title": "Company and OT-configuration data stolen",
+        "description": "INL reports exfiltration of company information and sensitive OT-specific configuration data, later posted on DoppelPaymer's leak site and other forums. The attackers also claimed at the time to hold data and threatened publication (SecurityWeek). The leak site itself launched in February 2020.",
+        "techniques": [
+          "T1041"
+        ],
+        "layer": "enterprise-application",
+        "when": "before 2019-11-10",
+        "amplifier": true,
+        "amplifier_note": "Stolen OT configuration data gives continuing leverage beyond the encryption event.",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          0,
+          4
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "DoppelPaymer kills security, backup and database processes",
+        "description": "The payload requires a specific command-line argument (CRC32-checked) to run, then drops Process Hacker, its kernel driver and a stager DLL loaded by DLL search-order hijacking. The driver terminates processes and services on a CRC32 blacklist covering email, backup, database and AV products. Documented from general analyses; Pemex's own sample is not published and the strain was identified by researchers, not Pemex.",
+        "techniques": [
+          "T1562.001",
+          "T1574.001",
+          "T1543"
+        ],
+        "uses": [
+          "doppelpaymer",
+          "process-hacker"
+        ],
+        "layer": "endpoint-os",
+        "when": "2019-11-10",
+        "confidence": "reported",
+        "source_refs": [
+          2,
+          4,
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Encryption across the enterprise network",
+        "description": "DoppelPaymer enumerates hosts (ARP table, nslookup), encrypts files with threaded AES-256 whose keys are protected with RSA-2048 and appends .locked; ransom note holds an encrypted key blob and a Tor URL. Pemex said under 5% of computers were affected, dozens of systems were offline for at least several days (INL), and production, supply and inventories were unaffected.",
+        "techniques": [
+          "T1486",
+          "T1016"
+        ],
+        "uses": [
+          "doppelpaymer"
+        ],
+        "layer": "endpoint-os",
+        "when": "2019-11-10 (Sunday)",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "monetization",
+        "title": "565 BTC demand with a 48-hour deadline and leak threat",
+        "description": "The Tor portal addressed to Pemex requested 565 BTC (~US$4.9 million) and threatened to publish stolen data; BleepingComputer (via SecurityWeek) said Pemex apparently did not contact the attackers.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "doppelpaymer"
+        ],
+        "layer": "enterprise-application",
+        "when": "2019-11-10 to 2019-11-12",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Data theft + encryption (pressure from two sides)",
+        "components": [
+          "doppelpaymer",
+          "process-hacker"
+        ],
+        "why_it_worked": "Killing backup, database and AV processes let the encryptor reach live data and backups, while prior exfiltration gave leverage even if restoration was possible."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Dwell time before deployment",
+        "explanation": "Time for privilege escalation, tool staging and exfiltration across the enterprise before encryption.",
+        "stages": [
+          2,
+          3
+        ]
+      },
+      {
+        "factor": "Exfiltrated OT configuration data",
+        "explanation": "Sensitive operational-technology data stolen gives extortion leverage and ongoing risk beyond the outage.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Backup and security software killed before encryption",
+        "explanation": "Process Hacker driver stopped protection and backup services.",
+        "stages": [
+          4
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Employee able to run commodity malware from the corporate network",
+      "Weak internal segmentation allowing enterprise-wide deployment",
+      "No detection of data staging and exfiltration before deployment",
+      "Security and backup services killable by a userland-delivered kernel driver"
+    ]
   }
 }

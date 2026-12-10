@@ -170,9 +170,20 @@
         "name": "Trojan.Castov",
         "kind": "botnet",
         "role": "DDoS tool used in follow-on June 25, 2013 attacks"
+      },
+      {
+        "id": "putty-ssh-tools",
+        "name": "UPX-packed PuTTY tools (alg.exe plink-style SSH, conime.exe SCP)",
+        "kind": "legit-tool-abused",
+        "role": "Used by the dropper to copy and run the Unix wiper script on remote servers with stored root SSH credentials"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-av-patch-management-server-abuse",
+        "name": "Abuse of antivirus patch-management server as a push channel"
+      }
+    ],
     "infrastructure_notes": "Investigators found access from six PCs in North Korea via >1,000 IPs in 40 countries. McAfee found wiper and espionage tools compiled with the same directory structure, crypto key and compiler. A follow-on DDoS/defacement wave hit South Korean government sites on June 25, 2013 (Korean War anniversary)."
   },
   "impact": {
@@ -323,6 +334,18 @@
         "attribution",
         "disputed"
       ]
+    },
+    {
+      "title": "Wiper Malware Analysis Attacking Korean Financial Sector",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/research/wiper-malware-analysis-attacking-korean-financial-sector",
+      "type": "vendor-report",
+      "date": "2013-03",
+      "supports": [
+        "kill_chain",
+        "tooling.malware",
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -330,8 +353,219 @@
     "gaps": [
       "McAfee primary report not retrievable (access denied); summarized via SecurityWeek",
       "No official economic loss figure",
-      "Patch-management abuse details from vendor reporting, not a government report"
+      "Patch-management abuse details from vendor reporting, not a government report",
+      "How the AV patch-management server was compromised is not documented; the PMS push rests on a Korean government statement relayed by Sophos.",
+      "Sophos analysis does not tie the dropper to a named victim; per-victim initial access is unpublished.",
+      "Symantec's Linux-wiper write-up and McAfee's Operation Troy paper were not opened; Linux-wiper detail comes from Sophos."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Years of Operation Troy espionage implants gave the DarkSeoul group a long-standing presence in South Korean networks. On 20 March 2013 the attackers pushed a dropper ('AutoServerCrasher') through what the Korean government reportedly identified as an antivirus patch-management server. The dropper checked for AhnLab, killed the AhnLab and Hauri AV services, copied a shell wiper to Unix servers using root SSH credentials saved in mRemote/SecureCRT, and then overwrote the MBR/VBR and disk contents of Windows hosts before forcing a reboot. The samples themselves did not spread; the trusted central management channel supplied the reach and the simultaneous 14:00 KST trigger.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Long-running Operation Troy espionage footholds",
+        "description": "McAfee's 'Dissecting Operation Troy' (via SecurityWeek) found the wiper shared a directory structure, crypto key and compiler with older keyword-searching spyware dating to 2009 (possibly 2007-08). The spyware searched for dozens of Korean military terms such as 'Operation Key Resolve' and sent hits to an IRC channel. Delivery was by site injection and phishing, with some samples masquerading as AhnLab antivirus; in 2009 the actors planted malware on a social site popular with military personnel. How the specific banks and broadcasters were first breached is not published.",
+        "techniques": [
+          "T1189",
+          "T1566",
+          "T1005"
+        ],
+        "uses": [
+          "troy-backdoor"
+        ],
+        "layer": "endpoint-os",
+        "when": "2009 to early 2013",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Compromise of the AV patch-management server",
+        "description": "Sophos reports that a Korean government statement said the antivirus Patch Management Server (PMS) was used to push the dropper to endpoints; Sophos could not confirm how the PMS itself was compromised. This turned a trusted software-distribution channel into the delivery mechanism, since the samples have no self-propagation or network code.",
+        "techniques": [
+          "T1195.002",
+          "T1072"
+        ],
+        "uses": [
+          "tech-av-patch-management-server-abuse"
+        ],
+        "layer": "software-supply-chain",
+        "when": "by 2013-03-20",
+        "amplifier": true,
+        "amplifier_note": "One compromised central management server reached the endpoints of several unrelated victims at once, bypassing perimeter and host controls.",
+        "confidence": "reported",
+        "source_refs": [
+          5,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Dropper unpacks four components and checks for AhnLab",
+        "description": "The dropper (icon 'AutoServerCrasher, Version 1.0'; PE timestamp 04:07:02 UTC = 13:07 KST) extracts to Temp: AgentBase.exe (Wiper A), two UPX-packed PuTTY tools (alg.exe for SSH, conime.exe for SCP) and ~pr1.tmp (a Unix wiper script). It tests for C:\\windows\\Temp\\~v3.log, a marker of AhnLab AV, and Wiper A runs only if the file is absent.",
+        "techniques": [
+          "T1204",
+          "T1497"
+        ],
+        "uses": [
+          "jokra"
+        ],
+        "layer": "endpoint-os",
+        "when": "2013-03-20 ~13:07 KST",
+        "confidence": "confirmed",
+        "source_refs": [
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "lateral-movement",
+        "title": "Unix servers wiped with stolen-on-host SSH root credentials",
+        "description": "The dropper scans for mRemote and SecureCRT session data containing saved SSH root credentials, copies ~pr1.tmp to those servers with conime.exe and executes it with alg.exe. The Bash script runs `uname -s` for Linux, AIX, SunOS or HP-UX, then uses `dd` to zero partitions and `rm` to delete critical directories. Sophos found no credential exfiltration or C2 in the samples, so the credentials were read locally from admin workstations.",
+        "techniques": [
+          "T1021.004",
+          "T1552.001",
+          "T1561.002"
+        ],
+        "uses": [
+          "jokra",
+          "putty-ssh-tools"
+        ],
+        "layer": "endpoint-os",
+        "when": "2013-03-20 ~14:00 KST",
+        "amplifier": true,
+        "amplifier_note": "Admin workstations stored root SSH credentials for the Unix estate, so wiping the Windows fleet also reached AIX/HP-UX/Solaris/Linux servers.",
+        "confidence": "confirmed",
+        "source_refs": [
+          5,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "defense-evasion",
+        "title": "AV services killed",
+        "description": "Both WinExec calls in the Windows wipers kill pasvc.exe (AhnLab) and clisvc.exe (Hauri) before the destructive step, so the products that might block the MBR write are stopped.",
+        "techniques": [
+          "T1562.001"
+        ],
+        "uses": [
+          "jokra"
+        ],
+        "layer": "endpoint-os",
+        "when": "2013-03-20 ~14:00 KST",
+        "confidence": "confirmed",
+        "source_refs": [
+          5,
+          2
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "impact",
+        "title": "Time-triggered MBR/VBR and disk overwrite, forced reboot",
+        "description": "Wipers overwrite the MBR and VBR of the first 10 physical disks with a repeating string (PRINCPES, HASTATI. or PR!NCPES by variant); on Windows 2000/XP/2003 logical drives B-Z are overwritten, on Vista and later files are overwritten and directories removed except under Windows, Program Files and ProgramData. Each then runs `shutdown -r -t 0`. Wiper B sleeps until 14:00 on 20 March 2013, which produced near-simultaneous failure at KBS, MBC, YTN and the banks; other variants fire regardless of the clock, so changing the CMOS time was no defence.",
+        "techniques": [
+          "T1561.002",
+          "T1529"
+        ],
+        "uses": [
+          "jokra"
+        ],
+        "layer": "boot",
+        "when": "2013-03-20 14:00 KST",
+        "amplifier": true,
+        "amplifier_note": "Logic-bomb timing across many victims through one distribution channel made simultaneous, unrecoverable boot failure; ATMs, mobile and online banking were down for days.",
+        "confidence": "confirmed",
+        "source_refs": [
+          5,
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "impact",
+        "title": "Follow-on DDoS and defacement wave (25 June)",
+        "description": "Symantec tied a DDoS against South Korean government sites on the Korean War anniversary to the same gang and to Trojan.Castov; the page does not describe wiping in this wave.",
+        "techniques": [
+          "T1498"
+        ],
+        "uses": [
+          "castov"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2013-06-25",
+        "confidence": "reported",
+        "source_refs": [
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Trusted AV push channel + time-gated wiper",
+        "components": [
+          "tech-av-patch-management-server-abuse",
+          "jokra"
+        ],
+        "why_it_worked": "The wiper contains no spreading code. Control of the patch-management server provided simultaneous execution on endpoints that trusted it, and the embedded 14:00 KST gate in at least Wiper B lined the detonations up across broadcasters and banks."
+      },
+      {
+        "name": "Local SSH credential theft + PuTTY tooling",
+        "components": [
+          "jokra",
+          "putty-ssh-tools"
+        ],
+        "why_it_worked": "Windows admin workstations held root SSH logins in mRemote/SecureCRT. The dropper reused them with legitimate SSH/SCP binaries to run a Bash wiper on AIX, HP-UX, Solaris and Linux servers that Windows malware alone could not touch."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Single trusted management channel into many victims",
+        "explanation": "AV patch-management infrastructure had privileged, trusted execution on endpoints in several organisations, so one compromise produced thousands of wiped hosts.",
+        "stages": [
+          2,
+          6
+        ]
+      },
+      {
+        "factor": "Synchronised trigger",
+        "explanation": "Wiper B slept until 14:00 on 20 March 2013 and the dropper was built shortly before (13:07 KST), so detection of the first failures could not warn the other victims.",
+        "stages": [
+          3,
+          6
+        ]
+      },
+      {
+        "factor": "Saved root SSH credentials on admin workstations",
+        "explanation": "Extended destruction from Windows PCs to Unix servers.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Long dwell from the espionage phase",
+        "explanation": "Operation Troy implants gave years of reconnaissance on military and financial networks before the destructive step.",
+        "stages": [
+          1
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Patch-management/AV update servers reachable and compromisable, with no integrity or second-party approval of pushed payloads",
+      "Root SSH credentials saved in client session stores on workstations",
+      "AV and security services killable by a pushed process",
+      "No offline or image-level recovery for MBR-wiped endpoints",
+      "Dropper trusted an AV marker file (~v3.log) rather than being blocked outright, so only AhnLab-protected hosts were skipped"
+    ]
   }
 }

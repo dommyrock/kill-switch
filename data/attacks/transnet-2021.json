@@ -97,6 +97,96 @@
     "vulnerabilities": [],
     "infrastructure_notes": "Transnet did not disclose technical details; the ransomware identification rests on a ransom note reported by Bloomberg."
   },
+  "attack_chain": {
+    "summary": "Little technical detail was published. On 22 July 2021 ransomware, identified from its ransom note as the Death Kitty / HelloKitty family, encrypted Transnet systems, and the note pointed victims to a dark-web chat portal to negotiate. The disruption hit the Navis container terminal operating system, so container terminals at Durban, Cape Town, Ngqura and Port Elizabeth fell back to manual, paper-based processing and Transnet declared force majeure until the automated terminal system was reinstated. Initial access, lateral movement and any data theft are unknown.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Initial access (undisclosed)",
+        "description": "Transnet did not disclose how attackers got in. CrowdStrike's Adam Meyers told TechCentral the Hello Kitty strains had recently targeted CD Projekt and exploited SonicWall vulnerabilities, which suggests perimeter-device exploitation as a possibility, but nothing ties that to Transnet.",
+        "layer": "network-edge",
+        "when": "before 2021-07-22",
+        "confidence": "assessed",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "impact",
+        "title": "Ransomware encrypts Transnet systems",
+        "description": "On 22 July 2021 files were encrypted; the ransom note claimed '1TB of personal data, financial reports and other documents' were encrypted and sent victims to a dark-web chat portal to negotiate. Researchers linked the note to Death Kitty / Hello Kitty / Five Hands. Whether data was also stolen for leak extortion was not reported.",
+        "techniques": [
+          "T1486"
+        ],
+        "uses": [
+          "hellokitty"
+        ],
+        "layer": "endpoint-os",
+        "when": "2021-07-22",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "impact",
+        "title": "Terminal operating system down, ports revert to manual",
+        "description": "The attack disrupted the Navis container operating system that optimises container release and acceptance. Cape Town terminals stopped functioning and vessel movements were recorded by hand; Durban handling was affected and congestion rose. Shippers had to submit physical documents, lengthening dwell times. Transnet confirmed the attack four days after problems began and declared force majeure at container terminals.",
+        "techniques": [
+          "T1486",
+          "T1489"
+        ],
+        "uses": [
+          "hellokitty"
+        ],
+        "layer": "enterprise-application",
+        "when": "2021-07-22 to 2021-08-02",
+        "amplifier": true,
+        "amplifier_note": "A single terminal operating system underpinned all container terminals, so one IT incident halted national port throughput.",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Restoration of the automated terminal system",
+        "description": "Transnet restored port operations after reinstating its automated terminal-operating system, with other systems restored in stages; force majeure was lifted on 2 Aug 2021 (per the file's timeline). Whether a ransom was paid is not stated.",
+        "layer": "enterprise-application",
+        "when": "2021-07-27 to 2021-08-02",
+        "confidence": "reported",
+        "source_refs": [
+          0
+        ]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Dependence on one terminal operating system",
+        "explanation": "Container release, acceptance and vessel tracking depended on the Navis system; its loss forced paper processes at all four container terminals.",
+        "stages": [
+          3
+        ]
+      },
+      {
+        "factor": "Strategic chokepoint",
+        "explanation": "Durban alone handles more than half of South Africa's shipments, so manual processing created national congestion and a force majeure declaration.",
+        "stages": [
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "No published evidence of offline or rapidly recoverable terminal-system backups (restoration took about 10 days, assessed)",
+      "Manual fallback procedures were slow and paper-based (ISS)",
+      "Initial access and any patching or segmentation weaknesses are unknown"
+    ]
+  },
   "impact": {
     "economic_loss_usd": {
       "low": null,
@@ -211,7 +301,9 @@
       "No official technical report",
       "Initial access unknown",
       "Costs undisclosed",
-      "Ransomware family unconfirmed"
+      "Ransomware family unconfirmed",
+      "Attack chain: only stages 2-4 rest on reporting (TechCentral/ISS); stage 1 is an assessed placeholder drawn from CrowdStrike's general remarks on Hello Kitty and SonicWall",
+      "Attack chain: TechCentral reports the ransom note claimed 1 TB encrypted, not stolen; data exfiltration is not established"
     ],
     "last_reviewed": "2026-11-30"
   }

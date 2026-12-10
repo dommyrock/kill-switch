@@ -88,7 +88,19 @@
       {"id": "eternalblue", "name": "EternalBlue", "kind": "exploit", "role": "SMBv1 RCE used for propagation (leaked NSA tool)"},
       {"id": "doublepulsar", "name": "DoublePulsar", "kind": "rat-backdoor", "role": "Kernel-mode implant used to inject the payload (leaked NSA tool)"},
       {"id": "brambul", "name": "Brambul", "kind": "worm", "role": "Lazarus SMB brute-force worm whose infrastructure is linked to early WannaCry versions in the DOJ complaint"},
-      {"id": "tor", "name": "Tor client", "kind": "legit-tool-abused", "role": "C2 communication with .onion servers"}
+      {"id": "tor", "name": "Tor client", "kind": "legit-tool-abused", "role": "C2 communication with .onion servers"},
+      {
+        "id": "contopee",
+        "name": "Backdoor.Contopee",
+        "kind": "rat-backdoor",
+        "role": "Lazarus-linked backdoor sharing the FakeTLS cipher table with early WannaCry (DOJ complaint, Symantec)"
+      },
+      {
+        "id": "bravonc",
+        "name": "Backdoor.Bravonc / Trojan.Bravonc",
+        "kind": "loader-dropper",
+        "role": "Dropper that spread WannaCry Version 1 (Mar-Apr 2017); its C2 IP was also compromised by Brambul per the DOJ complaint"
+      }
     ],
     "vulnerabilities": [
       {"id": "CVE-2017-0144", "name": "EternalBlue (MS17-010)", "vendor": "Microsoft", "product": "Windows SMBv1", "zero_day": false}
@@ -184,15 +196,384 @@
     {"title": "The need for urgent collective action to keep people safe online: Lessons from last week's cyberattack", "publisher": "Microsoft On the Issues (Brad Smith)", "url": "https://blogs.microsoft.com/on-the-issues/2017/05/14/need-urgent-collective-action-keep-people-safe-online-lessons-last-weeks-cyberattack/", "type": "company-disclosure", "date": "2017-05-14", "supports": ["response.policy_changes"]},
     {"title": "Massive ransomware infection hits computers in 99 countries", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-39901382", "type": "journalism", "date": "2017-05-12", "supports": ["targets.organizations"]},
     {"title": "WannaCry (2017)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/WannaCry_(2017)", "type": "academic", "supports": ["attribution", "response"]},
-    {"title": "WannaCry, Software S0366", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0366/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
+    {"title": "WannaCry, Software S0366", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0366/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]},
+    {
+      "title": "WCry ransomware analysis",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/research/wcry-ransomware-analysis",
+      "type": "vendor-report",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "WannaCry ransomware attacks show strong links to Lazarus group",
+      "publisher": "Symantec",
+      "url": "https://symantec-enterprise-blogs.security.com/threatintelligence/wannacry-ransomware-attack",
+      "type": "vendor-report",
+      "date": "2017-05-22",
+      "supports": [
+        "attack_chain",
+        "attribution"
+      ]
+    },
+    {
+      "title": "Brokers with Shadows: Analyzing the vulnerabilities and attacks spawned from the leaked NSA hacking tools",
+      "publisher": "Check Point Research",
+      "url": "http://research.checkpoint.com/2017/brokers-shadows-analyzing-vulnerabilities-attacks-spawned-leaked-nsa-hacking-tools/",
+      "type": "vendor-report",
+      "date": "2017-05",
+      "supports": [
+        "attack_chain"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
       "Global economic loss is model-based only.",
       "Ransom total (~US$140k) from blockchain monitoring reports, not re-verified here.",
-      "DHSC GBP 92M NHS cost cited via US Treasury's US$112M figure; the DHSC PDF itself was not opened."
+      "DHSC GBP 92M NHS cost cited via US Treasury's US$112M figure; the DHSC PDF itself was not opened.",
+      "WannaCry attack_chain: how the first hosts were infected on 12 May 2017 was never established (Symantec: initial vector 'unconfirmed'); stage 3 is assessed.",
+      "The Lazarus link rests on code/infrastructure overlap in early versions (FakeTLS table shared with Contopee and NESTEGG, Bravonc C2 IP compromised by Brambul; Symantec: 'not a definitive link'); the FBI complaint asserts authorship, but this is an investigative assessment, not an adjudicated finding.",
+      "DoublePulsar handling (check MultiplexID 0x51, reuse of pre-planted implants, else install via EternalBlue) is from Sophos/Check Point static analysis; Mandiant's profile does not mention DoublePulsar, and sources differ on the CVE number (0144 vs 0145) for the exploit used."
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "WannaCry Version 2 bolted a self-propagating SMB worm onto an earlier Lazarus-linked ransomware family. On launch it tried a hard-coded unregistered domain and exited if it resolved, then installed itself as service mssecsvc2.0 and started threads scanning the local subnets and random public IPs on TCP 445. Against each reachable host it checked for the NSA DoublePulsar implant (reusing it if present, otherwise delivering it with EternalBlue, MS17-010) and used it to inject a DLL that dropped the worm and the ransomware. The payload deleted shadow copies, encrypted user files with per-file AES-128 and a victim RSA-2048 key, and used a bundled Tor client to reach onion C2 servers, demanding $300-600 in bitcoin to three hard-coded wallets. Unpatched SMBv1 hosts reachable from the internet or from one infected machine on a flat LAN made it spread globally in hours until the kill-switch domain was registered.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Earlier ransomware versions with Lazarus-linked code",
+        "description": "WannaCry 'Version 0' (about Feb 2017) and 'Version 1' (Mar-Apr 2017) were near-identical in encryptor, installer and decryptor components to the later worm (t.wry vs t.wnry, u.wry vs u.wnry) but had no SMB exploit; they spread only inside already-compromised networks using stolen credentials, via the Bravonc dropper. The FBI complaint links Version 0 to Lazarus tooling through an identical FakeTLS static cipher table also used by Contopee and NESTEGG, and a Version 1 C2 IP that Brambul had compromised. Symantec found the same 75-cipher sequence only in Lazarus tools and WannaCry, but said this was not a definitive link. The code overlap is documented; authorship by a Lazarus-linked actor is an assessment.",
+        "techniques": [
+          "T1587.001"
+        ],
+        "uses": [
+          "wannacry",
+          "brambul",
+          "contopee",
+          "bravonc"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-02 to 2017-04",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          13
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "resource-development",
+        "title": "Weaponising the leaked NSA SMB exploit",
+        "description": "After the Shadow Brokers published EternalBlue and DoublePulsar on 14 April 2017 (patched by Microsoft in MS17-010 on 14 March), the authors added a spreader to the existing ransomware that embeds the EternalBlue exploit against the SMBv1 server (CVE-2017-0144) and the DoublePulsar payload. The complaint cites BAE Systems finding that part of the RiskSense exploit code released on 9 May 2017 was likely copied into Version 2.",
+        "techniques": [
+          "T1588.005",
+          "T1588.006"
+        ],
+        "uses": [
+          "eternalblue",
+          "doublepulsar",
+          "CVE-2017-0144"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-04-14 to 2017-05-12",
+        "amplifier": true,
+        "amplifier_note": "Turned a slow credential-reuse ransomware into an unauthenticated worm that needed no user action",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          6,
+          8,
+          14
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "initial-access",
+        "title": "Release of Version 2 (seed hosts unknown)",
+        "description": "Version 2 began appearing on 12 May 2017 first in the UK and Spain. No dropper, phishing mail or seed-host exploit was ever established; Symantec says the initial infection vector remains unconfirmed. Whatever the seeds, every later infection came from SMB scanning, not from mail.",
+        "techniques": [
+          "T1190"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "network-edge",
+        "when": "2017-05-12",
+        "confidence": "assessed",
+        "source_refs": [
+          8,
+          13
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "defense-evasion",
+        "title": "Kill-switch domain check",
+        "description": "On start the binary calls InternetOpenUrl on the hard-coded, unregistered domain www.iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com. If the request succeeds the malware exits immediately; only if it fails does it continue (with no arguments it installs itself, with arguments it runs as a service). Sophos suggests the check was meant to defeat sandboxes that answer every DNS query. A side effect noted by Mandiant: proxies or security appliances that answer for the domain make the sample exit, while blocking it lets the sample run.",
+        "techniques": [
+          "T1497"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "endpoint-os",
+        "when": "every execution",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          12
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "execution",
+        "title": "Service install, dropper and persistence",
+        "description": "The worm creates service mssecsvc2.0 ('Microsoft Security Center (2.0) Service') running '<exe> -m security', extracts an embedded resource to C:\\WINDOWS\\tasksche.exe and runs 'tasksche.exe /i'. That copies itself to ProgramData\\<id>\\ (or \\Intel\\<id>\\), creates a randomly named service and Run keys, sets the mutexes MsWinZonesCacheCounterMutexA / A0, writes HKLM\\Software\\WanaCrypt0r\\wd, unpacks r/s/t/u/b/c.wnry and taskdl/taskse, and runs 'attrib +h' and 'icacls . /grant Everyone:F /T /C /Q' on its directory. The service component exits after 24 hours; t.wnry (magic 'WANACRY!') decrypts to a DLL whose TaskStart export runs the encryptor.",
+        "techniques": [
+          "T1543.003",
+          "T1547.001",
+          "T1036.005",
+          "T1222.001"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "endpoint-os",
+        "when": "T+0 on each host",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          12
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "discovery",
+        "title": "Scan the LAN and random internet addresses on TCP 445",
+        "description": "In service mode the spreader runs two scanner types: one enumerates the local network adapters and probes every address in each local subnet on port 445; the other generates random public IPv4 addresses and probes them, with up to 128 such threads started two seconds apart. Per the FBI complaint, after one random hit it iterates over neighbouring addresses (the same network), and a timer slowly shifts the range so it keeps finding new victims.",
+        "techniques": [
+          "T1046",
+          "T1018"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "network-edge",
+        "when": "T+seconds after install",
+        "amplifier": true,
+        "amplifier_note": "Dual targeting meant one infected laptop inside a flat network exposed the whole LAN, while internet-exposed 445 hosts were found with no inside help",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          6
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "propagation",
+        "title": "DoublePulsar check, EternalBlue install, DLL injection",
+        "description": "For each host answering on 445 the worm negotiates SMB, connects to IPC$, and sends a DoublePulsar ping; a Multiplex ID of 0x51 in the reply means the implant is already present, so the worm reuses it. If not, the embedded EternalBlue exploit (malformed SMB_COM_TRANSACTION2_SECONDARY fields in the SMBv1 server, CVE-2017-0144) installs DoublePulsar. The worm then sends command 0xC8 to load a 32/64-bit DLL, built in memory, exporting PlayGame, which writes the worm to C:\\WINDOWS\\mssecsvc.exe and executes it, restarting the cycle. Check Point counted over 400,000 hosts that had been implanted with DoublePulsar after the 14 April leak, before WannaCry ran on top of them.",
+        "techniques": [
+          "T1210",
+          "T1021.002",
+          "T1055.001"
+        ],
+        "uses": [
+          "eternalblue",
+          "doublepulsar",
+          "CVE-2017-0144"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-05-12",
+        "amplifier": true,
+        "amplifier_note": "Unauthenticated kernel-level RCE, no credentials or user action; reused pre-planted DoublePulsar implants",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          12,
+          14
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "Kill databases and destroy recovery options",
+        "description": "The payload runs cmd.exe /c 'vssadmin delete shadows /all /quiet & wmic shadowcopy delete & bcdedit /set {default} bootstatuspolicy ignoreallfailures & bcdedit /set {default} recoveryenabled no & wbadmin delete catalog -q', and taskkill /f against Exchange, SQL Server, SQL Writer and MySQL processes so their data files are not locked when encrypted.",
+        "techniques": [
+          "T1490",
+          "T1489"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "database-data-store",
+        "when": "just before encryption",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7,
+          12
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "command-and-control",
+        "title": "Tor client and onion C2",
+        "description": "A Tor client (s.wnry, run as taskhsvc.exe, or downloaded from the URL in c.wnry) opens a SOCKS5 proxy on 127.0.0.1:9050. The decryptor connects to five (Sophos; Securelist lists six) hard-coded .onion servers using a custom XOR-obfuscated protocol over TCP port 80 inside the circuit, sending the host name, user name and the start of 00000000.res, and asking for the private key file (00000000.dky) after the victim claims to have paid.",
+        "techniques": [
+          "T1090.003",
+          "T1573"
+        ],
+        "uses": [
+          "tor",
+          "wannacry"
+        ],
+        "layer": "endpoint-os",
+        "when": "after encryption, then periodic",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          7,
+          12
+        ]
+      },
+      {
+        "seq": 10,
+        "tactic": "impact",
+        "title": "Per-file AES-128 plus RSA-2048 encryption",
+        "description": "tasksche.exe loads 00000000.pky/.dky or generates a 2048-bit RSA pair per victim, saving the public key as 00000000.pky and the private key, wrapped with an attacker public key, as 00000000.eky. Each file gets a random AES-128 key (CBC, NULL IV), the AES key is RSA-encrypted into a header starting with 'WANACRY!', and the file is renamed .WNCRY. Desktop and Documents are encrypted first, then all non-CD-ROM drives; .exe, .dll and system directories are skipped. Ransom note @Please_Read_Me@.txt, @WanaDecryptor@.exe and a wallpaper are dropped.",
+        "techniques": [
+          "T1486",
+          "T1491.001"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "endpoint-os",
+        "when": "minutes after infection",
+        "confidence": "confirmed",
+        "source_refs": [
+          6,
+          12
+        ]
+      },
+      {
+        "seq": 11,
+        "tactic": "monetization",
+        "title": "Ransom demand, three hard-coded wallets",
+        "description": "The decryptor asked $300 in bitcoin, rising to $600, to one of three hard-coded wallets chosen at random. Because the wallet was not unique per victim there was no automatic way to match a payment to a key: the FBI complaint notes decryption required contacting the actors with proof of payment and that victims largely could not recover files. No NHS organisation paid. The attackers later cashed out bitcoin through the same laundering pattern as Version 1.",
+        "techniques": [
+          "T1657"
+        ],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "financial-messaging",
+        "when": "2017-05-12 onward",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          6
+        ]
+      },
+      {
+        "seq": 12,
+        "tactic": "impact",
+        "title": "Kill-switch registered; spread halts",
+        "description": "A researcher registered the kill-switch domain on the afternoon of 12 May, so infected and newly started copies that could reach it exited instead of spreading or encrypting. Machines already encrypted stayed encrypted, networks that blocked or sinkholed the domain at a proxy continued to be hit, and copies were still seen contacting the domain months later (NAO: 92 organisations between 15 May and mid-September).",
+        "techniques": [],
+        "uses": [
+          "wannacry"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2017-05-12 afternoon",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          6
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "EternalBlue install + DoublePulsar injection",
+        "components": [
+          "eternalblue",
+          "doublepulsar",
+          "CVE-2017-0144"
+        ],
+        "why_it_worked": "EternalBlue gave kernel-level code execution on unpatched SMBv1 servers without credentials, but only to plant the implant; DoublePulsar then provided a reliable channel to push the 32/64-bit DLL carrying the worm. Hosts already implanted by earlier mass scans were reused directly, skipping the exploit."
+      },
+      {
+        "name": "LAN sweep + random internet scan",
+        "components": [
+          "wannacry",
+          "eternalblue"
+        ],
+        "why_it_worked": "Local-subnet scanning exploited trust inside flat networks (NHS trusts, enterprises), while random internet scanning with neighbour-address follow-up found exposed 445 listeners elsewhere; either path alone would have left the other population untouched."
+      },
+      {
+        "name": "Worm propagation + Tor-based extortion",
+        "components": [
+          "wannacry",
+          "tor"
+        ],
+        "why_it_worked": "The worm provided scale and the bundled Tor client provided C2 and payment checks that could not be taken down by seizing infrastructure, so even without automated payment-to-key matching the campaign was operationally resilient."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "MS17-010 unpatched for two months",
+        "explanation": "Microsoft shipped the fix on 14 March 2017 and NHS Digital issued critical alerts in March and April, yet the NAO found all infected organisations ran unpatched or unsupported Windows; the Department had no mechanism to verify local compliance.",
+        "stages": [
+          2,
+          7
+        ]
+      },
+      {
+        "factor": "SMBv1 reachable from the internet and across flat LANs",
+        "explanation": "Port 445 exposed through firewalls (the NAO says managing internet-facing firewalls would have protected organisations whether or not systems were patched) and flat internal networks let the LAN scanner reach every host from one infected machine.",
+        "stages": [
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Pre-seeded DoublePulsar implants",
+        "explanation": "Over 400,000 systems had been implanted after the April leak, so the worm could skip exploitation and inject directly.",
+        "stages": [
+          7
+        ]
+      },
+      {
+        "factor": "Worm autonomy and speed",
+        "explanation": "128 scanner threads per host, no credentials needed, no user interaction, and no human-operated stage meant exponential spread within hours.",
+        "stages": [
+          6,
+          7
+        ]
+      },
+      {
+        "factor": "Untested response plans and unsupported systems",
+        "explanation": "The NAO notes the response plan had not been tested locally and legacy Windows XP-era systems remained in use; 6,912 appointments were cancelled (about 19,000 estimated) and five A&E departments diverted patients.",
+        "stages": [
+          10
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MS17-010 not applied for ~2 months after release despite critical alerts",
+      "SMBv1 enabled and TCP/445 exposed to the internet or reachable between segments",
+      "Unsupported Windows versions (no vendor patch path) in clinical and enterprise estates",
+      "No egress or internal segmentation limiting SMB between workstations",
+      "No test of the incident response plan and no central compliance check for patch alerts",
+      "Proxies/appliances that sinkhole or block the kill-switch domain, causing encryption to run"
+    ]
   }
 }

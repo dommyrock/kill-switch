@@ -128,7 +128,15 @@
         "mitre_software": "S0688"
       }
     ],
-    "vulnerabilities": [],
+    "vulnerabilities": [
+      {
+        "id": "tech-shared-industrial-it-provider",
+        "name": "Third-party industrial IT provider access (hypothesis)",
+        "vendor": "Irisa (per Certfa Lab)",
+        "product": "Provider control panel",
+        "zero_day": false
+      }
+    ],
     "infrastructure_notes": "The lock-screen message and claims echoed Predatory Sparrow's 2021 attacks on Iranian railways and fuel-payment systems, including the '64411' Supreme Leader's office number."
   },
   "impact": {
@@ -252,8 +260,155 @@
     "gaps": [
       "Check Point's 2022 Chaplin analysis available only via secondary reporting",
       "Physical cause of fire not independently verified",
-      "Initial access unknown"
+      "Initial access unknown",
+      "Mechanism by which the KSC machine was made to malfunction is not described in any source reviewed",
+      "Check Point's Chaplin report was not retrievable; Chaplin details come from Risky Business and CCDCOE/ThreatDown secondary reporting",
+      "Initial access, how Chaplin was spread, and whether OT was reached directly are unknown"
     ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Predatory Sparrow attacked three Iranian steelmakers on 27 June 2022, hours before dawn. The entry route is unknown; Certfa pointed to a shared industrial-IT provider's control panel. The group leaked about 20 GB of internal documents, ran Chaplin (a non-wiping successor to the 2021 Meteor wiper) to disconnect and lock IT machines, and at Khouzestan Steel a machine spilled molten steel in a fire that halted production for days. How the physical malfunction was triggered is not public, so the chain is mostly reported or assessed.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Unknown entry; shared industrial-IT provider hypothesised",
+        "description": "Public sources do not establish how the three steelmakers were entered. Certfa Lab suggested access via a control panel of Irisa, a network and industrial-infrastructure provider whose software is used by several Iranian steelmakers, i.e. a third-party route rather than a direct attack on each company. Tel Aviv University researcher Omree Wechsler argued that physical-process access implies prior intelligence penetration, possibly including physical access. Neither is confirmed.",
+        "techniques": [
+          "T1199"
+        ],
+        "uses": [
+          "tech-shared-industrial-it-provider"
+        ],
+        "layer": "managed-service-provider",
+        "when": "before 2022-06-27",
+        "amplifier": true,
+        "amplifier_note": "If real, one provider relationship reached three companies at once.",
+        "confidence": "assessed",
+        "source_refs": [
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "collection",
+        "title": "Document and email theft",
+        "description": "The group published top-secret documents and tens of thousands of emails (about 20 GB) on customers and trading practices that it said showed IRGC affiliation and sanctions evasion; ThreatDown says the leak came the week before. How the data was collected is not public.",
+        "techniques": [
+          "T1530"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "before ~2022-06-27",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Chaplin lock-and-disconnect malware on IT hosts",
+        "description": "Check Point (via secondary reporting) named the malware Chaplin: a newer version of the Meteor wiper with no wiping function, which disconnected machines from the local network, logged users off and locked screens with a single-frame message listing past hacks and the Supreme Leader's office number 64411. Check Point found code matching the July 2021 railway attack. Meteor itself was pushed via an AD group-policy scheduled task (Check Point 2021); how Chaplin was spread at the steelmakers is not documented.",
+        "techniques": [
+          "T1529",
+          "T1491.001",
+          "T1484.001"
+        ],
+        "uses": [
+          "chaplin",
+          "meteor"
+        ],
+        "layer": "endpoint-os",
+        "when": "2022-06-27, between about 00:00 and 06:00 IRST",
+        "amplifier": true,
+        "amplifier_note": "Cutting machines off the network and locking screens added to the confusion of operators while the plants were being manipulated.",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          3,
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "impact",
+        "title": "Equipment malfunction, molten steel and fire at KSC",
+        "description": "At Khouzestan Steel an industrial machine malfunctioned and spewed molten steel and fire across the floor; production stopped for days. The mechanism is not described in any source: Check Point could not say whether Chaplin had any modules interacting with OT, and the fire's cause is not independently verified. The group said it warned emergency services; reports say workers had already left because plants ran reduced night hours due to power restrictions.",
+        "techniques": [
+          "T0831",
+          "T0879"
+        ],
+        "uses": [],
+        "layer": "physical-process",
+        "when": "2022-06-27",
+        "amplifier": true,
+        "amplifier_note": "Cyber-induced physical damage with fire made this a rare event of its kind.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Websites offline and public messaging",
+        "description": "KSC and MSC websites went offline. The group posted CCTV footage of the incident (about 200,000 views) and claimed all three firms; Mobarakeh and Hormozgan reported no work stoppage.",
+        "techniques": [
+          "T1491.002"
+        ],
+        "uses": [],
+        "layer": "web-application",
+        "when": "2022-06-27",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Meteor-lineage IT disruption + physical process manipulation",
+        "components": [
+          "chaplin",
+          "meteor"
+        ],
+        "why_it_worked": "Assessed rather than documented: the screen-locking malware (Check Point) hit IT systems while the physical malfunction occurred through a mechanism no source describes, so how the two were combined is unknown."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Shared industrial-IT supplier (hypothesis)",
+        "explanation": "Certfa suggested a common control panel used across steelmakers could widen access; the other firms were also likely exposed.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Night-time reduced operations",
+        "explanation": "Plants ran at reduced hours because of power limits, which probably limited injuries and damage; the group publicised its warning to emergency services.",
+        "stages": [
+          4
+        ]
+      },
+      {
+        "factor": "Lock-and-disconnect on IT hosts",
+        "explanation": "Cutting machines off the network and locking screens added to the confusion of operators while the plants were being manipulated.",
+        "stages": [
+          3
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Unknown or unpatched third-party access path into plants, possibly via a provider control panel",
+      "No evident segmentation between IT hosts and plant-floor machinery",
+      "Limited detection of Meteor-lineage tooling, even though the family was publicly documented since 2021"
+    ]
   }
 }

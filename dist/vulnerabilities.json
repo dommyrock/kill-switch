@@ -22,6 +22,16 @@
     ]
   },
   {
+    "id": "windows-autorun-abuse",
+    "name": "Windows AutoRun on removable media (design weakness)",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "attacks": [
+      "buckshot-yankee-2008",
+      "conficker-2008"
+    ]
+  },
+  {
     "id": "CVE-2008-4250",
     "name": "Windows Server service RPC vulnerability (MS08-067)",
     "vendor": "Microsoft",
@@ -96,6 +106,13 @@
     ]
   },
   {
+    "id": "tech-improper-network-segmentation",
+    "name": "Improper network segmentation between servers/applications",
+    "attacks": [
+      "aiims-delhi-2022"
+    ]
+  },
+  {
     "id": "CVE-2019-0604",
     "name": "SharePoint remote code execution",
     "vendor": "Microsoft",
@@ -111,6 +128,38 @@
     "product": "SWIFT Alliance Access deployment",
     "attacks": [
       "bangladesh-bank-2016"
+    ]
+  },
+  {
+    "id": "tech-swift-operator-impersonation",
+    "name": "SWIFT message creation reachable from the compromised bank network with operator-level access",
+    "vendor": "Bangladesh Bank",
+    "product": "SWIFTLIVE / SWIFT Alliance Access",
+    "attacks": [
+      "bangladesh-bank-2016"
+    ]
+  },
+  {
+    "id": "tech-fake-job-interview-lure",
+    "name": "Fake job interview lure delivering malware to an engineer",
+    "attacks": [
+      "binance-2026"
+    ]
+  },
+  {
+    "id": "tech-eip-7702-delegation-abuse",
+    "name": "EIP-7702 account delegation with pre-signed authorizations across consecutive nonces",
+    "vendor": "Ethereum",
+    "product": "EIP-7702",
+    "attacks": [
+      "binance-2026"
+    ]
+  },
+  {
+    "id": "tech-compromised-signing-infrastructure",
+    "name": "Compromised hot-wallet signing/withdrawal service path",
+    "attacks": [
+      "binance-2026"
     ]
   },
   {
@@ -137,15 +186,6 @@
     "vendor": "British Library",
     "attacks": [
       "british-library-2023"
-    ]
-  },
-  {
-    "id": "windows-autorun-abuse",
-    "name": "Windows AutoRun on removable media (design weakness)",
-    "vendor": "Microsoft",
-    "product": "Windows",
-    "attacks": [
-      "buckshot-yankee-2008"
     ]
   },
   {
@@ -190,12 +230,28 @@
     ]
   },
   {
+    "id": "tech-unrotated-default-credentials",
+    "name": "Default-style FTP credentials never rotated after infostealer exposure",
+    "attacks": [
+      "collins-aerospace-2025"
+    ]
+  },
+  {
     "id": "colonial-legacy-vpn-no-mfa",
     "name": "Legacy VPN account without MFA (misconfiguration, no CVE)",
     "vendor": "Colonial Pipeline",
     "product": "VPN",
     "attacks": [
       "colonial-pipeline-2021"
+    ]
+  },
+  {
+    "id": "tech-weak-admin-share-passwords",
+    "name": "Weak/common administrator passwords on network shares",
+    "vendor": "Microsoft",
+    "product": "Windows ADMIN$/IPC$ shares",
+    "attacks": [
+      "conficker-2008"
     ]
   },
   {
@@ -208,6 +264,13 @@
     ]
   },
   {
+    "id": "tech-av-patch-management-server-abuse",
+    "name": "Abuse of antivirus patch-management server as a push channel",
+    "attacks": [
+      "dark-seoul-2013"
+    ]
+  },
+  {
     "id": "diginotar-unpatched-dmz-web-servers",
     "name": "Outdated software on DigiNotar public web servers",
     "vendor": "DigiNotar",
@@ -217,10 +280,60 @@
     ]
   },
   {
+    "id": "tech-hardcoded-db-credentials-web-config",
+    "name": "Database credentials stored in clear in web.config on an internet-facing server",
+    "vendor": "DigiNotar",
+    "product": "Main-web / BAPI-db",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "tech-weak-admin-password",
+    "name": "Weak administrator password recoverable from a cached domain hash",
+    "vendor": "DigiNotar",
+    "product": "Windows domain accounts",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "tech-ca-flat-admin-domain-local-logging",
+    "name": "All CA servers in one Windows domain; CA audit logging on the same servers",
+    "vendor": "DigiNotar",
+    "product": "CA servers (Secure-net)",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
+    "id": "tech-dns-cache-poisoning",
+    "name": "DNS cache poisoning / traffic redirection of users to a rogue server (most likely MITM method per Fox-IT)",
+    "vendor": "Various",
+    "product": "ISP DNS resolvers in Iran",
+    "attacks": [
+      "diginotar-2011"
+    ]
+  },
+  {
     "id": "CVE-2017-5638",
     "name": "Apache Struts 2 Jakarta Multipart parser RCE",
     "vendor": "Apache",
     "product": "Struts 2",
+    "attacks": [
+      "equifax-2017"
+    ]
+  },
+  {
+    "id": "tech-plaintext-credentials-file",
+    "name": "Unencrypted database service credentials stored in a file on the web tier",
+    "attacks": [
+      "equifax-2017"
+    ]
+  },
+  {
+    "id": "tech-expired-ssl-inspection-cert",
+    "name": "Expired certificate disabled SSL traffic inspection on the ACIS monitoring device",
     "attacks": [
       "equifax-2017"
     ]
@@ -271,12 +384,47 @@
     ]
   },
   {
+    "id": "tech-wpad-nbns-spoofing",
+    "name": "WPAD / NetBIOS name-resolution spoofing to impersonate the proxy for Windows Update traffic",
+    "vendor": "Microsoft",
+    "product": "Windows auto proxy detection",
+    "attacks": [
+      "flame-2012"
+    ]
+  },
+  {
     "id": "CVE-2025-41450",
     "name": "Danfoss AK-SM 800A 'code of the day' authentication bypass",
     "vendor": "Danfoss",
     "product": "AK-SM 800A",
     "attacks": [
       "france-refrigeration-2026"
+    ]
+  },
+  {
+    "id": "tech-default-or-predictable-credentials",
+    "name": "Default 'admin' account with date-derived or default password on refrigeration controllers (reported)",
+    "vendor": "Danfoss/Copeland/Dixell",
+    "product": "AK-SM800, AK-SC355, XWEB",
+    "attacks": [
+      "france-refrigeration-2026"
+    ]
+  },
+  {
+    "id": "tech-sql-injection-georgian-websites",
+    "name": "SQL-injectable Georgian web sites listed on Russian forums",
+    "product": "Georgian web applications",
+    "attacks": [
+      "georgia-2008"
+    ]
+  },
+  {
+    "id": "tech-office-document-exploit-unspecified",
+    "name": "Unspecified Microsoft Word/PDF document exploit used in spear-phishing",
+    "vendor": "Microsoft / Adobe",
+    "product": "Word, PDF reader",
+    "attacks": [
+      "ghostnet-2009"
     ]
   },
   {
@@ -289,10 +437,36 @@
     ]
   },
   {
+    "id": "tech-wsh-vbs-auto-execution",
+    "name": "Windows Script Host runs .vbs attachments with user privileges and no warning",
+    "vendor": "Microsoft",
+    "product": "Windows Script Host / Outlook",
+    "attacks": [
+      "iloveyou-2000"
+    ]
+  },
+  {
+    "id": "tech-hidden-file-extensions",
+    "name": "Known file extensions hidden by default (LOVE-LETTER-FOR-YOU.TXT.vbs)",
+    "vendor": "Microsoft",
+    "product": "Windows / Outlook attachment display",
+    "attacks": [
+      "iloveyou-2000"
+    ]
+  },
+  {
     "id": "CVE-2015-5374",
     "name": "Siemens SIPROTEC 4 / Compact EN100 DoS",
     "vendor": "Siemens",
     "product": "SIPROTEC 4 and SIPROTEC Compact (EN100 module)",
+    "attacks": [
+      "industroyer-2016"
+    ]
+  },
+  {
+    "id": "tech-unauthenticated-ics-protocols",
+    "name": "Unauthenticated, unencrypted grid protocols (IEC 60870-5-101/104, IEC 61850 MMS, OPC DA)",
+    "product": "Substation automation protocols",
     "attacks": [
       "industroyer-2016"
     ]
@@ -372,6 +546,13 @@
     "product": "VSA (on-premises)",
     "attacks": [
       "kaseya-2021"
+    ]
+  },
+  {
+    "id": "tech-hardcoded-domain-admin-staging",
+    "name": "Domain-admin credentials reused over SMB admin shares for staging",
+    "attacks": [
+      "kudankulam-2019"
     ]
   },
   {
@@ -468,6 +649,15 @@
     ]
   },
   {
+    "id": "tech-iot-firmware-hardcoded-credentials",
+    "name": "Hard-coded Telnet/SSH credentials in IoT firmware that users cannot change",
+    "vendor": "Various (incl. Hangzhou XiongMai components)",
+    "product": "IP cameras, DVRs",
+    "attacks": [
+      "mirai-dyn-2016"
+    ]
+  },
+  {
     "id": "sendmail-debug-1988",
     "name": "sendmail DEBUG mode remote command execution",
     "vendor": "BSD / sendmail",
@@ -522,6 +712,23 @@
     ]
   },
   {
+    "id": "tech-user-executed-email-attachment",
+    "name": "User-executed executable attachment in email, no vulnerability exploited",
+    "vendor": "Microsoft",
+    "product": "Windows / mail clients",
+    "attacks": [
+      "mydoom-2004"
+    ]
+  },
+  {
+    "id": "tech-kazaa-shared-folder",
+    "name": "KaZaA shared-folder copies under innocuous names",
+    "product": "KaZaA P2P client",
+    "attacks": [
+      "mydoom-2004"
+    ]
+  },
+  {
     "id": "medoc-update-server-compromise",
     "name": "Compromised M.E.Doc update infrastructure (unpatched, outdated server software reported)",
     "vendor": "Intellect Service / Linkos Group",
@@ -540,6 +747,24 @@
     ]
   },
   {
+    "id": "tech-it-provider-network-interconnect",
+    "name": "Trusted network interconnect between IT contractors and the Organising Committee",
+    "vendor": "PyeongChang Organising Committee / IT providers",
+    "product": "Contractor-to-OCOG network links",
+    "attacks": [
+      "olympic-destroyer-2018"
+    ]
+  },
+  {
+    "id": "tech-domain-admin-credential-exposure",
+    "name": "Domain administrator and thousands of cached credentials harvestable from workstations",
+    "vendor": "IT Company 1",
+    "product": "Windows domain (Domain 1)",
+    "attacks": [
+      "olympic-destroyer-2018"
+    ]
+  },
+  {
     "id": "CVE-2010-0249",
     "name": "Internet Explorer HTML Object Memory Corruption / use-after-free (Aurora; Advisory 979352, MS10-002)",
     "vendor": "Microsoft",
@@ -554,6 +779,13 @@
     "product": "Source-code management / SCM servers",
     "attacks": [
       "operation-aurora-2009"
+    ]
+  },
+  {
+    "id": "tech-no-mfa-remote-access",
+    "name": "Remote access to the internal network without multi-factor authentication",
+    "attacks": [
+      "opm-2015"
     ]
   },
   {
@@ -600,10 +832,28 @@
     ]
   },
   {
+    "id": "tech-shared-industrial-it-provider",
+    "name": "Third-party industrial IT provider access (hypothesis)",
+    "vendor": "Irisa (per Certfa Lab)",
+    "product": "Provider control panel",
+    "attacks": [
+      "predatory-sparrow-steel-2022"
+    ]
+  },
+  {
     "id": "ronin-validator-key-compromise",
     "name": "Ronin 5-of-9 validator threshold with stale Axie DAO allow-list (design weakness, no CVE)",
     "vendor": "Sky Mavis",
     "product": "Ronin Bridge",
+    "attacks": [
+      "ronin-bridge-2022"
+    ]
+  },
+  {
+    "id": "tech-ronin-axie-dao-allowlist",
+    "name": "Stale Axie DAO allow-list permission letting Sky Mavis obtain a signature from the Axie DAO validator (misconfiguration, no CVE)",
+    "vendor": "Sky Mavis / Axie DAO",
+    "product": "Ronin Bridge validator set",
     "attacks": [
       "ronin-bridge-2022"
     ]
@@ -762,6 +1012,15 @@
     ]
   },
   {
+    "id": "tech-windows-admin-share-propagation",
+    "name": "Remote copy and execution over Admin$ / network shares with administrative credentials",
+    "vendor": "Microsoft",
+    "product": "Windows SMB shares",
+    "attacks": [
+      "shamoon-2012"
+    ]
+  },
+  {
     "id": "CVE-2025-49706",
     "name": "SharePoint spoofing / authentication bypass (ToolShell)",
     "vendor": "Microsoft",
@@ -850,12 +1109,30 @@
     ]
   },
   {
+    "id": "tech-psn-weak-password-protection",
+    "name": "Account passwords stored hashed but without 'appropriate' cryptographic controls (ICO finding, reported)",
+    "vendor": "Sony",
+    "product": "PlayStation Network account database",
+    "attacks": [
+      "sony-psn-2011"
+    ]
+  },
+  {
     "id": "CVE-2002-0649",
     "name": "SQL Server 2000 Resolution Service buffer overflow (MS02-039)",
     "vendor": "Microsoft",
     "product": "SQL Server 2000 / MSDE 2000",
     "attacks": [
       "sql-slammer-2003"
+    ]
+  },
+  {
+    "id": "tech-privileged-account-compromise",
+    "name": "Compromised privileged Intune/Entra administrator account (vector unknown)",
+    "vendor": "Microsoft",
+    "product": "Entra ID / Intune",
+    "attacks": [
+      "stryker-2026"
     ]
   },
   {
@@ -913,6 +1190,13 @@
     ]
   },
   {
+    "id": "tech-third-party-vendor-network-access",
+    "name": "Third-party vendor credential with network reach and no strong authentication or segmentation",
+    "attacks": [
+      "target-2013"
+    ]
+  },
+  {
     "id": "triconex-tricon-3008-firmware-zero-day",
     "name": "Tricon MP 3008 firmware privilege escalation (v10.0-10.4)",
     "vendor": "Schneider Electric",
@@ -939,10 +1223,42 @@
     ]
   },
   {
+    "id": "tech-vpn-without-two-factor",
+    "name": "ICS VPN access from the business network without two-factor authentication (no CVE)",
+    "product": "Utility business-to-ICS VPNs",
+    "attacks": [
+      "ukraine-grid-2015"
+    ]
+  },
+  {
+    "id": "tech-code-signing-cert-impersonation",
+    "name": "Code-signing certificate issued to impersonated company (Hermetica Digital)",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
+    "id": "tech-signed-driver-abuse",
+    "name": "Legitimately signed EaseUS Partition Master driver abused for raw disk access",
+    "vendor": "EaseUS (signed by CHENGDU YIWO Tech)",
+    "product": "Partition Master driver",
+    "attacks": [
+      "ukraine-wipers-2022"
+    ]
+  },
+  {
     "id": "viasat-vpn-misconfiguration",
     "name": "Misconfigured VPN appliance (no CVE disclosed)",
     "vendor": "Viasat / Skylogic",
     "product": "VPN appliance (KA-SAT management)",
+    "attacks": [
+      "viasat-kasat-2022"
+    ]
+  },
+  {
+    "id": "tech-dhcp-nak-release-abuse",
+    "name": "DHCP NAK/DECLINE/RELEASE abuse from authenticated terminals (no CVE)",
+    "product": "KA-SAT DHCP relay/server design",
     "attacks": [
       "viasat-kasat-2022"
     ]

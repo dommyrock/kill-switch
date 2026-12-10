@@ -172,6 +172,18 @@
         "kind": "framework",
         "role": "Modular espionage platform with Lua-scripted logic",
         "mitre_software": "S0143"
+      },
+      {
+        "id": "flame-gadget-munch-snack",
+        "name": "Gadget / Munch / Snack modules",
+        "kind": "other",
+        "role": "Windows Update man-in-the-middle: Munch (fake WPAD/HTTP server), Snack (NBNS listener), Gadget (downloader of the main body)"
+      },
+      {
+        "id": "flame-limbo-frog",
+        "name": "Limbo / Frog modules",
+        "kind": "other",
+        "role": "Create HelpAssistant backdoor accounts on domain machines and infect hosts through them"
       }
     ],
     "vulnerabilities": [
@@ -194,6 +206,13 @@
         "name": "Print Spooler (MS10-061)",
         "vendor": "Microsoft",
         "product": "Windows",
+        "zero_day": false
+      },
+      {
+        "id": "tech-wpad-nbns-spoofing",
+        "name": "WPAD / NetBIOS name-resolution spoofing to impersonate the proxy for Windows Update traffic",
+        "vendor": "Microsoft",
+        "product": "Windows auto proxy detection",
         "zero_day": false
       }
     ],
@@ -296,6 +315,262 @@
     "Start date: Kaspersky says 2010 at the latest; CrySyS file-first-seen data hint at 2007.",
     "Infection count (~1,000) is a vendor telemetry estimate."
   ],
+  "attack_chain": {
+    "summary": "Flame was a ~20 MB modular espionage platform (Lua logic, SQLite storage) that was loaded as an LSA authentication package for persistence and spread inside networks through Stuxnet-era exploits (MS10-061 print spooler, MS10-046 LNK), removable media, network shares and backdoor accounts. Its most unusual vector was an in-network man-in-the-middle against Windows Update: Munch and Snack let an infected host answer WPAD/NBNS queries and serve a fake update whose installer, WuSetupV.exe, was signed with a certificate forged from a Microsoft Terminal Server Licensing CA using a new MD5 chosen-prefix collision. That made even fully patched Windows 7 machines accept the infection. Once resident, Flame profiled the host, harvested admin credentials, recorded audio, screens, keystrokes and Bluetooth neighbours, and uploaded the SQLite-stored loot over SSL to a network of roughly a dozen to 80 C2 domains. How the first host in a network was infected remains unpublished.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Forged Microsoft code-signing certificate via MD5 collision",
+        "description": "Microsoft's Terminal Server licensing enrolment issued certificates that chained to the Microsoft Root without needing access to Microsoft's PKI and were still signed with md5RSA, with predictable serial numbers and validity periods. By predicting the exact content the CA would sign and computing a chosen-prefix collision, the authors obtained a certificate that dropped the critical 'Hydra' extension (hiding CDP, AIA and Hydra data inside the obsolete Issuer Unique Identifier field), so it was valid for code signing on Windows Vista and later as well as older systems. CWI's Marc Stevens identified it as a previously unknown variant of chosen-prefix collision, not his published one. The Gadget downloader had been compiled 27 Dec 2010 and signed on 28 Dec 2010.",
+        "techniques": [
+          "T1588.003",
+          "T1553.002"
+        ],
+        "uses": [
+          "flame-md5-collision-ms-terminal-server-licensing"
+        ],
+        "layer": "pki-trust",
+        "when": "by 2010-12-28",
+        "amplifier": true,
+        "amplifier_note": "A Microsoft-chained signature made the fake update trusted by every supported Windows version, including fully patched ones.",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          5,
+          6,
+          4
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "First host in a target network (vector unpublished)",
+        "description": "No dropper or exploit for the very first infection has been published. Kaspersky said it suspected, but could not confirm, MS10-033, and noted that Gadget only spreads from an already infected machine, so the initial infection could involve zero-days; fully patched Windows 7 hosts were infected over the network by Gadget/Munch, not by this step. The sKyWIper report likewise found no 0-day exploit in the samples it had.",
+        "techniques": [
+          "T1189",
+          "T1566"
+        ],
+        "uses": [],
+        "layer": "endpoint-os",
+        "when": "2010 or earlier to 2012",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "persistence",
+        "title": "mssecmgr.ocx loaded as LSA authentication package",
+        "description": "At start-up mssecmgr.ocx (started via a registry entry or by rundll32 calling DDEnumCallback) is loaded as a Local Security Authority authentication package; advnetcfg.ocx, nteps32.ocx, ccalc32.sys and boot32drv.sys are loaded in a timed sequence from services.exe and winlogon.exe, and the main module is copied to wavsup3.drv. Modules are listed in a Boot_dll_loader configuration section and driven by Lua scripts.",
+        "techniques": [
+          "T1547.002",
+          "T1574"
+        ],
+        "uses": [
+          "flame"
+        ],
+        "layer": "os-kernel",
+        "when": "2010-2012",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "propagation",
+        "title": "Local spread: Stuxnet-era exploits, USB, shares, accounts",
+        "description": "Within a network Flame replicated by the MS10-061 print-spooler flaw (running a MOF file through WMI), remote job tasks and 'net use' shares, and by creating 'HelpAssistant' backdoor accounts on domain controllers (Limbo) and logging into machines with them (Frog). For removable media the Infectmedia module offered autorun.inf (Autorun_infector) and a junction-point/LNK variant (Euphoria); CrySyS saw clear indications of the MS10-046 LNK exploit, although Kaspersky observed these USB modules disabled in the sample configuration.",
+        "techniques": [
+          "T1091",
+          "T1021.002",
+          "T1136.002",
+          "T1047"
+        ],
+        "uses": [
+          "CVE-2010-2729",
+          "CVE-2010-2568",
+          "flame-limbo-frog",
+          "flame"
+        ],
+        "layer": "endpoint-os",
+        "when": "2010-2012",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "propagation",
+        "title": "Fake Windows Update with forged certificate",
+        "description": "An infected host ran Munch, an HTTP server answering /wpad.dat and /view.php, and Snack, which listened for NBNS queries; it announced itself as the proxy for Windows Update via WPAD (victims needed System Proxy set to 'Auto'). Clients then received a fake update, 'Desktop Gadget Platform', delivered in eight CAB files; one carried WuSetupV.exe, a 28 KB program signed with the forged Microsoft certificate, which ran without warnings and fetched the main Flame body through the Gadget plugin. Fully patched Windows 7 machines were infected this way.",
+        "techniques": [
+          "T1557",
+          "T1072",
+          "T1553.002"
+        ],
+        "uses": [
+          "flame-gadget-munch-snack",
+          "tech-wpad-nbns-spoofing",
+          "flame-md5-collision-ms-terminal-server-licensing"
+        ],
+        "layer": "software-supply-chain",
+        "when": "2010-2012",
+        "amplifier": true,
+        "amplifier_note": "Spread to any Windows host that auto-detected its proxy and trusted Microsoft signatures; patching was no defence.",
+        "confidence": "confirmed",
+        "source_refs": [
+          4,
+          5,
+          1
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "discovery",
+        "title": "Host profiling, security-product check, admin-token hunt",
+        "description": "Lua scripts and modules gathered basic host data (basic_info_app.lua), parsed the Security event log, listed files (Weasel, Boost; full directory listings stored in SQLite ~rf*.tmp files) and cruised token objects for Administrators and Domain Admins (CRUISE_CRED.lua), recording hits in the CLAN database. The Security module identified anti-virus and firewall products, and an embedded script queried for processes such as avp.exe, outpost.exe and aupdrun.exe before deploying.",
+        "techniques": [
+          "T1082",
+          "T1083",
+          "T1518.001",
+          "T1134"
+        ],
+        "uses": [
+          "flame"
+        ],
+        "layer": "identity-auth",
+        "when": "2010-2012",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "collection",
+        "title": "Audio, screenshots, keystrokes, network and Bluetooth data",
+        "description": "Microbe recorded audio from available devices; screenshots were taken regularly and whenever applications such as IM clients ran; keystrokes and network traffic were captured, and Beetlejuice enumerated Bluetooth devices around the machine. Everything was compressed and stored in encrypted SQLite databases rather than flat files.",
+        "techniques": [
+          "T1123",
+          "T1113",
+          "T1056.001",
+          "T1040",
+          "T1011.001"
+        ],
+        "uses": [
+          "flame"
+        ],
+        "layer": "endpoint-os",
+        "when": "2010-2012",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "exfiltration",
+        "title": "C2 over SSL to a large domain pool",
+        "description": "The Gator module connected to the C&C when an internet connection was available, downloaded new modules and uploaded collected data over a covert SSL channel on a regular schedule. Kaspersky counted about a dozen domains and estimated around 80 spread across several servers; CrySyS also saw SSH and TLS on ports 80/443.",
+        "techniques": [
+          "T1041",
+          "T1071.001",
+          "T1573"
+        ],
+        "uses": [
+          "flame"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2010-2012",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 9,
+        "tactic": "defense-evasion",
+        "title": "Remote removal via browse32 module",
+        "description": "Flame has no self-destruct timer, but operators can push the 'browse32' module to uninstall it completely. The file's infrastructure notes record that this was sent shortly after exposure; that timing is not taken from the sources read here. Microsoft revoked the three abused CA certificates on 3 June 2012.",
+        "techniques": [
+          "T1070"
+        ],
+        "uses": [
+          "flame"
+        ],
+        "layer": "endpoint-os",
+        "when": "2012-05/06",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          2
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Forged MS certificate + WPAD/NBNS man-in-the-middle",
+        "components": [
+          "flame-md5-collision-ms-terminal-server-licensing",
+          "flame-gadget-munch-snack",
+          "tech-wpad-nbns-spoofing"
+        ],
+        "why_it_worked": "Windows Update traffic was redirectable inside a LAN, but a client would reject an unsigned binary; the MD5-collision certificate removed that barrier on Vista and later, so a single infected host could infect fully patched neighbours without any exploit."
+      },
+      {
+        "name": "Stuxnet-era exploits + domain backdoor accounts + removable media",
+        "components": [
+          "CVE-2010-2729",
+          "CVE-2010-2568",
+          "flame-limbo-frog"
+        ],
+        "why_it_worked": "MS10-061 and MS10-046 covered unpatched hosts, HelpAssistant accounts created with domain rights covered the rest, and USB/autorun modules could cross network boundaries; Flame chose per target through its configuration."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Trusted update channel impersonated",
+        "explanation": "Windows Update is the one path patched machines trust implicitly; abusing it neutralised patching as a defence.",
+        "stages": [
+          1,
+          5
+        ]
+      },
+      {
+        "factor": "MD5 still accepted in a Microsoft CA",
+        "explanation": "The Terminal Server Licensing hierarchy chained to the Microsoft Root, was signed with MD5 and issued certificates with code-signing capability, an oversight Microsoft only fixed after discovery.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Modularity and configuration",
+        "explanation": "About 20 modules selected by Lua scripts and a configuration blob let operators enable only what a target needed (USB spread was off in the analysed sample), which kept the platform quiet for years.",
+        "stages": [
+          3,
+          4,
+          7
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Windows clients auto-detecting proxies (WPAD) and answering NBNS/LLMNR-style name resolution on internal LANs",
+      "MD5-signed certificates in a Microsoft CA hierarchy that chained to the trusted root and was valid for code signing",
+      "Unpatched print-spooler (MS10-061) and LNK (MS10-046) flaws on internal hosts",
+      "Domain-wide admin tokens reachable from workstations; ability to create accounts on domain controllers unnoticed",
+      "Anti-virus not detecting a ~20 MB toolkit for at least two years"
+    ]
+  },
   "sources": [
     {
       "title": "The Flame: Questions and Answers",
@@ -342,13 +617,44 @@
       "supports": [
         "kill_chain.mitre_techniques"
       ]
+    },
+    {
+      "title": "Gadget in the middle: Flame malware spreading vector identified",
+      "publisher": "Kaspersky / Securelist",
+      "url": "https://securelist.com/gadget-in-the-middle-flame-malware-spreading-vector-identified/33081/",
+      "type": "vendor-report",
+      "date": "2012-06-04",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "Flame malware collision attack explained",
+      "publisher": "Microsoft Security Response Center",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained/",
+      "type": "vendor-report",
+      "date": "2012-06-06",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "CWI cryptanalyst discovers new cryptographic attack variant in Flame spy malware",
+      "publisher": "Centrum Wiskunde & Informatica",
+      "url": "https://www.cwi.nl/en/news/2012/cwi-cryptanalist-discovers-new-cryptographic-attack-variant-in-flame-spy-malware/",
+      "type": "academic",
+      "date": "2012-06",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "medium",
     "gaps": [
       "Washington Post attribution article could not be retrieved for this review; attribution from secondary references",
-      "Victim organizations largely unknown"
+      "Victim organizations largely unknown",
+      "Attack chain: the way Flame first reached a target network is unpublished; Kaspersky's MS10-033 suspicion is unconfirmed. Whether USB and exploit-based modules were ever active against real targets is unclear (disabled in the analysed configuration). Exact date of the certificate forgery is bounded only by the 2010-12-28 signing of Gadget."
     ],
     "last_reviewed": "2026-11-30"
   }

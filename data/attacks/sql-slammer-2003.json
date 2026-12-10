@@ -242,6 +242,186 @@
     "Origin unknown; early claims it started in Korea or Asia are unproven.",
     "Economic loss figures are industry estimates without methodology."
   ],
+  "attack_chain": {
+    "summary": "Slammer put a 376-byte exploit for the SQL Server 2000/MSDE Resolution Service stack overflow (CVE-2002-0649, MS02-039, patched six months earlier) into a single spoofable UDP datagram to port 1434. An infected host entered a tight loop that sent that packet to pseudo-random IPs with no handshake or reply wait, so spread was limited only by each host's bandwidth rather than latency (Code Red's limit). Within ~3 minutes the worm hit more than 55 million scans/s and saturated links; its buggy PRNG did not matter because the GetTickCount seed gave enough variety. It had no payload and no persistence, yet the scan load took down routers, ATM networks, airline systems and a 911 centre, and in the US a nuclear plant's process computer network.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "Patched flaw and public exploit research",
+        "description": "The Resolution Service overflow was found by David Litchfield (NGS) in July 2002 and fixed by MS02-039 before public disclosure; Litchfield presented exploit code at Black Hat in 2002. Many vulnerable hosts were MSDE 2000 instances embedded in third-party products whose owners did not know they ran SQL Server, so they were never patched.",
+        "techniques": [
+          "T1588.006"
+        ],
+        "uses": [
+          "CVE-2002-0649"
+        ],
+        "layer": "enterprise-application",
+        "when": "2002-07 to 2003-01",
+        "amplifier": true,
+        "amplifier_note": "Unpatched, hidden MSDE instances in third-party applications formed a large reachable population",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Single UDP packet overflows SQL Resolution Service",
+        "description": "A single 404-byte UDP packet to port 1434 (376 bytes of worm code plus headers) carried a request starting with byte 0x04 that overflowed a stack buffer in the SQL Server 2000 Resolution Service, redirecting execution into the packet payload. No authentication, no reply and no TCP handshake were needed.",
+        "techniques": [
+          "T1190",
+          "T1210"
+        ],
+        "uses": [
+          "sql-slammer",
+          "CVE-2002-0649"
+        ],
+        "layer": "endpoint-os",
+        "when": "2003-01-25 ~05:30 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Resolve APIs and enter scan loop",
+        "description": "The shellcode located the needed functions through the import address table using a 'salt' value that differs by DLL version, then ran a tiny loop that seeds a PRNG with GetTickCount and sends its own payload by UDP to generated addresses. The worm exists only in memory; a restart cleared it, but unpatched hosts were reinfected immediately.",
+        "techniques": [
+          "T1106",
+          "T1620"
+        ],
+        "uses": [
+          "sql-slammer"
+        ],
+        "layer": "endpoint-os",
+        "when": "2003-01-25 ~05:30 UTC",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "propagation",
+        "title": "Bandwidth-limited random scanning",
+        "description": "Because one packet infects and no response is awaited, each host scanned as fast as its link allowed: a 100 Mbps host could emit more than 30,000 scans/s; the largest directly observed rate was 26,000 scans/s and the Internet-wide average ~4,000 per worm early on. The PRNG's flawed constants (cycles of address blocks) biased target selection, but the GetTickCount seed still gave full coverage across many hosts. The infected population doubled in seconds and reached 55+ million scans/s in about three minutes; 74,856 distinct infected IPs were seen in 30 minutes (at least 75,000 hosts).",
+        "techniques": [
+          "T1210",
+          "T1046"
+        ],
+        "uses": [
+          "sql-slammer"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2003-01-25 05:30-05:33 UTC",
+        "amplifier": true,
+        "amplifier_note": "Single-packet UDP scanner removed latency as a constraint; growth was capped only by network bandwidth",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          0
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Self-inflicted denial of service",
+        "description": "The worm had no destructive payload; its harm was scan traffic. Local copies saturated site access links, crashed or disabled database servers, and caused collateral effects on routers and BGP; several sites shut down under load. Reported consequences included Bank of America's ATM network, canceled airline flights, interference with elections, a 911 centre, and the Davis-Besse plant process computer network (NRC IN 2003-14).",
+        "techniques": [
+          "T1498.001",
+          "T1499"
+        ],
+        "uses": [
+          "sql-slammer"
+        ],
+        "layer": "internet-infrastructure",
+        "when": "2003-01-25",
+        "amplifier": true,
+        "amplifier_note": "Saturation of links and routers turned an application-layer worm into an Internet-wide outage, independent of payload",
+        "confidence": "reported",
+        "source_refs": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "defense-evasion",
+        "title": "Response: filter UDP/1434",
+        "description": "Within about an hour many sites filtered UDP destination port 1434 at routers and firewalls. This controlled bandwidth waste but did nothing to limit spread, since almost all susceptible hosts had already been infected before the earliest filters. Filtering was feasible because port 1434 was not used for critical Internet traffic; a worm on DNS or HTTP would not have allowed it.",
+        "techniques": [
+          "T1562"
+        ],
+        "layer": "network-edge",
+        "when": "2003-01-25, within about an hour",
+        "confidence": "confirmed",
+        "source_refs": [
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Unauthenticated UDP overflow + stateless random scanning",
+        "components": [
+          "CVE-2002-0649",
+          "sql-slammer"
+        ],
+        "why_it_worked": "The vulnerable service accepted unauthenticated single datagrams, so the exploit and the scanner were the same packet. With no handshake, scans were bandwidth-limited rather than latency-limited, which made it roughly two orders of magnitude faster than Code Red."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Single-packet UDP exploit",
+        "explanation": "Infection needed one 376-byte payload with no reply, so growth was bounded by bandwidth; 55+ million scans/s within 3 minutes.",
+        "stages": [
+          2,
+          4
+        ]
+      },
+      {
+        "factor": "Unpatched and unknown MSDE/SQL Server instances",
+        "explanation": "MS02-039 had been available six months, but embedded MSDE copies in third-party products were invisible to patch programmes.",
+        "stages": [
+          1
+        ]
+      },
+      {
+        "factor": "Internet-exposed UDP/1434",
+        "explanation": "SQL Server Resolution Service was reachable from the Internet on many networks that should have filtered it.",
+        "stages": [
+          2,
+          4
+        ]
+      },
+      {
+        "factor": "Fragile shared infrastructure",
+        "explanation": "Scan floods saturated routers and access links, collapsing services (ATMs, airline check-in, 911, plant networks) that never ran SQL Server themselves.",
+        "stages": [
+          5
+        ]
+      },
+      {
+        "factor": "Speed beyond human response",
+        "explanation": "Nearly all susceptible hosts were infected before any filters could be deployed.",
+        "stages": [
+          6
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MS02-039 not applied; no inventory of embedded MSDE instances",
+      "UDP/1434 not blocked at network perimeters",
+      "SQL Server reachable from the Internet or from untrusted networks",
+      "Critical plant/ATM/911 networks sharing paths with corporate networks and lacking congestion isolation"
+    ]
+  },
   "sources": [
     {
       "title": "The Spread of the Sapphire/Slammer Worm",
@@ -313,7 +493,9 @@
     "confidence": "high",
     "gaps": [
       "Economic loss is industry estimate only.",
-      "Full NRC notice text not machine-read (PDF); Davis-Besse details from NRC press release summaries and press."
+      "Full NRC notice text not machine-read (PDF); Davis-Besse details from NRC press release summaries and press.",
+      "Attack chain: author and exact release method unknown (not covered by sources opened); chain stops at the worm's own mechanics",
+      "Attack chain: IEEE S&P paper read via local text extraction; the Davis-Besse, ATM and Bellevue 911 consequence details rely on already-listed secondary sources not re-read for this chain"
     ],
     "last_reviewed": "2026-11-30"
   }

@@ -125,6 +125,13 @@
         "vendor": "Sony",
         "product": "PlayStation Network",
         "zero_day": false
+      },
+      {
+        "id": "tech-psn-weak-password-protection",
+        "name": "Account passwords stored hashed but without 'appropriate' cryptographic controls (ICO finding, reported)",
+        "vendor": "Sony",
+        "product": "PlayStation Network account database",
+        "zero_day": false
       }
     ],
     "infrastructure_notes": "Sony engaged Guidance Software, Protiviti and Data Forte for forensics. Occurred in the wake of Anonymous 'OpSony' DDoS attacks (early April 2011) over Sony's lawsuit against PS3 jailbreaker George Hotz."
@@ -222,6 +229,135 @@
     "Whether credit card data was actually stolen was never confirmed; Sony said card data was encrypted.",
     "Total economic cost beyond Sony's ¥14bn forecast is uncertain."
   ],
+  "attack_chain": {
+    "summary": "The technical record of the PlayStation Network breach is thin: Sony never published how the intruder got in. Sony told Congress the four servers it took offline on 19 April were only 'the first entry point' the hacker may have used, the UK ICO later concluded the attackers probably exploited a vulnerability and that Sony had failed to keep the platform up with technical developments, and Sony insisted its Apache servers were fully patched behind several layers of firewalls. Between 17 and 19 April 2011 an unauthorised party obtained account data for about 77 million PSN/Qriocity accounts (names, addresses, birth dates, login credentials, possibly purchase history and encrypted card numbers) and a related intrusion at Sony Online Entertainment exposed about 24.6 million more, where a file named 'Anonymous' containing 'We are Legion' was left. Sony shut the network down on 20 April and rebuilt it, restoring services from mid-May. Stages 1-2 are inference from regulator and testimony statements, not published forensics.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "initial-access",
+        "title": "Exploitation of a vulnerability in the PSN server estate",
+        "description": "Sony said the intrusion took place between 17 and 19 April 2011. At the June 2011 House hearing Tim Schaaff said the four servers taken offline on 19 April were 'just the first entry point that the hacker may have used', while rejecting reports that its Apache servers were unpatched ('fully up to date, fully patched') and citing several layers of firewalls. The UK ICO later found the attackers probably exploited a vulnerability and that Sony 'failed to ensure that the Network Platform service provider kept up with technical developments'. The vulnerable component and the technique are not public; early April DDoS attacks (OpSony) preceded the intrusion but any link is unproven.",
+        "techniques": [
+          "T1190"
+        ],
+        "uses": [
+          "psn-unpatched-server-software"
+        ],
+        "layer": "web-application",
+        "when": "2011-04-17",
+        "confidence": "assessed",
+        "source_refs": [
+          4,
+          5,
+          0
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "lateral-movement",
+        "title": "Pivot from the entry servers to account data (undocumented)",
+        "description": "The path from the first entry servers to the databases holding account records has not been published. Sony said an 'unauthorized person' had obtained account data and that forensic teams (Guidance Software, Protiviti and Data Forte were named) needed several days after 19 April to establish the scope; by 25 April they confirmed which personal data had been accessed.",
+        "techniques": [
+          "T1021",
+          "T1078"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "2011-04-17 to 2011-04-19",
+        "confidence": "assessed",
+        "source_refs": [
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "exfiltration",
+        "title": "Account data on ~77 million PSN/Qriocity users taken",
+        "description": "Sony said the intruder obtained name, address, country, e-mail, birth date, PSN/Qriocity login and password and online ID, and possibly profile data, purchase history, billing address and password security answers. Passwords were hashed with a cryptographic function rather than stored in clear text; the ICO later said Sony lacked 'appropriate' cryptographic controls for passwords and stored excessive data. Sony said stored card numbers were encrypted, found no evidence that card data was taken, but could not rule it out.",
+        "techniques": [
+          "T1041",
+          "T1005",
+          "T1555"
+        ],
+        "uses": [
+          "tech-psn-weak-password-protection"
+        ],
+        "layer": "database-data-store",
+        "when": "2011-04-17 to 2011-04-19",
+        "amplifier": true,
+        "amplifier_note": "A single centralised account store for about 77 million users, with excessive data retention, meant one intrusion exposed the entire customer base.",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          2,
+          5
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "exfiltration",
+        "title": "Related intrusion at Sony Online Entertainment",
+        "description": "On 2 May 2011 Sony disclosed a related breach at Sony Online Entertainment, which exposed about 24.6 million accounts (and 12,700 card numbers, later revised to 900 still valid). Sony told Congress the intruders had planted a file named 'Anonymous' with the words 'We are Legion' on an SOE server; Sony's press release linked an April 16 attack on PSN to the May 2 SOE attack, but nobody has been identified as responsible.",
+        "techniques": [
+          "T1005",
+          "T1491"
+        ],
+        "uses": [],
+        "layer": "database-data-store",
+        "when": "2011-04-16 to 2011-05-02",
+        "confidence": "reported",
+        "source_refs": [
+          3,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "impact",
+        "title": "Network shut down for about three weeks and rebuilt",
+        "description": "Sony learned of the intrusion on 19 April, took PlayStation Network and Qriocity offline on 20 April, hired outside forensic experts and rebuilt the infrastructure with additional firewalls, intrusion detection and encryption. It disclosed the data compromise on 26 April, a week after detection, and began phased restoration on 14 May; Sony's costs are put at about ¥14 billion (existing record).",
+        "techniques": [
+          "T1489",
+          "T1499"
+        ],
+        "uses": [],
+        "layer": "web-application",
+        "when": "2011-04-19 to 2011-05-14",
+        "confidence": "reported",
+        "source_refs": [
+          0,
+          3,
+          2
+        ]
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Centralised store of tens of millions of accounts",
+        "explanation": "PSN/Qriocity held names, addresses, birth dates and credentials for about 77 million users in one environment, so one intrusion exposed all of them; excessive retention (ICO) enlarged the data set.",
+        "stages": [
+          3,
+          4
+        ]
+      },
+      {
+        "factor": "Delayed disclosure",
+        "explanation": "Sony took the network down on 20 April but told customers about the data compromise only on 26 April, leaving users without warning to change reused passwords.",
+        "stages": [
+          5
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "Platform software not kept in step with technical developments (ICO finding; disputed by Sony, which said its Apache servers were fully patched)",
+      "Insufficient cryptographic protection of stored account passwords (ICO finding, reported)",
+      "Excess personal data retained",
+      "Insufficient detection of intrusions and unusual activity patterns (Sony's remediation list added intrusion detection and additional firewalls)",
+      "Slow customer notification after detection"
+    ]
+  },
   "sources": [
     {
       "title": "Update on PlayStation Network and Qriocity",
@@ -256,6 +392,36 @@
         "response.policy_changes",
         "timeline"
       ]
+    },
+    {
+      "title": "Sony's Response to the U.S. House of Representatives",
+      "publisher": "PlayStation Blog (Sony)",
+      "url": "https://blog.playstation.com/2011/05/04/sonys-response-to-the-u-s-house-of-representatives/",
+      "type": "company-disclosure",
+      "date": "2011-05-04",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "House Energy and Commerce hearing, 2 June 2011: testimony of Tim Schaaff (Sony) and Jeanette Fitzgerald (Epsilon)",
+      "publisher": "US Government Publishing Office",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-112hhrg71258/html/CHRG-112hhrg71258.htm",
+      "type": "government",
+      "date": "2011-06-02",
+      "supports": [
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "ICO fines Sony £250,000 over security failings that exposed millions of UK customers' personal data",
+      "publisher": "Pinsent Masons / Out-Law",
+      "url": "https://www.pinsentmasons.com/out-law/news/ico-fines-sony-250000-over-security-failings-that-exposed-millions-of-uk-customers-personal-data",
+      "type": "journalism",
+      "date": "2013-01-24",
+      "supports": [
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -263,7 +429,8 @@
     "gaps": [
       "Technical intrusion details never published",
       "No attribution",
-      "ICO notice could not be retrieved directly; fine figure from secondary sources"
+      "ICO notice could not be retrieved directly; fine figure from secondary sources",
+      "Attack chain: Sony never published the intrusion vector, vulnerable component or lateral-movement path; the ICO monetary penalty notice itself was not opened (findings via a law-firm news report). Stages 1-2 are assessed from testimony and regulator findings. Sony's statement that its Apache servers were fully patched conflicts with the existing 'unpatched server software' vulnerability entry."
     ],
     "last_reviewed": "2026-11-30"
   }

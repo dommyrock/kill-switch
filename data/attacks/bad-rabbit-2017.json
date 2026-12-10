@@ -1,74 +1,218 @@
 {
   "id": "bad-rabbit-2017",
   "name": "Bad Rabbit",
-  "aliases": ["BadRabbit", "Diskcoder.D (ESET)", "Win32/Diskcoder.D"],
+  "aliases": [
+    "BadRabbit",
+    "Diskcoder.D (ESET)",
+    "Win32/Diskcoder.D"
+  ],
   "summary": "On 24 October 2017 a ransomware outbreak spread through drive-by downloads on compromised Russian and Ukrainian news websites that offered a fake Adobe Flash installer. Once run, Bad Rabbit used a modified EternalRomance exploit, Mimikatz-style credential theft and SMB brute-forcing to spread internally, then encrypted files and the disk with abused DiskCryptor code, demanding 0.05 BTC. Victims included the Interfax and Fontanka media outlets in Russia and the Kyiv Metro, Odesa International Airport and the Ministry of Infrastructure in Ukraine.",
   "why_it_matters": "A smaller, more targeted follow-on to NotPetya by the same operators that showed the code base being iterated (ESET: 'Not-Petya is back with improved ransomware'). Unlike NotPetya, decryption was possible with the key, and the use of watering holes rather than a supply chain kept it largely contained to Russia and Ukraine, illustrating deliberate control over blast radius.",
-  "dates": {"start": "2017-10-24", "end": "2017-10-25", "discovered": "2017-10-24", "disclosed": "2017-10-24", "precision": "day"},
-  "categories": ["ransomware", "worm"],
+  "dates": {
+    "start": "2017-10-24",
+    "end": "2017-10-25",
+    "discovered": "2017-10-24",
+    "disclosed": "2017-10-24",
+    "precision": "day"
+  },
+  "categories": [
+    "ransomware",
+    "worm"
+  ],
   "attribution": {
     "actors": [
-      {"id": "sandworm", "name": "Sandworm Team", "aliases": ["Telebots", "Voodoo Bear"], "type": "nation-state", "sponsor_country": "RU", "unit": "GRU Unit 74455", "mitre_group": "G0034"}
+      {
+        "id": "sandworm",
+        "name": "Sandworm Team",
+        "aliases": [
+          "Telebots",
+          "Voodoo Bear"
+        ],
+        "type": "nation-state",
+        "sponsor_country": "RU",
+        "unit": "GRU Unit 74455",
+        "mitre_group": "G0034"
+      }
     ],
     "confidence": "high",
-    "attributed_by": ["UK NCSC (Oct 2018 list of GRU operations)", "ESET (code links to NotPetya / TeleBots)", "Kaspersky (ExPetr code similarity)", "Cisco Talos (code overlap with Nyetya)"],
-    "motive": ["geopolitical", "unknown"],
+    "attributed_by": [
+      "UK NCSC (Oct 2018 list of GRU operations)",
+      "ESET (code links to NotPetya / TeleBots)",
+      "Kaspersky (ExPetr code similarity)",
+      "Cisco Talos (code overlap with Nyetya)"
+    ],
+    "motive": [
+      "geopolitical",
+      "unknown"
+    ],
     "notes": "Kaspersky found the same hashing routine and code similarities with ExPetr/NotPetya and the same set of compromised domains used since 2017. The UK NCSC's October 2018 exposure of 'reckless' GRU operations listed BadRabbit. Unlike NotPetya, files could be decrypted with the correct key."
   },
   "geography": {
-    "origin_countries": ["RU"],
+    "origin_countries": [
+      "RU"
+    ],
     "target_countries": [
-      {"country": "RU", "role": "primary", "note": "Most victims (ESET ~65%; Kaspersky 'mostly Russia'); Interfax, Fontanka.ru."},
-      {"country": "UA", "role": "primary", "note": "Kyiv Metro payment system, Odesa airport, Ministry of Infrastructure."},
-      {"country": "BG", "role": "collateral", "note": "ESET telemetry."},
-      {"country": "TR", "role": "collateral", "note": "ESET/Kaspersky telemetry."},
-      {"country": "DE", "role": "collateral", "note": "Kaspersky telemetry."},
-      {"country": "JP", "role": "collateral", "note": "ESET telemetry."}
+      {
+        "country": "RU",
+        "role": "primary",
+        "note": "Most victims (ESET ~65%; Kaspersky 'mostly Russia'); Interfax, Fontanka.ru."
+      },
+      {
+        "country": "UA",
+        "role": "primary",
+        "note": "Kyiv Metro payment system, Odesa airport, Ministry of Infrastructure."
+      },
+      {
+        "country": "BG",
+        "role": "collateral",
+        "note": "ESET telemetry."
+      },
+      {
+        "country": "TR",
+        "role": "collateral",
+        "note": "ESET/Kaspersky telemetry."
+      },
+      {
+        "country": "DE",
+        "role": "collateral",
+        "note": "Kaspersky telemetry."
+      },
+      {
+        "country": "JP",
+        "role": "collateral",
+        "note": "ESET telemetry."
+      }
     ],
     "countries_affected_count": 6,
     "global": false
   },
   "targets": {
-    "sectors": ["media-entertainment", "transportation-aviation", "transportation-rail", "government"],
+    "sectors": [
+      "media-entertainment",
+      "transportation-aviation",
+      "transportation-rail",
+      "government"
+    ],
     "organizations": [
-      {"name": "Interfax", "country": "RU", "sector": "media-entertainment", "impact": "Servers encrypted; news agency publishing disrupted."},
-      {"name": "Fontanka.ru", "country": "RU", "sector": "media-entertainment", "impact": "Infected."},
-      {"name": "Kyiv Metro", "country": "UA", "sector": "transportation-rail", "impact": "Card payment system disrupted."},
-      {"name": "Odesa International Airport", "country": "UA", "sector": "transportation-aviation", "impact": "IT systems hit; flight delays and manual processing."},
-      {"name": "Ministry of Infrastructure of Ukraine", "country": "UA", "sector": "government", "impact": "Infected."}
+      {
+        "name": "Interfax",
+        "country": "RU",
+        "sector": "media-entertainment",
+        "impact": "Servers encrypted; news agency publishing disrupted."
+      },
+      {
+        "name": "Fontanka.ru",
+        "country": "RU",
+        "sector": "media-entertainment",
+        "impact": "Infected."
+      },
+      {
+        "name": "Kyiv Metro",
+        "country": "UA",
+        "sector": "transportation-rail",
+        "impact": "Card payment system disrupted."
+      },
+      {
+        "name": "Odesa International Airport",
+        "country": "UA",
+        "sector": "transportation-aviation",
+        "impact": "IT systems hit; flight delays and manual processing."
+      },
+      {
+        "name": "Ministry of Infrastructure of Ukraine",
+        "country": "UA",
+        "sector": "government",
+        "impact": "Infected."
+      }
     ],
     "critical_infrastructure": true
   },
-  "layers": ["web-application", "human", "endpoint-os", "identity-auth", "boot"],
+  "layers": [
+    "web-application",
+    "human",
+    "endpoint-os",
+    "identity-auth",
+    "boot"
+  ],
   "kill_chain": {
-    "initial_access": ["Watering-hole: compromised news/media sites injected JavaScript redirecting selected visitors to a fake Adobe Flash update (install_flash_player.exe) requiring manual execution"],
+    "initial_access": [
+      "Watering-hole: compromised news/media sites injected JavaScript redirecting selected visitors to a fake Adobe Flash update (install_flash_player.exe) requiring manual execution"
+    ],
     "propagation": [
       "Mimikatz-derived credential dumping",
       "SMB brute force with a hard-coded list of usernames/passwords",
       "Modified EternalRomance (CVE-2017-0145) exploit",
       "Remote execution via SMB/WMI to network shares"
     ],
-    "persistence": ["Scheduled tasks named after Game of Thrones dragons (drogon, rhaegal, viserion) to reboot and run encryption"],
+    "persistence": [
+      "Scheduled tasks named after Game of Thrones dragons (drogon, rhaegal, viserion) to reboot and run encryption"
+    ],
     "payload_effect": [
       "File encryption plus full-disk encryption using the legitimate DiskCryptor driver (dispci.exe)",
       "Custom bootloader displaying ransom note demanding 0.05 BTC (~US$280 at the time)"
     ],
-    "mitre_techniques": ["T1189", "T1204.002", "T1003.001", "T1110.003", "T1210", "T1021.002", "T1053.005", "T1486", "T1561.002", "T1036.005", "T1529", "T1047"]
+    "mitre_techniques": [
+      "T1189",
+      "T1204.002",
+      "T1003.001",
+      "T1110.003",
+      "T1210",
+      "T1021.002",
+      "T1053.005",
+      "T1486",
+      "T1561.002",
+      "T1036.005",
+      "T1529",
+      "T1047"
+    ]
   },
   "tooling": {
     "malware": [
-      {"id": "bad-rabbit", "name": "Bad Rabbit", "kind": "ransomware", "role": "Ransomware dropper and worm", "mitre_software": "S0606"},
-      {"id": "eternalromance", "name": "EternalRomance (modified)", "kind": "exploit", "role": "SMBv1 propagation (leaked NSA tool)"},
-      {"id": "mimikatz", "name": "Mimikatz (derivative)", "kind": "credential-stealer", "role": "Credential theft for lateral movement", "mitre_software": "S0002"},
-      {"id": "diskcryptor", "name": "DiskCryptor", "kind": "legit-tool-abused", "role": "Full-disk encryption"}
+      {
+        "id": "bad-rabbit",
+        "name": "Bad Rabbit",
+        "kind": "ransomware",
+        "role": "Ransomware dropper and worm",
+        "mitre_software": "S0606"
+      },
+      {
+        "id": "eternalromance",
+        "name": "EternalRomance (modified)",
+        "kind": "exploit",
+        "role": "SMBv1 propagation (leaked NSA tool)"
+      },
+      {
+        "id": "mimikatz",
+        "name": "Mimikatz (derivative)",
+        "kind": "credential-stealer",
+        "role": "Credential theft for lateral movement",
+        "mitre_software": "S0002"
+      },
+      {
+        "id": "diskcryptor",
+        "name": "DiskCryptor",
+        "kind": "legit-tool-abused",
+        "role": "Full-disk encryption"
+      }
     ],
     "vulnerabilities": [
-      {"id": "CVE-2017-0145", "name": "EternalRomance (MS17-010)", "vendor": "Microsoft", "product": "Windows SMBv1", "zero_day": false}
+      {
+        "id": "CVE-2017-0145",
+        "name": "EternalRomance (MS17-010)",
+        "vendor": "Microsoft",
+        "product": "Windows SMBv1",
+        "zero_day": false
+      }
     ],
     "infrastructure_notes": "Payload hosted at 1dnscontrol[.]com; a network of compromised websites (several also used in earlier 2017 campaigns) served the injected redirect script and profiled visitors before serving the dropper."
   },
   "impact": {
-    "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public loss estimate found."},
+    "economic_loss_usd": {
+      "low": null,
+      "high": null,
+      "best_estimate": null,
+      "basis": "No public loss estimate found."
+    },
     "ransom_paid_usd": null,
     "stolen_usd": null,
     "systems_affected": null,
@@ -85,24 +229,53 @@
     ]
   },
   "severity": {
-    "dimensions": {"economic": 1, "physical": 0, "scale": 2, "societal": 1, "strategic": 2, "novelty": 2},
+    "dimensions": {
+      "economic": 1,
+      "physical": 0,
+      "scale": 2,
+      "societal": 1,
+      "strategic": 2,
+      "novelty": 2
+    },
     "rationale": "Economic 1: no public loss figures; likely limited. Physical 0. Scale 2: ~200 organisations mainly in two countries. Societal 1: transport payment and airport disruption briefly. Strategic 2: folded into the 2018 UK GRU exposure. Novelty 2: reused NotPetya code with watering-hole delivery and an abused legitimate disk encryptor."
   },
   "response": {
     "indictments": [],
     "sanctions": [],
-    "policy_changes": ["Included in the UK's October 2018 public attribution of GRU cyber operations."],
+    "policy_changes": [
+      "Included in the UK's October 2018 public attribution of GRU cyber operations."
+    ],
     "takedowns": []
   },
   "timeline": [
-    {"date": "2017-10-24", "event": "Outbreak begins mid-day; Interfax, Fontanka, Kyiv Metro and Odesa airport report incidents; CERT-UA warns of a new wave."},
-    {"date": "2017-10-24", "event": "ESET, Kaspersky and Talos publish analyses noting NotPetya similarities."},
-    {"date": "2017-10-25", "event": "Distribution sites taken offline; spread stops."},
-    {"date": "2018-10-04", "event": "UK NCSC lists BadRabbit among GRU-attributed operations."}
+    {
+      "date": "2017-10-24",
+      "event": "Outbreak begins mid-day; Interfax, Fontanka, Kyiv Metro and Odesa airport report incidents; CERT-UA warns of a new wave."
+    },
+    {
+      "date": "2017-10-24",
+      "event": "ESET, Kaspersky and Talos publish analyses noting NotPetya similarities."
+    },
+    {
+      "date": "2017-10-25",
+      "event": "Distribution sites taken offline; spread stops."
+    },
+    {
+      "date": "2018-10-04",
+      "event": "UK NCSC lists BadRabbit among GRU-attributed operations."
+    }
   ],
   "relations": [
-    {"target": "notpetya-2017", "type": "code-lineage", "note": "Shares code and hashing routine with NotPetya; ESET calls it 'Not-Petya is back with improved ransomware'."},
-    {"target": "shadow-brokers-2016", "type": "enabled-by", "note": "Used a modified EternalRomance leaked by the Shadow Brokers."}
+    {
+      "target": "notpetya-2017",
+      "type": "code-lineage",
+      "note": "Shares code and hashing routine with NotPetya; ESET calls it 'Not-Petya is back with improved ransomware'."
+    },
+    {
+      "target": "shadow-brokers-2016",
+      "type": "enabled-by",
+      "note": "Used a modified EternalRomance leaked by the Shadow Brokers."
+    }
   ],
   "notable_facts": [
     "Scheduled tasks were named after Daenerys Targaryen's dragons from Game of Thrones.",
@@ -113,15 +286,306 @@
     "Motive unclear: possible disruption, cover for other activity, or testing."
   ],
   "sources": [
-    {"title": "Bad Rabbit: Not-Petya is back with improved ransomware", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2017/10/24/bad-rabbit-not-petya-back/", "type": "vendor-report", "date": "2017-10-24", "supports": ["attribution", "geography", "kill_chain"]},
-    {"title": "Threat Spotlight: Follow the Bad Rabbit", "publisher": "Cisco Talos", "url": "https://blog.talosintelligence.com/2017/10/bad-rabbit.html", "type": "vendor-report", "date": "2017-10-24", "supports": ["kill_chain", "tooling"]},
-    {"title": "Bad Rabbit ransomware", "publisher": "Kaspersky Securelist", "url": "https://securelist.com/bad-rabbit-ransomware/82851/", "type": "vendor-report", "date": "2017-10-24", "supports": ["impact.organizations_affected", "geography", "attribution"]},
-    {"title": "'Bad Rabbit' ransomware strikes Ukraine and Russia", "publisher": "BBC News", "url": "https://www.bbc.com/news/technology-41740768", "type": "journalism", "date": "2017-10-24", "supports": ["targets.organizations"]},
-    {"title": "Bad Rabbit, Software S0606", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0606/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
+    {
+      "title": "Bad Rabbit: Not-Petya is back with improved ransomware",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.welivesecurity.com/2017/10/24/bad-rabbit-not-petya-back/",
+      "type": "vendor-report",
+      "date": "2017-10-24",
+      "supports": [
+        "attribution",
+        "geography",
+        "kill_chain"
+      ]
+    },
+    {
+      "title": "Threat Spotlight: Follow the Bad Rabbit",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/2017/10/bad-rabbit.html",
+      "type": "vendor-report",
+      "date": "2017-10-24",
+      "supports": [
+        "kill_chain",
+        "tooling"
+      ]
+    },
+    {
+      "title": "Bad Rabbit ransomware",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/bad-rabbit-ransomware/82851/",
+      "type": "vendor-report",
+      "date": "2017-10-24",
+      "supports": [
+        "impact.organizations_affected",
+        "geography",
+        "attribution"
+      ]
+    },
+    {
+      "title": "'Bad Rabbit' ransomware strikes Ukraine and Russia",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/technology-41740768",
+      "type": "journalism",
+      "date": "2017-10-24",
+      "supports": [
+        "targets.organizations"
+      ]
+    },
+    {
+      "title": "Bad Rabbit, Software S0606",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0606/",
+      "type": "standards-body",
+      "supports": [
+        "kill_chain.mitre_techniques"
+      ]
+    }
   ],
   "data_quality": {
     "confidence": "medium",
-    "gaps": ["UK NCSC Oct 2018 statement page has been removed from ncsc.gov.uk and could not be re-opened.", "No loss figures."],
+    "gaps": [
+      "UK NCSC Oct 2018 statement page has been removed from ncsc.gov.uk and could not be re-opened.",
+      "No loss figures.",
+      "How the news sites were compromised is not published.",
+      "ESET speculates (unconfirmed) that attackers may already have been inside some target networks and used the watering hole as a decoy.",
+      "Kaspersky KSN showed almost 200 targets mostly in Russia, ESET telemetry 65% Russia, so Ukrainian prominence reflects high-profile victims rather than volume."
+    ],
     "last_reviewed": "2026-11-30"
+  },
+  "attack_chain": {
+    "summary": "Operators compromised popular Russian-language news sites and injected JavaScript that profiled visitors and, for selected ones, showed a fake Flash Player update. The user-run dropper installed infpub.dat, which spread through SMB by Mimikatz-harvested credentials, a hard-coded password list, and the leaked NSA EternalRomance exploit (not EternalBlue). A scheduled task then ran dispci.exe, built on DiskCryptor, to encrypt files and disk partitions and replace the bootloader with a ransom screen. It is a modified Diskcoder.C (NotPetya family) with a different spreading method.",
+    "stages": [
+      {
+        "seq": 1,
+        "tactic": "resource-development",
+        "title": "News and media sites compromised, JS injected",
+        "description": "Popular sites were compromised and JavaScript was injected into their HTML or .js files. Payload hosted at 1dnscontrol[.]com; Talos saw compromised sites in Russia, Bulgaria and Turkey. How the sites were breached is not published.",
+        "techniques": [
+          "T1584.006",
+          "T1189"
+        ],
+        "layer": "web-application",
+        "when": "before 2017-10-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 2,
+        "tactic": "initial-access",
+        "title": "Drive-by profile and fake Flash update",
+        "description": "The injected script sent the visitor's user agent, referrer, cookie and domain to 185.149.120.3, and server-side logic decided whether to add a fake Adobe Flash Player update pop-up. No exploit was used; the visitor had to click Install and download install_flash_player.exe from 1dnscontrol[.]com/flash_install.php.",
+        "techniques": [
+          "T1189",
+          "T1036",
+          "T1204.002"
+        ],
+        "uses": [
+          "bad-rabbit"
+        ],
+        "layer": "web-application",
+        "when": "2017-10-24 mid-day",
+        "amplifier": true,
+        "amplifier_note": "The profiling step let the operators select targets, and ESET telemetry shows ~65% Russia, ~12% Ukraine.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "seq": 3,
+        "tactic": "execution",
+        "title": "Dropper installs infpub.dat via UAC prompt",
+        "description": "The dropper requested admin rights through a normal UAC prompt, saved a malicious DLL as C:\\Windows\\infpub.dat and ran it with rundll32. The DLL carries the worm functions and installs the encryptor dispci.exe into C:\\Windows.",
+        "techniques": [
+          "T1218.011",
+          "T1548.002"
+        ],
+        "uses": [
+          "bad-rabbit"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-10-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0
+        ]
+      },
+      {
+        "seq": 4,
+        "tactic": "credential-access",
+        "title": "Mimikatz-style dumping and hard-coded passwords",
+        "description": "ESET and Talos report Mimikatz-like tooling harvesting credentials from memory, plus a built-in list of common username/password pairs tried over NTLM. (Kaspersky's write-up describes the hard-coded list and does not mention Mimikatz.)",
+        "techniques": [
+          "T1003.001",
+          "T1110.001"
+        ],
+        "uses": [
+          "mimikatz",
+          "bad-rabbit"
+        ],
+        "layer": "identity-auth",
+        "when": "2017-10-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 5,
+        "tactic": "lateral-movement",
+        "title": "SMB share scan and remote service/WMI execution",
+        "description": "The worm scans the internal network for open SMB shares and, where credentials work, copies infpub.dat over SMB and starts it through the Service Control Manager (svcctl), WMI and rundll32. Targets are chosen from pseudo-random IPs in the local range.",
+        "techniques": [
+          "T1135",
+          "T1021.002",
+          "T1569.002",
+          "T1047"
+        ],
+        "uses": [
+          "bad-rabbit"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-10-24",
+        "amplifier": true,
+        "amplifier_note": "Shared local-admin passwords and weak common passwords made credential-based spread work even on patched hosts.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 6,
+        "tactic": "propagation",
+        "title": "EternalRomance (MS17-010) against unpatched hosts",
+        "description": "An update to ESET's post and Talos confirm a modified EternalRomance exploit (CVE-2017-0145, SMBv1 transaction handling) writes to kernel memory to enable remote service execution on hosts credentials did not cover. No EternalBlue was found. ESET noted that installing the MS17-010 patch stopped further spread over IPC shares.",
+        "techniques": [
+          "T1210"
+        ],
+        "uses": [
+          "eternalromance",
+          "CVE-2017-0145"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-10-24",
+        "amplifier": true,
+        "amplifier_note": "Combined with the credential routes, almost no Windows host in a flat network was out of reach.",
+        "confidence": "confirmed",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      {
+        "seq": 7,
+        "tactic": "persistence",
+        "title": "Scheduled tasks start the encryptor and the reboot",
+        "description": "Tasks named after Game of Thrones dragons ran dispci.exe via the infpub.dat DLL; a second task scheduled a reboot to boot into the locked bootloader.",
+        "techniques": [
+          "T1053.005"
+        ],
+        "uses": [
+          "bad-rabbit"
+        ],
+        "layer": "endpoint-os",
+        "when": "2017-10-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          1,
+          2
+        ]
+      },
+      {
+        "seq": 8,
+        "tactic": "impact",
+        "title": "DiskCryptor full-disk encryption and file encryption",
+        "description": "dispci.exe checks running processes against embedded hashes (including several McAfee processes), installs DiskCryptor's driver (dcrypt.sys), encrypts partitions with AES-XTS using a 32-character password from CryptGenRandom, and installs a modified bootloader showing the ransom message. Files matching an extension list are encrypted with AES-128-CBC, keys wrapped with a hard-coded RSA-2048 public key. Shadow copies are not deleted. Ransom: 0.05 BTC via Tor site.",
+        "techniques": [
+          "T1486",
+          "T1561.002",
+          "T1542.003"
+        ],
+        "uses": [
+          "diskcryptor",
+          "bad-rabbit"
+        ],
+        "layer": "boot",
+        "when": "2017-10-24",
+        "confidence": "confirmed",
+        "source_refs": [
+          2,
+          0,
+          1
+        ]
+      }
+    ],
+    "exploit_combos": [
+      {
+        "name": "Stolen credentials + hard-coded passwords + EternalRomance",
+        "components": [
+          "mimikatz",
+          "eternalromance",
+          "bad-rabbit"
+        ],
+        "why_it_worked": "Credential reuse covered patched hosts via SMB/WMI/svcctl; EternalRomance covered hosts where harvested credentials failed. Together any reachable Windows host on a flat network was exposed."
+      },
+      {
+        "name": "Drive-by lure + user-executed dropper with UAC",
+        "components": [
+          "bad-rabbit",
+          "diskcryptor"
+        ],
+        "why_it_worked": "Without exploit code the lure bypassed browser patching; one user accepting a UAC prompt on a domain-joined machine delivered the full worm and the legitimate-tool-based encryptor."
+      }
+    ],
+    "amplifiers": [
+      {
+        "factor": "Visitor profiling via watering hole",
+        "explanation": "The operators could choose which visitors got the dropper, concentrating on corporate users on media-trusted sites.",
+        "stages": [
+          2
+        ]
+      },
+      {
+        "factor": "Weak and shared credentials",
+        "explanation": "A short hard-coded list and Mimikatz harvest were enough to move laterally in many networks.",
+        "stages": [
+          4,
+          5
+        ]
+      },
+      {
+        "factor": "Unpatched MS17-010 months after the patch",
+        "explanation": "EternalRomance still worked widely in October 2017.",
+        "stages": [
+          6
+        ]
+      },
+      {
+        "factor": "Disk-level encryption with a reboot",
+        "explanation": "Full-disk encryption made recovery depend on the attacker's RSA key once the machine rebooted.",
+        "stages": [
+          7,
+          8
+        ]
+      }
+    ],
+    "defender_gaps": [
+      "MS17-010 unpatched and SMBv1 enabled",
+      "Local-admin and weak/default passwords shared across hosts",
+      "Users able to approve UAC prompts for unsigned installers",
+      "No web filtering of fake-update downloads from third-party domains",
+      "Unrestricted SMB/WMI/svcctl between workstations"
+    ]
   }
 }
