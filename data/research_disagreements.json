@@ -1,0 +1,656 @@
+{
+  "$comment": "Every disagreement between sources, the competing claims, and the consensus the site shows. Rules: docs/CONSENSUS_RULES.md",
+  "items": [
+    {
+      "id": "D001",
+      "subjects": [
+        "attacks/hse-ireland-2021"
+      ],
+      "topic": "HSE data stolen",
+      "conflict": "Summary says \"~700 GB stolen\"; PwC review found no conclusive evidence of exfiltration.",
+      "status": "open"
+    },
+    {
+      "id": "D002",
+      "subjects": [
+        "attacks/blaster-2003"
+      ],
+      "topic": "Blaster scanning pattern",
+      "conflict": "kill_chain.propagation says sequential/random scanning of /24 networks; IEEE S&P paper: local /16 start, 60% random / 40% local, 20 threads; ISC: sequential from a random start.",
+      "status": "open"
+    },
+    {
+      "id": "D003",
+      "subjects": [
+        "attacks/blaster-2003"
+      ],
+      "topic": "Parson infection count",
+      "conflict": "File says more than 48,000 computers per prosecutors; Reuters/The Register: he admitted taking over ~50 machines that then attacked 48,000+; defence disputed the count.",
+      "status": "open"
+    },
+    {
+      "id": "D004",
+      "subjects": [
+        "attacks/conficker-2008"
+      ],
+      "topic": "Conficker persistence and autorun lure",
+      "conflict": "kill_chain lists a svchost service DLL and an \"Open folder to view files\" autorun lure; neither appears in the SRI analysis read.",
+      "status": "open"
+    },
+    {
+      "id": "D005",
+      "subjects": [
+        "attacks/conficker-2008"
+      ],
+      "topic": "Conficker–Waledac link",
+      "conflict": "Waledac/SpyProtect push rests on a SonicWall note; other vendors less sure.",
+      "status": "open"
+    },
+    {
+      "id": "D006",
+      "subjects": [
+        "attacks/mydoom-2004"
+      ],
+      "topic": "MyDoom ports and artefacts",
+      "conflict": "Port range 3127–3198, shimgapi.dll/TaskMon names and \"andy\" string unverified by F-Secure/CISA pages (which say \"a range of TCP ports\").",
+      "status": "open"
+    },
+    {
+      "id": "D007",
+      "subjects": [
+        "attacks/georgia-2008"
+      ],
+      "topic": "Georgia DDoS tooling names",
+      "conflict": "\"Machbot / BlackEnergy-family\" naming and DoSHTTP not backed by the CCDCOE text.",
+      "status": "open"
+    },
+    {
+      "id": "D008",
+      "subjects": [
+        "attacks/georgia-2008",
+        "actors/russian-business-network"
+      ],
+      "topic": "RBN role in Georgia 2008",
+      "conflict": "Cited sources (Computerworld, Jamestown) do not mention RBN; only Wikipedia, which calls it unproven. Routing via Russian/Turkish servers is single-source and called uncertain by CCDCOE.",
+      "status": "open"
+    },
+    {
+      "id": "D009",
+      "subjects": [
+        "attacks/dark-seoul-2013"
+      ],
+      "topic": "Dark Seoul machine count",
+      "conflict": "File says ~48,000 computers; SecurityWeek/McAfee says ~30,000.",
+      "status": "open"
+    },
+    {
+      "id": "D010",
+      "subjects": [
+        "attacks/diginotar-2011",
+        "actors/comodohacker"
+      ],
+      "topic": "DigiNotar MITM geography and Comodo link",
+      "conflict": "Summary says ~99% of MITM IPs in Iran; Fox-IT final report says 95%. File says Fox-IT matched attacker IPs to the Comodo breach; Fox-IT links them by script text only. \"Ich Sun\" unsourced. Registry type individual vs file state-affiliated.",
+      "status": "open"
+    },
+    {
+      "id": "D011",
+      "subjects": [
+        "attacks/sony-psn-2011"
+      ],
+      "topic": "PSN \"unpatched servers\"",
+      "conflict": "Tooling states outdated/unpatched server software as fact; Sony testified its Apache servers were fully patched; ICO said Sony failed to keep up with technical developments.",
+      "status": "open"
+    },
+    {
+      "id": "D012",
+      "subjects": [
+        "attacks/olympic-destroyer-2018"
+      ],
+      "topic": "Olympic Destroyer timing and entry",
+      "conflict": "Timeline ~20:00 KST vs 19:42 KST in DOJ indictment; Kaspersky entry 6 Feb 2018 vs DOJ compromise from 21 Dec 2017; \"code fragments resembling Chinese groups\" claim unchecked.",
+      "status": "open"
+    },
+    {
+      "id": "D013",
+      "subjects": [
+        "attacks/flame-2012"
+      ],
+      "topic": "Flame self-destruct and Stuxnet link",
+      "conflict": "infrastructure_notes say operators issued the browse32 self-destruct; Kaspersky only shows the module exists. Resource 207 in Stuxnet (later Kaspersky finding) vs original Q&A \"no major similarities\".",
+      "status": "open"
+    },
+    {
+      "id": "D014",
+      "subjects": [
+        "attacks/opm-2015"
+      ],
+      "topic": "OPM timeline, Hikit, domain",
+      "conflict": "Background-investigation theft dated 2015-03 vs Jul–Aug 2014 (House report via Krebs); Hikit listed but unconfirmed; opmsecurity.org vs opm-security.org.",
+      "status": "open"
+    },
+    {
+      "id": "D015",
+      "subjects": [
+        "attacks/equifax-2017"
+      ],
+      "topic": "Equifax certificate and first probe",
+      "conflict": "Expired SSL inspection certificate: 19 months (House OGR) vs 10 months (GAO); first Struts probe 2017-03-10 not linked to the May 13 intrusion by Mandiant.",
+      "status": "open"
+    },
+    {
+      "id": "D016",
+      "subjects": [
+        "attacks/dnc-hack-2016"
+      ],
+      "topic": "DCCC computers compromised",
+      "conflict": "kill_chain says ~10 DCCC computers; Mueller report says ~29.",
+      "status": "open"
+    },
+    {
+      "id": "D017",
+      "subjects": [
+        "attacks/marriott-starwood-2018"
+      ],
+      "topic": "Marriott record count and alert date",
+      "conflict": "~339M records (ICO) vs 500M / 383M in the record; Guardium alert 2018-09-07 (ICO) vs 09-08.",
+      "status": "open"
+    },
+    {
+      "id": "D018",
+      "subjects": [
+        "attacks/target-2013"
+      ],
+      "topic": "Target exfiltration servers",
+      "conflict": "Record mentions drop servers in Russia; Krebs reports Miami and Brazil.",
+      "status": "open"
+    },
+    {
+      "id": "D019",
+      "subjects": [
+        "attacks/cloud-hopper-2016"
+      ],
+      "topic": "PsExec in Cloud Hopper",
+      "conflict": "PsExec listed in tooling but not described in the MSP campaign sources read.",
+      "status": "open"
+    },
+    {
+      "id": "D020",
+      "subjects": [
+        "attacks/medibank-2022",
+        "actors/aleksandr-ermakov"
+      ],
+      "topic": "Medibank timeline and Ermakov role",
+      "conflict": "Credentials stolen ~7 Aug, used 12 Aug, intrusion Aug–Oct vs \"October\" framing; \"JimJones\" alias unsourced; infostealer/VPN access is OAIC allegation about the gang, not Ermakov personally.",
+      "status": "open"
+    },
+    {
+      "id": "D021",
+      "subjects": [
+        "attacks/operation-ababil-2012",
+        "actors/izz-ad-din-al-qassam-cyber-fighters"
+      ],
+      "topic": "Ababil phases and counts",
+      "conflict": "Phase 3 dated 2013-03 vs Feb 2013 (Arbor); \"176 days\" unsourced vs 187 attacks (InfoWorld); IRGC tie in indictment per InfoWorld but not Trend Micro.",
+      "status": "open"
+    },
+    {
+      "id": "D022",
+      "subjects": [
+        "attacks/triton-2017",
+        "actors/xenotime"
+      ],
+      "topic": "TRITON attribution and details",
+      "conflict": "\"CNIIHM most likely built tools\" with confidence confirmed; Mandiant: high confidence CNIIHM supported the activity, no evidence it built TRITON. Controllers \"left in PROGRAM mode\" is a recommendation in Mandiant; June/4 Aug trip dates unsourced; victim Petro Rabigh is press-only (DOJ did not name it).",
+      "status": "open"
+    },
+    {
+      "id": "D023",
+      "subjects": [
+        "attacks/log4shell-2021",
+        "actors/hafnium"
+      ],
+      "topic": "Log4Shell zero-day flag and HAFNIUM detail",
+      "conflict": "zero_day: true but CSRB found no exploitation before 9 Dec 2021 disclosure; HAFNIUM specifics in the file not backed by Microsoft guidance.",
+      "status": "open"
+    },
+    {
+      "id": "D024",
+      "subjects": [
+        "attacks/ukraine-wipers-2022",
+        "actors/cadet-blizzard"
+      ],
+      "topic": "WhisperGate attribution and CVE use",
+      "conflict": "WhisperGate: GRU Unit 29155 (DOJ/CISA) vs Sandworm (ESET); \"~70 defacements\" unsourced; CVE-2021-26084 exploited (Microsoft/MITRE) vs obtained-not-exploited (CISA AA24-249A); Unit 29155 credited to Microsoft though Microsoft only says GRU-linked.",
+      "status": "open"
+    },
+    {
+      "id": "D025",
+      "subjects": [
+        "attacks/albania-2022",
+        "actors/homeland-justice"
+      ],
+      "topic": "Albania wiper naming",
+      "conflict": "\"ROADSWEEP / ZeroCleare\" naming; CISA names ZeroCleare; Microsoft calls the wiper cl.exe reusing the ZeroCleare licence key; ZeroCleare called a wiper with <10% impact per Microsoft.",
+      "status": "open"
+    },
+    {
+      "id": "D026",
+      "subjects": [
+        "attacks/costa-rica-2022",
+        "actors/hive"
+      ],
+      "topic": "Costa Rica access and Hive–Conti link",
+      "conflict": "VPN credentials \"harvested earlier\" vs ESET: stolen after Cobalt Strike was placed; \"Hive widely linked to former Conti members\" unsourced.",
+      "status": "open"
+    },
+    {
+      "id": "D027",
+      "subjects": [
+        "attacks/stryker-2026",
+        "actors/handala"
+      ],
+      "topic": "Stryker mechanism and scale",
+      "conflict": "Palo Alto \"non-malware file\" and WSJ defaced-login claims not in opened sources; 80,000 devices vs Handala claim 200,000+ and 50 TB; Global Admin/Intune mechanism single unnamed source; Stryker confirms no malware/ransomware.",
+      "status": "open"
+    },
+    {
+      "id": "D028",
+      "subjects": [
+        "attacks/france-refrigeration-2026",
+        "actors/cyberav3ngers"
+      ],
+      "topic": "France refrigeration attribution",
+      "conflict": "FOFA \"per French attribution\" not in MFA/CERT-FR statements; CISA AA26-097A treats the 2026 PLC group (Shahid Kaveh) as separate from CyberAv3ngers.",
+      "status": "open"
+    },
+    {
+      "id": "D029",
+      "subjects": [
+        "attacks/binance-2026",
+        "actors/lazarus"
+      ],
+      "topic": "Binance 2026 mechanism and attribution",
+      "conflict": "\"Pre-signed authorizations\" vs one batched signing of 50 (TRM); AI-tool owner unclear; Lazarus profile could not verify the October 2026 theft/FBI alert.",
+      "status": "open"
+    },
+    {
+      "id": "D030",
+      "subjects": [
+        "attacks/collins-aerospace-2025"
+      ],
+      "topic": "Collins data volume",
+      "conflict": "50+ GB (Everest claim via heise) vs 9 GB SQL dump / 1.5M records (Hudson Rock); one incident or two.",
+      "status": "open"
+    },
+    {
+      "id": "D031",
+      "subjects": [
+        "attacks/aiims-delhi-2022"
+      ],
+      "topic": "AIIMS servers and ransom",
+      "conflict": "\"Five servers\" vs the servers Scroll names; ransom Rs 200 crore vs 30 BTC vs none (police).",
+      "status": "open"
+    },
+    {
+      "id": "D032",
+      "subjects": [
+        "attacks/kudankulam-2019"
+      ],
+      "topic": "Kudankulam DTrack sourcing",
+      "conflict": "Arms Control Today (source 0) never mentions DTrack; NPCIL and the plant contradicted each other 29–30 Oct; DTrack–Lazarus link is malware overlap only.",
+      "status": "open"
+    },
+    {
+      "id": "D033",
+      "subjects": [
+        "attacks/bad-rabbit-2017"
+      ],
+      "topic": "Bad Rabbit geography and Mimikatz",
+      "conflict": "Summary stresses Ukraine; ESET telemetry Russia 65%, Ukraine 12%; Mimikatz per ESET/Talos vs hard-coded password list only per Kaspersky.",
+      "status": "open"
+    },
+    {
+      "id": "D034",
+      "subjects": [
+        "attacks/titan-rain-2003"
+      ],
+      "topic": "Sandia verdict amount",
+      "conflict": "Sandia verdict $4.3M in one source vs ~$4.7M elsewhere.",
+      "status": "open"
+    },
+    {
+      "id": "D035",
+      "subjects": [
+        "attacks/bangladesh-bank-2016"
+      ],
+      "topic": "Bangladesh Bank details",
+      "conflict": "\"US$10 switches\" only reported by Bangladeshi investigators; NESTEGG described generically though DOJ ties it directly (hkcmd.exe, 20 Jan 2016).",
+      "status": "open"
+    },
+    {
+      "id": "D036",
+      "subjects": [
+        "attacks/mirai-dyn-2016",
+        "actors/mirai-authors"
+      ],
+      "topic": "Dyn attack botnet",
+      "conflict": "Dyn attack tied to a different C2 cluster than the Krebs/OVH botnet (USENIX); 107.5K IPs, 71% matched Mirai scanning; \"up to 100,000 endpoints\".",
+      "status": "open"
+    },
+    {
+      "id": "D037",
+      "subjects": [
+        "attacks/buckshot-yankee-2008",
+        "actors/turla"
+      ],
+      "topic": "agent.btz and Turla",
+      "conflict": "File gives a low-confidence agent.btz → Turla link; MITRE G0010, CISA AA23-129A and Microsoft do not support it.",
+      "status": "open"
+    },
+    {
+      "id": "D038",
+      "subjects": [
+        "attacks/salt-typhoon-2024",
+        "actors/salt-typhoon"
+      ],
+      "topic": "Salt Typhoon initial access",
+      "conflict": "File lists CVE-2023-20198/20273; CISA AA25-239A lists them as exploited; Talos found mostly stolen credentials and no evidence for those CVEs. First seen 2019 (MITRE) vs 2021 (advisory).",
+      "status": "open"
+    },
+    {
+      "id": "D039",
+      "subjects": [
+        "attacks/exchange-proxylogon-2021",
+        "actors/apt41"
+      ],
+      "topic": "Winnti vs APT41 in ProxyLogon",
+      "conflict": "File labels \"Winnti Group, per ESET\" under actor apt41; MITRE treats Winnti as partial overlap.",
+      "status": "open"
+    },
+    {
+      "id": "D040",
+      "subjects": [
+        "attacks/poland-energy-2025",
+        "actors/dragonfly"
+      ],
+      "topic": "Poland 2025 access vector",
+      "conflict": "FortiGate VPN access attributed to the CERT Polska report, which does not mention FortiGate.",
+      "status": "open"
+    },
+    {
+      "id": "D041",
+      "subjects": [
+        "attacks/operation-aurora-2009",
+        "actors/elderwood"
+      ],
+      "topic": "Elderwood nature",
+      "conflict": "File lists Elderwood as nation-state; Symantec cautious (state-backed likely); APT17 overlap and aliases from other vendors unverified.",
+      "status": "open"
+    },
+    {
+      "id": "D042",
+      "subjects": [
+        "attacks/colonial-pipeline-2021",
+        "actors/darkside"
+      ],
+      "topic": "DarkSide → BlackMatter",
+      "conflict": "File says DarkSide widely assessed to have rebranded as BlackMatter; opened sources (Krebs, CISA) only show expected regrouping.",
+      "status": "open"
+    },
+    {
+      "id": "D043",
+      "subjects": [
+        "attacks/cdk-global-2024",
+        "actors/blacksuit"
+      ],
+      "topic": "Royal/BlackSuit lineage",
+      "conflict": "\"Royal descended from Conti\" rests on press; CISA AA23-061A silent; rebrand date July 2023 vs \"2023\".",
+      "status": "open"
+    },
+    {
+      "id": "D044",
+      "subjects": [
+        "attacks/kaseya-2021",
+        "actors/revil"
+      ],
+      "topic": "Vasinskyi outcome",
+      "conflict": "File says Vasinskyi extradited, pleaded guilty and sentenced May 2024 to 13y7m; not verified; $6.1M seizure was from Polyanin.",
+      "status": "open"
+    },
+    {
+      "id": "D045",
+      "subjects": [
+        "attacks/pemex-2019",
+        "actors/doppel-spider"
+      ],
+      "topic": "Doppel Spider origin",
+      "conflict": "File says split from Indrik Spider in 2019; CrowdStrike: one or more members split, code a fork of BitPaymer.",
+      "status": "open"
+    },
+    {
+      "id": "D046",
+      "subjects": [
+        "attacks/snowflake-2024",
+        "attacks/salesloft-drift-2025",
+        "actors/shinyhunters"
+      ],
+      "topic": "ShinyHunters attribution",
+      "conflict": "UNC5537/UNC6395 treated as ShinyHunters; MITRE G1057 aliases only UNC6240/Bling Libra; Google does not tie UNC6395 to a group.",
+      "status": "open"
+    },
+    {
+      "id": "D047",
+      "subjects": [
+        "attacks/indonesia-pdn-2024",
+        "actors/brain-cipher"
+      ],
+      "topic": "PDN duration, decryptor and scale",
+      "conflict": "Source says ~8 hours but its timestamps give ~2 days; free decryptor \"with apology\" unsourced; 210 vs 230+ agencies.",
+      "status": "open"
+    },
+    {
+      "id": "D048",
+      "subjects": [
+        "attacks/solar-sunrise-1998",
+        "actors/ehud-tenenbaum"
+      ],
+      "topic": "Tenenbaum plea and sentence",
+      "conflict": "File says pleaded guilty in Israel in 2001; The Register: plea agreement Dec 2000, sentence Jun 2001 (community service, probation, suspended term, fine); Wikipedia: 18 months, ~8 served.",
+      "status": "open"
+    },
+    {
+      "id": "D049",
+      "subjects": [
+        "attacks/sharepoint-toolshell-2025",
+        "actors/storm-2603"
+      ],
+      "topic": "Storm-2603 type",
+      "conflict": "Registry type criminal, sponsor CN; Microsoft: China-based, moderate confidence; Check Point establishes no China link.",
+      "status": "open"
+    },
+    {
+      "id": "D050",
+      "subjects": [
+        "attacks/shamoon-2012"
+      ],
+      "topic": "Shamoon scale and follow-on",
+      "conflict": "30,000 vs 35,000 machines; Panetta statement and APT33/APT34 link to later waves unverified.",
+      "status": "open"
+    },
+    {
+      "id": "D051",
+      "subjects": [
+        "attacks/rsa-securid-2011"
+      ],
+      "topic": "Poison Ivy description",
+      "conflict": "Poison Ivy described as a GhostNet variant.",
+      "status": "open"
+    },
+    {
+      "id": "D052",
+      "subjects": [
+        "attacks/ukraine-grid-2015"
+      ],
+      "topic": "Ukraine 2015 access start",
+      "conflict": "E-ISAC: access more than six months before the outage; DOJ indictment: late spring 2015. Credential theft/VPN stages reported only.",
+      "status": "open"
+    },
+    {
+      "id": "D053",
+      "subjects": [
+        "attacks/viasat-kasat-2022",
+        "actors/sandworm"
+      ],
+      "topic": "Viasat access and attribution",
+      "conflict": "\"Misconfigured VPN\" (Viasat) vs possible captured credentials (VB paper); consumer vs commercial DDoS partition contradictory in Viasat overview; Sandworm tie to Viasat not covered by sources opened.",
+      "status": "open"
+    },
+    {
+      "id": "D054",
+      "subjects": [
+        "attacks/industroyer-2016"
+      ],
+      "topic": "Industroyer C2 address",
+      "conflict": "ESET and Dragos list 195.16.88.6 vs 95.16.88.6.",
+      "status": "open"
+    },
+    {
+      "id": "D055",
+      "subjects": [
+        "attacks/wannacry-2017"
+      ],
+      "topic": "WannaCry CVE and NHS counts",
+      "conflict": "EternalBlue CVE-2017-0144 (Check Point, DOJ) vs 0145 (CERT-EU); NHS trusts \"at least 80\" (DOJ) vs 81 of 236 (NAO).",
+      "status": "open"
+    },
+    {
+      "id": "D056",
+      "subjects": [
+        "attacks/code-red-2001"
+      ],
+      "topic": "Code Red flood trigger",
+      "conflict": "eEye: time-of-day window; CAIDA: calendar schedule (infect to 19th, flood 20–28).",
+      "status": "open"
+    },
+    {
+      "id": "D057",
+      "subjects": [
+        "attacks/yahoo-2013",
+        "actors/fsb-center-18"
+      ],
+      "topic": "Yahoo intrusion scope",
+      "conflict": "Indictment covers 2014 intrusion only; 2013 theft of 3B accounts has no technical record; spearphish of a Yahoo employee not described.",
+      "status": "open"
+    },
+    {
+      "id": "D058",
+      "subjects": [
+        "attacks/predatory-sparrow-steel-2022",
+        "actors/predatory-sparrow"
+      ],
+      "topic": "Predatory Sparrow tooling and fire",
+      "conflict": "Chaplin as non-wiping Meteor (Check Point, unopened); IRIB attack no GPO delivery, claimed but weakly evidenced; steel-plant fire caused by attack unverified.",
+      "status": "open"
+    },
+    {
+      "id": "D059",
+      "subjects": [
+        "attacks/shadow-brokers-2016",
+        "actors/shadow-brokers"
+      ],
+      "topic": "Shadow Brokers investigation",
+      "conflict": "Nghia Pho mentioned as investigated, unverified.",
+      "status": "open"
+    },
+    {
+      "id": "D060",
+      "subjects": [
+        "attacks/iloveyou-2000",
+        "actors/onel-de-guzman"
+      ],
+      "topic": "ILOVEYOU authorship",
+      "conflict": "2000: de Guzman would not say he wrote it, admitted accidental release; 2020: admitted authorship (Geoff White via Wikipedia).",
+      "status": "open"
+    },
+    {
+      "id": "D061",
+      "subjects": [
+        "attacks/norsk-hydro-2019",
+        "actors/lockergoga-megacortex-group"
+      ],
+      "topic": "LockerGoga campaign window and FIN6 link",
+      "conflict": "DOJ window Jul 2019–Jun 2020 (as summarised) excludes Mar 2019 Hydro attack; FIN6/TrickBot link MITRE-only.",
+      "status": "open"
+    },
+    {
+      "id": "D062",
+      "subjects": [
+        "attacks/transnet-2021",
+        "actors/hellokitty"
+      ],
+      "topic": "HelloKitty aliases and dates",
+      "conflict": "\"Death Kitty\" alias shaky (DeathRansom relation unclear); first seen Nov 2020 vs Jan 2021; FiveHands naming via FBI flash.",
+      "status": "open"
+    },
+    {
+      "id": "D063",
+      "subjects": [
+        "attacks/marks-spencer-2025",
+        "actors/dragonforce",
+        "actors/scattered-spider"
+      ],
+      "topic": "M&S attribution and DragonForce lineage",
+      "conflict": "Scattered Spider link to M&S not officially confirmed; DragonForce code Conti-derived (Acronis) vs not (Sophos); distinct from DragonForce Malaysia unsourced.",
+      "status": "open"
+    },
+    {
+      "id": "D064",
+      "subjects": [
+        "attacks/change-healthcare-2024",
+        "actors/ransomhub"
+      ],
+      "topic": "RansomHub and Change Healthcare",
+      "conflict": "RansomHub re-extortion link unconfirmed; shutdown 03/03/2025 (Sophos) vs 1 April 2025.",
+      "status": "open"
+    },
+    {
+      "id": "D065",
+      "subjects": [
+        "actors/apt10"
+      ],
+      "topic": "APT10 activity end",
+      "conflict": "last_seen 2018, but MITRE lists later tooling (SodaMaster, HUI Loader).",
+      "status": "open"
+    },
+    {
+      "id": "D066",
+      "subjects": [
+        "actors/violet-typhoon",
+        "actors/aquatic-panda"
+      ],
+      "topic": "Violet Typhoon and Aquatic Panda metadata",
+      "conflict": "\"Judgment Panda\" alias not on MITRE; Aquatic Panda nation-state vs state-affiliated, MITRE: suspected China-based.",
+      "status": "open"
+    },
+    {
+      "id": "D067",
+      "subjects": [
+        "actors/volt-typhoon"
+      ],
+      "topic": "Volt Typhoon motive",
+      "conflict": "Attack file motive military/geopolitical/espionage vs CISA/Microsoft pre-positioning + espionage.",
+      "status": "open"
+    },
+    {
+      "id": "D068",
+      "subjects": [
+        "actors/moonlight-maze-actor",
+        "actors/turla"
+      ],
+      "topic": "Moonlight Maze dates and Turla link",
+      "conflict": "PBS: probing from March 1998; Kaspersky samples late 1996; Turla link called premature by researchers.",
+      "status": "open"
+    }
+  ]
+}

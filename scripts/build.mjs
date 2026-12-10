@@ -122,6 +122,20 @@ for (const f of fs.existsSync(profDir) ? fs.readdirSync(profDir).filter((x) => x
   profiles[p.id] = p;
 }
 
+// research disagreements log: data/research_disagreements.json (docs/CONSENSUS_RULES.md)
+const disPath = 'data/research_disagreements.json';
+if (fs.existsSync(path.join(ROOT, disPath))) {
+  const dis = readJSON(disPath), errs = [], seen = new Set();
+  validate(readJSON('schema/research-disagreements.schema.json'), dis, 'research_disagreements', errs);
+  (dis.items || []).forEach((it) => {
+    if (seen.has(it.id)) errs.push(`${it.id}: duplicate id`); seen.add(it.id);
+    (it.subjects || []).forEach((s) => { if (!fs.existsSync(path.join(ROOT, 'data', `${s}.json`))) errs.push(`${it.id}: subject ${s} does not exist`); });
+    if (it.status !== 'open' && !(it.consensus && it.basis && it.claims?.length)) errs.push(`${it.id}: ${it.status} needs consensus, basis and claims`);
+    if (it.status === 'open') warnings.push(`${it.id}: disagreement still open (${it.topic})`);
+  });
+  errors.push(...errs.map((e) => `${disPath}: ${e}`));
+}
+
 // relation targets must exist
 const ids = new Set(attacks.map((a) => a.id));
 for (const a of attacks) for (const r of a.relations || []) if (!ids.has(r.target)) warnings.push(`${a.id}: relation → unknown attack "${r.target}"`);
