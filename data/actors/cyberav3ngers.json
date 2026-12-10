@@ -1,0 +1,139 @@
+{
+  "id": "cyberav3ngers",
+  "summary": "CyberAv3ngers is a hacktivist-style persona that US agencies and Treasury attribute to the IRGC Cyber-Electronic Command (IRGC-CEC). It is best known for defacing internet-exposed Unitronics PLCs at water utilities from late 2023 and for the IOCONTROL implant found in fuel-management systems. It publicises its hits on Telegram; the persona is a cover for a state unit.",
+  "active": {
+    "first_seen": "2023-10",
+    "last_seen": "2026-10",
+    "status": "active",
+    "status_note": "CISA AA26-097A (Apr/Jul 2026) calls the 2026 Rockwell PLC campaign a separate but related Iranian group; the France Oct 2026 retail-freezer attack is attributed by the French government and is recorded in our attack file."
+  },
+  "motivation": [
+    "sabotage",
+    "hacktivism",
+    "influence"
+  ],
+  "targets": "Internet-exposed OT and IoT devices in water, energy, fuel and manufacturing in the US, Israel and Europe, chosen for exposure and Israeli vendor links rather than for the victim organisation.",
+  "specialization": [
+    "Finds internet-exposed PLCs and HMIs and logs in with default or no passwords",
+    "Defaces HMIs and wipes or locks PLC logic to force manual operations",
+    "Custom Linux implant (IOCONTROL) for fuel pumps, routers and IP cameras",
+    "Publicity first: claims and screenshots on Telegram, often exaggerated"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1110",
+      "name": "Brute force on Unitronics Vision PLCs",
+      "note": "Reached at least 75 US Unitronics Vision PLCs, 34 in water, via TCP 20256 using default or no passwords (CISA AA23-335A, Nov 2023 to Jan 2024).",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1565.001",
+      "name": "Stored Data Manipulation (ladder logic)",
+      "note": "Replaced PLC logic with files that have no inputs or outputs, renamed devices, set old software versions and moved the remote port from 20256 to 20257 to block operators.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1491.001",
+      "name": "Internal Defacement of HMIs",
+      "note": "Left a defacement message on the Unitronics HMI screen. Treasury says no critical service was disrupted in those cases.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1071",
+      "name": "IOCONTROL implant over MQTT",
+      "note": "Custom embedded-Linux malware; C2 over MQTT on TCP 8883, resolves its host through Cloudflare DNS-over-HTTPS, persists via /etc/rc3.d/S93InitSystemd.sh. Hit hundreds of Orpak/Gasboy fuel systems.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exposed Rockwell PLCs (related 2026 activity)",
+      "note": "CISA says a separate but related Iranian group in 2026 reached CompactLogix and Micro850 PLCs on ports 44818, 2222, 102 and 502, pulled .ACD files and altered logic and HMI data.",
+      "source_refs": [
+        3
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Scan your public IP space for Unitronics Vision PLCs on TCP 20256 (and 20257) and take every hit off the internet or behind a VPN.",
+      "why": "CyberAv3ngers found devices simply by exposure on the default Unitronics port.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Replace default PLC passwords, upgrade to VisiLogic 9.9.00 plus current firmware and require MFA on any remote OT access.",
+      "why": "The 2023 intrusions worked because devices had default or no passwords.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on PLC program downloads, device renames, port changes and HMI banner changes; keep offline copies of known-good logic.",
+      "why": "The actor wipes or replaces ladder logic and renames devices to lock operators out.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "point": "Hunt for MQTT over TCP 8883 and DoH lookups to Cloudflare from embedded devices such as fuel-management units, routers and cameras.",
+      "why": "IOCONTROL uses exactly these channels to hide C2 on IoT and OT gear.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "For Rockwell controllers set the physical mode switch to RUN, block 44818/2222/102/502 from the internet and diff AOIs against known-good.",
+      "why": "CISA's 2026 advisory describes related Iranian actors uploading malicious project files and altering safety logic on exposed PLCs.",
+      "source_refs": [
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "IOCONTROL",
+    "Unitronics VisiLogic abuse (no malware)",
+    "Telegram claims channel"
+  ],
+  "attribution_note": "AA23-335A (CISA) attributes the activity to IRGC-affiliated actors using the CyberAv3ngers persona. Treasury (Feb 2024) sanctioned six IRGC-CEC officials for it. Claroty says IOCONTROL is 'believed' linked to IRGC-CEC, based on timing, Telegram claims and targeting overlap, not hard forensics. CISA does not tie the 2026 Rockwell campaign to the persona.",
+  "sources": [
+    {
+      "title": "Iranian IRGC-affiliated cyber actors exploit PLCs in multiple sectors (AA23-335A)",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a",
+      "type": "government",
+      "date": "2023-12-01"
+    },
+    {
+      "title": "Treasury sanctions IRGC-CEC officials for attacks on critical infrastructure",
+      "publisher": "US Treasury (OFAC)",
+      "url": "https://home.treasury.gov/news/press-releases/jy2072",
+      "type": "government",
+      "date": "2024-02-02"
+    },
+    {
+      "title": "Inside a new OT/IoT cyber weapon: IOCONTROL",
+      "publisher": "Claroty Team82",
+      "url": "https://claroty.com/team82/research/inside-a-new-ot-iot-cyber-weapon-iocontrol",
+      "type": "vendor-report",
+      "date": "2024-12-10"
+    },
+    {
+      "title": "Iranian-affiliated cyber actors exploit programmable logic controllers across US critical infrastructure (AA26-097A)",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+      "type": "government",
+      "date": "2026-04-07"
+    }
+  ]
+}

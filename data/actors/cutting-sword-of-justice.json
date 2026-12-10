@@ -1,0 +1,95 @@
+{
+  "id": "cutting-sword-of-justice",
+  "summary": "The name used on Pastebin by whoever claimed the August 2012 Shamoon wiper attack on Saudi Aramco. About 30,000-35,000 workstations were wiped; RasGas was hit days later. US officials told the press it was Iran; no government has formally attributed it and no later activity under the name is known.",
+  "active": {
+    "first_seen": "2012-08",
+    "last_seen": "2012-08",
+    "status": "dormant",
+    "status_note": "One known claim; later Shamoon waves (2016-18) are not attributed to this persona by any source we opened."
+  },
+  "motivation": [
+    "sabotage",
+    "hacktivism"
+  ],
+  "targets": "Saudi Aramco and Qatar's RasGas, framed as retaliation against the Saudi monarchy over Syria and Bahrain.",
+  "specialization": [
+    "One-shot destructive wiper against a national oil company's office IT",
+    "Timed for a holiday (Lailat al-Qadr) when staff were away"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1561.002",
+      "name": "Disk structure wipe with a signed driver",
+      "note": "Shamoon drops drdisk.sys, a legitimate commercial driver signed with an EldoS key, to overwrite the MBR and partition tables so disks are unrecognised after reboot.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1021.002",
+      "name": "Spread via Admin$ shares",
+      "note": "The malware could spread across the network through Admin$ shares; the initial infection vector was never established publicly.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1485",
+      "name": "File overwrite and flag image",
+      "note": "Overwrites files in user and system folders with an image (reported as a burning US flag), and a reporter module sends the count of wiped files to a C2 every five minutes.",
+      "source_refs": [
+        2,
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on installs of raw-disk drivers (drdisk.sys, EldoS RawDisk) and on a new auto-start service such as trksrv.exe.",
+      "why": "Shamoon wipes the MBR through a legitimate signed disk driver.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Alert on mass file copy to Admin$ and ADMIN shares from one workstation and block lateral SMB between user machines.",
+      "why": "Shamoon spread over Admin$ shares to tens of thousands of hosts.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Keep offline gold images and a documented rebuild path for tens of thousands of endpoints; keep OT and production on separate networks.",
+      "why": "Aramco's office network was down for weeks and about 35,000 PCs were replaced, while production systems were separate.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Shamoon (Disttrack)"
+  ],
+  "attribution_note": "Self-claim only. CFR reports that anonymous US intelligence sources told the New York Times it was Iran and labels Iran a 'suspected' sponsor; no government indictment or on-record attribution exists. Kaspersky notes Arabic-Yemen resources in Shamoon and does not rule out false flags. Treat the Iran link as medium-confidence, press-based.",
+  "sources": [
+    {
+      "title": "Compromise of Saudi Aramco and RasGas",
+      "publisher": "Council on Foreign Relations",
+      "url": "https://www.cfr.org/cyber-operations/compromise-of-saudi-aramco-and-rasgas",
+      "type": "other"
+    },
+    {
+      "title": "From Shamoon to StoneDrill",
+      "publisher": "Kaspersky Securelist",
+      "url": "https://securelist.com/from-shamoon-to-stonedrill/",
+      "type": "vendor-report",
+      "date": "2017-03"
+    },
+    {
+      "title": "Disttrack sabotage malware wipes data at unnamed Middle East energy organization",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/disttrack-sabotage-malware-wipes-data-unnamed-middle-east-energy-organization/",
+      "type": "journalism",
+      "date": "2012-08"
+    }
+  ]
+}

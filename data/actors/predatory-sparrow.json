@@ -1,0 +1,156 @@
+{
+  "id": "predatory-sparrow",
+  "summary": "Predatory Sparrow (Gonjeshke Darande) is a persona that has claimed destructive attacks on Iranian infrastructure since 2021: railways, fuel stations, a steel maker, the state broadcaster, Bank Sepah and the Nobitex exchange. It is widely believed to be linked to Israel, but this is unconfirmed. It publicly claims to limit harm to people.",
+  "active": {
+    "first_seen": "2021",
+    "last_seen": "2025-06",
+    "status": "unknown",
+    "status_note": "Last documented operations: Bank Sepah and Nobitex, June 2025. No later public claim found."
+  },
+  "motivation": [
+    "sabotage",
+    "influence",
+    "military"
+  ],
+  "targets": "Iranian state-linked infrastructure: rail, fuel distribution, steel, broadcasting, banking and crypto exchanges tied to the IRGC.",
+  "specialization": [
+    "Destructive attacks on civil infrastructure with visible real-world effect",
+    "Wipers and scripts that destroy data, logs and recovery points",
+    "Publicity: claims on Telegram/X, video evidence and leaked data",
+    "Timing operations with Israel-Iran escalation"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1561",
+      "name": "Wipers with anti-recovery steps",
+      "note": "The IRIB wiper overwrites files and MBR, clears event logs, deletes shadow copies, stops IIS and changes user passwords; Meteor-style tooling uses batch scripts, scheduled tasks and AV exclusions.",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1491",
+      "name": "Broadcast hijacking",
+      "note": "Jan 2022 IRIB attack looped video via SimplePlayout.exe/MPlatform SDK and audio via Avar.exe; batch scripts overwrote broadcast software. Check Point notes weak proof of the group's claim.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1485",
+      "name": "Burning stolen crypto",
+      "note": "June 2025: over US$90M left Nobitex to vanity addresses mocking the IRGC; Elliptic says the keys are likely unobtainable, so the funds were effectively destroyed.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1657",
+      "name": "Hack-and-leak of internal data",
+      "note": "The group exposed Nobitex's source code and threatened to leak internal network information after the theft.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Physical-effect operations at industrial sites",
+      "note": "June 2022 steel mills: published CCTV of a fire; reportedly caused by the attack but not independently verified. Dec 2023: most Iranian fuel stations disabled, pumped manually.",
+      "source_refs": [
+        3,
+        4
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on event-log clearing (1102/104), 'vssadmin delete shadows' and boot-entry changes, followed by mass password changes by batch script.",
+      "why": "Predatory Sparrow tooling clears logs, deletes shadow copies, removes boot entries and resets user passwords.",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "point": "Segment OT and central management servers from IT; restrict and monitor privileged vendor and admin access to them.",
+      "why": "Fuel-station and steel disruptions hit central management systems; layered segmentation is the recommended control.",
+      "source_refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "point": "Keep offline, immutable backups of engineering projects and test restores; rehearse manual operation.",
+      "why": "Wipers target backups; fuel stations stayed partly usable only because they could pump manually.",
+      "source_refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "point": "Exchanges: cap hot-wallet outflows, require approval for large transfers and alert on sends to vanity or unspendable addresses.",
+      "why": "Nobitex funds went to burn addresses; Iran's central bank then ordered cold-storage and real-time large-transfer reporting.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Prepare for source-code and data leaks: secret rotation plan, repository and network-diagram access control.",
+      "why": "The group leaked Nobitex's source code as part of the operation.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Meteor",
+    "Stardust",
+    "Comet",
+    "Chaplin",
+    "BreakWin",
+    "WinScreeny",
+    "HttpCallbackService",
+    "HttpService"
+  ],
+  "attribution_note": "Mostly self-claimed on social media. Widely believed to be Israel-linked, but Israel has never confirmed it; Iranian officials blamed Israel and the US, and for the 2022 IRIB attack some blamed the MEK, which denied it. Check Point (IRIB analysis) found tool similarities with the Indra actor that hit Iranian railways, and notes some claims lack technical proof. We could not open Check Point's Chaplin/Meteor report, so that link is only from our attack file.",
+  "sources": [
+    {
+      "title": "Pro-Israel hackers hit Iran's Bank Sepah and Nobitex (CyberScoop)",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/iran-nobitex-cyberattack-predatory-sparrow/",
+      "type": "journalism",
+      "date": "2025-06"
+    },
+    {
+      "title": "Predatory Sparrow burns $90 million on Iranian crypto exchange",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/predatory-sparrow-burns-90-million-on-iranian-crypto-exchange-in-cyber-shadow-war",
+      "type": "journalism",
+      "date": "2025-06"
+    },
+    {
+      "title": "EvilPlayout: attack against Iran's state broadcaster",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2022/evilplayout-attack-against-irans-state-broadcaster/",
+      "type": "vendor-report",
+      "date": "2022-02"
+    },
+    {
+      "title": "The Shadow War: Predatory Sparrow vs. Iran's Infrastructure",
+      "publisher": "eSecurity Planet",
+      "url": "https://www.esecurityplanet.com/threats/the-shadow-war-predatory-sparrow-vs-irans-infrastructure/",
+      "type": "journalism"
+    },
+    {
+      "title": "Cyberattack disrupts Iran's petrol stations",
+      "publisher": "TIME",
+      "url": "https://time.com/6548680/iran-hacker-gas-station-cyberattack-israel",
+      "type": "journalism",
+      "date": "2023-12"
+    }
+  ]
+}

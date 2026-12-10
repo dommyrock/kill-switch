@@ -1,0 +1,140 @@
+{
+  "id": "lockergoga-megacortex-group",
+  "summary": "A Ukrainian-led criminal group behind the LockerGoga, MegaCortex and later Nefilim ransomware. LockerGoga hit Norsk Hydro in March 2019. In 2025 the US unsealed charges against Volodymyr Tymoshchuk as administrator of all three; he is a fugitive with a reward of up to $11M.",
+  "active": {
+    "first_seen": "2018-12",
+    "last_seen": "2021-10",
+    "status": "dormant",
+    "status_note": "DOJ dates activity Dec 2018-Oct 2021. LockerGoga and MegaCortex decryptors released 2022-23. Tymoshchuk is not in custody; co-defendant Artem Stryzhak extradited from Spain."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Large industrial, healthcare and tech firms in the US, France, Germany, Netherlands, Norway and Switzerland.",
+  "specialization": [
+    "Per-victim customised encryptors with a unique key for each network",
+    "Months-long dwell time before detonation",
+    "Destructive lockers that log users off and cut network interfaces",
+    "Switching to new malware families after each decryptor release"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1553.002",
+      "name": "Stolen code-signing certificates",
+      "note": "LockerGoga samples were signed with a Sectigo certificate issued to ALISA LTD (since revoked) to reduce AV scrutiny.",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1570",
+      "name": "Hands-on deployment over SMB",
+      "note": "No self-propagation; operators copy the locker between machines over SMB and run it from %TEMP%.",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1531",
+      "name": "Locking users out",
+      "note": "Later builds change account passwords, log users off, disable NICs with netsh and shut machines down.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "technique": "T1078",
+      "name": "Cobalt Strike and bought access",
+      "note": "Stayed undetected for months using Cobalt Strike and Metasploit; reportedly bought credentials from initial access brokers.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "Per-victim ransomware and double extortion",
+      "note": "Each encryptor produced a victim-specific key; non-payers were threatened with leaks. Nefilim affiliates paid 20%.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on bursts of password changes, forced logoffs and `netsh` interface disable on many hosts at once.",
+      "why": "LockerGoga locked users out and cut networks, so victims often never saw a ransom note.",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "point": "Alert on newly seen signed binaries running from %TEMP% on servers, even with a valid signature.",
+      "why": "The locker was signed with a stolen certificate and launched from %TEMP%.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Monitor for credential leaks and enforce MFA; assume purchased access.",
+      "why": "The group bought credentials from initial access brokers and dwelled for months.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Keep manual-operations plans for plants: IT and OT segmented, offline copies of recipes and drawings.",
+      "why": "Norsk Hydro ran many sites manually after the March 2019 attack.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "Answer law-enforcement warnings fast.",
+      "why": "DOJ says many LockerGoga/MegaCortex attempts failed because victims were warned before detonation.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "LockerGoga",
+    "MegaCortex",
+    "Nefilim",
+    "Cobalt Strike",
+    "Metasploit"
+  ],
+  "attribution_note": "US DOJ (E.D.N.Y. superseding indictment, unsealed 9 Sep 2025) names Tymoshchuk (deadforz, Boba, msfv, farnetwork). MITRE lists FIN6 as associated with LockerGoga on FireEye reporting; DOJ does not mention FIN6.",
+  "sources": [
+    {
+      "title": "LockerGoga, MegaCortex and Nefilim ransomware administrator charged",
+      "publisher": "US Department of Justice",
+      "url": "https://justice.gov/opa/pr/lockergoga-megacortex-and-nefilim-ransomware-administrator-charged-ransomware-attacks",
+      "type": "court-indictment",
+      "date": "2025-09-09"
+    },
+    {
+      "title": "Uncle Sam indicts alleged ransomware kingpin tied to $18B in damages",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2025/09/10/us_nefilim_ransomware_indictment/",
+      "type": "journalism",
+      "date": "2025-09-10"
+    },
+    {
+      "title": "LockerGoga: new ransomware family used in targeted attacks",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/lockergoga/",
+      "type": "vendor-report",
+      "date": "2019-03"
+    },
+    {
+      "title": "LockerGoga, Software S0372",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0372/",
+      "type": "standards-body"
+    }
+  ]
+}

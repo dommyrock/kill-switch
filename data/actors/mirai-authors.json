@@ -1,0 +1,87 @@
+{
+  "id": "mirai-authors",
+  "summary": "Mirai was written by a small group of young Americans around Paras Jha ('Anna-senpai'), Josiah White and Dalton Norman. The botnet was built to profit from DDoS-for-hire and Minecraft server protection. The three pleaded guilty in December 2017 and got probation and community service. Whoever aimed Mirai at Dyn in 2016 was never charged.",
+  "active": {
+    "first_seen": "2016",
+    "last_seen": "2017",
+    "status": "arrested",
+    "status_note": "Pleaded guilty Dec 2017 (no prison, cooperated with the government); Jha separately ordered to pay $8.6M restitution for Rutgers attacks (2018)."
+  },
+  "motivation": [
+    "financial"
+  ],
+  "targets": "Internet-connected IoT devices (cameras, DVRs, routers) as bots; DDoS victims included KrebsOnSecurity, OVH and Minecraft hosts.",
+  "specialization": [
+    "IoT botnet at scale from factory-default Telnet logins",
+    "Released the source code, which fed years of variants"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1110.001",
+      "name": "Brute-force Telnet with default credentials",
+      "note": "Scans random IPv4 for Telnet on 23 and 2323 and tries 60+ factory username/password pairs, skipping a hard-coded blacklist.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1489",
+      "name": "Kill rival malware and block remote admin",
+      "note": "After infection it removes competing bots and blocks remote-admin ports so the device stays under one botnet.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1498",
+      "name": "Volumetric DDoS from IoT bots",
+      "note": "Used bots for record-size floods such as the ~620 Gbit/s attack on KrebsOnSecurity on 20 Sep 2016.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Change default credentials on every IoT device and block inbound Telnet (23/2323) from the internet.",
+      "why": "Mirai spread only through default passwords on exposed Telnet.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Alert on outbound Telnet scanning and bursts of SYN traffic from cameras, DVRs and routers.",
+      "why": "Infected devices scan for new victims continuously and then flood on command.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Use a second DNS provider or anycast-based DDoS protection for critical zones.",
+      "why": "Mirai-style floods took Dyn offline and with it many dependent sites.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Mirai"
+  ],
+  "attribution_note": "Jha was linked to 'Anna-senpai' by Krebs in 2017 (he denied it then); the three men pleaded guilty to the Mirai-related charges. The Dyn operator is a separate, unidentified person.",
+  "sources": [
+    {
+      "title": "Who is Anna-Senpai, the Mirai Worm Author?",
+      "url": "https://krebsonsecurity.com/2017/01/who-is-anna-senpai-the-mirai-worm-author/",
+      "type": "journalism",
+      "publisher": "KrebsOnSecurity",
+      "date": "2017-01"
+    },
+    {
+      "title": "Mirai (malware)",
+      "url": "https://en.wikipedia.org/wiki/Mirai_(malware)",
+      "type": "other",
+      "publisher": "Wikipedia"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "shinyhunters",
+  "summary": "A data-theft and extortion brand that sells or leaks stolen databases and extorts victims. It sits in the 'Com' scene alongside Scattered Spider and LAPSUS$, and used the 'Scattered Lapsus$ Hunters' name in 2025. The brand is tied to the Snowflake customer thefts (UNC5537), Salesforce vishing (UNC6040/UNC6240), and reportedly the Salesloft Drift token theft. Arrests followed in 2024 to 2026, but it was still operating in late 2026.",
+  "active": {
+    "first_seen": "2019",
+    "last_seen": "2026-10",
+    "status": "active",
+    "status_note": "Snowflake case: Connor Moucka pleaded guilty Aug 2026 (sentencing was set for 27 Oct 2026; outcome not found); John Binns was reportedly released in Turkey; US soldier Cameron Wagenius pleaded guilty in 2025. Sept to Oct 2026: a Dutch 24-year-old (reported as Pepijn van der Stap) and a Jordan-based admin 'Rey' (Saif al-Din Khader, per Reuters) were reportedly arrested; the FBI confirmed 'multiple' arrests. The group still operated afterwards."
+  },
+  "motivation": [
+    "financial",
+    "extortion",
+    "notoriety"
+  ],
+  "targets": "Large companies holding customer data in cloud and SaaS (Snowflake, Salesforce, CRM, HR portals), mostly in North America and Europe.",
+  "specialization": [
+    "Logs in to cloud data stores with stolen credentials and tokens, not exploits",
+    "Mass-exports SaaS data (Snowflake, Salesforce) and mines it for further keys",
+    "Sells data on forums or extorts victims, with 72-hour deadlines and re-extortion",
+    "Voice-phishes staff into linking a rogue Salesforce app",
+    "Shares members, tools and brand with Scattered Spider and LAPSUS$ personas"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1078.004",
+      "name": "Logins with infostealer-harvested credentials",
+      "note": "UNC5537 used old infostealer logs (VIDAR, RISEPRO, REDLINE, LUMMA) on Snowflake accounts with no MFA or IP allow-list; 79.7% had prior exposure, some from 2020. Logins came via Mullvad or PIA VPNs.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1530",
+      "name": "Snowflake staging and bulk export",
+      "note": "Ran SHOW TABLES, then CREATE TEMPORARY STAGE, COPY INTO (gzip) and GET to download. Used the FROSTBITE recon tool, DBeaver and SnowSQL, then stored data on MEGA and offshore VPS.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1528",
+      "name": "OAuth token theft from a SaaS vendor",
+      "note": "Drift OAuth tokens (UNC6395) gave bulk SOQL exports of Cases, Accounts and Users; query jobs deleted afterward. Loot was searched for AWS keys (AKIA), Snowflake tokens and passwords. Group link is provisional.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1566.004",
+      "name": "Vishing to link a rogue Salesforce app",
+      "note": "UNC6040 poses as IT support and has the victim enter a connection code for a modified Data Loader (e.g. 'My Ticket Portal'). Data is then pulled by scripts over Tor. Extortion UNC6240 claims to be ShinyHunters.",
+      "source_refs": [
+        3,
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploiting an Oracle PeopleSoft zero-day",
+      "note": "MITRE lists CVE-2026-35273 in PeopleSoft; Krebs reports it was a zero-day from June 2026 and that URL encoding bypassed interim WAF rules.",
+      "source_refs": [
+        0,
+        5
+      ]
+    },
+    {
+      "technique": "T1657",
+      "name": "Extortion with short deadlines and re-extortion",
+      "note": "Emails from shinycorp@tuta.com demand Bitcoin within 72 hours, backed by a Tor leak site. Moucka also tried a re-extortion of a victim.",
+      "source_refs": [
+        0,
+        3,
+        4
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Enforce MFA and IP allow-lists on Snowflake-type data platforms; check staff and contractor accounts for infostealer exposure.",
+      "why": "The Snowflake thefts needed only a valid username and password, since accounts lacked MFA and allow-lists; some credentials were four years old.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Alert on CREATE TEMPORARY STAGE, COPY INTO and GET from unknown IPs, VPNs or tools like DBeaver.",
+      "why": "This is the exact exfiltration sequence Mandiant observed in UNC5537 intrusions.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "In Salesforce, drop broad \"API Enabled\", limit Manage Connected Apps to admins, and alert on new connected apps.",
+      "why": "UNC6040 gets staff to authorise a rogue Data Loader app, which then bulk-exports data with no vulnerability involved.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "Set IP limits on connected apps; when a SaaS vendor leaks tokens, revoke them and hunt UniqueQuery logs and Tor exits.",
+      "why": "The Drift thefts used stolen integration tokens, and the actor deleted query jobs but left logs.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Search CRM and ticket data for secrets (AKIA, snowflakecomputing.com, passwords) and rotate them.",
+      "why": "After exporting CRM data the actor searched it for AWS keys and Snowflake tokens to pivot into victims' cloud.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Train staff that IT never asks for a 'connection code' by phone, and give them one number to call back to verify.",
+      "why": "The Salesforce campaign relies on a caller impersonating IT support who walks the victim through the app setup.",
+      "source_refs": [
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "FROSTBITE",
+    "DBeaver Ultimate",
+    "SnowSQL",
+    "Modified Salesforce Data Loader",
+    "MeshCentral",
+    "ConnectWise",
+    "WinSCP",
+    "S3 Browser",
+    "Tor"
+  ],
+  "attribution_note": "ShinyHunters is a brand, not a single team. Mandiant's UNC5537 (Snowflake) and Google's UNC6395 (Drift) are not formally equated with it; MITRE lists only UNC6240/Bling Libra as aliases. The DOJ Snowflake case names Moucka, Binns and Wagenius, and press coverage of the DOJ plea does not use the ShinyHunters name. The 'ShinyHunters' name was used to sell Ticketmaster data, and UNC6240 extortion emails claim it. Since 2025 the brand overlaps with Scattered Spider and LAPSUS$ personas in 'Scattered Lapsus$ Hunters'.",
+  "sources": [
+    {
+      "title": "ShinyHunters, Group G1057",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1057/",
+      "type": "standards-body"
+    },
+    {
+      "title": "UNC5537 targets Snowflake customer instances for data theft and extortion",
+      "publisher": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
+      "type": "vendor-report",
+      "date": "2024-06"
+    },
+    {
+      "title": "Widespread data theft targets Salesforce instances via Salesloft Drift",
+      "publisher": "Google Threat Intelligence Group",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+      "type": "vendor-report",
+      "date": "2025-08"
+    },
+    {
+      "title": "The cost of a call: from voice phishing to data extortion",
+      "publisher": "Google Threat Intelligence Group",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/voice-phishing-data-extortion",
+      "type": "vendor-report",
+      "date": "2025-06 (updated 2025-08)"
+    },
+    {
+      "title": "Canadian man pleads guilty in Snowflake extortions",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2026/08/canadian-man-pleads-guilty-in-snowflake-extortions/",
+      "type": "journalism",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Dutch police arrest reformed hacker in ShinyHunters investigation",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/",
+      "type": "journalism",
+      "date": "2026-09-28"
+    },
+    {
+      "title": "FBI confirms multiple arrests related to ShinyHunters hack",
+      "publisher": "The Register",
+      "url": "https://theregister.com/security/2026/10/05/fbi-confirms-multiple-arrests-related-to-shinyhunters-hack/5301178",
+      "type": "journalism",
+      "date": "2026-10-05"
+    }
+  ]
+}

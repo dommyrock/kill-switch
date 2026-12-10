@@ -1,0 +1,118 @@
+{
+  "id": "izz-ad-din-al-qassam-cyber-fighters",
+  "summary": "A persona that publicly claimed the 2012-2013 DDoS campaign against US banks (Operation Ababil), supposedly as protest over an anti-Islam video. A 2016 US indictment charged seven Iranians at two private firms, ITSec Team and Mersad, for the work; reporting ties the firms to the IRGC or the Iranian government. No wider activity under this name is documented.",
+  "active": {
+    "first_seen": "2011",
+    "last_seen": "2013",
+    "status": "dormant",
+    "status_note": "Seven individuals indicted in March 2016; all are in Iran and not in custody."
+  },
+  "motivation": [
+    "hacktivism",
+    "military"
+  ],
+  "targets": "Nearly 50 US financial institutions (banks, NYSE, payment providers); one defendant also entered a small New York dam's SCADA system in 2013.",
+  "specialization": [
+    "Sustained, announced DDoS waves against the largest US banks",
+    "Botnet built from compromised shared-hosting web servers, not home PCs",
+    "Quick retooling when defenders mitigated"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1584.005",
+      "name": "Server-based botnet (Brobot)",
+      "note": "Thousands of web servers on shared hosting were infected with the itsoknoproblembro DDoS toolkit, giving far more upload bandwidth per node than home botnets.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1498",
+      "name": "Network denial of service at 140 Gbps",
+      "note": "HTTP/HTTPS floods plus DNS and UDP floods, up to 140 Gbps per the indictment; later waves used a modified Brobot to defeat mitigations.",
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Pre-announced attack phases",
+      "note": "The persona posted targets and phases in advance, which gave defenders warning and fed the publicity the operation wanted.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Contract upstream DDoS scrubbing (ISP/CDN) sized for 100+ Gbps and tuned for HTTP/S and DNS floods, and test it before a campaign.",
+      "why": "Attacks reached 140 Gbps and mixed volumetric and application-layer floods that one bank could not handle alone for months.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Join FS-ISAC or the sector equivalent and exchange attack source IPs and server lists in near real time.",
+      "why": "Information sharing raised monitored bank-site availability from 94.86% to 97.21% in the Ababil waves.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Treat a public pre-announcement by the persona as an alert: raise DDoS staffing and pre-warm mitigation.",
+      "why": "The group announced waves on social media before launching them.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Hosting providers: scan shared servers for itsoknoproblembro and alert on outbound floods from web servers.",
+      "why": "The botnet consisted of compromised web servers, so hosting providers were the choke point.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Keep SCADA and HMI interfaces off the public internet and require VPN plus MFA.",
+      "why": "One defendant repeatedly viewed Bowman Dam SCADA data from the internet in Aug-Sept 2013.",
+      "source_refs": [
+        2,
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "itsoknoproblembro (Brobot)"
+  ],
+  "attribution_note": "Persona claim is the group's own. US officials said Iranians were responsible in Jan 2013 (CFR). In Mar 2016 the DOJ indicted seven Iranians at ITSec Team and Mersad; InfoWorld reports the indictment says they worked for the Iranian government including the IRGC, while Trend Micro's write-up does not mention the IRGC. The protest motive is widely treated as a cover.",
+  "sources": [
+    {
+      "title": "Denial of service attacks against U.S. banks in 2012-2013",
+      "publisher": "Council on Foreign Relations",
+      "url": "https://www.cfr.org/cyber-operations/denial-of-service-attacks-against-u-s-banks-in-2012-2013",
+      "type": "other"
+    },
+    {
+      "title": "Brobot information sharing lessons learned",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/brobot-information-sharing-lessons-learned/",
+      "type": "journalism"
+    },
+    {
+      "title": "US government accuses 7 Iranians of hacking banks, New York dam",
+      "publisher": "InfoWorld",
+      "url": "https://www.infoworld.com/article/2247222/us-government-accuses-7-iranians-of-hacking-banks-new-york-dam.html",
+      "type": "journalism",
+      "date": "2016-03"
+    },
+    {
+      "title": "Seven Iranian hackers indicted over attacks on banks and NY dam",
+      "publisher": "Trend Micro",
+      "url": "https://www.trendmicro.com/vinfo/hk/security/news/cyber-attacks/seven-iranian-hackers-indicted-over-attacks-on-banks-ny-dam",
+      "type": "vendor-report",
+      "date": "2016-03-29"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "dragonforce",
+  "summary": "A ransomware-as-a-service operation that emerged in August 2023. In March 2025 it announced a 'cartel' model: affiliates can run attacks under their own brand using DragonForce's tools and infrastructure. Its payload was used by Scattered Spider-linked intruders against UK retailers including Marks & Spencer in 2025, and it moved against rival gangs, with RansomHub going dark soon after.",
+  "active": {
+    "first_seen": "2023-08",
+    "last_seen": "2025-11",
+    "status": "active",
+    "status_note": "Latest vendor analysis found (Acronis, Nov 2025). Several of its Scattered Spider-linked partners were later arrested, but the DragonForce service itself was not reported disrupted."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Retail, services and other enterprises with VMware estates, mainly in the UK and US; the 2025 UK retail wave is the best-known case.",
+  "specialization": [
+    "White-label 'cartel' service: partners get the encryptor, panels, negotiation and leak sites",
+    "Encryptor for Windows, Linux and ESXi, derived from Conti code",
+    "Switches off security tools with vulnerable drivers (BYOVD)",
+    "Takes on rival gangs' leak sites and absorbs their affiliates",
+    "Works with social-engineering crews that supply the initial access"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1486",
+      "name": "Conti-derived encryptor for Windows, Linux, ESXi",
+      "note": "Scans SMB shares and encrypts with ChaCha20 per-file keys wrapped in RSA; CISA says it may encrypt VMware ESXi, sometimes after exfiltration.",
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "technique": "T1068",
+      "name": "BYOVD with truesight.sys and rentdrv2.sys",
+      "note": "With the use_sys option the encryptor loads these vulnerable drivers (which must already be on the host) and kills security processes through DeviceIoControl.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1566.004",
+      "name": "Access from Scattered Spider-style vishing",
+      "note": "Partner crew social-engineers staff or help desks, logs in as the user and enrols its own device, then deploys DragonForce. M&S attribution was not officially confirmed (Sophos).",
+      "source_refs": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "ETL staging and cloud exfiltration",
+      "note": "Partner intruders aggregate data with ETL tools and send it to MEGA or Amazon S3 before encryption.",
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Cartel and white-label affiliate model",
+      "note": "Announced 19 Mar 2025. Sophos calls it an offering, not a true cartel: affiliates keep their own brands; reported affiliate share is 80%. Brand-swapping makes naming unreliable.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Attacks on rival gangs",
+      "note": "BlackLock and Mamona leak sites were defaced around the announcement; a RansomHub post promoted the cartel, then RansomHub went offline; Sophos calls it a hostile takeover.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Block truesight.sys and rentdrv2.sys via a driver blocklist or HVCI; alert on new kernel drivers dropped by users.",
+      "why": "DragonForce's use_sys option needs these drivers to kill EDR before encrypting.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Apply Scattered Spider help-desk controls: video or callback verification, FIDO2 for admins and alerts on newly enrolled devices.",
+      "why": "Its biggest cases came from partner crews who log in as a real user and enrol their own device.",
+      "source_refs": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "point": "Protect ESXi: isolate vCenter from corporate AD, disable SSH by default, alert on VM mass power-off, and keep offline backups.",
+      "why": "The payload targets ESXi hosts and encrypts virtual machines, as at M&S.",
+      "source_refs": [
+        3,
+        0
+      ]
+    },
+    {
+      "point": "Detect on payload behaviour and hashes, not on the brand name in the ransom note.",
+      "why": "White-label affiliates run DragonForce's encryptor under other names, so reports under another brand may be the same tooling.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Alert on large uploads to MEGA or S3 from servers and ETL tools appearing on non-data hosts.",
+      "why": "Partner intruders stage data with ETL and send it to MEGA or S3 before encrypting.",
+      "source_refs": [
+        1,
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "DragonForce ransomware (Conti-derived)",
+    "truesight.sys (BYOVD)",
+    "rentdrv2.sys (BYOVD)",
+    "ScreenConnect",
+    "AnyDesk",
+    "Splashtop",
+    "TeamViewer"
+  ],
+  "attribution_note": "DragonForce ransomware was named in the M&S case by its chairman to Parliament; Sophos and Acronis link it to Scattered Spider (GOLD HARVEST), but Sophos says the M&S attribution has not been officially confirmed. The ransomware is distinct from 'DragonForce Malaysia', a hacktivist group that some media conflated (our M&S file). Sophos does not say the code is Conti-derived; Acronis does. Some analysts doubt the cartel framing.",
+  "sources": [
+    {
+      "title": "DragonForce targets rivals in a play for dominance",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance",
+      "type": "vendor-report",
+      "date": "2025-05"
+    },
+    {
+      "title": "The DragonForce cartel: Scattered Spider at the gate",
+      "publisher": "Acronis Threat Research Unit",
+      "url": "https://www.acronis.com/en/tru/posts/the-dragonforce-cartel-scattered-spider-at-the-gate.md",
+      "type": "vendor-report",
+      "date": "2025-11-04"
+    },
+    {
+      "title": "DragonForce ransomware group evolves new cartel business model",
+      "publisher": "TechRadar",
+      "url": "https://www.techradar.com/pro/security/dragonforce-ransomware-group-evolves-new-cartel-business-model",
+      "type": "journalism",
+      "date": "2025"
+    },
+    {
+      "title": "#StopRansomware: Scattered Spider (AA23-320A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+      "type": "government",
+      "date": "2025-07-29 (update)"
+    }
+  ]
+}

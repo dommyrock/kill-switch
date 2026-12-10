@@ -1,0 +1,75 @@
+{
+  "id": "cloverdale-teens",
+  "summary": "Two teenagers from Cloverdale, California, used the handles 'Makaveli' and 'TooShort' and broke into US military systems in the Solar Sunrise incident of February 1998, guided by Ehud Tenenbaum. The FBI searched their homes on 25 February 1998. They were minors, so little is public; they reportedly received probation.",
+  "active": {
+    "first_seen": "1998",
+    "last_seen": "1998",
+    "status": "arrested",
+    "status_note": "FBI searched homes 25 Feb 1998; probation reported (The Register, 2001)."
+  },
+  "motivation": [
+    "notoriety"
+  ],
+  "targets": "Unclassified DoD systems (4 Navy, 7 Air Force) and ISPs and universities used as hops.",
+  "specialization": [
+    "Ran remote root intrusions through borrowed ISP access",
+    "Worked under direction of a more experienced mentor"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1584",
+      "name": "Attack from a compromised ISP",
+      "note": "A Santa Rosa ISP (Netdex) reportedly tipped off the FBI after the hackers used its system to attack others.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit Solaris statd for root",
+      "note": "The intrusions used the 'statd' flaw in Solaris 2.4 to get root on name servers.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Log and review outbound attack traffic from your own hosts and customers; ISPs should act on abuse reports.",
+      "why": "An ISP's report is what led investigators to the teens' homes.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Keep an incident process that checks for non-state explanations before escalating.",
+      "why": "The DoD feared an Iraqi cyberattack; the actors were two minors.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "attribution_note": "Named only by handles because they were minors. Identified by the FBI via ISP records and house searches; no state sponsor (US DOJ statement per our attack file).",
+  "sources": [
+    {
+      "title": "FBI suspects two teens in DOD systems attack",
+      "url": "https://www.route-fifty.com/digital-government/1998/03/fbi-suspects-two-teens-in-dod-systems-attack/291084",
+      "type": "journalism",
+      "publisher": "Route Fifty",
+      "date": "1998-03"
+    },
+    {
+      "title": "Solar Sunrise hacker 'Analyzer' escapes jail",
+      "url": "https://www.theregister.com/offbeat/2001/06/15/solar-sunrise-hacker-analyzer-escapes-jail/941723",
+      "type": "journalism",
+      "publisher": "The Register",
+      "date": "2001-06-15"
+    },
+    {
+      "title": "Solar Sunrise documents",
+      "url": "https://nsarchive.gwu.edu/node/4144",
+      "type": "other",
+      "publisher": "National Security Archive"
+    }
+  ]
+}

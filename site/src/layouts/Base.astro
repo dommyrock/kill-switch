@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; page: 'maze' | 'index' | 'map' | 'attack'; }
+interface Props { title: string; page: 'maze' | 'index' | 'actors' | 'map' | 'attack'; }
 const { title, page } = Astro.props;
 const links = [
   { href: '/tiers', id: 'index', label: 'INDEX' },
+  { href: '/actors', id: 'actors', label: 'ATTACKERS' },
   { href: '/map', id: 'map', label: 'HIT MAP' },
 ];
 ---
@@ -15,6 +16,7 @@ const links = [
   <title>{title} · killswitch</title>
   <link rel="preload" href="/fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   {page !== 'attack' && <link rel="preload" href="/data.json" as="fetch" crossorigin />}
+  {page === 'actors' && <link rel="preload" href="/actors.json" as="fetch" crossorigin />}
 </head>
 <body>
   <div class="fx-bg" id="fx-bg"></div>

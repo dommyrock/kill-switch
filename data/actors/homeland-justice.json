@@ -1,0 +1,174 @@
+{
+  "id": "homeland-justice",
+  "summary": "HomeLand Justice is a shell hacktivist persona that the US DOJ says is used by Iran's Ministry of Intelligence and Security (MOIS). It fronted the July 2022 ransomware and wiper attack on Albanian government networks and a second wave in September 2022. Check Point and MITRE place it under Void Manticore, which also runs the Karma and Handala personas.",
+  "active": {
+    "first_seen": "2022-07",
+    "last_seen": "2026-03",
+    "status": "active",
+    "status_note": "DOJ seized justicehomeland.org on 19 Mar 2026; the operator group continues under the Handala persona."
+  },
+  "motivation": [
+    "sabotage",
+    "influence",
+    "hacktivism"
+  ],
+  "targets": "Albanian government, telecom and other sectors, chosen because Albania hosts the exiled MEK opposition; same operators later hit Israel and the US.",
+  "specialization": [
+    "Long dwell in SharePoint and Exchange servers before a destructive finale",
+    "Pairs ransomware-style encryption with disk wipers and leak-site theatre",
+    "Receives access from a more skilled espionage partner (Scarred Manticore)",
+    "Retaliatory timing tied to political events"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "SharePoint CVE-2019-0604 and web shells",
+      "note": "Entered Albania via an unpatched internet-facing SharePoint server about 14 months before the attack and kept access with web shells pickers.aspx, error4.aspx and ClientBin.aspx.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1098.002",
+      "name": "Exchange impersonation for mail theft",
+      "note": "Created a fake HealthMailbox account in Organization Management with Application Impersonation and exfiltrated roughly 3-20 GB of mail via thousands of POST requests.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1078",
+      "name": "Valid VPN accounts",
+      "note": "About 12 months after first access they logged into the victim VPN using two compromised accounts.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "GoXML ransomware-style encryptor as cover",
+      "note": "GoXML.exe (ROADSWEEP) RC4-encrypts only the first 1 MB of files, renames them .lck and drops an Albanian anti-MEK note; spread with mellona.exe, started by win.bat. Ransom was never the goal.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1561.002",
+      "name": "Disk wipers using the RawDisk driver",
+      "note": "cl.exe (CL Wiper) installs the signed EldoS rwdsk.sys as 'RawDisk3'; its licence key matches the 2019 ZeroCleare wiper. Later partition wipers (LowEraser, Pinky, JustMBR) used in Albania and Israel.",
+      "source_refs": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Access handoff from Scarred Manticore",
+      "note": "A separate, more capable Iranian actor often holds access first; in one Israeli case it was on the network for over a year before Void Manticore wiped it.",
+      "source_refs": [
+        3
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch SharePoint CVE-2019-0604 and hunt IIS/SharePoint for web shells named pickers.aspx, error4.aspx and ClientBin.aspx.",
+      "why": "Initial access in Albania was this single exploited SharePoint server.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on new accounts added to Exchange Organization Management, ApplicationImpersonation grants, HealthMailbox look-alikes and multi-GB egress from Exchange.",
+      "why": "The actor stole mailboxes for about a year through a planted Exchange account.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Detect rwdsk.sys or a 'RawDisk3' service install, and add known abused drivers to the driver blocklist.",
+      "why": "CL Wiper and the ZeroCleare lineage reach the raw disk through the signed EldoS driver.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Require phishing-resistant MFA on VPNs and alert on VPN logins from commercial VPN nodes with default DESKTOP-/WIN- hostnames.",
+      "why": "Void Manticore relies on compromised VPN accounts and brute-forcing VPN gateways.",
+      "source_refs": [
+        4
+      ]
+    },
+    {
+      "point": "Assume long dwell: keep 18+ months of Exchange/IIS logs and re-hunt for dormant access after any SharePoint or Exchange incident.",
+      "why": "CISA and Check Point document access held for 12-14 months before the destructive phase.",
+      "source_refs": [
+        0,
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "ROADSWEEP / GoXML.exe",
+    "CL Wiper (cl.exe)",
+    "ZeroCleare",
+    "mellona.exe",
+    "disable-defender.exe",
+    "Jason.exe",
+    "Karma Shell",
+    "BiBi Wiper",
+    "LowEraser",
+    "reGeorg",
+    "Mimikatz",
+    "Impacket"
+  ],
+  "attribution_note": "Persona, not a separate group. Microsoft assessed with high confidence that Iranian state actors carried out the July 2022 attack and, with moderate confidence, linked the initial-access actor to EUROPIUM (MOIS-linked). DOJ (Mar 2026) calls justicehomeland.org a 'shell hacktivist entity used by MOIS'. Check Point and MITRE (G1055) file it under Void Manticore. CISA/FBI attribute to 'Iranian state actors' without naming MOIS.",
+  "sources": [
+    {
+      "title": "Iranian state actors conduct cyber operations against the Government of Albania (AA22-264A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a",
+      "type": "government",
+      "date": "2022-09-23"
+    },
+    {
+      "title": "Microsoft investigates Iranian attacks against the Albanian government",
+      "publisher": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/09/08/microsoft-investigates-iranian-attacks-against-the-albanian-government/",
+      "type": "vendor-report",
+      "date": "2022-09-08"
+    },
+    {
+      "title": "Justice Department disrupts Iranian cyber-enabled psychological operations",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations",
+      "type": "government",
+      "date": "2026-03-19"
+    },
+    {
+      "title": "Bad Karma, No Justice: Void Manticore destructive activities in Israel",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2024/bad-karma-no-justice-void-manticore-destructive-activities-in-israel/",
+      "type": "vendor-report",
+      "date": "2024-05"
+    },
+    {
+      "title": "Handala Hack: unveiling the group's modus operandi",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2026/handala-hack-unveiling-groups-modus-operandi/",
+      "type": "vendor-report",
+      "date": "2026-03-12"
+    },
+    {
+      "title": "Void Manticore, Group G1055",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1055/",
+      "type": "standards-body"
+    }
+  ]
+}

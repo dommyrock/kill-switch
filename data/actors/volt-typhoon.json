@@ -1,0 +1,163 @@
+{
+  "id": "volt-typhoon",
+  "summary": "Volt Typhoon is a PRC state-sponsored actor that Five Eyes agencies assess is pre-positioning inside US critical infrastructure IT networks to be able to disrupt them in a crisis, rather than to steal data. It rarely uses malware: it logs in with stolen credentials and uses built-in Windows tools, routing traffic through hijacked end-of-life SOHO routers.",
+  "active": {
+    "first_seen": "2021",
+    "last_seen": "2024-08",
+    "status": "active",
+    "status_note": "CISA says footholds of five years or more were found in some victims; MITRE records a Versa Director zero-day campaign in June-August 2024."
+  },
+  "motivation": [
+    "pre-positioning",
+    "espionage"
+  ],
+  "targets": "US and Guam communications, energy, water, transportation and other critical infrastructure, with pivots toward operational technology.",
+  "specialization": [
+    "Living off the land: native tools and valid accounts, very little custom malware",
+    "Edge-device exploitation (Fortinet, Ivanti, Citrix, NETGEAR, Cisco, Versa) for first access",
+    "KV Botnet of hijacked EOL SOHO routers as covert relay infrastructure",
+    "Years-long persistence in the same victims, with domain controller credential theft"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "note": "Enters via unpatched edge appliances, e.g. FortiGate CVE-2022-42475 where a domain admin account was stored on the device; Versa Director CVE-2024-39717 in 2024.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1003.003",
+      "name": "NTDS credential theft",
+      "note": "vssadmin shadow copy then ntdsutil (run via WMIC) to copy NTDS.dit and SYSTEM hive; password-protected 7-Zip/rar archives staged in C:\\Windows\\Temp.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1003.001",
+      "name": "LSASS Memory",
+      "note": "Dumps LSASS with comsvcs.dll MiniDump (an old copy placed outside System32) plus Mimikatz and Impacket.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1090.001",
+      "name": "Internal Proxy (netsh portproxy)",
+      "note": "Uses netsh interface portproxy (seen on a PRTG server) and renamed FRP clients packed with UPX (SMSvcService.exe, BrightmetricAgent.exe).",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1584.008",
+      "name": "Compromise Network Devices (SOHO relays)",
+      "note": "Proxies via compromised Cisco, NETGEAR, ASUS, D-Link and Zyxel routers (KV Botnet) so victim logs show domestic IPs.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1654",
+      "name": "Log Enumeration",
+      "note": "Get-EventLog queries for 4624 logons saved to .dat files, wevtutil for log extraction and selective clearing.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1021.001",
+      "name": "Remote Desktop Protocol",
+      "note": "Moves to domain controllers by RDP with a stolen domain admin account, then tests access to OT with default vendor passwords.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on ntdsutil 'ac i ntds' / 'create full', vssadmin shadow copies on DCs, and ESENT events 216/325/326/327.",
+      "why": "Volt Typhoon copies NTDS.dit with native tools; ESENT events persist longer than security logs.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Detect comsvcs.dll executed or located outside System32, rundll32 with MiniDump, and LSASS access; enable LSASS PPL and Credential Guard.",
+      "why": "It dumps LSASS with an outdated comsvcs.dll in a non-standard folder.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Alert on netsh interface portproxy changes and on any Security Event 1102 (log cleared); keep logs centralised off-host.",
+      "why": "It uses portproxy for C2 relays and clears logs selectively.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Do not store domain credentials on firewalls/VPNs; patch or retire edge devices and EOL SOHO routers, keep management off the internet.",
+      "why": "Initial access is edge devices holding AD credentials; SOHO routers are its relay network.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Baseline normal admin behaviour and ICS traffic, deny IT-to-OT by default, and alert on RDP (TS events 21-25) to DCs from unusual hosts.",
+      "why": "Hands-on-keyboard LOTL blends in, so deviation from baseline is the signal; goal is OT access.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Fast Reverse Proxy (FRP)",
+    "Impacket",
+    "Mimikatz",
+    "KV Botnet",
+    "VersaMem web shell",
+    "comsvcs.dll",
+    "ntdsutil",
+    "netsh portproxy"
+  ],
+  "attribution_note": "Named by Microsoft (May 2023, moderate confidence on intent). CISA, NSA and FBI with Five Eyes partners attributed with high confidence in AA24-038A (Feb 2024). China denies it and has called it a US fabrication. MITRE also tracks a separate access-broker cluster (SYLVANITE) that hands access to this group.",
+  "sources": [
+    {
+      "title": "Volt Typhoon (G1017)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1017/",
+      "type": "standards-body"
+    },
+    {
+      "title": "PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure (AA24-038A)",
+      "publisher": "CISA / NSA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "type": "government",
+      "date": "2024-02-07"
+    },
+    {
+      "title": "Volt Typhoon targets US critical infrastructure with living-off-the-land techniques",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/",
+      "type": "vendor-report",
+      "date": "2023-05-24"
+    }
+  ]
+}

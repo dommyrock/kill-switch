@@ -1,0 +1,156 @@
+{
+  "id": "clop",
+  "summary": "Cl0p is a Russian-speaking extortion crew, the ransomware face of TA505/FIN11. Since 2020 it has favoured mass exploitation of managed file transfer and enterprise zero-days, bulk data theft and leak-site extortion over encryption: Accellion FTA, GoAnywhere MFT, MOVEit Transfer and Oracle E-Business Suite.",
+  "active": {
+    "first_seen": "2019",
+    "last_seen": "2025-10",
+    "status": "active",
+    "status_note": "Ransomware appeared Feb 2019; TA505 active since 2014. Most recent campaign: Oracle EBS zero-day (Aug-Oct 2025)."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Any organisation running an internet-facing file-transfer or ERP product; thousands of victims across finance, health, education and government.",
+  "specialization": [
+    "One zero-day, hundreds of victims: timed mass exploitation of MFT and ERP products",
+    "Data-theft-only extortion with no ransomware deployed",
+    "Executive-targeted extortion emails, then leak-site postings weeks later",
+    "Custom web shells and in-memory implants (DEWMODE, LEMURLOOT, GOLDVEIN, SAGE*)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Mass exploitation of file-transfer zero-days",
+      "note": "Accellion FTA (2020-21), GoAnywhere CVE-2023-0669 (about 130 victims in 10 days), MOVEit CVE-2023-34362 from 27 May 2023.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1505.003",
+      "name": "LEMURLOOT web shell on MOVEit",
+      "note": "Drops human2.aspx beside human.aspx; password-in-header; creates admin account 'Health Check Service'; pulls Azure keys and files.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Oracle EBS zero-day chain",
+      "note": "CVE-2025-61882 chain (SSRF, auth bypass, XSL template injection) exploited from 9 Aug 2025; templates left in XDO_TEMPLATES_B.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1059",
+      "name": "In-memory Java implants",
+      "note": "GOLDVEIN.JAVA downloader and SAGE* servlet filters run as applmgr; Java spawns bash -i; reverse shell over port 53.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1657",
+      "name": "Extortion emails and leak site",
+      "note": "Mails executives (often from compromised third-party accounts) with file listings as proof, then posts victims weeks later.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1553.005",
+      "name": "Phishing-era TA505 toolset",
+      "note": "FlawedAmmyy, SDBot, Truebot, Cobalt Strike, TinyMet; ISO plus LNK to evade mark-of-the-web.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Inventory every internet-facing MFT and ERP app (MOVEit, GoAnywhere, Cleo, Oracle EBS) and patch KEV entries within days.",
+      "why": "Cl0p's signature is a zero-day in one such product hitting hundreds of victims at once.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Assume exposure before the patch date: hunt back to late May 2023 (MOVEit) or 9 Aug 2025 (Oracle EBS).",
+      "why": "Exploitation began weeks before disclosure or patch.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "MOVEit: look for human2.aspx and unexpected admin accounts such as 'Health Check Service'; clean the DB before rebuilding.",
+      "why": "Rebuilding a server without cleaning the database leaves the Cl0p accounts in place.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Oracle EBS: query XDO_TEMPLATES_B and XDO_LOBS for TMP/DEF templates; alert on TemplatePreviewPG requests.",
+      "why": "These are Google's high-fidelity indicators for the 2025 chain.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Block outbound internet from MFT and EBS servers except to required hosts.",
+      "why": "Cl0p implants need outbound C2 and exfiltration channels.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Plan for data-theft-only extortion: legal, notification and comms playbooks, no restore will help.",
+      "why": "Cl0p does not need to encrypt anything to extort.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Clop locker",
+    "LEMURLOOT",
+    "DEWMODE",
+    "GOLDVEIN",
+    "FlawedAmmyy",
+    "FlawedGrace",
+    "SDBot",
+    "Truebot",
+    "Cobalt Strike",
+    "TinyMet",
+    "Mimikatz",
+    "AdFind"
+  ],
+  "attribution_note": "CISA and MITRE (G0092) tie Cl0p to TA505; Mandiant merged UNC4857 into FIN11 in June 2023. GTIG calls the 2025 Oracle EBS campaign 'CL0P-branded' with FIN11/UNC5936 overlaps but has not formally attributed it. No government has tied Cl0p to a state.",
+  "sources": [
+    {
+      "title": "#StopRansomware: CL0P and the MOVEit vulnerability (AA23-158A)",
+      "publisher": "CISA/FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "type": "government",
+      "date": "2023-06-07"
+    },
+    {
+      "title": "TA505, Group G0092",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0092/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Oracle E-Business Suite zero-day exploited in Cl0p-branded extortion campaign",
+      "publisher": "Google Threat Intelligence Group / Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation",
+      "type": "vendor-report",
+      "date": "2025-10-09"
+    }
+  ]
+}

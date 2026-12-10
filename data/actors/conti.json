@@ -1,0 +1,175 @@
+{
+  "id": "conti",
+  "summary": "Conti was a Russia-based ransomware-as-a-service crew run by the Wizard Spider group behind TrickBot, Ryuk and BazarLoader. It was used in over 1,000 operations, including Ireland's health service (HSE) and Costa Rica's government. The brand was retired in May 2022 after leaks and sanctions risk, and its operators moved into other crews.",
+  "active": {
+    "first_seen": "2019",
+    "last_seen": "2022-05",
+    "status": "disbanded",
+    "status_note": "Brand wound down about 19 May 2022 (AdvIntel); members reportedly moved to Black Basta, BlackByte, Karakurt and later Royal/BlackSuit. Wizard Spider itself dates to 2016 (MITRE)."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Hospitals, governments, manufacturers and other large organisations worldwide, mostly US and Europe.",
+  "specialization": [
+    "Fast, hands-on intrusions that go from phishing loader to domain admin in days",
+    "Double extortion: steals files first, then encrypts servers and workstations",
+    "Affiliate model with about 70% of ransom going to the attacker doing the intrusion",
+    "Multithreaded locker that spreads over SMB and encrypts network shares directly"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566.001",
+      "name": "Phishing loaders (TrickBot, Emotet, BazarLoader)",
+      "note": "Office or PDF lures drop Emotet, BazarLoader or TrickBot, which then pull Cobalt Strike for hands-on access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1133",
+      "name": "Stolen VPN credentials",
+      "note": "Logs in to corporate VPNs with stolen credentials instead of exploiting software.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1558.003",
+      "name": "Active Directory recon and Kerberoasting",
+      "note": "AdFind, nltest and BloodHound map the domain; Rubeus/Mimikatz Kerberoast accounts; ntds.dit taken via shadow copy and ntdsutil.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1210",
+      "name": "Exploiting Zerologon and EternalBlue",
+      "note": "Tries Zerologon (CVE-2020-1472) and EternalBlue (MS17-010) against domain controllers and servers when credentials are not enough.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "Exfiltration to cloud storage",
+      "note": "Stages ZIPs in local directories such as C:\\PerfLogs and uploads to cloud providers or FTP before encryption, for leak-site pressure.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "technique": "T1490",
+      "name": "Mass service stop and shadow copy deletion",
+      "note": "Locker stops up to 146 backup, database, email and security services with net stop, then deletes shadow copies with vssadmin.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1021.002",
+      "name": "Encryption over SMB shares",
+      "note": "Enumerates SMB shares and encrypts files on other hosts; unique AES-256 key per file wrapped by per-victim RSA-4096; uses Restart Manager to free locked files.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on AdFind, nltest, BloodHound and bursts of Kerberos TGS requests with RC4 from one host.",
+      "why": "Conti maps the domain and Kerberoasts service accounts before any encryption.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on mass `net stop` of backup/SQL/AV services followed by vssadmin delete shadows.",
+      "why": "The Conti locker stops up to 146 services and deletes shadow copies right before encrypting.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Enforce MFA on VPN and RDP and watch for new logons from unusual geographies or hosts.",
+      "why": "Conti and its affiliates log in with stolen VPN credentials.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Patch Zerologon and MS17-010, and enforce Netlogon secure channel mode on domain controllers.",
+      "why": "Conti tries both against DCs and servers during lateral movement.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on large uploads from servers to cloud storage or FTP and on ZIPs staged in C:\\PerfLogs.",
+      "why": "Conti steals data before encrypting and stages archives locally.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "point": "Hunt for the techniques, not the brand name: successors reuse Conti playbooks.",
+      "why": "Conti members dispersed into Black Basta, BlackByte, Karakurt and others after May 2022.",
+      "source_refs": [
+        4
+      ]
+    }
+  ],
+  "known_tools": [
+    "Conti locker",
+    "TrickBot",
+    "BazarLoader",
+    "Emotet",
+    "Cobalt Strike",
+    "Mimikatz",
+    "Rubeus",
+    "AdFind",
+    "BloodHound",
+    "PsExec",
+    "Ryuk",
+    "Anchor"
+  ],
+  "attribution_note": "MITRE tracks Conti under Wizard Spider (G0102), Russia-based. The US State Department offered up to $10M (2022) for Conti leaders. Conti publicly sided with Russia in February 2022. Links to successor crews are analyst assessments (AdvIntel, TRM), not court findings.",
+  "sources": [
+    {
+      "title": "Wizard Spider, Group G0102",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0102/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Conti, Software S0575",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S0575/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Updated: Conti Ransomware",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/news/updated-conti-ransomware",
+      "type": "government",
+      "date": "2022-03-09"
+    },
+    {
+      "title": "US offers reward of up to $10 million for information about the Conti gang",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/us-offers-reward-up-to-10-million-for-information-about-the-conti-gang",
+      "type": "vendor-report",
+      "date": "2022-08"
+    },
+    {
+      "title": "AdvIntel: Conti rebranding as several new ransomware groups",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/cybersecurity/news/252520573/AdvIntel-Conti-rebranding-as-several-new-ransomware-groups",
+      "type": "journalism",
+      "date": "2022-05"
+    }
+  ]
+}

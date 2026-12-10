@@ -1,0 +1,117 @@
+{
+  "id": "pla-54th-research-institute",
+  "summary": "The PLA 54th Research Institute is a component of the Chinese People's Liberation Army. In February 2020 a US grand jury charged four of its members (Wu Zhiyong, Wang Qian, Xu Ke, Liu Lei) with the 2017 Equifax breach, which exposed data on about 145 million Americans. It is a rare case of a nation-state intrusion for bulk personal data and trade secrets.",
+  "active": {
+    "first_seen": "2017",
+    "last_seen": "2017",
+    "status": "unknown",
+    "status_note": "Four members indicted in 2020, not in US custody; China denies the charges. Other activity by the unit is not public in our sources."
+  },
+  "motivation": [
+    "espionage",
+    "military"
+  ],
+  "targets": "Equifax (credit data and trade secrets on the data-handling systems) in the US.",
+  "specialization": [
+    "Exploiting a freshly disclosed Apache Struts flaw in a public web portal",
+    "Patient, weeks-long database mapping with thousands of queries",
+    "Routing traffic through dozens of servers in many countries to hide origin",
+    "Staging, compressing and splitting large datasets before exfiltration"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploit Apache Struts in dispute portal",
+      "note": "Exploited a Struts RCE bug, disclosed in March 2017 and unpatched about two months later, in Equifax's online dispute portal to get in.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1213",
+      "name": "Mass database querying",
+      "note": "Ran roughly 9,000 queries over several weeks to map the database structure and find sensitive personal data.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1074.001",
+      "name": "Stage and split data before exfiltration",
+      "note": "Compressed results into an archive of 49 directories, split it into 600 MB parts and moved them to a server in the Netherlands over HTTP.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1090",
+      "name": "Proxy chain through many countries",
+      "note": "Routed traffic through about 34 servers in nearly 20 countries and used encrypted channels inside the victim network to blend in.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1070",
+      "name": "Daily log and file deletion",
+      "note": "Deleted compressed files and wiped logs daily to remove traces.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Scan and patch internet-facing Java frameworks (Struts) within days of disclosure and verify with authenticated scans, not asset lists",
+      "why": "The intruders used a Struts flaw about two months after disclosure on a portal that scanners had missed.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Alert on abnormal volume of queries from a web-tier account to back-end databases, and on service accounts reading many tables",
+      "why": "They ran about 9,000 queries over weeks to find data; that pattern is detectable.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Inspect egress for large split archives and HTTP uploads to foreign hosts from database or web servers",
+      "why": "Data left in 600 MB archive segments sent over HTTP to a Netherlands server.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Centralize logs off-host with immutability and alert on daily deletion or truncation of logs and archives",
+      "why": "The intruders wiped logs and compressed files every day to hide activity.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Apache Struts exploit"
+  ],
+  "attribution_note": "Attribution comes from the US DOJ indictment (Feb 2020) naming four 54th Research Institute members; FBI lists them as wanted. China's foreign ministry denies it. We could not open the DOJ page and rely on press reports of it; web shell use is not confirmed in the pages opened.",
+  "sources": [
+    {
+      "title": "US charges four Chinese military members with Equifax hack",
+      "publisher": "Sophos",
+      "url": "https://www.sophos.com/en-us/blog/us-charges-four-chinese-military-members-with-equifax-hack",
+      "type": "vendor-report",
+      "date": "2020-02-11"
+    },
+    {
+      "title": "The US says the Chinese military hacked Equifax. Here's how.",
+      "publisher": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2020/02/10/349004/the-us-says-the-chinese-military-hacked-equifax-heres-how/",
+      "type": "journalism",
+      "date": "2020-02-10"
+    }
+  ]
+}

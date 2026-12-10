@@ -1,0 +1,137 @@
+{
+  "id": "aquatic-panda",
+  "summary": "Aquatic Panda (MITRE G0143) is a suspected China-based espionage group active since at least May 2020. It targets telecommunications, technology and government for intelligence collection and industrial espionage. It is known for Cobalt Strike with a custom loader, njRAT, ShadowPad and Winnti, and for quickly weaponising Log4Shell in December 2021.",
+  "active": {
+    "first_seen": "2020-05",
+    "last_seen": "2021-12",
+    "status": "unknown",
+    "status_note": "Latest activity in our sources is the Dec 2021 Log4Shell intrusion; MITRE page undated."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Telecommunications, technology and government organizations, plus a large academic institution (VMware Horizon intrusion).",
+  "specialization": [
+    "Fast exploitation of new internet-facing bugs, including Log4Shell within days",
+    "Cobalt Strike with the custom FishMaster downloader",
+    "DLL search-order hijacking to run reverse shells",
+    "LSASS credential theft with living-off-the-land tools",
+    "Cleaning up: deleting binaries and clearing event logs"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Log4Shell against VMware Horizon",
+      "note": "Exploited CVE-2021-44228 in the Tomcat service of a VMware Horizon server at a university, using a modified public JNDI exploit and DNS logging to confirm vulnerable hosts.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1574.001",
+      "name": "DLL search-order hijacking",
+      "note": "PowerShell fetched three VBS files that rebuilt an EXE, DLL and DAT; the DLL was loaded by search-order hijacking to give a reverse shell.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1003.001",
+      "name": "LSASS dump with rdrleakdiag.exe",
+      "note": "Dumped LSASS using the built-in rdrleakdiag.exe and a renamed createdump.exe (cdump.exe), then compressed the dump with WinRAR.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1550.002",
+      "name": "Pass the hash via RestrictedAdmin",
+      "note": "MITRE reports modification of the RestrictedAdmin registry setting to enable pass-the-hash, followed by RDP, SMB, SSH and WMI lateral movement.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "Tries to stop EDR service",
+      "note": "In the Horizon case the intruder tried to stop a third-party EDR service, then deleted executables from ProgramData and Windows\\temp.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1070.004",
+      "name": "Log and file clearing",
+      "note": "Clears Windows event logs and command history, and deletes malware executables after use; wevtutil is used to extract logs.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on Tomcat or Java service processes spawning bash, curl, wget, cmd or PowerShell, especially on Horizon and other Java apps",
+      "why": "CrowdStrike spotted Linux commands running under Tomcat on a Windows Horizon host after Log4Shell exploitation.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Block outbound LDAP/JNDI and unexpected DNS lookups from servers; alert on queries to public DNS-logging services",
+      "why": "The group tests for vulnerable hosts with DNS callbacks before sending its payload.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Detect rdrleakdiag.exe or a renamed createdump.exe touching lsass.exe; enable LSA protection",
+      "why": "Aquatic Panda dumps LSASS with these built-in tools to avoid dropping Mimikatz.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Alert on Base64 PowerShell that downloads .vbs files run by cscript, and on RestrictedAdmin registry changes",
+      "why": "The VBS-to-EXE/DLL chain and the RestrictedAdmin change enabling pass-the-hash are documented behaviours.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "point": "Forward event logs off-host and alert when security logs are cleared or an EDR service stops",
+      "why": "The group tries to stop EDR and clears logs and tooling after use.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Cobalt Strike",
+    "FishMaster",
+    "njRAT",
+    "ShadowPad",
+    "Winnti (Windows and Linux)",
+    "modified JNDI-Injection-Exploit"
+  ],
+  "attribution_note": "CrowdStrike names and tracks Aquatic Panda; MITRE calls it a suspected China-based group (no listed aliases). Public vendor reports rely on tooling and targeting, not government attribution. No government indictment known.",
+  "sources": [
+    {
+      "title": "Aquatic Panda (G0143)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0143/",
+      "type": "standards-body"
+    },
+    {
+      "title": "OverWatch Exposes AQUATIC PANDA in Possession of Log4Shell Exploit Tools",
+      "publisher": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/blog/overwatch-exposes-aquatic-panda-in-possession-of-log-4-shell-exploit-tools/",
+      "type": "vendor-report",
+      "date": "2021-12-29"
+    }
+  ]
+}

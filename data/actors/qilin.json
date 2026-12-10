@@ -1,0 +1,98 @@
+{
+  "id": "qilin",
+  "summary": "A Russian-speaking ransomware-as-a-service operation, also called Agenda, active since 2022 and written in Go and Rust for Windows, Linux and VMware ESXi. It became the most active ransomware brand by leak-site count in 2025 after taking in affiliates who left RansomHub and LockBit. It has no sector limits and has hit hospitals, notably Synnovis in 2024.",
+  "active": {
+    "first_seen": "2022",
+    "last_seen": "ongoing",
+    "status": "active",
+    "status_note": "Over 1,000 victims claimed in 2025 and more than 900 by Oct 2026 (Acronis, Barracuda; leak-site claims, unverified). MITRE ties the Qilin ransomware also to Moonstone Sleet as a user. No takedown found."
+  },
+  "motivation": ["financial", "extortion"],
+  "targets": "Manufacturing (about a quarter of listings), healthcare, public services, tech and finance, mostly in the US, Canada, UK and France.",
+  "specialization": [
+    "Affiliate programme paying up to 85% and recruiting from fallen rivals",
+    "Runs a ransomware payload against vCenter and ESXi from PowerShell",
+    "Steals browser and admin credentials, then logs in over VPN without MFA",
+    "Disables EDR with vendor uninstallers and the dark-kill driver",
+    "Double extortion on its own leak site and a shared 'WikiLeaksV2' site"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1078",
+      "name": "VPN access with exposed admin credentials",
+      "note": "Talos assessed with moderate confidence that dark-web-exposed admin credentials were used on a VPN without MFA; NTLM attempts began about two weeks after exposure.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1555.003",
+      "name": "Browser and app credential theft",
+      "note": "Archive of Mimikatz, NirSoft tools and SharpDecryptPwd takes Chrome, WinSCP, FileZilla and TeamViewer passwords; sets WDigest UseLogonCredential; results are emailed by a VBScript.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "Kills EDR and disables AMSI",
+      "note": "Obfuscated PowerShell turns off AMSI and TLS validation; runs vendor uninstallers, stops services and loads the dark-kill kernel driver and HRSword.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1219",
+      "name": "RMM tools and Cobalt Strike",
+      "note": "Uses AnyDesk, ScreenConnect, Chrome Remote Desktop and QuickAssist, PsExec, Cobalt Strike with an ocsp.verisign.com Host header profile, and possibly SystemBC.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "WinRAR plus Cyberduck to Backblaze",
+      "note": "Archives data with WinRAR and uploads it with Cyberduck to a Backblaze destination before encryption.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1486",
+      "name": "vCenter and ESXi encryption via PowerShell",
+      "note": "Embedded script connects to vCenter, disables HA and DRS, changes ESXi root passwords, enables SSH and runs the payload on hosts; one encryptor spreads by PsExec, another hits shares.",
+      "source_refs": [0, 2]
+    },
+    {
+      "technique": "T1490",
+      "name": "Shadow copy and backup destruction",
+      "note": "Deletes all VSS snapshots, disables the VSS service, clears event logs and targets Windows ClusterStorage; persistence via a TeamViewer-lookalike task 'TVInstallRestore'.",
+      "source_refs": [0, 2]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Require MFA on every VPN and monitor dark-web and infostealer sources for your admin credentials; rotate any that appear.",
+      "why": "Talos tied the intrusion to exposed admin credentials used on a VPN with no MFA.",
+      "source_refs": [0]
+    },
+    {
+      "point": "Alert on registry changes setting WDigest UseLogonCredential=1, on browser-password tools, and on large SMTP traffic from servers.",
+      "why": "Qilin's credential scripts set WDigest to expose plaintext passwords and mail the haul out.",
+      "source_refs": [0]
+    },
+    {
+      "point": "Alert on vCenter HA/DRS being disabled, SSH enabled on ESXi, and ESXi root password changes outside change windows.",
+      "why": "Its ESXi payload does exactly these steps before encrypting virtual machines.",
+      "source_refs": [0, 2]
+    },
+    {
+      "point": "Block known vulnerable drivers (dark-kill, HRSword) and alert on security-service stops and vendor uninstallers run by non-admins.",
+      "why": "Affiliates remove EDR with uninstallers, sc stop and kernel drivers before deployment.",
+      "source_refs": [0]
+    },
+    {
+      "point": "For hospitals and labs, keep manual fallbacks for pathology and booking systems and offline backups of VM infrastructure.",
+      "why": "Qilin does not avoid healthcare; the Synnovis attack delayed over 11,000 appointments and Barracuda links Qilin attacks to patient harm.",
+      "source_refs": [3]
+    }
+  ],
+  "known_tools": ["Qilin / Agenda ransomware", "Cobalt Strike", "SystemBC", "Mimikatz", "SharpDecryptPwd", "dark-kill", "HRSword", "Cyberduck", "PsExec"],
+  "attribution_note": "Qilin claims its own attacks. MITRE tracks the operators as Water Galura (G1050) and lists Moonstone Sleet as a user of the ransomware. Talos saw Cyrillic (windows-1251) in a script, consistent with a Russian-speaking operator but possibly a false flag. Affiliates are separate crews with different access methods; Synnovis's investigation could not find the initial access vector. Victim counts come from leak sites and are claims.",
+  "sources": [
+    { "title": "Uncovering Qilin attack methods exposed through multiple cases", "publisher": "Cisco Talos", "url": "https://blog.talosintelligence.com/uncovering-qilin-attack-methods-exposed-through-multiple-cases/", "type": "vendor-report", "date": "2025-10-26" },
+    { "title": "Qilin, Software S1242", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S1242", "type": "standards-body" },
+    { "title": "Inside Qilin ransomware: ESXi attacks, affiliate networks and double extortion", "publisher": "Acronis Threat Research Unit", "url": "https://www.acronis.com/en/tru/posts/inside-qilin-ransomware-esxi-attacks-affiliate-networks-and-double-extortion/", "type": "vendor-report", "date": "2026-10-28" },
+    { "title": "Qilin ransomware surges into 2026", "publisher": "Barracuda", "url": "https://blog.barracuda.com/2026/01/15/qilin-ransomware-surges-into-2026", "type": "vendor-report", "date": "2026-01-15" }
+  ]
+}

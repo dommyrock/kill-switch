@@ -1,0 +1,159 @@
+{
+  "id": "salt-typhoon",
+  "summary": "Salt Typhoon is a PRC state-sponsored espionage actor that breaks into telecom and ISP backbone routers worldwide. A 13-country advisory ties it to three Chinese companies serving the MSS and PLA. It is known for living inside network devices, capturing credentials and traffic, and reaching lawful-intercept systems.",
+  "active": {
+    "first_seen": "2019",
+    "last_seen": "2025-08",
+    "status": "active",
+    "status_note": "MITRE says since at least 2019; the joint advisory (Aug 2025) says since at least 2021. Still reported active in the August 2025 advisory."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Telecommunications and ISPs, plus government, transport, lodging and military networks, in the US and dozens of other countries.",
+  "specialization": [
+    "Router-level tradecraft on Cisco IOS XE/NX-OS and other vendors' core and edge gear",
+    "Using one telco's trusted devices to pivot into another",
+    "On-device packet capture to harvest TACACS+/RADIUS/SNMP secrets",
+    "Custom Go tooling (JumbledPath) that chains captures through jump hosts"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "note": "Edge CVEs: Ivanti CVE-2024-21887/CVE-2023-46805, PAN-OS CVE-2024-3400, Cisco IOS XE CVE-2023-20198/-20273, Smart Install CVE-2018-0171. Talos saw mostly stolen credentials instead.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1040",
+      "name": "Network Sniffing (on-box capture)",
+      "note": "Embedded Packet Capture, tcpdump and JumbledPath capture TACACS+ (TCP/49) and SNMP/RADIUS traffic; captures exfiltrated over FTP/TFTP.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1572",
+      "name": "Protocol Tunneling (GRE/IPsec)",
+      "note": "Builds GRE, mGRE or IPsec tunnels and static routes on routers as covert C2 and exfiltration paths.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1098.004",
+      "name": "Account Manipulation (SSH authorized keys)",
+      "note": "Creates local accounts, edits authorized_keys, enables SSH on high ports and sshd_operns on TCP/57722 on IOS XR to reach a host root shell.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1556",
+      "name": "Modify Authentication Process",
+      "note": "Redirects the router's TACACS+ server to attacker IPs and weakens AAA settings to capture admin credentials.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1070.003",
+      "name": "Clear Logs and History",
+      "note": "Clears bash_history, auth.log, wtmp and btmp, disables logging, toggles Guest Shell on and off to leave a normal shell state.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1602.001",
+      "name": "Data from Configuration Repository (SNMP)",
+      "note": "Walks SNMP with default community strings and uses SNMP SET to change configs at scale; steals configs over TFTP/FTP.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Diff running configs against an approved baseline daily; alert on new local users, ACL entries, TACACS+/AAA server IPs, loopbacks and GRE tunnels.",
+      "why": "The actor persists through config changes on routers, not host malware.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Alert on guestshell enable/run, on-box packet capture or SPAN sessions, and on TCP/57722 or new SSH on high ports.",
+      "why": "Guest Shell, EPC and extra SSH daemons are its documented working tools on Cisco devices.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Put management plane in a dedicated VRF with control-plane ACLs; disable Smart Install, Telnet, HTTP and unused Guest Shell; use SNMPv3.",
+      "why": "Reduces the exposed paths (CVE-2018-0171, web UI bugs, default SNMP strings) it uses.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Alert on routers sending FTP/TFTP or SNMP SET, and on TACACS+ flows to unapproved hosts; send AAA command accounting to an off-box syslog.",
+      "why": "Captures and configs are exfiltrated over TFTP/FTP; logs on the device are wiped.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Use type 8 passwords and type 6 TACACS+ keys; rotate all device and shared secrets after any suspected compromise.",
+      "why": "It cracks weakly encrypted local passwords and sniffs shared secrets.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "JumbledPath",
+    "STOWAWAY",
+    "TCLprox.tcl",
+    "map.tcl",
+    "RANCID (abused)",
+    "siet.py"
+  ],
+  "attribution_note": "US/allied advisory AA25-239A (Aug 2025) links the activity to Sichuan Juxinhe, Beijing Huanyu Tianqiong and Sichuan Zhixin Ruijie, which it says support PLA and MSS units. The advisory warns vendor names (Salt Typhoon, GhostEmperor, UNC5807, OPERATOR PANDA) may not map one to one. China denies involvement.",
+  "sources": [
+    {
+      "title": "Salt Typhoon (G1045)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1045/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide (AA25-239A)",
+      "publisher": "CISA and partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+      "type": "government",
+      "date": "2025-08-27"
+    },
+    {
+      "title": "Salt Typhoon analysis (Cisco Talos)",
+      "publisher": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/salt-typhoon-analysis/",
+      "type": "vendor-report",
+      "date": "2025-02-20"
+    }
+  ]
+}

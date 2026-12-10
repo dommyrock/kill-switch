@@ -1,0 +1,150 @@
+{
+  "id": "lapsus",
+  "summary": "A loose, mostly teenage, UK- and Brazil-based extortion crew that was loud on Telegram in 2021 and 2022. It broke into well-defended firms by social engineering, SIM swaps and paid insiders, stole source code, and sometimes destroyed cloud resources. The US Cyber Safety Review Board found no state link. The name was revived in 2025 inside 'Scattered Lapsus$ Hunters'.",
+  "active": {
+    "first_seen": "2021-06",
+    "last_seen": "2022-09",
+    "status": "arrested",
+    "status_note": "UK police arrested seven people in March 2022 and charged two juveniles in April; another arrest in Sept 2022; Brazil arrested a suspect in Oct 2022. The CSRB saw no public activity after Sept 2022 but could not rule out rebranding. The name reappeared in 2025 as 'Scattered Lapsus$ Hunters' (see our JLR file)."
+  },
+  "motivation": [
+    "extortion",
+    "notoriety",
+    "financial"
+  ],
+  "targets": "Telecoms, big tech, gaming, outsourcers (BPOs) and government in Brazil, the UK, the US and elsewhere.",
+  "specialization": [
+    "Pays or tricks insiders and outsourcer staff into giving access or approving MFA",
+    "SIM swaps and help-desk calls to take over employee accounts",
+    "Steals source code and internal data without deploying ransomware",
+    "Locks victims out by deleting admin accounts and cloud resources",
+    "Publicises everything on Telegram and joins victim response calls"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1586.002",
+      "name": "Insider recruitment",
+      "note": "Advertised for employees and contractors of telecoms and big firms, paying for credentials or for approving MFA; offered up to USD 20,000 per week for SIM swaps.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1598.004",
+      "name": "Help-desk calls and SIM swapping",
+      "note": "Called help desks to reset credentials, answered recovery questions using data from personal email, and SIM swapped phones to take over MFA and recovery.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1621",
+      "name": "MFA prompt spamming and token replay",
+      "note": "Triggered repeated approvals with a stolen password, and replayed session tokens that already carried MFA.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1078.004",
+      "name": "Purchased credentials and Redline stealer",
+      "note": "Bought credentials and session tokens from forums, used Redline infostealer, and entered through VPN, RDP, Citrix and identity providers such as Okta and Azure AD.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1003.006",
+      "name": "Credential dumping on AD",
+      "note": "Used DCSync, Mimikatz and ntdsutil on domain controllers, and exploited unpatched Jira, GitLab and Confluence servers to escalate.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1531",
+      "name": "Delete global admins to lock victims out",
+      "note": "Created its own Azure AD global admin, added a mail transport rule forwarding mail to it, then removed the other global admins and deleted cloud VMs.",
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Use FIDO2 or number-matching MFA; drop SMS, voice and simple push; do not exempt internal networks.",
+      "why": "The crew used SIM swaps, prompt spam and token replay; Microsoft says to avoid SMS, voice and simple push and not to exempt locations.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "point": "Alert on admin role changes, external mail-forward rules, and one account removing several global admins; keep break-glass offline.",
+      "why": "Its signature move is to create an admin, forward mail and remove all other admins to lock the victim out.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Verify the caller strictly before privileged resets, and extend the same controls to outsourcer help desks and contractors with your access.",
+      "why": "It targeted BPOs and help desks, and the CSRB highlights outsourcers as a weak link.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Run incident response on an out-of-band channel and verify every attendee on response calls.",
+      "why": "It read victim email and chat and joined response calls to steer the extortion.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "point": "Watch MFA approvals from odd places and give high-value staff carrier port-out locks.",
+      "why": "It paid insiders to approve MFA requests and offered large sums for SIM swaps at telecoms.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Redline Stealer",
+    "Mimikatz",
+    "AD Explorer",
+    "ntdsutil",
+    "NordVPN (egress)",
+    "Telegram"
+  ],
+  "attribution_note": "Microsoft tracked the crew as DEV-0537 (later Strawberry Tempest). The CSRB deliberately did not attribute individual attacks to Lapsus$ because experts disagreed on naming, and studied a wider set of related actors; it found no nation-state or political affiliation. In 2025 the name was claimed by 'Scattered Lapsus$ Hunters'; whether the original members were involved is unknown.",
+  "sources": [
+    {
+      "title": "Review of the Attacks Associated with Lapsus$ and Related Threat Groups",
+      "publisher": "Cyber Safety Review Board (DHS/CISA)",
+      "url": "https://www.cisa.gov/sites/default/files/2023-08/CSRB_Lapsus$_508c.pdf",
+      "type": "government",
+      "date": "2023-07-24"
+    },
+    {
+      "title": "LAPSUS$, Group G1004",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1004/",
+      "type": "standards-body"
+    },
+    {
+      "title": "DEV-0537 criminal actor targeting organizations for data exfiltration and destruction",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/",
+      "type": "vendor-report",
+      "date": "2022-03-22"
+    }
+  ]
+}

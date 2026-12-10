@@ -1,0 +1,146 @@
+{
+  "id": "turla",
+  "summary": "Turla (Snake, Venomous Bear, Secret Blizzard) is a long-running espionage group in FSB Center 16. It has compromised victims in over 50 countries since at least 2004, mostly governments, embassies and defence. It is known for Snake/Uroburos, a kernel-level implant with a peer-to-peer relay network, and for hijacking other actors' infrastructure.",
+  "active": {
+    "first_seen": "2004",
+    "last_seen": "2024-12",
+    "status": "active",
+    "status_note": "CISA says Snake development began in late 2003; Microsoft documented Secret Blizzard activity in Dec 2024."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Foreign ministries, embassies, government offices, military, education, research and pharmaceutical organisations worldwide.",
+  "specialization": [
+    "Stealth implants with kernel rootkits and covert peer-to-peer relays (Snake)",
+    "Watering holes and compromised websites for victim selection",
+    "Hijacking other threat actors' C2 servers and tools to reach their victims",
+    "Satellite-independent covert C2 over mail, web, DNS and cloud services",
+    "Rewriting tooling after each public disclosure rather than retiring it"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1014",
+      "name": "Snake kernel implant with P2P network",
+      "note": "Components hide in a kernel module, traffic rides existing listening ports, and infected hosts relay for each other across 50+ countries. Persists as a WerFaultSvc service.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1189",
+      "name": "Watering hole compromise",
+      "note": "Compromises sites its targets visit to deliver implants; also uses spearphishing links, one imitating an Adobe.com domain.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1584",
+      "name": "Hijack other actors' infrastructure",
+      "note": "Since late 2022 took over Storm-0156 (Pakistan-based) C2 servers and its CrimsonRAT/Wainscot backdoors to deploy TinyTurla, TwoDash, Statuezy and MiniPocket.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1574.002",
+      "name": "DLL side-loading",
+      "note": "Drops payloads loaded by a renamed credwiz.exe or via msdtc.exe, with file names resembling Storm-0156's.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1102",
+      "name": "Web-service and email C2",
+      "note": "Uses compromised WordPress sites, Dropbox, GitHub and Pastebin; ComRAT communicates over email and web protocols.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1068",
+      "name": "Vulnerable signed driver",
+      "note": "Exploited VBoxDrv.sys to gain kernel privileges.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Hunt for Snake host artifacts: a WerFaultSvc service, a WerFault.exe copy under WinSxS, comadmin.dat and the Windows Registration queue file; use CISA's YARA and Volatility 3 scan.",
+      "why": "Snake hides as WerFault and stores config in a covert queue file; memory scanning is CISA's most reliable detection.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Deploy CISA's Suricata rules for Snake HTTP/TCP traffic at network egress; expect some false positives.",
+      "why": "Snake tunnels its P2P traffic over HTTP and raw TCP, and DNS queries.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Treat any Crimson RAT or other commodity-backdoor hit as a possible second actor; scan for TinyTurla and TwoDash on the same host.",
+      "why": "Secret Blizzard rides on other groups' implants and masquerades as them.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Alert on credwiz.exe or msdtc.exe loading unsigned DLLs from unusual paths; enable the ASR rule against vulnerable signed drivers.",
+      "why": "Turla side-loads through those binaries and used VBoxDrv.sys for kernel access.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "point": "Change credentials from a clean system after a Snake finding; the implant includes a keylogger.",
+      "why": "Snake steals credentials, so resets from an infected host are exposed.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Snake / Uroburos",
+    "Kazuar",
+    "ComRAT",
+    "Carbon",
+    "Gazer",
+    "LightNeuron",
+    "TinyTurla",
+    "Crutch",
+    "TwoDash",
+    "Statuezy",
+    "MiniPocket",
+    "PowerStallion"
+  ],
+  "attribution_note": "CISA and partners (AA23-129A) attribute Snake to a unit in FSB Center 16 and Turla; Microsoft tracks it as Secret Blizzard. Our Buckshot Yankee file links agent.btz only with low confidence; no source I opened ties agent.btz to Turla.",
+  "sources": [
+    {
+      "title": "Turla, G0010",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0010/",
+      "type": "standards-body"
+    },
+    {
+      "title": "AA23-129A: Hunting Russian intelligence Snake malware",
+      "publisher": "CISA and partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-129a",
+      "type": "government",
+      "date": "2023-05"
+    },
+    {
+      "title": "Frequent freeloader part I: Secret Blizzard compromising Storm-0156 infrastructure for espionage",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/12/04/frequent-freeloader-part-i-secret-blizzard-compromising-storm-0156-infrastructure-for-espionage/",
+      "type": "vendor-report",
+      "date": "2024-12-04"
+    }
+  ]
+}

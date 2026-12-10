@@ -60,7 +60,38 @@ Each needs a human decision or a re-read of the cited source before changing the
 Plan: one agent per ~10 rows re-reads the cited source and proposes a one-line fix; a human approves before
 the record changes.
 
-## 3. Deploying
+## 3. Attacker profiles: conflicts with our attack files (not yet fixed)
+
+The /actors page has 60 researched profiles (`data/actors/*.json`, 223 sources, all checked to load). While
+writing them the agents found these disagreements between public sources and our attack records:
+
+| Attack / actor | Conflict |
+|---|---|
+| triton-2017 / xenotime | "CNIIHM built the tools" (confidence confirmed); Mandiant: CNIIHM *supported* the activity, no evidence it built TRITON. Victim name (Petro Rabigh) is press-only |
+| buckshot-yankee-2008 / turla | agent.btz → Turla link not supported by MITRE, CISA or Microsoft |
+| ukraine-wipers-2022 / cadet-blizzard | CVE-2021-26084: CISA says obtained, not exploited; Unit 29155 comes from CISA/FBI, not Microsoft |
+| salt-typhoon-2024 | Talos found mostly stolen credentials, no evidence for CVE-2023-20198/20273 |
+| exchange-proxylogon-2021 / apt41 | "Winnti Group per ESET" mapped to APT41; MITRE treats it as partial overlap |
+| georgia-2008 / russian-business-network | cited sources don't mention RBN; only Wikipedia, calling it unproven |
+| poland-energy-2025 | FortiGate detail not in the cited CERT Polska page |
+| france-refrigeration-2026 / cyberav3ngers | CISA AA26-097A calls the 2026 PLC group separate from CyberAv3ngers |
+| diginotar-2011 / comodohacker | Fox-IT links the breaches by script text, not IPs; "Ich Sun" unsourced; type individual vs state-affiliated |
+| operation-ababil-2012 | "176 days" unsourced; InfoWorld says 187 attacks |
+| costa-rica-2022 / hive | "linked to former Conti members" unsourced |
+| colonial-pipeline-2021 / darkside | BlackMatter rebrand not confirmed by opened sources |
+| cdk-global-2024 / blacksuit | Royal-from-Conti rests on press only |
+| kaseya-2021 / revil | Vasinskyi plea and sentence not verified |
+| pemex-2019 / doppel-spider | "split from Indrik Spider" softer in CrowdStrike: some members, forked code |
+| snowflake, salesloft-drift / shinyhunters | UNC5537/UNC6395 → ShinyHunters is provisional; Google doesn't tie UNC6395 to a group |
+| brain-cipher (PDN 2024) | free decryptor "with apology" unsourced; 210 vs 230+ agencies |
+| solar-sunrise-1998 | Tenenbaum plea Dec 2000, sentence Jun 2001 (file says pleaded 2001) |
+| blaster-2003 | Parson admitted ~50 machines directly; 48,000+ count disputed by defence |
+| storm-2603 | registry type criminal; Microsoft: China-based, moderate confidence |
+| shamoon-2012 | 30,000 vs 35,000 machines; APT33/34 link to later waves unverified |
+
+Fixed already: Rhysida's MITRE id (G1047 is Velvet Ant) removed from the registry.
+
+## 4. Deploying
 
 The Cloudflare Pages project `kill-switch` is **not connected to git**: pushing `main` does not deploy.
 After merging:

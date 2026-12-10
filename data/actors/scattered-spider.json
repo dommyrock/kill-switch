@@ -1,0 +1,220 @@
+{
+  "id": "scattered-spider",
+  "summary": "A loose crew of mostly young, native English-speaking cybercriminals (part of the wider 'Com' scene). They are known for phoning IT help desks and talking staff into resetting passwords and MFA, then stealing data and encrypting VMware ESXi servers for money. They have worked as affiliates of ALPHV/BlackCat and later DragonForce. Core members were arrested in the UK and US from 2024 to 2025.",
+  "active": {
+    "first_seen": "2022",
+    "last_seen": "2025-09",
+    "status": "arrested",
+    "status_note": "US: Noah Urban got 10 years (Aug 2025); Tyler Buchanan, last of five US defendants, got 6 years (Nov 2026). UK: Thalha Jubair and Owen Flowers got 5.5 years each (Jul 2026) for the 2024 TfL attack; the NCA says this effectively halted the group. Others may reuse the name, and its members blended into 'Scattered Lapsus$ Hunters' with ShinyHunters in 2025."
+  },
+  "motivation": [
+    "financial",
+    "extortion",
+    "notoriety"
+  ],
+  "targets": "Telecoms and outsourcers first (SIM swaps), then casinos, retail, insurance, finance, airlines and tech, mostly in the US, UK and Canada.",
+  "specialization": [
+    "Phones help desks and impersonates staff to get password and MFA resets",
+    "Takes over Okta, Entra ID, AWS and VMware vCenter to reach the whole estate",
+    "Steals data at speed from SaaS and cloud stores, then extorts directly",
+    "Encrypts ESXi hypervisors using a partner's ransomware (ALPHV, later DragonForce)",
+    "Taunts and joins incident-response chats to pressure victims"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1598.004",
+      "name": "Help-desk voice phishing and impersonation",
+      "note": "Calls IT or outsourced help desks as an employee, first learning the reset procedure, then asking for a password reset or for MFA to move to a device they control.",
+      "source_refs": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1566.002",
+      "name": "SMS phishing with look-alike SSO domains",
+      "note": "Texts staff links to fake login pages named like victim-sso, -okta or -helpdesk; uses AiTM kits and records the session. Mandiant named the kits EIGHTBAIT and later kits 2 and 3.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "technique": "T1451",
+      "name": "SIM swapping",
+      "note": "Used telecom access or social engineering of carriers to take over phone numbers, then ran self-service password resets. This was the crew's original specialty in 2022.",
+      "source_refs": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1556.006",
+      "name": "Registers own MFA methods",
+      "note": "After a reset, enrolls its own authenticator or token, so it keeps access. MFA fatigue and talking users into reading out one-time codes are used as a fallback.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1219",
+      "name": "Many remote-management and tunnel tools",
+      "note": "Installs several RMM tools at once (AnyDesk, ScreenConnect, Splashtop, Level.io, Tactical.RMM) plus Tailscale, ngrok, Twingate and Cloudflare Tunnel as backup access.",
+      "source_refs": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1484.002",
+      "name": "Rogue federated identity provider",
+      "note": "Mandiant and Microsoft saw it add a federated IdP or spoof domains in Entra ID (AADInternals, golden SAML). CISA says this is not a current technique, so treat it as historical.",
+      "source_refs": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "Bulk cloud exfiltration",
+      "note": "Pulls data from SharePoint, Snowflake, SQL and code repos. Exports with Azure Data Factory to an attacker SFTP server, Rclone, or ETL tools, then to MEGA or Amazon S3.",
+      "source_refs": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "ESXi encryption through a partner payload",
+      "note": "Deploys ALPHV/BlackCat from mid-2023 and DragonForce in 2025, aimed at VMware ESXi. Microsoft saw it install the Bedevil backdoor on ESXi hosts. Often follows data theft.",
+      "source_refs": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Verify help-desk callers on video against a badge or HR photo, and call back on the number on file before any reset.",
+      "why": "The crew's main entry is impersonating staff to help desks (including outsourced ones) and getting resets; Mandiant recommends video and ID checks.",
+      "source_refs": [
+        3,
+        0
+      ]
+    },
+    {
+      "point": "Stop the help desk from resetting admin accounts; use Entra administrative units and require a second approver for privileged resets.",
+      "why": "They reset admin passwords or MFA through the help desk, or use a compromised manager to approve, to reach privileged roles quickly.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Use FIDO2 or other phishing-resistant MFA for admins, remove SMS as a method and limit MFA registration to trusted devices and locations.",
+      "why": "SIM swaps, SMS phishing, MFA fatigue and AiTM kits all defeat SMS and push codes; CISA says FIDO2 resists push bombing and SIM swaps.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "point": "Alert on a new MFA method or device right after a reset, and on new federated domains or trusted locations.",
+      "why": "They add their own MFA method and trusted locations to stay in, and Microsoft supplies detections for MFA changes after suspicious sign-ins.",
+      "source_refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "point": "Keep an allowlist of approved remote-management and tunnel tools; alert on any other AnyDesk, ScreenConnect, Splashtop, Tailscale or ngrok.",
+      "why": "They install multiple RMM and tunnel tools from vendor sites for persistence, so unknown ones are a strong signal.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Isolate vCenter and ESXi admin from corporate AD, restrict who can reach them, and keep offline, tested backups of hypervisors and VMs.",
+      "why": "Their payoff is encrypting ESXi at once (MGM, M&S), and they snapshot domain-controller VMs to extract NTDS.dit.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "ALPHV/BlackCat",
+    "DragonForce ransomware",
+    "Raccoon Stealer",
+    "VIDAR",
+    "AveMaria/WarZone",
+    "RattyRAT",
+    "ULTRAKNOT (Meduza)",
+    "Mimikatz",
+    "Rclone",
+    "AADInternals",
+    "Bedevil (ESXi backdoor)",
+    "TruffleHog"
+  ],
+  "attribution_note": "Identified by Mandiant (UNC3944), Microsoft (Octo Tempest), CISA/FBI (AA23-320A) and MITRE (G1015). Arrests and DOJ charges tie named people to the group. Attribution of individual incidents varies: M&S was attributed to Scattered Spider-style intruders working with DragonForce without official confirmation, and the JLR claim came from the 'Scattered Lapsus$ Hunters' Telegram channel only. Overlaps with ShinyHunters and LAPSUS$ are shared members and tactics from the Com; Google says similar tactics may reflect shared communities rather than one operation.",
+  "sources": [
+    {
+      "title": "#StopRansomware: Scattered Spider (AA23-320A)",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a",
+      "type": "government",
+      "date": "2023-11-16 (updated 2025-07-29)"
+    },
+    {
+      "title": "Scattered Spider, Group G1015",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1015/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Octo Tempest crosses boundaries to facilitate extortion, encryption, and destruction",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/10/25/octo-tempest-crosses-boundaries-to-facilitate-extortion-encryption-and-destruction/",
+      "type": "vendor-report",
+      "date": "2023-10-25"
+    },
+    {
+      "title": "Why UNC3944 is turning to SMS phishing, SIM swapping and ransomware",
+      "publisher": "Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc3944-sms-phishing-sim-swapping-ransomware",
+      "type": "vendor-report",
+      "date": "2023-09"
+    },
+    {
+      "title": "United Kingdom National Charged in Connection with Multiple Cyber Attacks, Including on Critical Infrastructure",
+      "publisher": "US Department of Justice",
+      "url": "https://justice.gov/opa/pr/united-kingdom-national-charged-connection-multiple-cyber-attacks-including-critical",
+      "type": "court-indictment",
+      "date": "2025-09-18"
+    },
+    {
+      "title": "Two Scattered Spider hackers sentenced to jail in UK",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/two-scattered-spider-hackers-sentenced-to-jail-in-uk/",
+      "type": "journalism",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Last of five defendants sentenced in US Scattered Spider hacking case",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/last-of-five-defendants-sentenced-in-us-scattered-spider-hacking-case",
+      "type": "journalism",
+      "date": "2026-11-18"
+    }
+  ]
+}

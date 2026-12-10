@@ -1,0 +1,185 @@
+{
+  "id": "apt41",
+  "summary": "APT41 is a China-based group that does state espionage and, unusually, financially motivated crime at the same time. US prosecutors tie it to the company Chengdu 404. Known for software supply-chain compromises, stolen code-signing certificates, and very fast exploitation of newly disclosed bugs.",
+  "active": {
+    "first_seen": "2012",
+    "last_seen": "2024",
+    "status": "active",
+    "status_note": "MITRE says since at least 2012; Mandiant dates dual operations from 2014. Five defendants charged by DOJ in 2020 remain in China."
+  },
+  "motivation": [
+    "espionage",
+    "financial"
+  ],
+  "targets": "Healthcare, telecom, high-tech, gaming, finance and education across many countries; US state governments in 2021-22.",
+  "specialization": [
+    "Supply-chain compromise: altering vendor code from build environments, signed with stolen certificates",
+    "Exploiting fresh CVEs within days, e.g. Zoho ManageEngine three days after a public PoC",
+    "Video game industry theft: virtual currency, source code and signing certificates",
+    "Large malware arsenal (46+ families) incl. ShadowPad, Winnti, KEYPLUG, DUSTTRAP, bootkits"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1195.002",
+      "name": "Compromise Software Supply Chain",
+      "note": "Injects code into legitimate vendor files from production environments, then limits follow-on payloads to chosen hosts by system identifier.",
+      "source_refs": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "note": "Jan-Mar 2020: Citrix CVE-2019-19781, Cisco RV320 CVE-2019-1652/1653, Zoho CVE-2020-10189 across 75+ customers; also Log4Shell hours after disclosure.",
+      "source_refs": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1505.003",
+      "name": "ViewState deserialisation to web shell",
+      "note": "Used YSoSerial.NET ViewStates with stolen machineKeys; USAHerds zero-day CVE-2021-44207 had a static machineKey across installs.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "technique": "T1553.002",
+      "name": "Code Signing",
+      "note": "Consistently signs malware with compromised certificates; DUSTTRAP and related payloads signed with stolen certs.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1053.005",
+      "name": "Scheduled Task (modified existing)",
+      "note": "Edits existing SYSTEM tasks with schtasks /change to run payloads via rundll32 SHELL32.DLL,ShellExec_RunDLLA.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "technique": "T1102.001",
+      "name": "Dead Drop Resolver",
+      "note": "KEYPLUG gets C2 addresses encoded in posts on tech forums; also fronts C2 with Cloudflare Workers.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "technique": "T1048.003",
+      "name": "DNS exfiltration",
+      "note": "Hex-encodes command output into subdomains and sends it with ping, reading the DNS logs of its own domains.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "technique": "T1496.001",
+      "name": "Cryptomining and ransomware",
+      "note": "Monero mining and attempted ransomware, mainly against gaming firms; described as outside state control by Mandiant.",
+      "source_refs": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Give every ASP.NET app a unique machineKey, rotate keys after web.config exposure, and alert on ViewState deserialisation errors.",
+      "why": "APT41 forged ViewStates with stolen machineKeys and a static USAHerds key.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "Patch internet-facing Citrix, Zoho, Cisco and Java apps within days of a public PoC; check logs back to disclosure date.",
+      "why": "Its signature is mass exploitation of n-days within days of disclosure (Zoho in 3 days).",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "point": "Alert on schtasks /change on built-in tasks, rundll32 ShellExec_RunDLLA, and copy /b of split .dat files into a DLL.",
+      "why": "Documented APT41 persistence and DEADEYE reassembly steps.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "Alert on servers pinging or resolving long hex-encoded subdomains; restrict server egress DNS.",
+      "why": "It exfiltrates command output through DNS lookups.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "For software vendors: protect build servers and signing keys, use HSM-backed signing, monitor certificate use and verify updates.",
+      "why": "APT41 steals certificates and source and trojanises vendor code for supply-chain access.",
+      "source_refs": [
+        1,
+        4
+      ]
+    }
+  ],
+  "known_tools": [
+    "ShadowPad",
+    "Winnti",
+    "KEYPLUG",
+    "DUSTPAN",
+    "DUSTTRAP",
+    "DEADEYE",
+    "LOWKEY.PASSIVE",
+    "BADPOTATO",
+    "Cobalt Strike",
+    "China Chopper",
+    "PlugX",
+    "Mimikatz"
+  ],
+  "attribution_note": "Mandiant (FireEye) named APT41 in 2019 and overlaps with BARIUM and Winnti (Kaspersky, ESET). DOJ charged five Chinese nationals and two Malaysians in 2020 and named Chengdu 404. Mandiant judges the crime side is likely personal profit and the state links are not fully clear.",
+  "sources": [
+    {
+      "title": "APT41 (G0096)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0096/",
+      "type": "standards-body"
+    },
+    {
+      "title": "APT41, a dual espionage and cyber crime operation",
+      "publisher": "Mandiant / Google Cloud",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation",
+      "type": "vendor-report",
+      "date": "2019-08"
+    },
+    {
+      "title": "APT41 initiates global intrusion campaign using multiple exploits",
+      "publisher": "Mandiant / Google Cloud",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-initiates-global-intrusion-campaign-using-multiple-exploits",
+      "type": "vendor-report",
+      "date": "2020-03"
+    },
+    {
+      "title": "Does This Look Infected? A Summary of APT41 Targeting U.S. State Governments",
+      "publisher": "Mandiant / Google Cloud",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments/",
+      "type": "vendor-report",
+      "date": "2022-03-08"
+    },
+    {
+      "title": "Chinese antivirus firm was part of APT41 supply chain attack",
+      "publisher": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2020/09/chinese-antivirus-firm-was-part-of-apt41-supply-chain-attack/",
+      "type": "journalism",
+      "date": "2020-09-17"
+    }
+  ]
+}

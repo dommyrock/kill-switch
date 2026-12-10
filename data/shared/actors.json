@@ -436,8 +436,7 @@
   "rhysida": {
    "id": "rhysida",
    "name": "Rhysida",
-   "type": "criminal",
-   "mitre_group": "G1047"
+   "type": "criminal"
   },
   "blacksuit": {
    "id": "blacksuit",

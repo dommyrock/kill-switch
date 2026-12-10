@@ -1,0 +1,122 @@
+{
+  "id": "fsb-center-18",
+  "summary": "FSB Center 18 is the Center for Information Security of Russia's Federal Security Service. A 2017 US indictment says two of its officers, Dmitry Dokuchaev and Igor Sushchin, directed and paid criminal hackers to break into Yahoo and read targeted people's email. It is the first US case against serving Russian intelligence officers for a computer intrusion.",
+  "active": {
+    "first_seen": "2014",
+    "last_seen": "2016",
+    "status": "unknown",
+    "status_note": "Dokuchaev was arrested in Russia in Dec 2016 on treason charges; Baratov was convicted in Canada/US; the other two are at large."
+  },
+  "motivation": [
+    "espionage",
+    "financial"
+  ],
+  "targets": "Russian journalists and officials, officials of neighbouring states, US government staff, and webmail users of interest to the FSB.",
+  "specialization": [
+    "Using criminal hackers as contractors and shielding them from arrest",
+    "Stealing a mail provider's user database and admin tooling to read chosen mailboxes",
+    "Forging login cookies so no password is needed"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566.001",
+      "name": "Spearphishing a provider employee",
+      "note": "Early 2014: one click by a Yahoo employee on a spearphishing email gave Belan a foothold, followed by a backdoor on a Yahoo server.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1213",
+      "name": "Theft of user database and admin tool",
+      "note": "Belan copied a backup of Yahoo's user database (UDB) in Dec 2014 and used the Account Management Tool, searching by recovery email and domain to find targets.",
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "technique": "T1606.001",
+      "name": "Forged authentication cookies",
+      "note": "Used stolen nonces in a script on a Yahoo server to mint cookies; about 6,500 of roughly 500 million possible accounts were accessed without a password.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1566.002",
+      "name": "Contracted spearphishing of webmail accounts",
+      "note": "Dokuchaev paid Baratov to take over 80+ webmail accounts (50+ Google); he sent mail with links to fake provider login pages to harvest passwords.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on session cookies that appear without a matching login event, or that come from new IPs/devices; bind sessions to device and rotate cookie secrets after any DB theft.",
+      "why": "The actor minted valid cookies from stolen nonces, so no password or MFA event was ever logged.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Restrict and log the account admin tool: alert on bulk or recovery-email searches and on copies of user-database backups.",
+      "why": "The actor found its targets by searching the Account Management Tool and stole a UDB backup.",
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "point": "Use phishing-resistant MFA (security keys) for staff and for journalists, officials and executives whose mailboxes may be targeted.",
+      "why": "Entry was one spearphishing click, and the contracted hackers harvested webmail passwords with fake login pages.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Rehearse the breach-disclosure path: escalate crown-jewel data theft to legal and the board within days.",
+      "why": "Yahoo's team knew of the 2014 theft within days but disclosure came in 2016; the SEC fined it $35 million.",
+      "source_refs": [
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "Forged authentication cookies (cookie-minting script)",
+    "Backdoor on a Yahoo server (unnamed)"
+  ],
+  "attribution_note": "Stated in a 2017 US indictment (N.D. California) and reported as FSB Center for Information Security officers. The Kremlin denied any role; the 2013 theft of all 3 billion accounts is not attributed to this actor.",
+  "sources": [
+    {
+      "title": "US v. Dmitry Dokuchaev et al.",
+      "publisher": "US Attorney's Office, N.D. California",
+      "url": "https://www.justice.gov/usao-ndca/us-v-dmitry-dokuchaev-et-al",
+      "type": "court-indictment",
+      "date": "2020-04"
+    },
+    {
+      "title": "Inside the Russian Yahoo hack: how they did it",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/1666667/inside-the-russian-yahoo-hack-how-they-did-it.html",
+      "type": "journalism",
+      "date": "2017-03"
+    },
+    {
+      "title": "US indicts two Russian FSB officers over Yahoo hacking",
+      "publisher": "RFE/RL",
+      "url": "https://www.rferl.org/a/us-indicts-two-russia-fsb-officers-yahoo-hacking/28371740.html",
+      "type": "journalism",
+      "date": "2017-03"
+    },
+    {
+      "title": "Altaba, formerly known as Yahoo!, charged with failing to disclose massive cybersecurity breach",
+      "publisher": "SEC",
+      "url": "https://www.sec.gov/news/press-release/2018-71",
+      "type": "government",
+      "date": "2018-04"
+    }
+  ]
+}
