@@ -32,7 +32,6 @@ import Base from '../layouts/Base.astro';
         <div class="d-body" id="dossier-body"></div>
       </aside>
     </div>
-    <section class="steps" id="steps" aria-label="How it worked" hidden></section>
   </div>
 </Base>
 
@@ -124,7 +123,9 @@ import Base from '../layouts/Base.astro';
   .d-body dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: 14.5px; }
   .d-body dt { font: 10px var(--f-display); color: var(--text-dim); padding-top: 3px; }
   .d-body dd { margin: 0; color: #fff; }
-  .d-body p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #d6d6d6; }
+  /* dossier body text: same size, lighter strokes — a hairline outline in the panel colour (#060606) erodes the
+     pixel font's thick stems (VT323 has one weight, so font-weight can't do it) */
+  .d-body p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #d6d6d6; -webkit-text-stroke: .35px #060606; }
   .sect { border-top: 1px dashed var(--line-2); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
   .sect .kicker { color: var(--sig-hot); }
   .conn { display: grid; grid-template-columns: auto 1fr; gap: 2px 0; text-align: left; padding: 6px 4px; }
@@ -132,44 +133,6 @@ import Base from '../layouts/Base.astro';
   .conn .cn { font-size: 14px; color: #eee; } .conn .cn small { font: 17px var(--f-num); color: var(--text-mute); }
   .conn .cw { grid-column: 2; font: 15px var(--f-pixel); color: var(--text-mute); }
   .conn i { margin-top: 8px; }
-  /* stepping: an attack is selected, its step flow sits under the graph and the graph stays pinned above it */
-  .mz.stepping .net { position: sticky; top: 0; z-index: 3; height: 58vh; min-height: min(320px, 70vh); background: var(--bg); border-bottom: 1px solid var(--line-2); }
-  .steps { position: relative; z-index: 2; width: min(1040px, 100%); margin: 0 auto; padding: 28px 22px 18vh; }
-  .steps > .sect { display: flex; flex-direction: column; gap: 14px; }
-  .steps .kicker { color: var(--sig-hot); font-size: 15px; }
-  .steps .seq li { font-size: 19px; padding: 6px 10px 18px 54px; }
-  .steps .seq .sn { width: 36px; height: 28px; font-size: 22px; }
-  .steps .seq-rail { left: 18px; } .steps .seq-fill { left: 17px; }
-  .steps .seq small { font-size: 17px; }
-  .steps .seq .tg { font-size: 17px; }
-  .steps .full { align-self: flex-start; }
-  #to-steps { width: 100%; }
-  /* HOW IT WORKED — vertical sequence: step rail, what happened, tool/exploit tag, other attacks using it */
-  /* rail + fill are positioned from JS-measured node centres (--rail-top/--rail-h); progress = scaleY on .seq-fill only */
-  .seq-flow { position: relative; }
-  .seq-rail, .seq-fill { position: absolute; left: 14px; top: var(--rail-top, 13px); height: var(--rail-h, 0); pointer-events: none; }
-  .seq-rail { border-left: 1px dashed #4a4a4a; }
-  .seq-fill { left: 13px; width: 3px; background: var(--sig); transform-origin: 0 0; transform: scaleY(0); will-change: transform; }
-  .seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; }
-  .seq li { position: relative; padding: 4px 6px 12px 42px; font-size: 14.5px; color: #a8a8a8; line-height: 1.35; outline: none; }
-  .seq li:focus-visible { outline: 1px dashed var(--sig-hot); outline-offset: -1px; }
-  .seq .sn { position: absolute; left: 0; top: 2px; width: 29px; height: 22px; display: grid; place-items: center; font: 18px/1 var(--f-num); color: #777; background: #060606; border: 1px solid #3a3a3a; }
-  .seq li.amp .sn { border-color: var(--sig); color: var(--sig-hot); }
-  .seq li.on { color: #fff; background: linear-gradient(90deg, rgba(224,32,27,.10), rgba(224,32,27,0) 70%); }
-  .seq li.on .sn { background: var(--sig); border-color: var(--sig-hot); color: #fff; }
-  .seq small { display: block; font: 15px var(--f-pixel); color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; }
-  .seq li.on small { color: #cfcfcf; }
-  .seq small em { font-style: normal; color: var(--sig-hot); }
-  /* graph nodes of attacks that share the active step's tools */
-  .nd.seq-peer, .focusing .nd.seq-peer { opacity: 1; }
-  .nd.seq-peer .dot { stroke: var(--sig-hot); stroke-width: 3; stroke-dasharray: 3 2; }
-  .seq .tg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 4px; font: 15px var(--f-pixel); }
-  .seq .tg b { font-weight: 400; color: #fff; border: 1px solid #444; padding: 0 5px; background: #0d0d0d; }
-  .seq .tg b.cve { border-color: var(--sig); color: #ffb3ad; }
-  .seq .also { color: var(--text-mute); }
-  .seq .also button { font: inherit; color: var(--sig-hot); padding: 0 0 0 6px; text-decoration: underline dotted; text-underline-offset: 3px; }
-  .seq .also button:hover { color: #fff; }
-  .seq-note { font-size: 13px !important; color: var(--text-mute) !important; }
   .full { font: 11px var(--f-display); letter-spacing: .05em; color: var(--sig-hot); text-decoration: none; border: 1px solid var(--line-2); padding: 10px 12px; text-align: center; margin-top: 4px; }
   .full:hover { border-color: var(--sig); color: #fff; }
   .d-body ul { margin: 0; padding-left: 16px; font-size: 13.5px; line-height: 1.55; }
