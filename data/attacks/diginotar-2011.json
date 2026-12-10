@@ -6,7 +6,7 @@
     "DigiNotar hack",
     "Comodohacker DigiNotar breach"
   ],
-  "summary": "Between June and July 2011 an intruder gained complete control of the Dutch certificate authority DigiNotar, including all servers managing its CAs, and issued at least 531 rogue certificates, among them a wildcard certificate for *.google.com. The fraudulent Google certificate was used for a large-scale man-in-the-middle attack on roughly 300,000 unique IP addresses, about 99% in Iran, exposing Gmail and other traffic. When the breach became public in late August 2011, browsers and the Dutch government revoked trust in DigiNotar, disrupting Dutch e-government services, and the company went bankrupt within weeks.",
+  "summary": "Between June and July 2011 an intruder gained complete control of the Dutch certificate authority DigiNotar, including all servers managing its CAs, and issued at least 531 rogue certificates, among them a wildcard certificate for *.google.com. The fraudulent Google certificate was used for a large-scale man-in-the-middle attack on roughly 300,000 unique IP addresses, about 95% in Iran, exposing Gmail and other traffic. When the breach became public in late August 2011, browsers and the Dutch government revoked trust in DigiNotar, disrupting Dutch e-government services, and the company went bankrupt within weeks.",
   "why_it_matters": "The first compromise of a certificate authority used for mass state surveillance, and the first time a CA was effectively put out of business by distrust. It exposed the fragility of the web PKI (any CA can vouch for any domain) and directly drove Certificate Transparency, certificate pinning, stricter CA/Browser Forum baseline requirements and EU eIDAS supervision rules.",
   "dates": {
     "start": "2011-06-17",
@@ -23,8 +23,8 @@
     "actors": [
       {
         "id": "comodohacker",
-        "name": "Comodohacker (self-described Iranian hacker 'Ich Sun')",
-        "type": "state-affiliated",
+        "name": "Comodohacker (self-described Iranian hacker)",
+        "type": "individual",
         "sponsor_country": "IR"
       }
     ],
@@ -38,7 +38,7 @@
       "espionage",
       "political-influence"
     ],
-    "notes": "Fox-IT found the attacker's IP addresses, tooling and signature matched the March 2011 Comodo RA breach and that the MITM traffic targeted Iranian users, indicating an actor in Iran working for or alongside Iranian authorities. A lone hacker claimed responsibility; whether he acted alone or for the Iranian state remains unproven."
+    "notes": "Fox-IT found a signature text ('Janam Fadaye Rahbar') in a script on a CA server that was also found after the March 2011 Comodo breach, recovered traces that independently point to a perpetrator located in Iran, and found that the MITM traffic targeted Iranian users. A lone hacker claimed responsibility; whether he acted alone or for the Iranian state remains unproven."
   },
   "geography": {
     "origin_countries": [
@@ -48,7 +48,7 @@
       {
         "country": "IR",
         "role": "primary",
-        "note": "~99% of the 298,140 IPs that hit the rogue Google certificate OCSP checks were Iranian (Fox-IT)"
+        "note": "95% of the 298,140 IPs that hit the rogue Google certificate OCSP checks were Iranian (Fox-IT)"
       },
       {
         "country": "NL",
@@ -194,7 +194,7 @@
         "zero_day": false
       }
     ],
-    "infrastructure_notes": "OCSP logs for the rogue *.google.com certificate showed 298,140 unique IPs, 99% from Iran across only 4 Iranian autonomous systems, consistent with interception at national ISP level. Browser vendors (Mozilla, Google, Microsoft advisory 2607712, Apple) removed DigiNotar roots."
+    "infrastructure_notes": "OCSP logs for the rogue *.google.com certificate showed 298,140 unique IPs, 95% from Iran (143 Iranian autonomous systems, 60% of requests from only 4), consistent with interception at national ISP level. Browser vendors (Mozilla, Google, Microsoft advisory 2607712, Apple) removed DigiNotar roots."
   },
   "impact": {
     "economic_loss_usd": {

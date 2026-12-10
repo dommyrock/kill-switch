@@ -211,11 +211,12 @@
   "elderwood": {
    "id": "elderwood",
    "name": "Elderwood",
-   "type": "nation-state",
+   "type": "state-affiliated",
    "sponsor_country": "CN",
    "aliases": [
-    "Aurora Panda",
-    "APT17 (overlap)"
+    "Elderwood Gang",
+    "Beijing Group",
+    "Sneaky Panda"
    ]
   },
   "china-state-unknown": {
@@ -494,8 +495,7 @@
   "storm-2603": {
    "id": "storm-2603",
    "name": "Storm-2603",
-   "type": "criminal",
-   "sponsor_country": "CN"
+   "type": "unknown"
   },
   "handala": {
    "id": "handala",
@@ -508,10 +508,7 @@
    "id": "comodohacker",
    "name": "ComodoHacker",
    "type": "individual",
-   "sponsor_country": "IR",
-   "aliases": [
-    "Ich Sun"
-   ]
+   "sponsor_country": "IR"
   },
   "fsb-center-18": {
    "id": "fsb-center-18",
@@ -535,7 +532,7 @@
   "aquatic-panda": {
    "id": "aquatic-panda",
    "name": "Aquatic Panda",
-   "type": "nation-state",
+   "type": "state-affiliated",
    "sponsor_country": "CN",
    "mitre_group": "G0143"
   },
@@ -544,7 +541,7 @@
    "name": "HelloKitty",
    "type": "criminal",
    "aliases": [
-    "Death Kitty"
+    "FiveHands"
    ]
   },
   "hive": {
@@ -653,6 +650,14 @@
    "id": "unknown",
    "name": "Unattributed",
    "type": "unknown"
+  },
+  "unc6395": {
+   "id": "unc6395",
+   "name": "UNC6395",
+   "type": "unknown",
+   "aliases": [
+    "GRUB1"
+   ]
   }
  }
 }

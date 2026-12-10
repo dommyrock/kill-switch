@@ -46,7 +46,7 @@
     "motive": [
       "financial"
     ],
-    "notes": "UnitedHealth publicly named ALPHV/BlackCat. After the ransom was paid, ALPHV's operators staged a fake law-enforcement seizure and kept the affiliate's share (an exit scam). In April 2024, RansomHub posted samples of the stolen data and demanded a second payment. Reporting links this to the scammed affiliate, but how RansomHub and that affiliate are connected is unconfirmed. 'ransomhub' is a new actor id proposed here."
+    "notes": "UnitedHealth publicly named ALPHV/BlackCat. After the ransom was paid, ALPHV's operators staged a fake law-enforcement seizure and kept the affiliate's share (an exit scam). In April 2024, RansomHub, which claimed to hold the data, posted samples of it and demanded a second payment. 'ransomhub' is a new actor id proposed here."
   },
   "geography": {
     "origin_countries": [],

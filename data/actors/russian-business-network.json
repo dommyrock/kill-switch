@@ -33,10 +33,10 @@
       ]
     },
     {
-      "name": "Alleged role in Georgia 2008 attacks",
-      "note": "Wikipedia says the Georgia DDoS may have been outsourced to RBN; unproven. The Georgia articles opened for this profile do not name RBN.",
+      "name": "Hosting for botnet C&C servers in Georgia 2008",
+      "note": "Shadowserver found RBN involvement in the 2008 Georgia DDoS went no further than hosting the botnet C&C servers; RBN did not commit the attacks itself.",
       "source_refs": [
-        1
+        3
       ]
     }
   ],
@@ -83,6 +83,13 @@
       "url": "https://circleid.com/posts/20221007-the-inner-workings-of-the-russian-business-network",
       "type": "vendor-report",
       "date": "2022-10"
+    },
+    {
+      "title": "International Cyber Incidents: Legal Considerations (Estonia 2007 and Georgia 2008 case studies)",
+      "publisher": "NATO CCD COE (Tikk, Kaska, Vihul)",
+      "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf",
+      "type": "academic",
+      "date": "2010"
     }
   ]
 }

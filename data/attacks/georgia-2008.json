@@ -15,7 +15,7 @@
   "attribution": {
     "actors": [
       {"id": "russian-patriotic-hackers", "name": "Russian nationalist volunteer hackers (StopGeorgia.ru forum)", "type": "hacktivist", "sponsor_country": "RU"},
-      {"id": "russian-business-network", "name": "Russian organised-crime botnet operators (Russian Business Network-linked infrastructure)", "aliases": ["RBN"], "type": "criminal", "sponsor_country": "RU"}
+      {"id": "russian-business-network", "name": "Russian Business Network (hosting for botnet C&C servers)", "aliases": ["RBN"], "type": "criminal", "sponsor_country": "RU"}
     ],
     "confidence": "medium",
     "attributed_by": ["US Cyber Consequences Unit (US-CCU, 2009)", "Government of Georgia", "Shadowserver Foundation (botnet tracking)"],
@@ -55,14 +55,14 @@
   "tooling": {
     "malware": [
       {"id": "doshttp", "name": "DoSHTTP", "kind": "legit-tool-abused", "role": "HTTP flood tool distributed to volunteers via StopGeorgia.ru"},
-      {"id": "machbot", "name": "Machbot / BlackEnergy-family botnets", "kind": "botnet", "role": "Botnets observed in the floods (per Shadowserver/Arbor reporting)"},
+      {"id": "machbot", "name": "Machbot botnet controller", "kind": "botnet", "role": "HTTP-based botnet C&C reported by Shadowserver as a Machbot controller, used in the floods"},
       {"id": "war-bat-ping-script", "name": "war.bat Windows batch ping-flood script", "kind": "legit-tool-abused", "role": "Compressed archive containing an executable war.bat distributed on Russian blogs/forums to ping-flood Georgian sites"},
       {"id": "stopgeorgia-target-list", "name": "StopGeorgia.ru / stopgeorgia.info target list and tool hub", "kind": "other", "role": "Site providing DDoS tool downloads and a list of 36 priority .ge targets (per Swedish National Defence University and Project Grey Goose analyses)"}
     ],
     "vulnerabilities": [
       {"id": "tech-sql-injection-georgian-websites", "name": "SQL-injectable Georgian web sites listed on Russian forums", "product": "Georgian web applications", "zero_day": false}
     ],
-    "infrastructure_notes": "July flood command-and-control reported in the US; StopGeorgia.ru hosted in Russia with links to RBN-associated infrastructure. US-CCU found HTTP-based floods more efficient than the ICMP floods used against Estonia in 2007."
+    "infrastructure_notes": "July flood command-and-control reported in the US; Shadowserver found that RBN involvement went no further than hosting the botnet C&C servers. US-CCU found HTTP-based floods more efficient than the ICMP floods used against Estonia in 2007."
   },
   "impact": {
     "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate."},
@@ -104,8 +104,7 @@
     "Some attack materials targeting Georgia were reportedly prepared up to two years in advance."
   ],
   "disputed": [
-    "Degree of Russian state or GRU coordination is contested: US-CCU found no direct state involvement but implied advance coordination.",
-    "Machbot/BlackEnergy botnet attribution of traffic is from vendor tracking summarized in secondary sources."
+    "Degree of Russian state or GRU coordination is contested: US-CCU found no direct state involvement but implied advance coordination."
   ],
   "attack_chain": {
     "summary": "Georgia's cyber campaign began weeks before the war with a 19 July 2008 multi-vector flood (TCP, ICMP, HTTP) on president.gov.ge from a web-based C&C server, then on 8 August (the day fighting began) multiple C&C servers hit presidential, parliament, ministry, bank and news sites with HTTP floods, in parallel with defacement (Saakashvili/Hitler collage) and SQL-injection-driven site takeovers from target lists posted on Russian forums. Seen from Shadowserver and Arbor, the attacks were globally sourced and coordinated from the start, with StopGeorgia.ru serving tools and a short priority target list. When Georgia moved sites abroad to Estonia, Poland, Google Blogger and US hosting, the botnet floods subsided on 12 August and gave way to volunteer ICMP traffic from a war.bat batch file, with a last HTTP flood on mfa.gov.ge on 27 August. Georgia's few, partly Russia-routed international links and war-zone fibre damage made the country easy to isolate.",
@@ -178,7 +177,7 @@
         "seq": 4,
         "tactic": "impact",
         "title": "Targeting the thin international connectivity",
-        "description": "Georgian traffic reaches the world through few links: nearly half of 13 links via Russia, most of the 309 prefixes via Turkish or Azerbaijani providers. United Telecom of Georgia's Cisco 7206 router sat at 100% CPU for days (apparently BGP-related) and Caucasus Network Tbilisi was flooded; its fibre ran through the war zone and was physically cut. Tikk notes reports that traffic was redirected via Russian/Turkish servers and dropped, but treats a 'cyber blockade' as uncertain.",
+        "description": "Georgian traffic reaches the world through few links: nearly half of 13 links via Russia, most of the 309 prefixes via Turkish or Azerbaijani providers. United Telecom of Georgia's Cisco 7206 router sat at 100% CPU for days (apparently BGP-related) and Caucasus Network Tbilisi was flooded; its fibre ran through the war zone and was physically cut.",
         "techniques": [
           "T1498.002",
           "T1584.005"
@@ -313,7 +312,7 @@
   ],
   "data_quality": {
     "confidence": "medium",
-    "gaps": ["Full US-CCU report is restricted; only summary public.", "Exact end date of activity approximate.", "Botnet family attribution (Machbot/BlackEnergy) not verified against primary Arbor/Shadowserver data.", "Attack chain: botnet family identification (Machbot controller) relies on Shadowserver/Arbor reporting relayed by Tikk et al.; no malware samples or traffic captures were reviewed", "Attack chain: reports of traffic redirected via Russian/Turkish servers (RBN/Armin, Danchev) are single-source and called uncertain by the CCDCOE authors; the Shadowserver reading is that RBN only provided hosting for C&Cs"],
+    "gaps": ["Full US-CCU report is restricted; only summary public.", "Exact end date of activity approximate.", "Attack chain: botnet family identification (Machbot controller) relies on Shadowserver/Arbor reporting relayed by Tikk et al.; no malware samples or traffic captures were reviewed"],
     "last_reviewed": "2026-11-30"
   }
 }

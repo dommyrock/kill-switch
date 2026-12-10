@@ -70,10 +70,11 @@
     }
   ],
   "known_tools": ["HelloKitty ransomware (Windows)", "HelloKitty Linux build", "HelloGookie (2024 rebrand)"],
-  "attribution_note": "The family is identified by malware analysis (Emsisoft by mutex and note name); there is no government attribution for Transnet, where researchers cited a ransom note pointing to 'Death Kitty'. Emsisoft says DeathRansom is an earlier strain of unclear relation, so the 'Death Kitty' alias in our registry is uncertain. Security Affairs says FBI's Nov 2021 flash alert also calls it FiveHands; Mandiant's FIVEHANDS/UNC2447 report could not be opened and is not cited. The developer is named Guki (TechRadar) or Gookee/kapuchin0 (Security Affairs).",
+  "attribution_note": "The family is identified by malware analysis (Emsisoft by mutex and note name); there is no government attribution for Transnet, where researchers tied the ransom note to the Hello Kitty / Five Hands strains. The FBI's October 2021 flash alert (CU-000154-MW) names the ransomware 'Hello Kitty/FiveHands' and says the FBI first observed it in January 2021; Emsisoft dates its first sighting to early November 2020 (MalwareHunterTeam). The developer is named Guki (TechRadar) or Gookee/kapuchin0 (Security Affairs).",
   "sources": [
     { "title": "HelloKitty ransomware group likely responsible for CD Projekt attack, here's why", "publisher": "Emsisoft", "url": "https://www.emsisoft.com/en/blog/37783/hellokitty-ransomware-group-likely-responsible-for-cd-projekt-attack-heres-why/", "type": "vendor-report", "date": "2021-02" },
     { "title": "The source code of the 2020 variant of HelloKitty ransomware was leaked on a cybercrime forum", "publisher": "Security Affairs", "url": "https://securityaffairs.com/152182/malware/hellokitty-ransomware-source-code-leaked.html", "type": "journalism", "date": "2023-10-09" },
-    { "title": "Dead ransomware HelloKitty reanimates in rebrand and releases CD Projekt and Cisco data", "publisher": "TechRadar", "url": "https://www.techradar.com/pro/security/dead-ransomware-hellokitty-reanimates-in-rebrand-and-releases-cd-projekt-and-cisco-data", "type": "journalism", "date": "2024-04-22" }
+    { "title": "Dead ransomware HelloKitty reanimates in rebrand and releases CD Projekt and Cisco data", "publisher": "TechRadar", "url": "https://www.techradar.com/pro/security/dead-ransomware-hellokitty-reanimates-in-rebrand-and-releases-cd-projekt-and-cisco-data", "type": "journalism", "date": "2024-04-22" },
+    { "title": "Tactics, Techniques, and Indicators of Compromise Associated with Hello Kitty/FiveHands Ransomware (FLASH CU-000154-MW)", "publisher": "FBI", "url": "https://www.ic3.gov/CSA/2021/211029.pdf", "type": "government", "date": "2021-10-28" }
   ]
 }

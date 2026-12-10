@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-10T21:01:46.019Z",
+    "generated": "2026-12-10T22:06:22.403Z",
     "attacks": 85,
     "tiers": {
       "S": 4,
@@ -1255,7 +1255,7 @@
       "kind": "actor",
       "label": "Aquatic Panda",
       "sponsor_country": "CN",
-      "type": "nation-state"
+      "type": "state-affiliated"
     },
     {
       "id": "actor:dragonforce",
@@ -1315,7 +1315,7 @@
       "kind": "actor",
       "label": "Elderwood",
       "sponsor_country": "CN",
-      "type": "nation-state"
+      "type": "state-affiliated"
     },
     {
       "id": "actor:doppel-spider",
@@ -1337,6 +1337,12 @@
       "label": "Predatory Sparrow",
       "sponsor_country": "IL",
       "type": "state-affiliated"
+    },
+    {
+      "id": "actor:unc6395",
+      "kind": "actor",
+      "label": "UNC6395",
+      "type": "unknown"
     },
     {
       "id": "actor:salt-typhoon",
@@ -1383,8 +1389,7 @@
       "id": "actor:storm-2603",
       "kind": "actor",
       "label": "Storm-2603",
-      "sponsor_country": "CN",
-      "type": "criminal"
+      "type": "unknown"
     },
     {
       "id": "actor:ehud-tenenbaum",
@@ -2000,12 +2005,6 @@
       "toolKind": "other"
     },
     {
-      "id": "tool:fofa",
-      "kind": "tool",
-      "label": "FOFA",
-      "toolKind": "legit-tool-abused"
-    },
-    {
       "id": "tool:doshttp",
       "kind": "tool",
       "label": "DoSHTTP",
@@ -2014,7 +2013,7 @@
     {
       "id": "tool:machbot",
       "kind": "tool",
-      "label": "Machbot / BlackEnergy-family botnets",
+      "label": "Machbot botnet controller",
       "toolKind": "botnet"
     },
     {
@@ -2474,12 +2473,6 @@
       "toolKind": "exploit"
     },
     {
-      "id": "tool:hikit",
-      "kind": "tool",
-      "label": "Hikit",
-      "toolKind": "rootkit"
-    },
-    {
       "id": "tool:sakula",
       "kind": "tool",
       "label": "Sakula",
@@ -2872,7 +2865,7 @@
     {
       "id": "tool:hellokitty",
       "kind": "tool",
-      "label": "HelloKitty / Death Kitty ransomware",
+      "label": "HelloKitty / FiveHands ransomware",
       "toolKind": "ransomware"
     },
     {
@@ -3099,7 +3092,7 @@
     {
       "id": "vuln:bangladesh-bank-swift-hygiene",
       "kind": "vulnerability",
-      "label": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)"
+      "label": "Poor network segmentation; SWIFT terminal on general network with second-hand switches and no firewall (as reported by Bangladeshi police investigators)"
     },
     {
       "id": "vuln:tech-swift-operator-impersonation",
@@ -3114,7 +3107,7 @@
     {
       "id": "vuln:tech-eip-7702-delegation-abuse",
       "kind": "vulnerability",
-      "label": "EIP-7702 account delegation with pre-signed authorizations across consecutive nonces"
+      "label": "EIP-7702 account delegation with signed authorizations across consecutive nonces"
     },
     {
       "id": "vuln:tech-compromised-signing-infrastructure",
@@ -3524,7 +3517,7 @@
     {
       "id": "vuln:tech-fortigate-vpn-no-mfa-default-creds",
       "kind": "vulnerability",
-      "label": "Internet-exposed FortiGate VPN with config-defined accounts, default credentials and no MFA"
+      "label": "Internet-exposed FortiGate VPN with config-defined accounts and no MFA"
     },
     {
       "id": "vuln:tech-ics-default-credentials",
@@ -3699,7 +3692,7 @@
     {
       "id": "vuln:psn-unpatched-server-software",
       "kind": "vulnerability",
-      "label": "Outdated/unpatched server software on PSN infrastructure"
+      "label": "Unidentified vulnerability in the PSN server platform (ICO finding)"
     },
     {
       "id": "vuln:tech-psn-weak-password-protection",
@@ -4053,7 +4046,7 @@
       "source": "buckshot-yankee-2008",
       "target": "moonlight-maze-1996",
       "type": "precursor",
-      "note": "Hypothesised Russian lineage (Moonlight Maze → Penquin Turla → Turla/agent.btz) per Kaspersky/King's College research.",
+      "note": "Hypothesised lineage (Moonlight Maze → Penquin Turla → Turla) per Kaspersky/King's College research.",
       "derived": false
     },
     {
@@ -4417,7 +4410,7 @@
       "source": "salesloft-drift-2025",
       "target": "snowflake-2024",
       "type": "inspired",
-      "note": "Same mass-SaaS-tenant theft model; actor explicitly hunted Snowflake tokens; suspected ShinyHunters overlap",
+      "note": "Same mass-SaaS-tenant theft model; actor explicitly hunted Snowflake tokens",
       "derived": false
     },
     {
@@ -5409,20 +5402,6 @@
     },
     {
       "source": "jaguar-land-rover-2025",
-      "target": "salesloft-drift-2025",
-      "type": "same-actor",
-      "via": "shinyhunters",
-      "derived": true
-    },
-    {
-      "source": "jaguar-land-rover-2025",
-      "target": "snowflake-2024",
-      "type": "same-actor",
-      "via": "shinyhunters",
-      "derived": true
-    },
-    {
-      "source": "salesloft-drift-2025",
       "target": "snowflake-2024",
       "type": "same-actor",
       "via": "shinyhunters",
@@ -7533,11 +7512,6 @@
     },
     {
       "source": "france-refrigeration-2026",
-      "target": "tool:fofa",
-      "type": "uses"
-    },
-    {
-      "source": "france-refrigeration-2026",
       "target": "vuln:CVE-2025-41450",
       "type": "exploits"
     },
@@ -8509,11 +8483,6 @@
     {
       "source": "opm-2015",
       "target": "tool:plugx",
-      "type": "uses"
-    },
-    {
-      "source": "opm-2015",
-      "target": "tool:hikit",
       "type": "uses"
     },
     {
@@ -10658,7 +10627,7 @@
     },
     {
       "source": "salesloft-drift-2025",
-      "target": "actor:shinyhunters",
+      "target": "actor:unc6395",
       "type": "attributed-to"
     },
     {

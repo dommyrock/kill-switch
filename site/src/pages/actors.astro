@@ -106,6 +106,18 @@ import Base from '../layouts/Base.astro';
   .src { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-dim); }
   .src a { color: #cfcfcf; }
   .src a:hover { color: #fff; }
+  .ah .back { align-self: flex-start; font: 11px var(--f-display); letter-spacing: .06em; color: var(--sig-hot); text-decoration: none; }
+  .ah .back:hover { color: #fff; }
+  .ovg { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .ov { padding: 14px 16px !important; }
+  .ovl { margin: 0; padding: 0; list-style: none; counter-reset: ov; }
+  .ovl li { counter-increment: ov; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; border-bottom: 1px solid #161616; }
+  .ovl li::before { content: counter(ov); font: 20px var(--f-num); color: var(--text-mute); }
+  .ovl button { text-align: left; padding: 7px 0; min-width: 0; color: inherit; font: inherit; }
+  .ovl button:hover .nm { color: #fff; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .ovl .nm { display: block; font-size: 14px; color: #e6e6e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ovl .mt { display: block; font: 15px var(--f-pixel); color: #858585; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ovl b { font: 400 24px var(--f-num); color: var(--sig-hot); }
   .note2 { font: 16px var(--f-pixel) !important; color: var(--text-mute) !important; }
 </style>
 
@@ -147,12 +159,15 @@ import Base from '../layouts/Base.astro';
   let kind = 'all', query = '', selected = '';
   const listEl = document.getElementById('ag-list')!, detEl = document.getElementById('ag-d')!;
 
+  // placeholders stand for 'no attribution'; a named group of unclear affiliation (Storm-2603) is a real attacker
+  const isPlaceholder = (x: any) => x.id === 'unknown' || x.id.endsWith('-unknown');
   const GROUPS: [string, (x: any) => boolean][] = [
-    ['STATE & STATE-LINKED', (x) => x.kind === 'state'],
-    ['CRIMINAL', (x) => x.kind === 'criminal'],
-    ['HACKTIVIST', (x) => x.kind === 'hacktivist'],
-    ['INDIVIDUALS', (x) => x.kind === 'individual'],
-    ['UNATTRIBUTED', (x) => !['state', 'criminal', 'hacktivist', 'individual'].includes(x.kind)],
+    ['STATE & STATE-LINKED', (x) => x.kind === 'state' && !isPlaceholder(x)],
+    ['CRIMINAL', (x) => x.kind === 'criminal' && !isPlaceholder(x)],
+    ['HACKTIVIST', (x) => x.kind === 'hacktivist' && !isPlaceholder(x)],
+    ['INDIVIDUALS', (x) => x.kind === 'individual' && !isPlaceholder(x)],
+    ['UNCLEAR AFFILIATION', (x) => !isPlaceholder(x) && !['state', 'criminal', 'hacktivist', 'individual'].includes(x.kind)],
+    ['UNATTRIBUTED', (x) => isPlaceholder(x)],
   ];
   const visible = () => actors.filter((x: any) => (kind === 'all' || x.kind === kind) && (!query || x.search.includes(query)));
   const range = (p: string, q: string) => (!q || p === q ? p : `${p}–${q}`);
@@ -181,6 +196,7 @@ import Base from '../layouts/Base.astro';
 
     detEl.innerHTML = `
       <div class="panel ah">
+        <a class="back" href="/actors">← ALL ATTACKERS</a>
         <h2 id="h-ag">${esc(x.name)}</h2>
         ${x.aliases?.length ? `<p class="al">a.k.a. ${esc(x.aliases.join(' · '))}</p>` : ''}
         <div class="meta">
@@ -191,7 +207,7 @@ import Base from '../layouts/Base.astro';
           ${mitre}
         </div>
         ${act?.status_note ? `<p class="note2">${esc(act.status_note)}</p>` : ''}
-        ${p ? `<p class="lead">${esc(p.summary)}</p>` : `<p class="note2">${x.kind === 'unknown' || x.id.includes('unknown') ? 'A placeholder for attacks with no firm attribution. The patterns below come from those attacks.' : 'Profile not written yet. The patterns below come from the attacks in this index.'}</p>`}
+        ${p ? `<p class="lead">${esc(p.summary)}</p>` : `<p class="note2">${isPlaceholder(x) ? 'A placeholder for attacks with no firm attribution. The patterns below come from those attacks.' : 'Profile not written yet. The patterns below come from the attacks in this index.'}</p>`}
         ${p?.targets ? `<p><span class="kicker">TARGETS&nbsp;</span> ${esc(p.targets)}</p>` : ''}
       </div>
 
@@ -240,6 +256,48 @@ import Base from '../layouts/Base.astro';
     `;
   }
 
+  // ---------- overview (no attacker picked): who leads on volume, damage, sophistication, cost, reach ----------
+  const PLACEHOLDER = isPlaceholder;
+  const real = actors.filter((x: any) => !PLACEHOLDER(x) && x.atks.length);
+  const top = (key: (x: any) => number, n = 6) => [...real].sort((p: any, q: any) => key(q) - key(p) || q.atks.length - p.atks.length).slice(0, n);
+  const maxBy = (xs: any[], f: (a: any) => number) => xs.reduce((m, a) => (f(a) > f(m) ? a : m), xs[0]);
+  const novelty = (x: any) => Math.max(...x.atks.map((a: any) => a.d[5]));
+  const cves = (x: any) => [...x.toolsSeen.keys()].filter(isCve).length;
+  const lossOf = (x: any) => x.atks.reduce((t: number, a: any) => t + (a.loss || 0), 0);
+  const reach = (x: any) => new Set(x.atks.flatMap((a: any) => a.tc.map((t: any) => t[0]))).size;
+  function renderOverview() {
+    selected = '';
+    listEl.querySelectorAll('.ag-r.sel').forEach((r) => r.classList.remove('sel'));
+    const board = (title: string, sub: string, xs: any[], val: (x: any) => string, note: (x: any) => string) => `
+      <div class="panel blk ov"><h3>${title} <small>${sub}</small></h3><ol class="ovl">${xs.map((x: any) => `
+        <li><button type="button" data-id="${x.id}"><span class="nm">${esc(x.name)}</span><span class="mt">${esc(note(x))}</span></button><b>${val(x)}</b></li>`).join('')}</ol></div>`;
+    const kinds = [['STATE & STATE-LINKED', 'state'], ['CRIMINAL', 'criminal'], ['HACKTIVIST', 'hacktivist'], ['INDIVIDUALS', 'individual'], ['UNCLEAR AFFILIATION', 'unknown']].map(([l, k]) => [l, real.filter((x: any) => x.kind === k).length]);
+    const byCountry = new Map<string, number>();
+    real.forEach((x: any) => { if (x.sponsor_country && x.kind === 'state') byCountry.set(x.sponsor_country, (byCountry.get(x.sponsor_country) || 0) + x.atks.length); });
+    const ctry = [...byCountry].sort((p, q) => q[1] - p[1]).slice(0, 8);
+    const cMax = ctry[0]?.[1] || 1;
+    const unattributed = A.filter((a: any) => a.ac.every((id: string) => PLACEHOLDER(byId.get(id) || { id, type: 'unknown' }))).length;
+    detEl.innerHTML = `
+      <div class="panel ah"><h2 id="h-ag">WHO IS BEHIND THE ATTACKS</h2>
+        <p class="lead">${real.length} named attackers behind ${A.length - unattributed} of the ${A.length} attacks in this index; ${unattributed} remain unattributed. Pick a name in the list, or one of the leaders below.</p></div>
+      <div class="stats4">${kinds.map(([l, n]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+      <div class="ovg">
+        ${board('MOST ATTACKS', 'in this index', top((x) => x.atks.length), (x) => String(x.atks.length), (x) => `${x.sponsor_country || pretty(x.type)} · ${span(x)}`)}
+        ${board('MOST DESTRUCTIVE', 'highest-scored attack', top((x) => Math.max(...x.atks.map((a: any) => a.s))), (x) => String(maxBy(x.atks, (a) => a.s).s), (x) => maxBy(x.atks, (a: any) => a.s).n)}
+        ${board('MOST SOPHISTICATED', 'novelty score, then CVEs used', top((x) => novelty(x) * 100 + cves(x)), (x) => `${novelty(x)}/5`, (x) => `${cves(x)} CVE${cves(x) === 1 ? '' : 's'} · ${maxBy(x.atks, (a: any) => a.d[5]).n}`)}
+        ${board('COSTLIEST', 'known losses, estimated', top(lossOf), (x) => fmtUsd(lossOf(x)).replace(' est.', ''), (x) => `${x.atks.length} attack${x.atks.length === 1 ? '' : 's'}`)}
+        ${board('WIDEST REACH', 'countries hit', top(reach), (x) => String(reach(x)), (x) => `${x.sponsor_country || pretty(x.type)} · ${x.atks.length} attack${x.atks.length === 1 ? '' : 's'}`)}
+        <div class="panel blk ov"><h3>BY SPONSOR COUNTRY <small>attacks by state and state-linked groups</small></h3>
+          <div class="bars2">${ctry.map(([c, n]) => `<span>${esc(cname(c))}</span><i style="width:${Math.round((100 * n) / cMax)}%"></i><em>${n}</em>`).join('')}</div></div>
+      </div>`;
+  }
+  detEl.addEventListener('click', (e) => {
+    const back = (e.target as Element).closest('a.back');
+    const m = e as MouseEvent;
+    if (back && m.button === 0 && !(m.metaKey || m.ctrlKey || m.shiftKey || m.altKey)) { e.preventDefault(); history.replaceState(null, '', location.pathname); renderOverview(); detEl.scrollIntoView({ block: 'nearest' }); }
+  });
+  detEl.addEventListener('click', (e) => { const b = (e.target as Element).closest('button[data-id]') as HTMLElement | null; if (b) select(b.dataset.id!, true, true); });
+
   function select(id: string, scroll: boolean, focus = false) {
     const x = byId.get(id);
     if (!x) return;
@@ -279,6 +337,7 @@ import Base from '../layouts/Base.astro';
     select(r.dataset.id!, true, true);
   });
   renderList();
-  select(location.hash.length > 1 && byId.has(location.hash.slice(1)) ? location.hash.slice(1) : actors[0].id, location.hash.length > 1);
-  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== selected && byId.has(id)) select(id, true); });
+  const fromHash = () => { const id = location.hash.slice(1); if (byId.has(id)) { if (id !== selected) select(id, true); } else renderOverview(); };
+  fromHash();
+  addEventListener('hashchange', fromHash);
 </script>

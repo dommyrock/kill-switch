@@ -20,7 +20,7 @@
     {
       "technique": "T1078",
       "name": "Stolen contractor credentials to a VPN with no MFA",
-      "note": "Per the OAIC, an infostealer on a contractor's home PC yielded Medibank admin passwords used on the GlobalProtect VPN. Allegation about the gang, not proven for Ermakov.",
+      "note": "Per the OAIC's allegations, the Medibank intruders used admin passwords taken by an infostealer from a contractor's home PC to reach the GlobalProtect VPN. The sanction notices do not describe Ermakov's own role in the access.",
       "source_refs": [
         2
       ]

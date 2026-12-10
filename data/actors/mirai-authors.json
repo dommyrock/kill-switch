@@ -68,7 +68,7 @@
   "known_tools": [
     "Mirai"
   ],
-  "attribution_note": "Jha was linked to 'Anna-senpai' by Krebs in 2017 (he denied it then); the three men pleaded guilty to the Mirai-related charges. The Dyn operator is a separate, unidentified person.",
+  "attribution_note": "Jha was linked to 'Anna-senpai' by Krebs in 2017 (he denied it then); the three men pleaded guilty to the Mirai-related charges. The Dyn operator is a separate, unidentified person: the USENIX study found the Dyn attack was run from a different C2 cluster (cluster 6) than the original botnet used against Krebs and OVH (cluster 1).",
   "sources": [
     {
       "title": "Who is Anna-Senpai, the Mirai Worm Author?",
@@ -82,6 +82,13 @@
       "url": "https://en.wikipedia.org/wiki/Mirai_(malware)",
       "type": "other",
       "publisher": "Wikipedia"
+    },
+    {
+      "title": "Understanding the Mirai Botnet",
+      "url": "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf",
+      "type": "academic",
+      "publisher": "USENIX Security 2017 (Antonakakis et al.)",
+      "date": "2017-08"
     }
   ]
 }

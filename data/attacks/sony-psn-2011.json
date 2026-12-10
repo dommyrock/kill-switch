@@ -103,7 +103,7 @@
   ],
   "kill_chain": {
     "initial_access": [
-      "Intrusion into PSN application/database servers, reportedly exploiting outdated, unpatched server software (as reported by Sony testimony and ICO findings)"
+      "Intrusion into PSN application/database servers, via a vulnerability the ICO found the attackers probably exploited (component and technique not published)"
     ],
     "propagation": [],
     "persistence": [],
@@ -121,7 +121,7 @@
     "vulnerabilities": [
       {
         "id": "psn-unpatched-server-software",
-        "name": "Outdated/unpatched server software on PSN infrastructure",
+        "name": "Unidentified vulnerability in the PSN server platform (ICO finding)",
         "vendor": "Sony",
         "product": "PlayStation Network",
         "zero_day": false
@@ -167,7 +167,7 @@
       "strategic": 2,
       "novelty": 1
     },
-    "rationale": "Economic 3: Sony's own estimate ~$171M. Scale 4: ~77M accounts across dozens of countries. Societal 1: consumer entertainment service outage, no essential service. Strategic 2: regulator fines and political pressure on breach notification, but no state actor or doctrinal change. Novelty 1: competent intrusion exploiting unpatched software."
+    "rationale": "Economic 3: Sony's own estimate ~$171M. Scale 4: ~77M accounts across dozens of countries. Societal 1: consumer entertainment service outage, no essential service. Strategic 2: regulator fines and political pressure on breach notification, but no state actor or doctrinal change. Novelty 1: intrusion through a vulnerability the platform provider had not kept pace with."
   },
   "response": {
     "indictments": [],
@@ -230,13 +230,13 @@
     "Total economic cost beyond Sony's ¥14bn forecast is uncertain."
   ],
   "attack_chain": {
-    "summary": "The technical record of the PlayStation Network breach is thin: Sony never published how the intruder got in. Sony told Congress the four servers it took offline on 19 April were only 'the first entry point' the hacker may have used, the UK ICO later concluded the attackers probably exploited a vulnerability and that Sony had failed to keep the platform up with technical developments, and Sony insisted its Apache servers were fully patched behind several layers of firewalls. Between 17 and 19 April 2011 an unauthorised party obtained account data for about 77 million PSN/Qriocity accounts (names, addresses, birth dates, login credentials, possibly purchase history and encrypted card numbers) and a related intrusion at Sony Online Entertainment exposed about 24.6 million more, where a file named 'Anonymous' containing 'We are Legion' was left. Sony shut the network down on 20 April and rebuilt it, restoring services from mid-May. Stages 1-2 are inference from regulator and testimony statements, not published forensics.",
+    "summary": "The technical record of the PlayStation Network breach is thin: Sony never published how the intruder got in. Sony told Congress the four servers it took offline on 19 April were only 'the first entry point' the hacker may have used, the UK ICO later concluded the attackers probably exploited a vulnerability and that Sony had failed to keep the platform up with technical developments. Between 17 and 19 April 2011 an unauthorised party obtained account data for about 77 million PSN/Qriocity accounts (names, addresses, birth dates, login credentials, possibly purchase history and encrypted card numbers) and a related intrusion at Sony Online Entertainment exposed about 24.6 million more, where a file named 'Anonymous' containing 'We are Legion' was left. Sony shut the network down on 20 April and rebuilt it, restoring services from mid-May. Stages 1-2 are inference from regulator and testimony statements, not published forensics.",
     "stages": [
       {
         "seq": 1,
         "tactic": "initial-access",
         "title": "Exploitation of a vulnerability in the PSN server estate",
-        "description": "Sony said the intrusion took place between 17 and 19 April 2011. At the June 2011 House hearing Tim Schaaff said the four servers taken offline on 19 April were 'just the first entry point that the hacker may have used', while rejecting reports that its Apache servers were unpatched ('fully up to date, fully patched') and citing several layers of firewalls. The UK ICO later found the attackers probably exploited a vulnerability and that Sony 'failed to ensure that the Network Platform service provider kept up with technical developments'. The vulnerable component and the technique are not public; early April DDoS attacks (OpSony) preceded the intrusion but any link is unproven.",
+        "description": "Sony said the intrusion took place between 17 and 19 April 2011. At the June 2011 House hearing Tim Schaaff said the four servers taken offline on 19 April were 'just the first entry point that the hacker may have used'. The UK ICO later found the attackers probably exploited a vulnerability and that Sony 'failed to ensure that the Network Platform service provider kept up with technical developments'. The vulnerable component and the technique are not public; early April DDoS attacks (OpSony) preceded the intrusion but any link is unproven.",
         "techniques": [
           "T1190"
         ],
@@ -351,7 +351,7 @@
       }
     ],
     "defender_gaps": [
-      "Platform software not kept in step with technical developments (ICO finding; disputed by Sony, which said its Apache servers were fully patched)",
+      "Platform software not kept in step with technical developments (ICO finding)",
       "Insufficient cryptographic protection of stored account passwords (ICO finding, reported)",
       "Excess personal data retained",
       "Insufficient detection of intrusions and unusual activity patterns (Sony's remediation list added intrusion detection and additional firewalls)",
@@ -430,7 +430,7 @@
       "Technical intrusion details never published",
       "No attribution",
       "ICO notice could not be retrieved directly; fine figure from secondary sources",
-      "Attack chain: Sony never published the intrusion vector, vulnerable component or lateral-movement path; the ICO monetary penalty notice itself was not opened (findings via a law-firm news report). Stages 1-2 are assessed from testimony and regulator findings. Sony's statement that its Apache servers were fully patched conflicts with the existing 'unpatched server software' vulnerability entry."
+      "Attack chain: Sony never published the intrusion vector, vulnerable component or lateral-movement path; the ICO monetary penalty notice itself was not opened (findings via a law-firm news report). Stages 1-2 are assessed from testimony and regulator findings."
     ],
     "last_reviewed": "2026-11-30"
   }

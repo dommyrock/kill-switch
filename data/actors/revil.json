@@ -106,7 +106,7 @@
     "Cobalt Strike",
     "PowerShell loaders"
   ],
-  "attribution_note": "FBI attributed JBS to REvil on 2 June 2021. DOJ charged Yaroslav Vasinskyi (Kaseya) and Yevgeniy Polyanin in Nov 2021; State offered up to $10M for REvil leaders. Whether the 2022 Medibank leak site was current REvil or former members is unclear.",
+  "attribution_note": "FBI attributed JBS to REvil on 2 June 2021. DOJ charged Yaroslav Vasinskyi (Kaseya) and Yevgeniy Polyanin in Nov 2021; Vasinskyi was later extradited, pleaded guilty and was sentenced in May 2024 to 13 years 7 months; State offered up to $10M for REvil leaders. Whether the 2022 Medibank leak site was current REvil or former members is unclear.",
   "sources": [
     {
       "title": "GOLD SOUTHFIELD, Group G0115",
@@ -141,6 +141,13 @@
       "url": "https://therecord.media/fsb-raids-revil-ransomware-gang-members/",
       "type": "journalism",
       "date": "2022-01-14"
+    },
+    {
+      "title": "REvil ransomware affiliate Yaroslav Vasinskyi sentenced to nearly 14 years",
+      "publisher": "The Record",
+      "url": "https://therecord.media/revil-ransomware-yaroslav-vasinskyi-prison-sentence",
+      "type": "journalism",
+      "date": "2024-05-02"
     }
   ]
 }

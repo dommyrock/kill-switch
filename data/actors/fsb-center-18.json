@@ -21,7 +21,7 @@
     {
       "technique": "T1566.001",
       "name": "Spearphishing a provider employee",
-      "note": "Early 2014: one click by a Yahoo employee on a spearphishing email gave Belan a foothold, followed by a backdoor on a Yahoo server.",
+      "note": "Early 2014: a spearphishing email sent to a Yahoo employee began the intrusion, followed by a backdoor Belan installed on a Yahoo server.",
       "source_refs": [
         1
       ]
@@ -70,7 +70,7 @@
     },
     {
       "point": "Use phishing-resistant MFA (security keys) for staff and for journalists, officials and executives whose mailboxes may be targeted.",
-      "why": "Entry was one spearphishing click, and the contracted hackers harvested webmail passwords with fake login pages.",
+      "why": "Entry began with a spearphishing email, and the contracted hackers harvested webmail passwords with fake login pages.",
       "source_refs": [
         0,
         1

@@ -21,10 +21,11 @@
     {
       "technique": "T1190",
       "name": "Exploit Public-Facing Application",
-      "note": "Chained four Exchange zero-days (CVE-2021-26855, -26857, -26858, -27065) in 2021; later PAN-OS CVE-2024-3400, Citrix CVE-2023-3519 and Ivanti CVE-2025-0282.",
+      "note": "Chained four Exchange zero-days (CVE-2021-26855, -26857, -26858, -27065) in 2021; in December 2021 Microsoft saw it using Log4Shell (CVE-2021-44228) against virtualization infrastructure; later PAN-OS CVE-2024-3400, Citrix CVE-2023-3519 and Ivanti CVE-2025-0282.",
       "source_refs": [
         1,
-        2
+        2,
+        4
       ]
     },
     {

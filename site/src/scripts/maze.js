@@ -378,7 +378,7 @@ export async function initMaze() {
     const plural = (k) => `${k} ATTACK${k === 1 ? '' : 'S'}`;
     const dl = e.kind === 'attacker'
       ? [['TYPE', e.meta[1]], ['SPONSOR', d.countries?.[e.meta[2]]?.[0] || e.meta[2]]]
-      : [['TYPE', e.sub && e.sub !== 'cve' ? e.sub.replace(/-/g, ' ') : e.kind], ['ID', e.id]];
+      : [['TYPE', e.sub && e.sub !== 'cve' ? e.sub.replace(/-/g, ' ') : e.kind], ['ID', e.id], ['CVE', e.cve && e.cve !== e.id ? e.cve : '']];
     $('dossier-body').scrollTop = 0;
     $('dossier-body').innerHTML = `
       <div class="d-top"><span class="kind">${e.kind.toUpperCase()}</span><span class="num">${plural(list.length)}</span></div>
@@ -430,6 +430,16 @@ export async function initMaze() {
     const kind = k === 'cve' || k === 'exploit' ? 'exploit' : 'tool';
     entries.push({ kind, id, name, al: [], sub: k, ids, cve: /^cve-/i.test(id) ? id : '', keys: [name, id] });
   });
+  // a named exploit and its CVE entry (EternalBlue / CVE-2017-0144 "EternalBlue (MS17-010)") are one thing when
+  // they cover exactly the same attacks: show one entry that answers to both. Different attack sets stay separate.
+  const same = (p, q) => p.length === q.length && p.every((x) => q.includes(x));
+  for (const c of entries.filter((e) => e.cve)) {
+    const t = entries.find((e) => (e.kind === 'tool' || e.kind === 'exploit') && !e.cve && e.name.length > 3
+      && c.name.toLowerCase().includes(e.name.toLowerCase()) && same(e.ids, c.ids));
+    if (!t) continue;
+    t.kind = 'exploit'; t.cve = c.id; t.keys.push(c.name, c.id);
+    entries.splice(entries.indexOf(c), 1);
+  }
   entries.forEach((e) => { e.nk = e.keys.map(norm); e.n = e.ids.length; });
   function search(raw) {
     const v = norm(raw);
@@ -441,7 +451,7 @@ export async function initMaze() {
         const s = k === v ? 0 : k.startsWith(v) ? 1 : k.includes(' ' + v) || k.includes('(' + v) ? 2 : k.includes(v) ? 3 : 9;
         if (s < best) { best = s; via = i; }
       });
-      if (best < 9) out.push({ e, s: best, via: via > 0 && e.nk[via] !== norm(e.name) && e.keys[via] !== e.id ? e.keys[via] : '' });
+      if (best < 9) out.push({ e, s: best, via: via > 0 && e.nk[via] !== norm(e.name) && e.keys[via] !== e.id && e.keys[via] !== e.cve ? e.keys[via] : '' });
     }
     return out.sort((p, q) => p.s - q.s || KIND_ORDER[p.e.kind] - KIND_ORDER[q.e.kind] || q.e.n - p.e.n || p.e.name.localeCompare(q.e.name)).slice(0, 12);
   }

@@ -8,8 +8,7 @@
     "status_note": "CISA says footholds of five years or more were found in some victims; MITRE records a Versa Director zero-day campaign in June-August 2024."
   },
   "motivation": [
-    "pre-positioning",
-    "espionage"
+    "pre-positioning"
   ],
   "targets": "US and Guam communications, energy, water, transportation and other critical infrastructure, with pivots toward operational technology.",
   "specialization": [

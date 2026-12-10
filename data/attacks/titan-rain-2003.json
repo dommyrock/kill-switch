@@ -169,7 +169,7 @@
     "effects": [
       "Theft of sensitive but unclassified defense and aerospace data (e.g., Army aviation planning files reported by TIME)",
       "DoD reported ~79,000 attempted intrusions in 2004 (up from ~54,000 in 2003), with ~1,300 successful",
-      "Sandia fired Shawn Carpenter (Jan 2005) for sharing findings with the Army/FBI; a New Mexico jury in Feb 2007 awarded him ~$4.7M total, including $4.3M punitive damages"
+      "Sandia fired Shawn Carpenter (Jan 2005) for sharing findings with the Army/FBI; a New Mexico jury in Feb 2007 awarded him more than $4.7M in total, including more than $4.3M in punitive damages"
     ]
   },
   "severity": {
@@ -289,6 +289,25 @@
       "url": "https://www.computerworld.com/article/2543470/reverse-hacker-wins--4-3m-in-suit-against-sandia-labs.html",
       "type": "journalism",
       "date": "2007-02",
+      "supports": [
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Jury verdict for fired Sandia security analyst Shawn Carpenter",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2007/02/16/sandia_verdict/",
+      "type": "journalism",
+      "date": "2007-02-16",
+      "supports": [
+        "impact.effects"
+      ]
+    },
+    {
+      "title": "Reverse hacker case gets costlier for Sandia Labs",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/1651697/reverse-hacker-case-gets-costlier-for-sandia-labs.html",
+      "type": "journalism",
       "supports": [
         "impact.effects"
       ]

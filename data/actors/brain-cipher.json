@@ -52,10 +52,12 @@
     }
   ],
   "known_tools": ["Leaked LockBit 3.0 (Black) builder"],
-  "attribution_note": "Indonesia's cyber agency (BSSN) and communications ministry identified the encryptor as Brain Cipher, a LockBit 3.0 variant. The Record notes other groups, such as SEXi, also use the leaked builder, that the identity of the attackers is unconfirmed and that Indonesia did not appear on LockBit's site. WatchGuard and FortiGuard describe a LockBit 3.0 lineage. Agencies affected are reported as 210 (The Record) versus over 230 in some outlets. A free decryptor release is stated in our attack file but was not confirmed in the sources opened.",
+  "attribution_note": "Indonesia's cyber agency (BSSN) and communications ministry identified the encryptor as Brain Cipher, a LockBit 3.0 variant. The Record notes other groups, such as SEXi, also use the leaked builder, that the identity of the attackers is unconfirmed and that Indonesia did not appear on LockBit's site. WatchGuard and FortiGuard describe a LockBit 3.0 lineage. Kominfo counted 282 affected institutions (its first count, on 24 June, was 210). The group released a decryptor for free on 3 July 2024 and apologised (GovInsider, The Register).",
   "sources": [
     { "title": "Indonesia's national data centre hacked (Brain Cipher ransomware)", "publisher": "The Record", "url": "https://therecord.media/indonesia-national-data-centre-hacked", "type": "journalism", "date": "2024-06" },
     { "title": "Ransomware tracker: Brain Cipher", "publisher": "WatchGuard", "url": "https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/brain-cipher", "type": "vendor-report" },
-    { "title": "Brain Cipher ransomware attack (threat signal report)", "publisher": "FortiGuard Labs", "url": "https://fortiguard.fortinet.com/threat-signal-report/5479", "type": "vendor-report", "date": "2024-06" }
+    { "title": "Brain Cipher ransomware attack (threat signal report)", "publisher": "FortiGuard Labs", "url": "https://fortiguard.fortinet.com/threat-signal-report/5479", "type": "vendor-report", "date": "2024-06" },
+    { "title": "Hacker group gives decryption key to Indonesian Government to restore national data centre", "publisher": "GovInsider", "url": "https://govinsider.asia/intl-en/article/hacker-group-gives-decryption-key-to-indonesian-government-to-restore-national-data-centre", "type": "journalism", "date": "2024-07" },
+    { "title": "Hackers of Indonesian government apologize, release decryptor", "publisher": "The Register", "url": "https://www.theregister.com/2024/07/04/hackers_of_indonesian_government_apologize", "type": "journalism", "date": "2024-07-04" }
   ]
 }

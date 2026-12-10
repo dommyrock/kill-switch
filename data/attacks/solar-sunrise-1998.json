@@ -43,7 +43,7 @@
     "motive": [
       "notoriety"
     ],
-    "notes": "DOJ stated there was no indication the attacks were state-sponsored. Tenenbaum, who pleaded guilty in Israel in 2001, said he only wanted to show how insecure the systems were. Early suspicion of Iraq stemmed from routing through Emirnet (UAE) and timing with the Gulf deployment."
+    "notes": "DOJ stated there was no indication the attacks were state-sponsored. Tenenbaum, who agreed a plea deal in Israel in December 2000, said he only wanted to show how insecure the systems were. Early suspicion of Iraq stemmed from routing through Emirnet (UAE) and timing with the Gulf deployment."
   },
   "geography": {
     "origin_countries": [
@@ -186,7 +186,7 @@
   "response": {
     "indictments": [
       "Two Cloverdale, California juveniles charged in US federal juvenile proceedings (1998)",
-      "Ehud Tenenbaum arrested by Israeli police 18 March 1998; pleaded guilty in Israel in 2001"
+      "Ehud Tenenbaum arrested by Israeli police 18 March 1998; pleaded guilty in Israel under a December 2000 plea agreement; sentenced in 2001 to community service, probation, a suspended prison term and a fine, raised on appeal in 2002 to 18 months in prison"
     ],
     "sanctions": [],
     "policy_changes": [
@@ -222,7 +222,11 @@
     },
     {
       "date": "2001",
-      "event": "Tenenbaum pleads guilty in Israel."
+      "event": "Tenenbaum, who agreed a plea deal in December 2000, is sentenced in Israel to community service, probation, a suspended prison term and a fine."
+    },
+    {
+      "date": "2002",
+      "event": "On appeal a Tel Aviv court raises Tenenbaum's sentence to 18 months in prison."
     }
   ],
   "relations": [
@@ -274,6 +278,28 @@
       "supports": [
         "dates",
         "response.policy_changes"
+      ]
+    },
+    {
+      "title": "Solar Sunrise hacker 'Analyzer' escapes jail",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/offbeat/2001/06/15/solar-sunrise-hacker-analyzer-escapes-jail/941723",
+      "type": "journalism",
+      "date": "2001-06-15",
+      "supports": [
+        "response.indictments",
+        "timeline"
+      ]
+    },
+    {
+      "title": "An Israeli court stiffened the sentence of a master-hacker",
+      "publisher": "Jewish Telegraphic Agency",
+      "url": "https://www.jta.org/archive/an-israeli-court-stiffened-the-sentence-of-a",
+      "type": "journalism",
+      "date": "2002-06-07",
+      "supports": [
+        "response.indictments",
+        "timeline"
       ]
     }
   ],

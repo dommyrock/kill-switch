@@ -145,7 +145,7 @@
     "PlugX",
     "Mimikatz"
   ],
-  "attribution_note": "Mandiant (FireEye) named APT41 in 2019 and overlaps with BARIUM and Winnti (Kaspersky, ESET). DOJ charged five Chinese nationals and two Malaysians in 2020 and named Chengdu 404. Mandiant judges the crime side is likely personal profit and the state links are not fully clear.",
+  "attribution_note": "Mandiant (FireEye) named APT41 in 2019 and overlaps at least partially with BARIUM and Winnti Group (MITRE ATT&CK). DOJ charged five Chinese nationals and two Malaysians in 2020 and named Chengdu 404. Mandiant judges the crime side is likely personal profit and the state links are not fully clear.",
   "sources": [
     {
       "title": "APT41 (G0096)",

@@ -1,6 +1,6 @@
 {
   "id": "izz-ad-din-al-qassam-cyber-fighters",
-  "summary": "A persona that publicly claimed the 2012-2013 DDoS campaign against US banks (Operation Ababil), supposedly as protest over an anti-Islam video. A 2016 US indictment charged seven Iranians at two private firms, ITSec Team and Mersad, for the work; reporting ties the firms to the IRGC or the Iranian government. No wider activity under this name is documented.",
+  "summary": "A persona that publicly claimed the 2012-2013 DDoS campaign against US banks (Operation Ababil), supposedly as protest over an anti-Islam video. A 2016 US indictment charged seven Iranians at two private firms, ITSec Team and Mersad, for the work; DOJ describes the firms as IRGC-affiliated. No wider activity under this name is documented.",
   "active": {
     "first_seen": "2011",
     "last_seen": "2013",
@@ -86,7 +86,7 @@
   "known_tools": [
     "itsoknoproblembro (Brobot)"
   ],
-  "attribution_note": "Persona claim is the group's own. US officials said Iranians were responsible in Jan 2013 (CFR). In Mar 2016 the DOJ indicted seven Iranians at ITSec Team and Mersad; InfoWorld reports the indictment says they worked for the Iranian government including the IRGC, while Trend Micro's write-up does not mention the IRGC. The protest motive is widely treated as a cover.",
+  "attribution_note": "Persona claim is the group's own. US officials said Iranians were responsible in Jan 2013 (CFR). In Mar 2016 the DOJ indicted seven Iranians at ITSec Team and Mersad; the DOJ announcement describes them as working for IRGC-affiliated entities and as having performed work for the Iranian government and the IRGC. The protest motive is widely treated as a cover.",
   "sources": [
     {
       "title": "Denial of service attacks against U.S. banks in 2012-2013",
@@ -113,6 +113,20 @@
       "url": "https://www.trendmicro.com/vinfo/hk/security/news/cyber-attacks/seven-iranian-hackers-indicted-over-attacks-on-banks-ny-dam",
       "type": "vendor-report",
       "date": "2016-03-29"
+    },
+    {
+      "title": "Seven Iranians Working for Islamic Revolutionary Guard Corps-Affiliated Entities Charged for Conducting Coordinated Campaign of Cyber Attacks Against U.S. Financial Sector (DOJ release, archived copy)",
+      "publisher": "US Department of Justice (via National Security Archive)",
+      "url": "https://nsarchive.gwu.edu/document/21590-document-office-public-affairs-department",
+      "type": "government",
+      "date": "2016-03-24"
+    },
+    {
+      "title": "Justice Department indicts Iran hackers in massive financial cyberattack",
+      "publisher": "Network World",
+      "url": "https://www.networkworld.com/article/949742/justice-department-indicts-iran-hackers-in-massive-financial-cyberattack.html",
+      "type": "journalism",
+      "date": "2016-03-24"
     }
   ]
 }

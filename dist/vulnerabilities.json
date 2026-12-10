@@ -123,7 +123,7 @@
   },
   {
     "id": "bangladesh-bank-swift-hygiene",
-    "name": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)",
+    "name": "Poor network segmentation; SWIFT terminal on general network with second-hand switches and no firewall (as reported by Bangladeshi police investigators)",
     "vendor": "Bangladesh Bank",
     "product": "SWIFT Alliance Access deployment",
     "attacks": [
@@ -148,7 +148,7 @@
   },
   {
     "id": "tech-eip-7702-delegation-abuse",
-    "name": "EIP-7702 account delegation with pre-signed authorizations across consecutive nonces",
+    "name": "EIP-7702 account delegation with signed authorizations across consecutive nonces",
     "vendor": "Ethereum",
     "product": "EIP-7702",
     "attacks": [
@@ -797,7 +797,7 @@
   },
   {
     "id": "tech-fortigate-vpn-no-mfa-default-creds",
-    "name": "Internet-exposed FortiGate VPN with config-defined accounts, default credentials and no MFA",
+    "name": "Internet-exposed FortiGate VPN with config-defined accounts and no MFA",
     "vendor": "Fortinet",
     "product": "FortiGate (operator configuration)",
     "attacks": [
@@ -1101,7 +1101,7 @@
   },
   {
     "id": "psn-unpatched-server-software",
-    "name": "Outdated/unpatched server software on PSN infrastructure",
+    "name": "Unidentified vulnerability in the PSN server platform (ICO finding)",
     "vendor": "Sony",
     "product": "PlayStation Network",
     "attacks": [

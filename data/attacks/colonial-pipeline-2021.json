@@ -17,14 +17,14 @@
       {
         "id": "darkside",
         "name": "DarkSide (ransomware-as-a-service; affiliate unidentified)",
-        "aliases": ["Carbon Spider (overlap)", "BlackMatter (successor)"],
+        "aliases": ["Carbon Spider (overlap)", "BlackMatter (possible rebrand)"],
         "type": "criminal"
       }
     ],
     "confidence": "confirmed",
     "attributed_by": ["FBI", "US DOJ"],
     "motive": ["financial"],
-    "notes": "FBI confirmed DarkSide on 10 May 2021. DarkSide publicly said it was 'apolitical' and only wanted money. The group announced its shutdown on 14 May 2021 after losing servers and funds, and was widely assessed to have rebranded as BlackMatter."
+    "notes": "FBI confirmed DarkSide on 10 May 2021. DarkSide publicly said it was 'apolitical' and only wanted money. The group announced its shutdown on 14 May 2021 after losing servers and funds, and CISA and the FBI later described BlackMatter as a possible rebrand of DarkSide."
   },
   "geography": {
     "origin_countries": [],
@@ -233,7 +233,8 @@
     {"title": "DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks (AA21-131A)", "publisher": "CISA / FBI", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a", "type": "government", "date": "2021-05-11", "supports": ["attribution", "tooling"]},
     {"title": "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside", "publisher": "US DOJ", "url": "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside", "type": "court-indictment", "date": "2021-06-07", "supports": ["impact.ransom_paid_usd", "response.takedowns"]},
     {"title": "Colonial Pipeline CEO: Legacy VPN account was entry point for ransomware attack", "publisher": "Cybersecurity Dive", "url": "https://www.cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523/", "type": "journalism", "date": "2021-06-08", "supports": ["kill_chain.initial_access"]},
-    {"title": "Executive Order on Improving the Nation's Cybersecurity", "publisher": "The White House", "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/", "type": "government", "date": "2021-05-12", "supports": ["response.policy_changes"]}
+    {"title": "Executive Order on Improving the Nation's Cybersecurity", "publisher": "The White House", "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/", "type": "government", "date": "2021-05-12", "supports": ["response.policy_changes"]},
+    {"title": "BlackMatter Ransomware (AA21-291A)", "publisher": "CISA / FBI / NSA", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-291a", "type": "government", "date": "2021-10-18", "supports": ["attribution.notes"]}
   ],
   "data_quality": {
     "confidence": "high",

@@ -6,7 +6,7 @@
     "Izz ad-Din al-Qassam Cyber Fighters bank attacks",
     "itsoknoproblembro / Brobot campaign"
   ],
-  "summary": "From late 2011, and escalating sharply from September 2012 into mid-2013, Iranian operators working for IRGC-linked contractors ITSec Team and Mersad Co. ran a sustained distributed denial-of-service campaign against nearly 50 US financial institutions, including Bank of America, JPMorgan Chase, Capital One, PNC and the New York Stock Exchange. The attacks, publicly claimed by the 'Izz ad-Din al-Qassam Cyber Fighters' as protest over the 'Innocence of Muslims' video, used botnets of compromised web servers to generate floods of up to 140 Gbps, knocking bank websites offline on 176 days and costing tens of millions of dollars in mitigation. One defendant also intruded into the SCADA system of the Bowman Avenue Dam in Rye, New York in 2013.",
+  "summary": "From late 2011, and escalating sharply from September 2012 into mid-2013, Iranian operators working for IRGC-linked contractors ITSec Team and Mersad Co. ran a sustained distributed denial-of-service campaign against nearly 50 US financial institutions, including Bank of America, JPMorgan Chase, Capital One, PNC and the New York Stock Exchange. The attacks, publicly claimed by the 'Izz ad-Din al-Qassam Cyber Fighters' as protest over the 'Innocence of Muslims' video, used botnets of compromised web servers to generate floods of up to 140 Gbps, flooding the banks' servers over the course of 176 days and costing tens of millions of dollars in mitigation. One defendant also intruded into the SCADA system of the Bowman Avenue Dam in Rye, New York in 2013.",
   "why_it_matters": "The largest and most sustained DDoS campaign against a single nation's financial sector to that date, widely seen as Iranian retaliation for sanctions and Stuxnet. It forced the US banking sector to invest heavily in DDoS mitigation and led to the first US indictment of state-linked hackers for attacks on critical infrastructure (March 2016), including the first public charge over intrusion into a US dam control system.",
   "dates": {
     "start": "2011-12",
@@ -259,7 +259,7 @@
         "seq": 6,
         "tactic": "impact",
         "title": "Phases 2-3: widening to mid-size banks, ISPs and DNS",
-        "description": "Phase 2 (Dec 2012) hit 3-5 regional and mid-size banks at once with more SSL floods; Phase 3 (Feb 2013 per Arbor) attacked 6+ organisations simultaneously, added credit unions and non-customer-facing financial services, expanded to Europe, and began attacking ISP/MSSP network infrastructure directly. Concurrent targets strained shared upstream mitigation capacity.",
+        "description": "Phase 2 (Dec 2012) hit 3-5 regional and mid-size banks at once with more SSL floods; Phase 3 (announced 5 Mar 2013) attacked 6+ organisations simultaneously, added credit unions and non-customer-facing financial services, expanded to Europe, and began attacking ISP/MSSP network infrastructure directly. Concurrent targets strained shared upstream mitigation capacity.",
         "techniques": [
           "T1498"
         ],
@@ -364,7 +364,7 @@
     "organizations_affected": 46,
     "records_exposed": null,
     "people_affected": null,
-    "downtime": "Bank websites disrupted intermittently on 176 days across the campaign; individual outages lasted hours.",
+    "downtime": "Bank servers were flooded over the course of 176 days across the campaign (DOJ); individual outages lasted hours.",
     "physical_damage": false,
     "casualties": "None.",
     "effects": [
@@ -413,7 +413,7 @@
     },
     {
       "date": "2013-03",
-      "event": "Phase 3 of attacks."
+      "event": "Phase 3 announced (5 March); attacks resume."
     },
     {
       "date": "2013-05",
@@ -504,15 +504,46 @@
       "supports": [
         "attack_chain"
       ]
+    },
+    {
+      "title": "Seven Iranians Working for Islamic Revolutionary Guard Corps-Affiliated Entities Charged for Conducting Coordinated Campaign of Cyber Attacks Against U.S. Financial Sector (DOJ release, archived copy)",
+      "publisher": "US Department of Justice Office of Public Affairs (via National Security Archive)",
+      "url": "https://nsarchive.gwu.edu/document/21590-document-office-public-affairs-department",
+      "type": "government",
+      "date": "2016-03-24",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Justice Department indicts Iran hackers in massive financial cyberattack",
+      "publisher": "Network World",
+      "url": "https://www.networkworld.com/article/949742/justice-department-indicts-iran-hackers-in-massive-financial-cyberattack.html",
+      "type": "journalism",
+      "date": "2016-03-24",
+      "supports": [
+        "summary",
+        "impact.downtime"
+      ]
+    },
+    {
+      "title": "New Wave of DDoS Attacks Launched",
+      "publisher": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/new-wave-ddos-attacks-launched-a-5584",
+      "type": "journalism",
+      "date": "2013-03",
+      "supports": [
+        "timeline",
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "high",
     "gaps": [
-      "DOJ press release could not be retrieved directly; figures (176 days, 46 institutions, tens of millions) via indictment and secondary reporting",
+      "DOJ indictment is a scanned image and could not be text-read; figures (176 days, 46 institutions, tens of millions) are from the DOJ announcement as quoted by Network World and other reporting",
       "No itemized loss figures",
-      "Attack chain: Arbor/APNIC slides (source 4) are the technical basis; how the web servers were initially compromised (CVEs) and the indictment's operational detail were not retrievable",
-      "Attack chain: Arbor dates Phase 3 to Feb 2013 and a pause in May 2013; the existing timeline says 2013-03 for Phase 3"
+      "Attack chain: Arbor/APNIC slides (source 4) are the technical basis; how the web servers were initially compromised (CVEs) and the indictment's operational detail were not retrievable"
     ],
     "last_reviewed": "2026-11-30"
   }

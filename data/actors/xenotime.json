@@ -1,6 +1,6 @@
 {
   "id": "xenotime",
-  "summary": "XENOTIME (TEMP.Veles) is the group behind TRITON, the malware that attacked Schneider Triconex safety systems at a Saudi petrochemical plant in 2017. Mandiant tied it to the Russian Ministry of Defense institute CNIIHM. Dragos calls it the only group known to deliberately target industrial safety systems.",
+  "summary": "XENOTIME (TEMP.Veles) is the group behind TRITON, the malware that attacked Schneider Triconex safety systems at a Middle East petrochemical plant in 2017. Mandiant assessed with high confidence that its activity was supported by CNIIHM, a Russian government-owned institute. Dragos calls it the only group known to deliberately target industrial safety systems.",
   "active": {
     "first_seen": "2014",
     "last_seen": "2018",
@@ -115,7 +115,7 @@
     "PsExec",
     "Mimikatz"
   ],
-  "attribution_note": "Mandiant (Oct 2018) assessed with high confidence the activity was supported by CNIIHM but said it has no direct evidence CNIIHM built TRITON; our triton-2017 file's 'confirmed' relies also on later US Treasury and DOJ actions I could not open.",
+  "attribution_note": "Mandiant (Oct 2018) assessed with high confidence the activity was supported by CNIIHM but said it has no specific evidence that CNIIHM did or did not develop TRITON. US Treasury (Oct 2020) sanctioned CNIIHM, describing it as responsible for building customized tools that enabled the attack.",
   "sources": [
     {
       "title": "TEMP.Veles, G0088",
@@ -135,6 +135,13 @@
       "publisher": "Dragos",
       "url": "https://www.dragos.com/threat/xenotime/",
       "type": "vendor-report"
+    },
+    {
+      "title": "Treasury Sanctions Russian Government Research Institution Connected to the Triton Malware",
+      "publisher": "US Department of the Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/sm1162",
+      "type": "government",
+      "date": "2020-10-23"
     }
   ]
 }

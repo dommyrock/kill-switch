@@ -1,6 +1,6 @@
 {
   "id": "shinyhunters",
-  "summary": "A data-theft and extortion brand that sells or leaks stolen databases and extorts victims. It sits in the 'Com' scene alongside Scattered Spider and LAPSUS$, and used the 'Scattered Lapsus$ Hunters' name in 2025. The brand is tied to the Snowflake customer thefts (UNC5537), Salesforce vishing (UNC6040/UNC6240), and reportedly the Salesloft Drift token theft. Arrests followed in 2024 to 2026, but it was still operating in late 2026.",
+  "summary": "A data-theft and extortion brand that sells or leaks stolen databases and extorts victims. It sits in the 'Com' scene alongside Scattered Spider and LAPSUS$, and used the 'Scattered Lapsus$ Hunters' name in 2025. MITRE ties the brand to the Salesforce vishing extortion (UNC6240); a group using the name also advertised Ticketmaster data from the Snowflake thefts. Arrests followed in 2024 to 2026, but it was still operating in late 2026.",
   "active": {
     "first_seen": "2019",
     "last_seen": "2026-10",
@@ -35,14 +35,6 @@
       "note": "Ran SHOW TABLES, then CREATE TEMPORARY STAGE, COPY INTO (gzip) and GET to download. Used the FROSTBITE recon tool, DBeaver and SnowSQL, then stored data on MEGA and offshore VPS.",
       "source_refs": [
         1
-      ]
-    },
-    {
-      "technique": "T1528",
-      "name": "OAuth token theft from a SaaS vendor",
-      "note": "Drift OAuth tokens (UNC6395) gave bulk SOQL exports of Cases, Accounts and Users; query jobs deleted afterward. Loot was searched for AWS keys (AKIA), Snowflake tokens and passwords. Group link is provisional.",
-      "source_refs": [
-        2
       ]
     },
     {
@@ -94,20 +86,6 @@
       "why": "UNC6040 gets staff to authorise a rogue Data Loader app, which then bulk-exports data with no vulnerability involved.",
       "source_refs": [
         3
-      ]
-    },
-    {
-      "point": "Set IP limits on connected apps; when a SaaS vendor leaks tokens, revoke them and hunt UniqueQuery logs and Tor exits.",
-      "why": "The Drift thefts used stolen integration tokens, and the actor deleted query jobs but left logs.",
-      "source_refs": [
-        2
-      ]
-    },
-    {
-      "point": "Search CRM and ticket data for secrets (AKIA, snowflakecomputing.com, passwords) and rotate them.",
-      "why": "After exporting CRM data the actor searched it for AWS keys and Snowflake tokens to pivot into victims' cloud.",
-      "source_refs": [
-        2
       ]
     },
     {

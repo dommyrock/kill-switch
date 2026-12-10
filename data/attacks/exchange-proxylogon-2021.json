@@ -33,7 +33,7 @@
       },
       {
         "id": "apt41",
-        "name": "Winnti Group (one of >10 APTs exploiting ProxyLogon per ESET)",
+        "name": "Winnti Group, also tracked as APT41 (one of >10 APTs exploiting ProxyLogon per ESET)",
         "aliases": [
           "Winnti"
         ],

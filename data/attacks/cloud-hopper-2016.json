@@ -391,7 +391,6 @@
       "Reuters 2019 investigation not retrievable; MSP names reported from prior knowledge",
       "No impact quantification",
       "Attack chain: PwC/BAE full report and annex were still not retrievable (403 / saved page was an unrelated site); the chain uses the DOJ indictment, CISA TA17-117A, SecurityWeek's summary of the report, MITRE and BAE's short page",
-      "Attack chain: the indictment does not describe PsExec or WMI use in the MSP campaign and no source read here does; PsExec stays in tooling from the existing record but is not used in any stage",
       "Attack chain: how the MSPs' initial spearphish content looked is not public beyond the Technology Theft Campaign example"
     ],
     "last_reviewed": "2026-11-30"

@@ -48,7 +48,7 @@
       "geopolitical",
       "financial"
     ],
-    "notes": "Equation Group is listed because the leaked tools were its own; it is the victim, not the perpetrator. The leakers' identity remains unknown. Many analysts (incl. Edward Snowden on 16 Aug 2016) speculated about Russian intelligence because the timing followed the DNC hack and the posts used broken-English personas; others suspected an insider. NSA contractors Harold Martin (arrested Aug 2016, hoarded ~50 TB) and Nghia Pho (TAO, took material home, sentenced 2018) were investigated, but neither was publicly charged as the Shadow Brokers source. Kaspersky showed the tools shared a rare RC5/RC6 constant implementation with Equation Group malware."
+    "notes": "Equation Group is listed because the leaked tools were its own; it is the victim, not the perpetrator. The leakers' identity remains unknown. Many analysts (incl. Edward Snowden on 16 Aug 2016) speculated about Russian intelligence because the timing followed the DNC hack and the posts used broken-English personas; others suspected an insider. Former NSA contractor Harold Martin (arrested 2016, up to ~50 TB of documents; sentenced to nine years) and former NSA TAO developer Nghia Pho (took material home; sentenced 2018) were convicted of retaining classified material, but no source links either to the Shadow Brokers. Kaspersky showed the tools shared a rare RC5/RC6 constant implementation with Equation Group malware."
   },
   "geography": {
     "origin_countries": [],
@@ -411,6 +411,33 @@
       "date": "2017-05",
       "supports": [
         "attack_chain"
+      ]
+    },
+    {
+      "title": "Ex-NSA contractor sentenced to nine years; no link to Shadow Brokers established",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/hal-martin-sentence-nsa-shadow-brokers/",
+      "type": "journalism",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Ex-NSA developer sentenced over retaining classified information at home (Nghia Pho)",
+      "publisher": "CyberScoop",
+      "url": "https://www.cyberscoop.com/nghia-pho-sentence-nsa-leaks-shadow-brokers-kaspersky/",
+      "type": "journalism",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Former NSA employee who kept top secret information at home sentenced to prison",
+      "publisher": "CBS News",
+      "url": "https://www.cbsnews.com/news/nghia-hoang-pho-former-nsa-employee-who-kept-top-secret-information-at-home-sentenced-to-prison-today/",
+      "type": "journalism",
+      "supports": [
+        "attribution"
       ]
     }
   ],

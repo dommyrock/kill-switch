@@ -310,7 +310,7 @@
         "seq": 2,
         "tactic": "initial-access",
         "title": "N-day exploitation of edge appliances",
-        "description": "AA25-239A lists exploitation of Ivanti Connect Secure (CVE-2023-46805 auth bypass chained with CVE-2024-21887 command injection), PAN-OS GlobalProtect CVE-2024-3400, and Cisco IOS XE CVE-2023-20198 (auth bypass on /webui_wsma_Http(s) to create a privilege-15 account, sometimes with double-encoded requests) chained with CVE-2023-20273 (command injection to root). No zero-days were observed; all were known, patchable bugs on internet-facing management planes. Talos did not confirm the IOS XE CVEs in its own cases.",
+        "description": "AA25-239A lists exploitation of Ivanti Connect Secure (CVE-2023-46805 auth bypass chained with CVE-2024-21887 command injection), PAN-OS GlobalProtect CVE-2024-3400, and Cisco IOS XE CVE-2023-20198 (auth bypass on /webui_wsma_Http(s) to create a privilege-15 account, sometimes with double-encoded requests) chained with CVE-2023-20273 (command injection to root). No zero-days were observed; all were known, patchable bugs on internet-facing management planes.",
         "techniques": [
           "T1190",
           "T1136.001"
@@ -729,7 +729,7 @@
       "Demodex/GHOSTSPIDER linkage relies on vendor cluster overlap, not the government advisory",
       "13 Nov 2024 statement content taken from secondary reporting; primary page not opened",
       "attack_chain: the 13 Nov 2024 FBI/CISA statement has since been opened and appended as a source; it confirms call-record theft, copying of court-ordered law-enforcement request data and limited targeted interception, but gives no technical detail on how lawful-intercept (CALEA) systems were reached.",
-      "attack_chain: Cisco Talos found no evidence of IOS XE CVE-2023-20198/20273 use in its cases (stolen credentials dominated), while AA25-239A lists them; which CVE was used against which carrier is not public.",
+      "attack_chain: which CVE was used against which carrier is not public.",
       "attack_chain: how the initial valid credentials were obtained is unknown (Talos)."
     ],
     "last_reviewed": "2026-11-30"

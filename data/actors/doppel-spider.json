@@ -92,7 +92,7 @@
     "Dridex 2.0",
     "ProcessHacker (abused)"
   ],
-  "attribution_note": "CrowdStrike says DoppelPaymer is a fork of BitPaymer, whose developers (Indrik Spider/Evil Corp) are a separate group. Police raids in 2023 did not publish names beyond Europol's statement.",
+  "attribution_note": "CrowdStrike says DoppelPaymer is a fork of BitPaymer and an entirely separate operation from Indrik Spider (Evil Corp); one or more Indrik Spider members likely split off and forked the BitPaymer and Dridex source. Police raids in 2023 did not publish names beyond Europol's statement.",
   "sources": [
     {
       "title": "DoppelPaymer ransomware and Dridex 2",

@@ -39,7 +39,8 @@
     "attributed_by": [
       "US DoD (Lynn: 'foreign intelligence agency', unnamed)",
       "Press reports citing US officials (Russia)",
-      "Kaspersky (2014: shared file names and XOR key between agent.btz and Turla; not conclusive)"
+      "Kaspersky (2014: shared file names and XOR key between agent.btz and Turla; not conclusive)",
+      "ESET (2020: ComRAT, also known as Agent.BTZ, is believed to be used exclusively by Turla; ESET does not attribute the 2008 breach)"
     ],
     "motive": [
       "espionage",
@@ -123,7 +124,7 @@
         "id": "comrat",
         "name": "ComRAT (later evolution)",
         "kind": "rat-backdoor",
-        "role": "Turla RAT lineage descending from agent.btz per ESET/Kaspersky",
+        "role": "Turla backdoor family that ESET says includes agent.btz as an early version",
         "mitre_software": "S0126"
       }
     ],
@@ -210,7 +211,7 @@
     {
       "target": "moonlight-maze-1996",
       "type": "precursor",
-      "note": "Hypothesised Russian lineage (Moonlight Maze → Penquin Turla → Turla/agent.btz) per Kaspersky/King's College research."
+      "note": "Hypothesised lineage (Moonlight Maze → Penquin Turla → Turla) per Kaspersky/King's College research."
     }
   ],
   "notable_facts": [
@@ -278,6 +279,17 @@
       "supports": [
         "summary",
         "response.policy_changes"
+      ]
+    },
+    {
+      "title": "From Agent.btz to ComRAT v4: A ten-year journey",
+      "publisher": "ESET",
+      "url": "https://www.eset.com/blog/en/research/agentbtz-comratv4-ten-year-journey",
+      "type": "vendor-report",
+      "date": "2020-05-26",
+      "supports": [
+        "attribution",
+        "tooling"
       ]
     }
   ],

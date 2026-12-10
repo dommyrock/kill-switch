@@ -1,0 +1,3510 @@
+{
+  "$comment": "Every disagreement between sources, the competing claims, and the consensus the site shows. Rules: docs/CONSENSUS_RULES.md",
+  "items": [
+    {
+      "id": "D001",
+      "subjects": [
+        "attacks/hse-ireland-2021"
+      ],
+      "topic": "HSE data stolen",
+      "conflict": "Summary says \"~700 GB stolen\"; PwC review found no conclusive evidence of exfiltration.",
+      "claims": [
+        {
+          "claim": "PwC review: investigation unable to identify conclusive evidence that exposed data was exfiltrated out of the HSE environment; Conti provided samples of HSE and Hospital D data in a chat room and some data was published on the dark web.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Conti cyber attack on the HSE - Independent Post Incident Review (full report, PDF)",
+              "url": "https://about.hse.ie/api/v2/download-file/file_based_publications/conti_cyber_attack_on_the_hse_full_report.pdf",
+              "publisher": "HSE / PwC"
+            }
+          ]
+        },
+        {
+          "claim": "About 700 GB of data was stolen.",
+          "tier": 4,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Conti shared samples of HSE and hospital data and some was published; no volume is stated. The ~700 GB figure is removed.",
+      "basis": "Rule 1/3: the PwC post-incident review (Tier 1, the HSE's own commissioned review) found no conclusive evidence of exfiltration; no opened source supports 700 GB.",
+      "changes": [
+        "attacks/hse-ireland-2021 summary: replaced 'about 700 GB of data was stolen' with Conti shared samples and some data published",
+        "attacks/hse-ireland-2021 attack impact (stage): removed '~700 GB exfiltrated', now samples shared/some data published",
+        "attacks/hse-ireland-2021 attack objectives line: 'Data exfiltration (~700 GB) and leak threat' -> 'Data-leak threat: samples shared and some data published'",
+        "attacks/hse-ireland-2021 effects: 'stolen' -> 'exposed to the attacker'",
+        "attacks/hse-ireland-2021 data_quality.gaps: removed the stale '~700 GB claim / no conclusive evidence' clause"
+      ]
+    },
+    {
+      "id": "D002",
+      "subjects": [
+        "attacks/blaster-2003"
+      ],
+      "topic": "Blaster scanning pattern",
+      "conflict": "kill_chain.propagation says sequential/random scanning of /24 networks; IEEE S&P paper: local /16 start, 60% random / 40% local, 20 threads; ISC: sequential from a random start.",
+      "claims": [
+        {
+          "claim": "Start address is in the host's local /16, a random draw picks the local address 40% / a completely random one 60%; then 20 sequential addresses scanned with 20 threads on TCP/135, repeated indefinitely",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Blaster Worm: Then and Now",
+              "url": "https://vhosts.eecs.umich.edu/fjgroup/pubs/blaster-ieeesp.pdf",
+              "publisher": "IEEE Security & Privacy / University of Michigan"
+            }
+          ]
+        },
+        {
+          "claim": "Scans sequentially from a presumably random start address",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "RPC DCOM WORM (MSBLASTER) — ISC diary",
+              "url": "https://isc.sans.edu/diary/RPC+DCOM+WORM+MSBLASTER/25",
+              "publisher": "SANS ISC"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Scanning proceeds in sequential blocks of 20 addresses with 20 threads on TCP/135 from a start address chosen 60% at random and 40% in the host's local /16. No /24 scanning.",
+      "basis": "Rule 2: the two Tier 2 sources are compatible (ISC is a less detailed same-day summary); the peer-reviewed paper's detail is used. /24 claim had no support.",
+      "changes": [
+        "attacks/blaster-2003 kill_chain.propagation[0]: 'Sequential/random scanning of /24 networks for TCP/135' -> sequential blocks of 20 addresses, 20 threads, start 60% random / 40% local /16",
+        "attacks/blaster-2003 data_quality.gaps: removed stale 'file's kill_chain says /24 ... chain follows the paper' line"
+      ]
+    },
+    {
+      "id": "D003",
+      "subjects": [
+        "attacks/blaster-2003"
+      ],
+      "topic": "Parson infection count",
+      "conflict": "File says more than 48,000 computers per prosecutors; Reuters/The Register: he admitted taking over ~50 machines that then attacked 48,000+; defence disputed the count.",
+      "claims": [
+        {
+          "claim": "Parson admitted commandeering ~50 machines that then attacked 48,000+ computers; prosecutors counted >48,000 infected; defence said the count was lower (DOJ sentencing release is Tier 1 but returned HTTP 403 and could not be opened)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Blaster kiddie pleads guilty",
+              "url": "https://www.theregister.com/2004/08/12/blaster_kiddie_pleads_guilty/",
+              "publisher": "The Register"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Prosecutors said the Blaster.B variant reached more than 48,000 computers; Parson admitted commandeering about 50 machines that then attacked them.",
+      "basis": "Rules 4/5-style attribution of the figure to prosecutors; the Tier 1 DOJ release could not be opened (403), so the best opened source is The Register quoting the plea agreement.",
+      "changes": [
+        "attacks/blaster-2003 attribution.notes: 'infecting more than 48,000 computers per prosecutors' -> 'which prosecutors said reached more than 48,000 computers (he admitted commandeering about 50 machines that then attacked them)'",
+        "attacks/blaster-2003 sources: appended The Register plea article (index 5)"
+      ]
+    },
+    {
+      "id": "D004",
+      "subjects": [
+        "attacks/conficker-2008"
+      ],
+      "topic": "Conficker persistence and autorun lure",
+      "conflict": "kill_chain lists a svchost service DLL and an \"Open folder to view files\" autorun lure; neither appears in the SRI analysis read.",
+      "claims": [
+        {
+          "claim": "Conficker A registers a service DLL run under svchost.exe (netsvcs group); Conficker B writes autorun.inf with the 'Open folder to view files' shell-execute text.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "An Analysis of Conficker's Logic and Rendezvous Points",
+              "url": "http://www.csl.sri.com/users/vinod/papers/Conficker/",
+              "publisher": "SRI International"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Both details stand as written (svchost service DLL; autorun.inf 'Open folder to view files', variant B onward).",
+      "basis": "Rule 1: SRI's analysis (tier 2, academic) addresses both points directly and supports them; the gap was only that an earlier pass had not found them.",
+      "changes": [
+        "attacks/conficker-2008 data_quality.gaps: removed the stale svchost/autorun gap line (visible kill_chain text unchanged)"
+      ]
+    },
+    {
+      "id": "D005",
+      "subjects": [
+        "attacks/conficker-2008"
+      ],
+      "topic": "Conficker–Waledac link",
+      "conflict": "Waledac/SpyProtect push rests on a SonicWall note; other vendors less sure.",
+      "claims": [
+        {
+          "claim": "Conficker.E downloaded Waledac and a rogue AV (Symantec, F-Secure, SonicWall; Symantec 'possible connection', circumstantial).",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Conficker.E appears (April 9, 2009)",
+              "url": "https://www.sonicwall.com/blog/conficker-e-appears-april-9-2009",
+              "publisher": "SonicWall"
+            },
+            {
+              "title": "Conficker botnet update",
+              "url": "https://www.theregister.com/2009/04/09/conficker_botnet_update/",
+              "publisher": "The Register"
+            }
+          ]
+        },
+        {
+          "claim": "US-CERT: a newer variant attempts to download additional malicious code, 'possibly including copies of the Waledac Trojan' (unconfirmed).",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Alert TA09-088A: Conficker Worm Targets Microsoft Windows Systems",
+              "url": "https://www.cisa.gov/ncas/alerts/TA09-088A",
+              "publisher": "US-CERT / CISA"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The Waledac and SpyProtect 2009 delivery by Conficker.E is shown as reported, not as established fact.",
+      "basis": "Rule 5 (firmest wording the Tier 1 source used): US-CERT only says 'possibly including' Waledac; vendors (Trend Micro cautious) differ. Visible text now says 'reportedly'; stage confidence already 'reported'.",
+      "changes": [
+        "attacks/conficker-2008 summary: 'April 2009 push' -> 'update (Conficker.E) that reportedly delivered'",
+        "kill_chain.payload_effect: 'pushed' -> 'reportedly pushed'",
+        "tooling.malware waledac role: 'reportedly pushed'",
+        "timeline 2009-04-08: 'reportedly pushes'",
+        "attack_chain.summary and stage 7 description: 'reportedly'",
+        "data_quality.gaps: removed the SonicWall/other-vendors Waledac gap",
+        "sources: appended US-CERT TA09-088A (idx 6) and The Register (idx 7)"
+      ]
+    },
+    {
+      "id": "D006",
+      "subjects": [
+        "attacks/mydoom-2004"
+      ],
+      "topic": "MyDoom ports and artefacts",
+      "conflict": "Port range 3127–3198, shimgapi.dll/TaskMon names and \"andy\" string unverified by F-Secure/CISA pages (which say \"a range of TCP ports\").",
+      "claims": [
+        {
+          "claim": "MyDoom.A backdoor opens the first available TCP port in 3127-3198; backdoor DLL shimgapi.dll; Run value TaskMon (taskmon.exe)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "F-Secure Virus Description: Mydoom (Novarg)",
+              "url": "https://www.f-secure.com/v-descs/novarg.shtml",
+              "publisher": "F-Secure"
+            }
+          ]
+        },
+        {
+          "claim": "The string 'andy; I'm just doing my job, nothing personal, sorry' is in the MyDoom.B body (sync-1.01), not shown for A",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "F-Secure Virus Description: Mydoom.B",
+              "url": "https://www.f-secure.com/v-descs/mydoom-b",
+              "publisher": "F-Secure"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Ports 3127-3198, shimgapi.dll and TaskMon stay (vendor-confirmed); the 'andy' string is attributed to MyDoom.B only.",
+      "basis": "Rule 1/3: F-Secure (tier 2) states the range and file names directly; the 'andy' string appears only on the Mydoom.B page, so the wording was narrowed to what is supported.",
+      "changes": [
+        "attacks/mydoom-2004 attribution.notes: 'the worm's code' -> 'the MyDoom.B code'",
+        "attacks/mydoom-2004 notable_facts: 'Code contained' -> 'MyDoom.B code contained'",
+        "attacks/mydoom-2004 attack_chain stage 5: 'a range of TCP ports (3127-3198 per the file's existing kill_chain...)' -> 'TCP ports 3127-3198 (F-Secure: first available port in range; Doomjuice targets 3127)'",
+        "attacks/mydoom-2004 data_quality.gaps: removed two stale lines on unverified ports/andy/shimgapi",
+        "attacks/mydoom-2004 sources: appended F-Secure Mydoom.B (index 5)"
+      ]
+    },
+    {
+      "id": "D007",
+      "subjects": [
+        "attacks/georgia-2008"
+      ],
+      "topic": "Georgia DDoS tooling names",
+      "conflict": "\"Machbot / BlackEnergy-family\" naming and DoSHTTP not backed by the CCDCOE text.",
+      "claims": [
+        {
+          "claim": "A Machbot controller (HTTP-based botnet C&C) was involved in the floods, per Shadowserver",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "International Cyber Incidents: Legal Considerations",
+              "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf",
+              "publisher": "NATO CCD COE"
+            }
+          ]
+        },
+        {
+          "claim": "No BlackEnergy-family link is stated in the opened sources",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "International Cyber Incidents: Legal Considerations",
+              "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf",
+              "publisher": "NATO CCD COE"
+            },
+            {
+              "title": "The Cyber Dimension of Russia's Attack on Georgia",
+              "url": "https://jamestown.org/the-cyber-dimension-of-russias-attack-on-georgia/",
+              "publisher": "Jamestown Foundation"
+            }
+          ]
+        },
+        {
+          "claim": "StopGeorgia.ru encouraged volunteers to download DoSHTTP",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Cyber Dimension of Russia's Attack on Georgia",
+              "url": "https://jamestown.org/the-cyber-dimension-of-russias-attack-on-georgia/",
+              "publisher": "Jamestown Foundation"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Machbot controller named as a botnet C&C (without a BlackEnergy-family label); DoSHTTP kept, backed by the Jamestown Foundation analysis.",
+      "basis": "Rule 3 (unsupported claims go): CCDCOE names MachBot but not BlackEnergy; Jamestown supports DoSHTTP.",
+      "changes": [
+        "attacks/georgia-2008 tooling.malware[machbot]: name 'Machbot / BlackEnergy-family botnets' -> 'Machbot botnet controller'; role reworded to the Shadowserver-reported HTTP-based controller",
+        "attacks/georgia-2008 disputed: removed Machbot/BlackEnergy line",
+        "attacks/georgia-2008 data_quality.gaps: removed 'Botnet family attribution (Machbot/BlackEnergy) not verified' line"
+      ]
+    },
+    {
+      "id": "D008",
+      "subjects": [
+        "attacks/georgia-2008",
+        "actors/russian-business-network"
+      ],
+      "topic": "RBN role in Georgia 2008",
+      "conflict": "Cited sources (Computerworld, Jamestown) do not mention RBN; only Wikipedia, which calls it unproven. Routing via Russian/Turkish servers is single-source and called uncertain by CCDCOE.",
+      "claims": [
+        {
+          "claim": "Shadowserver: RBN involvement went no further than hosting the botnet C&Cs; RBN did not commit the DDoS itself",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "International Cyber Incidents: Legal Considerations",
+              "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf",
+              "publisher": "NATO CCD COE"
+            }
+          ]
+        },
+        {
+          "claim": "Traffic redirection via Russian/Turkish servers is reported by single researchers (Armin, Danchev) and called uncertain by the CCDCOE authors",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "International Cyber Incidents: Legal Considerations",
+              "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf",
+              "publisher": "NATO CCD COE"
+            }
+          ]
+        },
+        {
+          "claim": "US-CCU: Russian criminal organisations made no effort to hide involvement (RBN not named)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Georgia cyberattacks linked to Russian organized crime",
+              "url": "https://www.computerworld.com/article/1554815/georgia-cyberattacks-linked-to-russian-organized-crime.html",
+              "publisher": "Computerworld"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "RBN appears only as a hosting provider for botnet C&C servers; no role in carrying out the attacks and no routing-blockade claim.",
+      "basis": "Rule 3 and rule 1: CCDCOE (Tier 2) relaying Shadowserver limits RBN to hosting; Computerworld and Jamestown do not name RBN; redirect claim unsupported.",
+      "changes": [
+        "attacks/georgia-2008 attribution.actors[russian-business-network].name: 'Russian organised-crime botnet operators (RBN-linked infrastructure)' -> 'Russian Business Network (hosting for botnet C&C servers)'",
+        "attacks/georgia-2008 tooling.infrastructure_notes: removed 'links to RBN-associated infrastructure', now states RBN only hosted the C&Cs",
+        "attacks/georgia-2008 attack_chain stage 4: removed Tikk redirect/'cyber blockade' sentence",
+        "attacks/georgia-2008 data_quality.gaps: removed RBN/redirect gap",
+        "actors/russian-business-network signature_ttps: 'Alleged role in Georgia 2008 attacks' -> 'Hosting for botnet C&C servers in Georgia 2008' citing CCDCOE; new source index 3 (CCDCOE) appended"
+      ]
+    },
+    {
+      "id": "D009",
+      "subjects": [
+        "attacks/dark-seoul-2013"
+      ],
+      "topic": "Dark Seoul machine count",
+      "conflict": "File says ~48,000 computers; SecurityWeek/McAfee says ~30,000.",
+      "claims": [
+        {
+          "claim": "About 48,000 computers and servers (South Korean government investigation, April 2013)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "South Korea Probe Blames North for Cyber Attack",
+              "url": "https://www.voanews.com/a/skorea-probe-blames-north-for-cyber-attack/1638361.html",
+              "publisher": "Voice of America"
+            },
+            {
+              "title": "South Korea says North Korea behind computer crash in March",
+              "url": "https://www.cbsnews.com/news/south-korea-says-north-korea-behind-computer-crash-in-march",
+              "publisher": "CBS News / AP"
+            },
+            {
+              "title": "Pyongyang responsible for recent hacking attacks",
+              "url": "https://www.koreatimes.co.kr/southkorea/20130410/pyongyang-responsible-for-recent-hacking-attacks",
+              "publisher": "The Korea Times"
+            }
+          ]
+        },
+        {
+          "claim": "30,000 machines (July 2013 report on McAfee's Operation Troy analysis)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Data Wiping Attacks in South Korea Were Culmination of Multi-Year Espionage Campaign",
+              "url": "https://www.securityweek.com/data-wiping-attacks-south-korea-were-culmination-multi-year-espionage-campaign",
+              "publisher": "SecurityWeek"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "About 48,000 computers and servers, the figure given after South Korea's official investigation (April 2013).",
+      "basis": "Rule 2 (later, final figure supersedes earlier estimate). Only Tier 3 reporting was reachable; the 48,000 figure is the investigation's final count (reported by VOA, AP and Korea Times) and replaces the ~30,000-32,000 early estimates; SecurityWeek's 30,000 is a loose summary of McAfee. No primary Korean government document could be opened.",
+      "changes": [
+        "attacks/dark-seoul-2013 disputed: removed the 'Machine count: 48,000 vs ~32,000' line",
+        "attacks/dark-seoul-2013 sources: appended The Korea Times (index 7) supporting impact.systems_affected"
+      ]
+    },
+    {
+      "id": "D010",
+      "subjects": [
+        "attacks/diginotar-2011",
+        "actors/comodohacker"
+      ],
+      "topic": "DigiNotar MITM geography and Comodo link",
+      "conflict": "Summary says ~99% of MITM IPs in Iran; Fox-IT final report says 95%. File says Fox-IT matched attacker IPs to the Comodo breach; Fox-IT links them by script text only. \"Ich Sun\" unsourced. Registry type individual vs file state-affiliated.",
+      "claims": [
+        {
+          "claim": "Fox-IT final report: 298,140 unique IPs made OCSP requests for the rogue *.google.com certificate; 95% originated from Iran (143 ASes, 60% of requests from 4 ASes); the remaining 5% from proxy/VPN/Tor nodes.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach (final, 13 Aug 2012)",
+              "url": "https://zoek.officielebekendmakingen.nl/blg-191225.pdf",
+              "publisher": "Fox-IT / Dutch government"
+            }
+          ]
+        },
+        {
+          "claim": "Fox-IT found a signature text 'Janam Fadaye Rahbar' in a script on a CA server that was also found after the March 2011 Comodo breach; several traces independently point to a perpetrator located in Iran. The link to Comodo is by script text only, not IP/tooling match.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Black Tulip final report",
+              "url": "https://zoek.officielebekendmakingen.nl/blg-191225.pdf",
+              "publisher": "Fox-IT / Dutch government"
+            }
+          ]
+        },
+        {
+          "claim": "~99% of MITM IPs in Iran (interim report figure).",
+          "tier": 2,
+          "sources": []
+        },
+        {
+          "claim": "Alias 'Ich Sun' and state-affiliated type: no opened source supports the alias; the actor is a self-described individual (Pastebin claims); state involvement unproven.",
+          "tier": 4,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "95% of the 298,140 IPs were in Iran; Fox-IT links DigiNotar to Comodo by a shared signature text only; Comodohacker is an individual (state involvement unproven); the unsourced 'Ich Sun' alias is dropped from visible text.",
+      "basis": "Rule 1/2: Fox-IT's final report (Tier 1, responder with access) supersedes the interim figure; rule 3: 'Ich Sun' and 'matched IPs/tooling' unsupported; rule 5: no upgrade to state attribution.",
+      "changes": [
+        "attacks/diginotar-2011 summary: 'about 99%' -> 'about 95% in Iran'",
+        "attacks/diginotar-2011 target_countries IR note and infrastructure_notes: 99% -> 95% (143 ASes, 60% from 4)",
+        "attacks/diginotar-2011 attribution.actors[0] name: removed 'Ich Sun'; type state-affiliated -> individual",
+        "attacks/diginotar-2011 attribution.notes: IP/tooling match claim replaced by Fox-IT's signature-text link and traces pointing to Iran; removed 'working for or alongside Iranian authorities'",
+        "actors/comodohacker signature_ttps note: 'over 99%' -> '95%'",
+        "actors/comodohacker attribution_note: removed the 'Ich Sun' sentence"
+      ]
+    },
+    {
+      "id": "D011",
+      "subjects": [
+        "attacks/sony-psn-2011"
+      ],
+      "topic": "PSN \"unpatched servers\"",
+      "conflict": "Tooling states outdated/unpatched server software as fact; Sony testified its Apache servers were fully patched; ICO said Sony failed to keep up with technical developments.",
+      "claims": [
+        {
+          "claim": "ICO found the attackers probably exploited a vulnerability and that Sony failed to ensure the Network Platform provider kept up with technical developments",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "ICO fines Sony £250,000 over security failings (reporting the ICO monetary penalty notice; notice itself not accessible)",
+              "url": "https://www.pinsentmasons.com/out-law/news/ico-fines-sony-250000-over-security-failings-that-exposed-millions-of-uk-customers-personal-data",
+              "publisher": "Pinsent Masons / Out-Law"
+            },
+            {
+              "title": "UK ICO Sony penalty coverage",
+              "url": "https://www.theregister.com/2013/01/24/sony_psn_breach_fine/",
+              "publisher": "The Register"
+            }
+          ]
+        },
+        {
+          "claim": "Sony testified the Apache servers were 'fully up to date, fully patched' and the four servers were the first entry point the hacker may have used",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "House Energy and Commerce hearing 2 June 2011, testimony of Tim Schaaff",
+              "url": "https://www.govinfo.gov/content/pkg/CHRG-112hhrg71258/html/CHRG-112hhrg71258.htm",
+              "publisher": "US GPO"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The intrusion used a vulnerability that the ICO found the attackers probably exploited; the component and technique are not public. The site no longer states 'unpatched/outdated server software' as fact.",
+      "basis": "Rules 3 and 8 (conservative wording): the regulator finding (vulnerability, platform not kept up with technical developments) and the victim's patched-Apache testimony are both tier 1 and neither proves 'unpatched'; only what the ICO actually found is shown. The ICO notice itself returned 403, so its wording was read via law-firm/press reports.",
+      "changes": [
+        "attacks/sony-psn-2011 kill_chain.initial_access: 'reportedly exploiting outdated, unpatched server software' -> 'via a vulnerability the ICO found the attackers probably exploited (component and technique not published)'",
+        "attacks/sony-psn-2011 tooling vulnerability name: 'Outdated/unpatched server software...' -> 'Unidentified vulnerability in the PSN server platform (ICO finding)' (id unchanged)",
+        "attacks/sony-psn-2011 severity.rationale: 'exploiting unpatched software' -> 'through a vulnerability the platform provider had not kept pace with'",
+        "attacks/sony-psn-2011 attack_chain.summary and stage 1 description: removed Sony 'fully patched'/firewall rebuttal text",
+        "attacks/sony-psn-2011 defender_gaps: removed '; disputed by Sony...' parenthetical",
+        "attacks/sony-psn-2011 data_quality.gaps: removed conflict sentence"
+      ]
+    },
+    {
+      "id": "D012",
+      "subjects": [
+        "attacks/olympic-destroyer-2018"
+      ],
+      "topic": "Olympic Destroyer timing and entry",
+      "conflict": "Timeline ~20:00 KST vs 19:42 KST in DOJ indictment; Kaspersky entry 6 Feb 2018 vs DOJ compromise from 21 Dec 2017; \"code fragments resembling Chinese groups\" claim unchecked.",
+      "claims": [
+        {
+          "claim": "Opening-ceremony detonation; DOJ indictment dates the IT Company 1 compromise from 21 Dec 2017 and execution at 19:42 KST (already in attack_chain; the indictment PDF could not be opened here, so not re-cited)",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "UK exposes series of Russian cyber attacks against Olympic and Paralympic Games",
+              "url": "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games",
+              "publisher": "UK Government (FCDO/NCSC)"
+            }
+          ]
+        },
+        {
+          "claim": "Kaspersky telemetry on one host shows attackers entering on 6 Feb 2018 (a single host, not the start of the intrusion)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "OlympicDestroyer is here to trick the industry",
+              "url": "https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295/",
+              "publisher": "Kaspersky"
+            }
+          ]
+        },
+        {
+          "claim": "GRU attempted to disguise itself as North Korean and Chinese hackers; Kaspersky only relays Intezer's tweet of links to Chinese APTs, no code details",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "UK exposes series of Russian cyber attacks against Olympic and Paralympic Games",
+              "url": "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games",
+              "publisher": "UK Government"
+            },
+            {
+              "title": "OlympicDestroyer is here to trick the industry",
+              "url": "https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295/",
+              "publisher": "Kaspersky"
+            }
+          ]
+        },
+        {
+          "claim": "Talos: no time given, no attribution",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Olympic Destroyer Takes Aim At Winter Olympics",
+              "url": "https://blog.talosintelligence.com/2018/02/olympic-destroyer.html",
+              "publisher": "Cisco Talos"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The wiper detonated during the opening ceremony (no approximate '~20:00' stated in the timeline; the attack_chain keeps the indictment's 19:42 KST deployment). The 6 Feb Kaspersky entry concerns one host and does not conflict with the DOJ's earlier Dec 2017 compromise. The Chinese element is the GRU's disguise as Chinese hackers, not 'code fragments resembling Chinese groups'.",
+      "basis": "Rules 1 and 3. The UK government (Tier 1) states the GRU tried to pass as North Korean and Chinese hackers, so the unsourced 'code fragments' wording is replaced. The '~20:00 KST' (ceremony start) was unsupported as a detonation time and was reduced to 'during the opening ceremony'. LIMITATION: the DOJ indictment PDF is image/compressed and could not be read by the tools, so 19:42 KST and 21 Dec 2017 remain as previously recorded (not re-verified, not newly cited).",
+      "changes": [
+        "attacks/olympic-destroyer-2018 summary: 'code fragments resembling Chinese groups' -> 'disguises as Chinese hackers'",
+        "attacks/olympic-destroyer-2018 timeline[2]: removed '(~20:00 KST)'",
+        "attacks/olympic-destroyer-2018 attack_chain.stages[6]: replaced 'not re-verified' sentence with the UK government's statement on North Korean and Chinese disguise",
+        "attacks/olympic-destroyer-2018 data_quality.gaps: removed the Kaspersky/DOJ date and unverified-Chinese-fragments sentences, kept the initial-vector gap"
+      ]
+    },
+    {
+      "id": "D013",
+      "subjects": [
+        "attacks/flame-2012"
+      ],
+      "topic": "Flame self-destruct and Stuxnet link",
+      "conflict": "infrastructure_notes say operators issued the browse32 self-destruct; Kaspersky only shows the module exists. Resource 207 in Stuxnet (later Kaspersky finding) vs original Q&A \"no major similarities\".",
+      "claims": [
+        {
+          "claim": "Flame has a 'browse32' module that completely uninstalls it; no suicide timer; article does not say operators sent it",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Flame: Questions and Answers",
+              "url": "https://securelist.com/the-flame-questions-and-answers/34344/",
+              "publisher": "Kaspersky Securelist"
+            }
+          ]
+        },
+        {
+          "claim": "Resource 207 in the 2009 Stuxnet variant is a proto-Flame module; Stuxnet module built from Flame source code; separate teams, platforms independent since 2010 (supersedes the original 'no major similarities' view)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Back to Stuxnet: the missing link",
+              "url": "https://securelist.com/back-to-stuxnet-the-missing-link/33174/",
+              "publisher": "Kaspersky Securelist"
+            }
+          ]
+        },
+        {
+          "claim": "Original Q&A: 'Flame has no major similarities with Stuxnet/Duqu', probably two separate groups",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Flame: Questions and Answers",
+              "url": "https://securelist.com/the-flame-questions-and-answers/34344/",
+              "publisher": "Kaspersky Securelist"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Operators had the ability to uninstall Flame remotely with browse32; no source shows they issued it. Flame and Stuxnet are linked via shared source code in Resource 207 (separate teams, independent since 2010).",
+      "basis": "Rule 3 (self-destruct issuance unsupported -> reduced to capability); Rule 2 (Kaspersky's later June 2012 finding supersedes its earlier Q&A).",
+      "changes": [
+        "attacks/flame-2012 kill_chain.payload_effect[2]: 'remote suicide module issued by operators in late May/June 2012' -> 'operators can remotely uninstall Flame with the browse32 module'",
+        "attacks/flame-2012 tooling.infrastructure_notes: 'operators issued a self-destruct (browse32) command shortly after exposure' -> 'operators can push a self-removal (browse32) module'",
+        "attacks/flame-2012 attack_chain stage 9 description: removed 'file's infrastructure notes record this was sent ... not taken from sources' sentence",
+        "attacks/flame-2012 attribution.notes: 'parallel project by a separate team with access to the same exploits' -> separate teams, Stuxnet module derived from Flame source, independent since 2010",
+        "attacks/flame-2012 sources: appended Kaspersky 'Back to Stuxnet' (index 7)"
+      ]
+    },
+    {
+      "id": "D014",
+      "subjects": [
+        "attacks/opm-2015"
+      ],
+      "topic": "OPM timeline, Hikit, domain",
+      "conflict": "Background-investigation theft dated 2015-03 vs Jul–Aug 2014 (House report via Krebs); Hikit listed but unconfirmed; opmsecurity.org vs opm-security.org.",
+      "claims": [
+        {
+          "claim": "Background-investigation (SF-86) files exfiltrated Jul-Aug 2014; personnel records Dec 2014; fingerprints from 26 Mar 2015.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Congressional report slams OPM on data breach (summarising the House Oversight report)",
+              "url": "https://krebsonsecurity.com/2016/09/congressional-report-slams-opm-on-data-breach/",
+              "publisher": "KrebsOnSecurity"
+            }
+          ]
+        },
+        {
+          "claim": "No opened source confirms Hikit at OPM; ThreatConnect declines to link Hikit/Axiom to the OPM activity (search summary only); PlugX and Sakula are described.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "The OPM hack explained",
+              "url": "https://www.csoonline.com/article/3318238/data-breach/the-opm-hack-explained-bad-security-practices-meet-chinas-captain-america.html",
+              "publisher": "CSO Online"
+            }
+          ]
+        },
+        {
+          "claim": "C2/beacon domain is opm-security.org (hyphenated), one of several C2 servers; CSO read directly. A search summary of ThreatConnect spelled it opmsecurity.org.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "The OPM hack explained",
+              "url": "https://www.csoonline.com/article/3318238/data-breach/the-opm-hack-explained-bad-security-practices-meet-chinas-captain-america.html",
+              "publisher": "CSO Online"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Background-investigation theft: Jul-Aug 2014; Hikit removed; domain written opm-security.org throughout.",
+      "basis": "Rule 3: Hikit unsupported by any opened source, removed. Rules 1/7: the House report's dates (relayed by Krebs; the report PDF itself is image-only and could not be text-read) replace the 2015-03 date. Domain: the only opened source naming it (CSO) uses the hyphenated form; the unhyphenated spelling was seen only in a search snippet, so not used. Caveat: report PDF unreadable, so the dates rest on Krebs' relay of it.",
+      "changes": [
+        "attacks/opm-2015 summary: 'PlugX/Hikit-family malware' -> 'PlugX and Sakula malware'",
+        "attribution.actors aliases: 'Sakula/Hikit users' -> 'Sakula users'",
+        "kill_chain.persistence: removed Hikit rootkit",
+        "tooling.malware: removed the hikit entry",
+        "tooling.infrastructure_notes and timeline 2015-04-15: opmsecurity.org -> opm-security.org",
+        "timeline: replaced 2015-03 'background investigation exfiltrated' with 2014-07 (Jul-Aug 2014) and 2015-03 'fingerprint records begin to be exfiltrated'",
+        "attack_chain stage 3: removed Hikit sentence; stage 7: removed 'not Mar 2015'",
+        "data_quality.gaps: removed Hikit and 2015-03 timeline gap lines, trimmed Hikit from House-report gap"
+      ]
+    },
+    {
+      "id": "D015",
+      "subjects": [
+        "attacks/equifax-2017"
+      ],
+      "topic": "Equifax certificate and first probe",
+      "conflict": "Expired SSL inspection certificate: 19 months (House OGR) vs 10 months (GAO); first Struts probe 2017-03-10 not linked to the May 13 intrusion by Mandiant.",
+      "claims": [
+        {
+          "claim": "Certificate expired 31 Jan 2016; Equifax lacked visibility for about 19 months; House says documents show ~19 months, correcting GAO's ten",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Equifax Data Breach - Majority Staff Report",
+              "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf",
+              "publisher": "US House Committee on Oversight and Government Reform"
+            }
+          ]
+        },
+        {
+          "claim": "GAO reported ten months (seen only as quoted in the House report; GAO page blocked)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Equifax Data Breach - Majority Staff Report",
+              "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf",
+              "publisher": "US House Committee on Oversight and Government Reform"
+            }
+          ]
+        },
+        {
+          "claim": "Mandiant: 10 Mar 2017 'whoami' probe found, but no direct evidence it was connected to the activity starting 13 May",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Equifax Data Breach - Majority Staff Report",
+              "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf",
+              "publisher": "US House Committee on Oversight and Government Reform"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "About 19 months (documented expiry 31 Jan 2016); the 10 March probe is reported as unlinked to the May intrusion.",
+      "basis": "Rule 1: House report works from Equifax's certificate list and explicitly corrects the GAO figure; visible text already stated this.",
+      "changes": [
+        "attacks/equifax-2017 data_quality.gaps: removed certificate-duration disagreement line",
+        "attacks/equifax-2017 data_quality.gaps: removed Mandiant March-probe line (visible text already correct), kept tooling gap"
+      ]
+    },
+    {
+      "id": "D016",
+      "subjects": [
+        "attacks/dnc-hack-2016"
+      ],
+      "topic": "DCCC computers compromised",
+      "conflict": "kill_chain says ~10 DCCC computers; Mueller report says ~29.",
+      "claims": [
+        {
+          "claim": "GRU compromised approximately 29 different computers on the DCCC network (and more than 30 on the DNC network).",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Report On The Investigation Into Russian Interference In The 2016 Presidential Election, Vol. I",
+              "url": "https://www.justice.gov/archives/sco/file/1373816/dl",
+              "publisher": "US DOJ Special Counsel's Office"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "About 29 DCCC computers compromised.",
+      "basis": "Rule 1: Mueller report (Tier 1) states ~29 directly; the '~10' had no supporting source (rule 3).",
+      "changes": [
+        "attacks/dnc-hack-2016 kill_chain.propagation: '~10 DCCC computers' -> 'DCCC computers (about 29 compromised)'",
+        "attacks/dnc-hack-2016 data_quality.gaps: removed the now-settled '~10 vs 29' line"
+      ]
+    },
+    {
+      "id": "D017",
+      "subjects": [
+        "attacks/marriott-starwood-2018"
+      ],
+      "topic": "Marriott record count and alert date",
+      "conflict": "~339M records (ICO) vs 500M / 383M in the record; Guardium alert 2018-09-07 (ICO) vs 09-08.",
+      "claims": [
+        {
+          "claim": "UK ICO penalty notice (Oct 2020): personal data in about 339 million guest records exposed; Guardium alert fired 7 Sept 2018, Accenture alerted Marriott a day later (8 Sept). Read via law-firm analyses (ICO site blocked automated fetch).",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "An analysis of the monetary penalty notice issued by the ICO to Marriott International, Inc. dated 30 October 2020",
+              "url": "https://www.stephensonharwood.com/insights/an-analysis-of-the-monetary-penalty-notice-issued-by-the-information-commissioner-s-office-to-marriott-international-inc-dated-30-october-2020/",
+              "publisher": "Stephenson Harwood (quoting the ICO MPN)"
+            }
+          ]
+        },
+        {
+          "claim": "Marriott: initially up to ~500 million guests, revised in Jan 2019 to an upper bound of ~383 million records (duplicates included).",
+          "tier": 1,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "About 339 million guest records (ICO); the Guardium alert was raised on 7 September 2018 and reached Marriott on 8 September.",
+      "basis": "Rule 2: both are Tier 1; the ICO's Oct 2020 final figure supersedes Marriott's Jan 2019 upper bound. The two alert dates describe different events (alert fired vs Marriott alerted) so both are shown precisely.",
+      "changes": [
+        "attacks/marriott-starwood-2018 summary: alert 7 Sept relayed 8 Sept; count now ~339M per UK ICO (500M initial disclosure kept)",
+        "attacks/marriott-starwood-2018 impact line and impact.records_exposed: 383M -> 339M",
+        "attacks/marriott-starwood-2018 effects: '~383M (upper bound)' -> '~339M (per the UK ICO)'",
+        "attacks/marriott-starwood-2018 infrastructure_notes and 2018-09-08 timeline event: alert raised 7 Sept, relayed 8 Sept",
+        "attacks/marriott-starwood-2018 data_quality.gaps: removed the stale ICO-count/alert-date gap"
+      ]
+    },
+    {
+      "id": "D018",
+      "subjects": [
+        "attacks/target-2013"
+      ],
+      "topic": "Target exfiltration servers",
+      "conflict": "Record mentions drop servers in Russia; Krebs reports Miami and Brazil.",
+      "claims": [
+        {
+          "claim": "Stolen data went to external FTP drop locations including compromised servers in Miami and Brazil, and at least one Russia-based server",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Hearing 113-531 incl. Senate Commerce staff report 'A Kill Chain Analysis of the 2013 Target Data Breach'",
+              "url": "https://www.govinfo.gov/content/pkg/CHRG-113shrg92594/html/CHRG-113shrg92594.htm",
+              "publisher": "US Senate / GPO"
+            }
+          ]
+        },
+        {
+          "claim": "Drop computers in Miami and Brazil; reports of a Russia location were unconfirmed",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Target hackers broke in via HVAC company",
+              "url": "https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/",
+              "publisher": "KrebsOnSecurity"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "No real conflict: drop servers were compromised hosts in Miami and Brazil plus at least one Russia-based server.",
+      "basis": "Rule 1: the congressional staff report (tier 2) names all three locations directly and outranks Krebs (tier 3), who reports Miami/Brazil and mentions Russia only as an unconfirmed report.",
+      "changes": [
+        "attacks/target-2013 kill_chain.propagation: 'external drop servers (US, Brazil, Russia)' -> '(compromised servers in Miami and Brazil, and at least one Russia-based server)'",
+        "attacks/target-2013 attack_chain stage 9: added the Senate staff report's Russia-based server to Krebs's Miami/Brazil",
+        "attacks/target-2013 data_quality.gaps: removed stale Russia-drop-server line"
+      ]
+    },
+    {
+      "id": "D019",
+      "subjects": [
+        "attacks/cloud-hopper-2016"
+      ],
+      "topic": "PsExec in Cloud Hopper",
+      "conflict": "PsExec listed in tooling but not described in the MSP campaign sources read.",
+      "claims": [
+        {
+          "claim": "PsExec used by menuPass/APT10 (MITRE S0029, citing PwC/BAE Operation Cloud Hopper Technical Annex and FireEye); WMI (wmiexec.vbs) also listed",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "menuPass (APT10), Group G0045",
+              "url": "https://attack.mitre.org/groups/G0045/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        },
+        {
+          "claim": "PsExec tooling named in CISA TA17-117A (MSS-linked actors' tool-sharing behaviour); BAE insight page gives no tooling detail",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Intrusions Affecting Multiple Victims Across Multiple Sectors (TA17-117A)",
+              "url": "https://www.cisa.gov/news-events/alerts/2017/04/27/intrusions-affecting-multiple-victims-across-multiple-sectors",
+              "publisher": "CISA"
+            },
+            {
+              "title": "APT10 - Operation Cloud Hopper",
+              "url": "https://www.baesystems.com/en-uk/insight/apt10-operation-cloud-hopper",
+              "publisher": "BAE Systems"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "PsExec stays in tooling and kill chain (with WMI): MITRE attributes both to menuPass, citing the PwC/BAE Cloud Hopper technical annex.",
+      "basis": "Rules 1 and 3: the Tier 2 MITRE entry directly supports PsExec (S0029) and WMI for this actor, so the claim is supported. The PwC annex itself returned 403 and was not opened. The 'no source describes PsExec' gap is stale.",
+      "changes": [
+        "attacks/cloud-hopper-2016 data_quality.gaps: removed the 'indictment does not describe PsExec or WMI ... not used in any stage' line"
+      ]
+    },
+    {
+      "id": "D020",
+      "subjects": [
+        "attacks/medibank-2022",
+        "actors/aleksandr-ermakov"
+      ],
+      "topic": "Medibank timeline and Ermakov role",
+      "conflict": "Credentials stolen ~7 Aug, used 12 Aug, intrusion Aug–Oct vs \"October\" framing; \"JimJones\" alias unsourced; infostealer/VPN access is OAIC allegation about the gang, not Ermakov personally.",
+      "claims": [
+        {
+          "claim": "Ermakov 'infiltrated the Medibank network' in October 2022; believed linked to REvil; no alias JimJones",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "United States, Australia, and the United Kingdom sanction Russian cyber actor responsible for the Medibank hack",
+              "url": "https://home.treasury.gov/news/press-releases/jy2041",
+              "publisher": "US Treasury (OFAC)"
+            }
+          ]
+        },
+        {
+          "claim": "Credentials stolen from a contractor's personal computer, more than two months before 11 Oct 2022 (OAIC allegations); alerts not reacted to",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "AIC v Medibank - Concise Statement released by OAIC",
+              "url": "https://jws.com.au/what-we-think/aic-v-medibank-concise-statement-released-oaic/",
+              "publisher": "Johnson Winter Slattery"
+            }
+          ]
+        },
+        {
+          "claim": "Credentials saved before 7 Aug 2022 and stolen by malware; first tried on Exchange then VPN; EDR alerts about a fortnight after persistence; ~520 GB over ~six weeks; uncovered 11 Oct",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Medibank allegedly missed EDR alerts before data breach",
+              "url": "https://www.itnews.com.au/news/medibank-allegedly-missed-edr-alerts-before-data-breach-608922",
+              "publisher": "iTnews"
+            }
+          ]
+        },
+        {
+          "claim": "Infostealer on contractor's home PC; VPN login with credentials only, no MFA (Australian government report)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Medibank hack: Australian government report details MFA failures",
+              "url": "https://therecord.media/medibank-hack-australian-government-report-mfa",
+              "publisher": "The Record"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Intrusion ran from August (credentials stolen ~7 Aug per OAIC allegations) to detection in October 2022; Treasury's 'October' refers to Ermakov's infiltration. Infostealer/VPN access is an OAIC allegation about the intruders, not stated for Ermakov; 'JimJones' alias dropped.",
+      "basis": "Rule 1/3: Treasury (Tier 1) wording kept for Ermakov; precise 12 Aug / 24-25 Aug / 25 Aug dates could not be confirmed in any page we could open (OAIC, Medibank, BleepingComputer returned 403) so they were reduced to month-level; JimJones unsourced.",
+      "changes": [
+        "attacks/medibank-2022 summary: 'In October 2022 a REvil-linked Russian criminal' -> 'Between August and October 2022 Russian criminals believed linked to REvil'",
+        "attacks/medibank-2022 attribution.actors[ermakov].aliases: removed unsourced 'JimJones'",
+        "attacks/medibank-2022 attack_chain.summary + stages 3,5,6 + amplifier: '12 Aug' -> August (tried on Exchange then VPN); '24-25 Aug' -> late August; '25 Aug to 13 Oct' -> late August until uncovered in October; ~seven weeks -> ~six weeks; when fields made month-level",
+        "attacks/medibank-2022 sources: appended iTnews EDR-alerts article (index 7)",
+        "actors/aleksandr-ermakov signature_ttps[T1078].note: reworded to OAIC allegations about the intruders; sanction notices do not describe Ermakov's own role in the access"
+      ]
+    },
+    {
+      "id": "D021",
+      "subjects": [
+        "attacks/operation-ababil-2012",
+        "actors/izz-ad-din-al-qassam-cyber-fighters"
+      ],
+      "topic": "Ababil phases and counts",
+      "conflict": "Phase 3 dated 2013-03 vs Feb 2013 (Arbor); \"176 days\" unsourced vs 187 attacks (InfoWorld); IRGC tie in indictment per InfoWorld but not Trend Micro.",
+      "claims": [
+        {
+          "claim": "Phase 3 was announced 5 March 2013 (attacks from 6 March); botnet returned unannounced 25 Feb 2013 after a four-week break. Arbor's Feb 2013 date (slides unreadable here) matches the Feb 25 activity.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "New Wave of DDoS Attacks Launched",
+              "url": "https://www.bankinfosecurity.com/new-wave-ddos-attacks-launched-a-5584",
+              "publisher": "BankInfoSecurity"
+            }
+          ]
+        },
+        {
+          "claim": "DOJ: servers of 46 financial institutions were flooded 'over the course of 176 days' (a duration, not an attack count); InfoWorld's 187 is a count of attacks and is not in the DOJ wording seen.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Justice Department indicts Iran hackers in massive financial cyberattack (quotes DOJ)",
+              "url": "https://www.networkworld.com/article/949742/justice-department-indicts-iran-hackers-in-massive-financial-cyberattack.html",
+              "publisher": "Network World"
+            },
+            {
+              "title": "US government accuses 7 Iranians of hacking banks, New York dam",
+              "url": "https://www.infoworld.com/article/2247222/us-government-accuses-7-iranians-of-hacking-banks-new-york-dam.html",
+              "publisher": "InfoWorld"
+            }
+          ]
+        },
+        {
+          "claim": "DOJ release title: 'Seven Iranians Working for Islamic Revolutionary Guard Corps-Affiliated Entities Charged...'; Network World quotes DOJ that they performed work for the Iranian government and the IRGC. Trend Micro says 'linked to the Iranian government' and does not mention the IRGC.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "DOJ release (archived copy, title only readable)",
+              "url": "https://nsarchive.gwu.edu/document/21590-document-office-public-affairs-department",
+              "publisher": "US DOJ via National Security Archive"
+            },
+            {
+              "title": "Seven Iranian Hackers Indicted over Alleged Cyber Attacks Targeting US Banks and NY Dam",
+              "url": "https://www.trendmicro.com/vinfo/us/security/news/cyber-attacks/seven-iranian-hackers-indicted-over-attacks-on-banks-ny-dam",
+              "publisher": "Trend Micro"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Phase 3 = announced 5 March 2013 (timeline stays 2013-03); campaign flooded bank servers over 176 days (DOJ), no 187 figure; the IRGC tie is stated by DOJ.",
+      "basis": "Rule 1: DOJ (tier 1) wording for 176 days and the IRGC affiliation outranks Trend Micro's omission and InfoWorld's count. Phase 3: the group's own announcement date is documented (tier 3); Arbor slides could not be read, so the Feb date was dropped. Caveat: indictment and DOJ release body are scanned/blocked, DOJ wording is taken from the archived title and Network World's quote.",
+      "changes": [
+        "attacks/operation-ababil-2012 summary: 'knocking bank websites offline on 176 days' -> 'flooding the banks' servers over the course of 176 days'",
+        "impact.downtime reworded to DOJ's 176-day flooding",
+        "timeline 2013-03: 'Phase 3 announced (5 March); attacks resume.'",
+        "attack_chain stage 6: 'Phase 3 (Feb 2013 per Arbor)' -> 'Phase 3 (announced 5 Mar 2013)'",
+        "data_quality.gaps: removed Arbor/Feb gap, reworded DOJ gap",
+        "sources: appended DOJ release copy (idx 5), Network World (6), BankInfoSecurity (7)",
+        "actors/izz-ad-din-al-qassam-cyber-fighters summary and attribution_note: IRGC tie now stated per DOJ, removed InfoWorld-vs-Trend Micro contrast; added DOJ and Network World sources"
+      ]
+    },
+    {
+      "id": "D022",
+      "subjects": [
+        "attacks/triton-2017",
+        "actors/xenotime"
+      ],
+      "topic": "TRITON attribution and details",
+      "conflict": "\"CNIIHM most likely built tools\" with confidence confirmed; Mandiant: high confidence CNIIHM supported the activity, no evidence it built TRITON. Controllers \"left in PROGRAM mode\" is a recommendation in Mandiant; June/4 Aug trip dates unsourced; victim Petro Rabigh is press-only (DOJ did not name it).",
+      "claims": [
+        {
+          "claim": "Mandiant: high confidence the intrusion activity was supported by CNIIHM; no specific evidence CNIIHM did or did not develop TRITON",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "TRITON Attribution: Russian Government-Owned Lab Most Likely Built Custom Intrusion Tools",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/triton-attribution-russian-government-owned-lab-most-likely-built-tools",
+              "publisher": "Mandiant"
+            }
+          ]
+        },
+        {
+          "claim": "Treasury: TsNIIKhM supported the attack and was responsible for building customized tools that enabled it; attack in August 2017 on a petrochemical facility in the Middle East (no victim or country named)",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Treasury Sanctions Russian Government Research Institution Connected to the Triton Malware",
+              "url": "https://home.treasury.gov/news/press-releases/sm1162",
+              "publisher": "US Department of the Treasury"
+            }
+          ]
+        },
+        {
+          "claim": "Key-switch 'PROGRAM' mode is a Mandiant recommendation, not a finding; no shutdown dates or victim name in Mandiant text; CCDCOE: location and date unknown",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Attackers Deploy New ICS Attack Framework TRITON",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton",
+              "publisher": "Mandiant"
+            },
+            {
+              "title": "Triton (2017)",
+              "url": "https://cyberlaw.ccdcoe.org/wiki/Triton_(2017)",
+              "publisher": "NATO CCDCOE"
+            }
+          ]
+        },
+        {
+          "claim": "DOJ indictment details (dates, two shutdowns) could not be opened",
+          "tier": 1,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "CNIIHM supported the activity (Mandiant high confidence; Treasury: supported, built customized tools); no evidence it developed TRITON itself. Confidence 'high', not 'confirmed'. Victim shown as undisclosed Middle East petrochemical facility; shutdown dated August 2017 only; PROGRAM-mode claim dropped.",
+      "basis": "Rule 5 (attribution never upgrades) with Mandiant and Treasury as Tier 1; rule 3 for the June/4 Aug dates, Petro Rabigh and PROGRAM-mode claims that no opened source supports.",
+      "changes": [
+        "attacks/triton-2017 summary, aliases (removed Petro Rabigh alias), organizations[0].name/impact, target_countries note: victim now undisclosed Middle East facility (Saudi per press reports)",
+        "attacks/triton-2017 summary, dates.end, downtime, effects, timeline, attack_chain stage text, data_quality: removed June/4 Aug trips and 'twice'; now August 2017 per Treasury",
+        "attacks/triton-2017 attribution.confidence: confirmed -> high; attributed_by wording changed to 'supported'; notes add Treasury 'built customized tools' and Mandiant no specific evidence on TRITON",
+        "attacks/triton-2017 tooling.infrastructure_notes: removed PROGRAM-mode claim; defender_gaps line reworded as Mandiant recommendation",
+        "attacks/triton-2017 timeline Oct 2018 event reworded to 'supported'; disputed: removed victim line, reworded operator line",
+        "attacks/triton-2017 data_quality.gaps: removed victim name press-only, trip dates and PROGRAM-mode lines",
+        "actors/xenotime summary: 'tied to ... CNIIHM' -> assessed supported; 'Saudi' -> 'Middle East'; attribution_note rewritten; Treasury source appended (index 3)"
+      ]
+    },
+    {
+      "id": "D023",
+      "subjects": [
+        "attacks/log4shell-2021",
+        "actors/hafnium"
+      ],
+      "topic": "Log4Shell zero-day flag and HAFNIUM detail",
+      "conflict": "zero_day: true but CSRB found no exploitation before 9 Dec 2021 disclosure; HAFNIUM specifics in the file not backed by Microsoft guidance.",
+      "claims": [
+        {
+          "claim": "Board found no evidence of exploitation before the 9 Dec 2021 disclosure; earliest known activity from 1 Dec 2021 was consistent with testing of the Alibaba PoC payload. (so not a zero-day exploited in the wild)",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Review of the December 2021 Log4j Event",
+              "url": "https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf",
+              "publisher": "Cyber Safety Review Board (CISA)"
+            }
+          ]
+        },
+        {
+          "claim": "HAFNIUM was observed using CVE-2021-44228 against virtualization infrastructure (DNS fingerprinting); Microsoft also lists PHOSPHORUS and nation-state groups from China, Iran, North Korea and Turkey. No zero-day wording.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Guidance for preventing, detecting and hunting for CVE-2021-44228 Log4j 2 exploitation",
+              "url": "https://www.microsoft.com/en-us/security/blog/2021/12/11/guidance-for-preventing-detecting-and-hunting-for-cve-2021-44228-log4j-2-exploitation/",
+              "publisher": "Microsoft"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "CVE-2021-44228 is not flagged zero_day; earliest known exploitation 1 Dec 2021 was test-like; HAFNIUM detail limited to what Microsoft states.",
+      "basis": "Rule 1/3: CSRB (Tier 1) found no earlier in-the-wild use; unsupported HAFNIUM and 'North Korean and Turkish actors' specifics reduced to Microsoft's wording.",
+      "changes": [
+        "attacks/log4shell-2021 tooling.vulnerabilities CVE-2021-44228 zero_day: true -> false",
+        "attacks/log4shell-2021 timeline 2021-12-01: 'Earliest exploitation evidence (Cloudflare telemetry)' -> CSRB wording (testing of the Alibaba PoC)",
+        "attacks/log4shell-2021 attribution.notes: HAFNIUM 'against virtualization infrastructure'; 'North Korean and Turkish actors' -> 'nation-state groups from North Korea and Turkey'",
+        "attacks/log4shell-2021 disputed: removed settled earliest-exploitation line; data_quality.gaps: removed stale zero_day explanation",
+        "actors/hafnium T1190 note: added Dec 2021 Log4Shell use per Microsoft, source_refs += 4 (the previously uncited Microsoft Log4j guidance)"
+      ]
+    },
+    {
+      "id": "D024",
+      "subjects": [
+        "attacks/ukraine-wipers-2022",
+        "actors/cadet-blizzard"
+      ],
+      "topic": "WhisperGate attribution and CVE use",
+      "conflict": "WhisperGate: GRU Unit 29155 (DOJ/CISA) vs Sandworm (ESET); \"~70 defacements\" unsourced; CVE-2021-26084 exploited (Microsoft/MITRE) vs obtained-not-exploited (CISA AA24-249A); Unit 29155 credited to Microsoft though Microsoft only says GRU-linked.",
+      "claims": [
+        {
+          "claim": "FBI/CISA/NSA assess GRU Unit 29155 (161st Specialist Training Center) deployed WhisperGate from 13 Jan 2022; Cadet Blizzard = DEV-0586 (names may not be 1:1). CVE-2021-26084: actors obtained exploit scripts but did not exploit it.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "AA24-249A Russian military cyber actors target US and global critical infrastructure",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a",
+              "publisher": "CISA/FBI/NSA"
+            }
+          ]
+        },
+        {
+          "claim": "Ember Bear (G1003) is linked to GRU Unit 29155 and conducted WhisperGate; lists exploitation of CVE-2021-26084 as example of initial access.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Ember Bear, G1003",
+              "url": "https://attack.mitre.org/groups/G1003/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        },
+        {
+          "claim": "Microsoft: Cadet Blizzard is associated with the GRU (no unit named), created WhisperGate, and is known for exploiting Confluence via CVE-2021-26084.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Cadet Blizzard emerges as a novel and distinct Russian threat actor",
+              "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/",
+              "publisher": "Microsoft"
+            }
+          ]
+        },
+        {
+          "claim": "ESET attributes most wiper attacks to Sandworm but does not attribute WhisperGate to any group.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "A year of wiper attacks in Ukraine",
+              "url": "https://www.eset.com/blog/en/business-topics/prevention-and-awareness/year-wiper-attacks-ukraine",
+              "publisher": "ESET"
+            }
+          ]
+        },
+        {
+          "claim": "About 70 websites of national and regional government bodies were affected (Victor Zhora, SSSCIP, at a news conference).",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Cyberattack in Ukraine targets government websites",
+              "url": "https://www.pbs.org/newshour/world/cyberattack-in-ukraine-targets-government-websites",
+              "publisher": "PBS NewsHour (AP)"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "WhisperGate is attributed to GRU Unit 29155 / Cadet Blizzard (not Sandworm); Sandworm stays attached to CaddyWiper and later families. About 70 government websites were affected, per Ukraine's SSSCIP. CVE-2021-26084: CISA says exploit scripts were obtained, not used; Microsoft's 'exploiting' wording is not shown.",
+      "basis": "Rule 1: CISA AA24-249A (Tier 1) overrides Microsoft/MITRE on CVE use and gives the unit; Rule 5: Microsoft credited only with 'GRU-linked'. '~70' is supported by the Ukrainian official quoted by AP, so kept with wording 'affected'. The DOJ pages could not be fetched (blocked), so are not cited in claims.",
+      "changes": [
+        "attacks/ukraine-wipers-2022 summary, impact.effects, timeline: '~70 defaced' -> 'about 70 government websites affected (and defaced)'",
+        "attacks/ukraine-wipers-2022 sources: appended AA24-249A and PBS/AP",
+        "attacks/ukraine-wipers-2022 data_quality.gaps: removed the stale ESET/DOJ unit-difference gap",
+        "actors/cadet-blizzard signature_ttps T1190 note: removed CVE-2021-26084 from exploited list; now says CISA saw exploit scripts obtained but not used"
+      ]
+    },
+    {
+      "id": "D025",
+      "subjects": [
+        "attacks/albania-2022",
+        "actors/homeland-justice"
+      ],
+      "topic": "Albania wiper naming",
+      "conflict": "\"ROADSWEEP / ZeroCleare\" naming; CISA names ZeroCleare; Microsoft calls the wiper cl.exe reusing the ZeroCleare licence key; ZeroCleare called a wiper with <10% impact per Microsoft.",
+      "claims": [
+        {
+          "claim": "CISA: actors deployed 'a version of ZeroCleare'; cl.exe + rwdsk.sys is the disk wiper; GoXML.exe is a ransomware-style file encryptor; CISA does not use ROADSWEEP",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "AA22-264A Iranian state actors conduct cyber operations against Albania",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a",
+              "publisher": "CISA / FBI"
+            }
+          ]
+        },
+        {
+          "claim": "Microsoft: cl.exe is the wiper and reuses the ZeroCleare EldoS RawDisk licence key; GoXml.exe is the ransomware binary; destruction had under 10% total impact on the customer environment",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Microsoft investigates Iranian attacks against the Albanian government",
+              "url": "https://www.microsoft.com/en-us/security/blog/2022/09/08/microsoft-investigates-iranian-attacks-against-the-albanian-government/",
+              "publisher": "Microsoft"
+            }
+          ]
+        },
+        {
+          "claim": "Mandiant names the ransomware ROADSWEEP and says only that a new ZEROCLEARE variant may have been involved",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Likely Iranian threat actor conducts politically motivated disruptive activity against Albania",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/likely-iranian-threat-actor-conducts-politically-motivated-disruptive-activity-against/",
+              "publisher": "Mandiant / Google Cloud"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "ROADSWEEP (Mandiant) is the ransomware-style encryptor (GoXml.exe); the wiper is cl.exe, which CISA calls a version of ZeroCleare and Microsoft links to ZeroCleare by its licence key. They are separate tools, not one 'ROADSWEEP / ZeroCleare'.",
+      "basis": "Rule 1/5: CISA (tier 1) wording 'a version of ZeroCleare' kept without upgrading; Microsoft and Mandiant supply the cl.exe and ROADSWEEP naming. No contradiction once roles are separated. The GoXml=ROADSWEEP mapping is by behaviour only (no opened source states it).",
+      "changes": [
+        "attacks/albania-2022 aliases: 'ROADSWEEP / ZeroCleare Albania' -> 'ROADSWEEP and ZeroCleare Albania attack'",
+        "attacks/albania-2022 tooling zerocleare role: now states cl.exe wiper, CISA 'version of ZeroCleare', Microsoft licence-key match",
+        "attacks/albania-2022 data_quality.gaps: replaced the two naming-conflict lines with one note that the GoXml/ROADSWEEP mapping rests on behaviour",
+        "actors/homeland-justice: no change needed (already consistent)"
+      ]
+    },
+    {
+      "id": "D026",
+      "subjects": [
+        "attacks/costa-rica-2022",
+        "actors/hive"
+      ],
+      "topic": "Costa Rica access and Hive–Conti link",
+      "conflict": "VPN credentials \"harvested earlier\" vs ESET: stolen after Cobalt Strike was placed; \"Hive widely linked to former Conti members\" unsourced.",
+      "claims": [
+        {
+          "claim": "VPN credentials were previously compromised and their theft was achieved by an encrypted Cobalt Strike installed on a subnet of the agency (ESET/AdvIntel)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Detalles de cómo se produjo el ataque de Conti a organismos de Costa Rica",
+              "url": "https://www.eset.com/blog/es/empresas/panorama-amenazas/detalles-como-produjo-ataque-conti-organismos-costa-rica",
+              "publisher": "ESET"
+            }
+          ]
+        },
+        {
+          "claim": "AdvIntel: Conti leaders and core affiliates were dispersing to Conti-loyal groups including Hive; Hive later said it was not affiliated with Conti; Hive's access route not stated",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Costa Rica May Be Pawn in Conti Ransomware Group's Bid to Rebrand, Evade Sanctions",
+              "url": "https://krebsonsecurity.com/2022/05/costa-rica-may-be-pawn-in-conti-ransomware-groups-bid-to-rebrand-evade-sanctions/",
+              "publisher": "KrebsOnSecurity"
+            }
+          ]
+        },
+        {
+          "claim": "CISA/FBI Hive advisory never mentions Conti or Costa Rica; Bitdefender page never mentions Conti",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "#StopRansomware: Hive Ransomware (AA22-321A)",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-321a",
+              "publisher": "CISA/FBI/HHS"
+            },
+            {
+              "title": "Hive Ransomware's Offspring: Hunters International Takes the Stage",
+              "url": "https://www.bitdefender.com/en-gb/blog/businessinsights/hive-ransomwares-offspring-hunters-international-takes-the-stage",
+              "publisher": "Bitdefender"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Credentials were stolen through an encrypted Cobalt Strike beacon on an agency subnet (not 'harvested earlier from a compromised device'). Hive is described only as one of the Conti-loyal groups AdvIntel said Conti's leadership was dispersing to, with Hive's denial; no 'former Conti members' claim.",
+      "basis": "Rule 1 (ESET technical account is the closest to the incident) and rule 3: 'widely linked to former Conti members' has no supporting source; Krebs/AdvIntel supports only a looser link and Tier 1 is silent. ESET does not say whether theft preceded or followed placement, so ordering language was dropped.",
+      "changes": [
+        "attacks/costa-rica-2022 summary: Hive 'linked to former Conti affiliates' -> AdvIntel-counted Conti-loyal group",
+        "attacks/costa-rica-2022 attribution.notes: replaced 'widely linked to former Conti members' with AdvIntel/Krebs wording and Hive's denial",
+        "attacks/costa-rica-2022 kill_chain.initial_access[0]: credentials stolen through an encrypted Cobalt Strike beacon on an agency subnet",
+        "attacks/costa-rica-2022 attack_chain summary, stages[0], stages[7]: aligned credential and Hive wording",
+        "attacks/costa-rica-2022 data_quality.gaps: replaced the 'ambiguous' VPN-credential gap with the unknown first foothold",
+        "actors/hive attribution_note: replaced 'ex-Conti members' with AdvIntel/Krebs statement, Hive's denial, CISA silence",
+        "actors/hive sources: appended KrebsOnSecurity (index 3)"
+      ]
+    },
+    {
+      "id": "D027",
+      "subjects": [
+        "attacks/stryker-2026",
+        "actors/handala"
+      ],
+      "topic": "Stryker mechanism and scale",
+      "conflict": "Palo Alto \"non-malware file\" and WSJ defaced-login claims not in opened sources; 80,000 devices vs Handala claim 200,000+ and 50 TB; Global Admin/Intune mechanism single unnamed source; Stryker confirms no malware/ransomware.",
+      "claims": [
+        {
+          "claim": "Stryker: 'no indication of ransomware or malware' (8-K, early updates); 23 Mar update: attacker used a malicious file to run commands and hide activity, found with Unit 42; file could not spread; Microsoft environment disrupted; no device count",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Customer Updates: Stryker Network Disruption",
+              "url": "https://www.stryker.com/us/en/about/news/2026/a-message-to-our-customers-03-2026.html",
+              "publisher": "Stryker"
+            }
+          ]
+        },
+        {
+          "claim": "Anonymous source: Intune admin compromised, new Global Admin created, almost 80,000 devices wiped; Handala claimed 200,000+ devices and 50 TB (claims); investigators found no evidence of data removal",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Stryker hackers allegedly wiped tens of thousands of devices without using any malware",
+              "url": "https://www.techradar.com/pro/security/stryker-hackers-allegedly-wiped-tens-of-thousands-of-devices-without-using-any-malware",
+              "publisher": "TechRadar"
+            }
+          ]
+        },
+        {
+          "claim": "CISA: legitimate endpoint management software misused against Stryker; page does not name Intune or mention malware",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "CISA Urges Endpoint Management System Hardening After Cyberattack Against US Organization",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/03/18/cisa-urges-endpoint-management-system-hardening-after-cyberattack-against-us-organization",
+              "publisher": "CISA"
+            }
+          ]
+        },
+        {
+          "claim": "Palo Alto 'non-malware file' and WSJ defaced-login claims: not found in any opened source",
+          "tier": 4,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Wipe done via Intune's own remote-wipe, with no wiper malware; Stryker later disclosed a non-spreading malicious file used to run commands and hide activity. Device count is 'reportedly almost 80,000' from one anonymous source; Handala's 200,000+/50 TB stay as claims.",
+      "basis": "Rule 1 (Stryker's own later statement overrides the 'no malware' framing), Rule 3 (Palo Alto non-malware-file and WSJ defacement removed), Rule 4 (Handala claims remain claims).",
+      "changes": [
+        "attacks/stryker-2026 why_it_matters: 'no malware at all' -> 'no wiper malware'",
+        "attacks/stryker-2026 kill_chain.payload_effect: removed WSJ defaced-login line; 80,000 now 'reportedly almost 80,000 ... (anonymous source)'",
+        "attacks/stryker-2026 tooling.infrastructure_notes: replaced Palo Alto non-malware-file claim with Stryker's 23 Mar malicious-file statement",
+        "attacks/stryker-2026 notable_facts[0], attack_chain summary, stage 3, amplifier_note, why_it_worked, severity rationale: 'no malware' -> 'no wiper malware' / malicious file noted",
+        "attacks/stryker-2026 disputed: removed device-count and data-theft lines (Handala claims stay claims); data_quality.gaps: removed stale unverified Palo Alto/WSJ line",
+        "attacks/stryker-2026 sources: appended Stryker customer updates (index 6)",
+        "actors/handala signature_ttps Intune note + secops lines: 'no malware' -> 'no wiper malware', removed 'one unnamed source' hedge, reporting 'cites' ~80,000"
+      ]
+    },
+    {
+      "id": "D028",
+      "subjects": [
+        "attacks/france-refrigeration-2026",
+        "actors/cyberav3ngers"
+      ],
+      "topic": "France refrigeration attribution",
+      "conflict": "FOFA \"per French attribution\" not in MFA/CERT-FR statements; CISA AA26-097A treats the 2026 PLC group (Shahid Kaveh) as separate from CyberAv3ngers.",
+      "claims": [
+        {
+          "claim": "France MFA and CERT-FR attribute the October 2026 attacks to Shahid Kaveh (and CERT-FR also Shahid Shoostari), units within the IRGC Cyber-Electronic Center; neither page mentions FOFA or CyberAv3ngers.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Declaration d'attribution a l'Iran de cyberattaques visant la France",
+              "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france",
+              "publisher": "French MFA"
+            },
+            {
+              "title": "CERTFR-2026-CTI-009",
+              "url": "https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/",
+              "publisher": "CERT-FR / ANSSI"
+            }
+          ]
+        },
+        {
+          "claim": "CISA AA26-097A lists 'the Shahid Kaveh Group' as an alias of CyberAv3ngers (IRGC-CEC) and attributes the 2026 US PLC activity only to unnamed Iranian-affiliated APT actors; it does not call Shahid Kaveh separate.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "AA26-097A",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+              "publisher": "CISA"
+            }
+          ]
+        },
+        {
+          "claim": "CISA's 5 Nov cold-chain fact sheet does not mention FOFA/Shodan or any discovery method; Wikipedia lists Iran-linked IPs, Farsi traces and previously associated infrastructure, not FOFA.",
+          "tier": 4,
+          "sources": [
+            {
+              "title": "US Government Partners Urge Hardening Industrial Refrigeration and Cold Chain Monitoring Systems",
+              "url": "https://www.cisa.gov/resources-tools/resources/us-government-partners-urge-hardening-industrial-refrigeration-and-cold-chain-monitoring-systems",
+              "publisher": "CISA"
+            },
+            {
+              "title": "2026 European refrigerator hacks",
+              "url": "https://en.wikipedia.org/wiki/2026_European_refrigerator_hacks",
+              "publisher": "Wikipedia"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "FOFA removed everywhere. Shahid Kaveh = CyberAv3ngers alias stays (CISA); the actor profile no longer calls the 2026 PLC group 'separate'; it says CISA names no group for that campaign.",
+      "basis": "Rule 3: no opened source supports FOFA. Rule 1/5: CISA (tier 1) treats Shahid Kaveh as a CyberAv3ngers alias, so the premise that it is 'separate' was wrong; the actual CISA wording is 'similar activity' by unnamed actors. Caveat: CERT-FR full PDF unreadable; other items in the attribution notes (Schneider reconnaissance, CyberbanNews) were not verified and left untouched.",
+      "changes": [
+        "attacks/france-refrigeration-2026 attribution.notes: removed 'FOFA usage'",
+        "kill_chain.initial_access: removed 'found via FOFA'",
+        "tooling.malware: removed FOFA entry (now empty list)",
+        "attack_chain stage 1: removed FOFA sentence, uses emptied",
+        "data_quality.gaps: removed FOFA gap line",
+        "sources: appended CISA AA26-097A (idx 6)",
+        "actors/cyberav3ngers active.status_note, signature_ttps T1190 name/note, secops text and attribution_note: replaced 'separate but related group' with CISA's actual wording (similar activity by unnamed Iranian-affiliated APT actors; Shahid Kaveh Group is a CyberAv3ngers alias)"
+      ]
+    },
+    {
+      "id": "D029",
+      "subjects": [
+        "attacks/binance-2026",
+        "actors/lazarus"
+      ],
+      "topic": "Binance 2026 mechanism and attribution",
+      "conflict": "\"Pre-signed authorizations\" vs one batched signing of 50 (TRM); AI-tool owner unclear; Lazarus profile could not verify the October 2026 theft/FBI alert.",
+      "claims": [
+        {
+          "claim": "50 EIP-7702 authorizations for consecutive nonces, all validly signed with the key of hot wallet Binance 14, submitted in one transaction; TRM says the signatures were produced in advance as a batch",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "North Korea steals USD 6.36 billion from Binance",
+              "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history",
+              "publisher": "TRM Labs"
+            },
+            {
+              "title": "The largest theft in history",
+              "url": "https://www.elliptic.co/insights/binance-largest-hack-in-history/",
+              "publisher": "Elliptic"
+            }
+          ]
+        },
+        {
+          "claim": "Binance post-mortem (as reported): hackers abused its internal wallet-signing service; unexplained whether pre-signed or signed in real time; used one of Binance's internal AI tools",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "How North Korean hackers interviewed their way into Binance",
+              "url": "https://www.bankinfosecurity.com/how-north-korean-hackers-interviewed-their-way-into-binance-a-33290",
+              "publisher": "BankInfoSecurity"
+            }
+          ]
+        },
+        {
+          "claim": "FBI attributed the theft to TraderTraitor (31 Oct); Elliptic: 'On October 31, the FBI attributed the theft to TraderTraitor'",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "FBI blames TraderTraitor for Binance hack",
+              "url": "https://therecord.media/fbi-blames-tradertraitor-for-binance-hack",
+              "publisher": "The Record"
+            },
+            {
+              "title": "The largest theft in history",
+              "url": "https://www.elliptic.co/insights/binance-largest-hack-in-history/",
+              "publisher": "Elliptic"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Hot-wallet-signed authorizations (no 'pre-signed' claim), submitted as one batch of 50; the AI tool was one of Binance's own internal tools; FBI attribution to TraderTraitor now reflected in the Lazarus profile.",
+      "basis": "Rule 3: 'pre-signed' rests on TRM alone and Binance's report leaves it open; rule 2 for the mechanism common to TRM and Elliptic. FBI alert page itself not opened (reported by The Record and Elliptic).",
+      "changes": [
+        "attacks/binance-2026 summary, kill_chain.persistence, tooling.vulnerabilities name, combo name: removed 'pre-signed'",
+        "attacks/binance-2026 kill_chain.propagation and attack_chain stage 3: 'an internal AI tool' -> 'one of Binance's internal AI tools'; removed 'wording differs' sentence",
+        "attacks/binance-2026 data_quality.gaps: replaced two disagreement lines with one no-root-cause line; sources appended (BankInfoSecurity, The Record)",
+        "actors/lazarus status_note and T1657 note: added Binance (Oct 2026) FBI attribution; The Record source appended (index 7)"
+      ]
+    },
+    {
+      "id": "D030",
+      "subjects": [
+        "attacks/collins-aerospace-2025"
+      ],
+      "topic": "Collins data volume",
+      "conflict": "50+ GB (Everest claim via heise) vs 9 GB SQL dump / 1.5M records (Hudson Rock); one incident or two.",
+      "claims": [
+        {
+          "claim": "Everest claims it exfiltrated more than 50 GB (attacker claim, unverified).",
+          "tier": 4,
+          "sources": [
+            {
+              "title": "Collins Aerospace: Old Passwords and Delayed Response Enable Data Theft",
+              "url": "https://heise.de/-10900183",
+              "publisher": "heise online"
+            }
+          ]
+        },
+        {
+          "claim": "Everest lists a 9 GB SQL dump, 1,533,900 passenger records and 3,637 employee records; Hudson Rock relays these as Everest's assertions and argues for two separate incidents (its inference).",
+          "tier": 4,
+          "sources": [
+            {
+              "title": "Collins Aerospace Hit Twice",
+              "url": "https://www.infostealers.com/article/collins-aerospace-hit-twice-2022-infostealer-infection-enabled-a-separate-breach/",
+              "publisher": "Hudson Rock"
+            }
+          ]
+        },
+        {
+          "claim": "Heise only speculates it could be one poorly managed incident; Dublin Airport Authority confirmed boarding-pass data was compromised; no record count verified.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Collins Aerospace: Old Passwords and Delayed Response Enable Data Theft",
+              "url": "https://heise.de/-10900183",
+              "publisher": "heise online"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The volumes are Everest's own unverified claims (more than 50 GB including a 9 GB SQL dump, ~1.5M passenger records, 3,637 employee records) - not conflicting figures; whether extortion and ransomware were one incident is not established by any authority and is shown neutrally.",
+      "basis": "Rule 4 and 3: all figures are attacker claims, shown as claims; no tier 1-2 source gives a volume; the one/two-incident readings are inference (Hudson Rock) and speculation (heise), so neither is asserted.",
+      "changes": [
+        "attacks/collins-aerospace-2025 attack_chain.summary: 'two overlapping events' -> data-theft claim plus ransomware shutdown; volumes presented as Everest claims; removed 'Hudson Rock argues different actors'",
+        "attacks/collins-aerospace-2025 attack_chain stage 3 description: single set of Everest-claimed figures, flagged unconfirmed",
+        "attacks/collins-aerospace-2025 attack_chain stage 4 description: 'different actor from Everest' removed, keeps no-encryption/Everest-denial",
+        "attacks/collins-aerospace-2025 data_quality.gaps: replaced the volume-disagreement and one-or-two-incidents lines with neutral gap wording"
+      ]
+    },
+    {
+      "id": "D031",
+      "subjects": [
+        "attacks/aiims-delhi-2022"
+      ],
+      "topic": "AIIMS servers and ransom",
+      "conflict": "\"Five servers\" vs the servers Scroll names; ransom Rs 200 crore vs 30 BTC vs none (police).",
+      "claims": [
+        {
+          "claim": "Government told Parliament: five physical servers hosting NIC's e-Hospital application were affected (MoS Health); ~1.3 TB data encrypted (MoS IT); no specific ransom amount was demanded.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "AIIMS cyber attack: no ransom was demanded, most data restored, government states in Parliament",
+              "url": "https://www.tribuneindia.com/news/delhi/aiims-cyber-attack-no-ransom-was-demanded-most-data-restored-government-states-in-parliament-461633",
+              "publisher": "The Tribune"
+            },
+            {
+              "title": "5 AIIMS Servers Hacked, 1.3 TB Data Encrypted, Govt Tells RS (headline only)",
+              "url": "https://thewire.in/government/aiims-servers-cyberattack-ransomware-rajya-sabha",
+              "publisher": "The Wire"
+            }
+          ]
+        },
+        {
+          "claim": "Scroll: main e-Hospital server corrupted, two LIS servers detached, UHID database compromised; no ransom amount reported.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "How AIIMS is working to restore services after hackers crippled its computer systems",
+              "url": "https://scroll.in/latest/1038702/how-aiims-is-working-to-restore-services-after-hackers-crippled-its-computer-systems",
+              "publisher": "Scroll.in"
+            }
+          ]
+        },
+        {
+          "claim": "Rs 200 crore / 30 BTC ransom demand: press reports only, not confirmed by any opened source.",
+          "tier": 4,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Five physical servers (about 1.3 TB) were affected; no specific ransom amount was demanded (per the government).",
+      "basis": "Rule 1: the government statements to Parliament (Tier 1) outrank Scroll's per-server detail and the unsourced ransom figures; rule 3 removes Rs 200 crore / 30 BTC.",
+      "changes": [
+        "attacks/aiims-delhi-2022 summary: five physical servers hosting NIC e-Hospital",
+        "attacks/aiims-delhi-2022 attribution.notes and notable_facts: ransom line now says government told Parliament no specific amount demanded",
+        "attacks/aiims-delhi-2022 attack_chain summary and stage 3: removed Scroll-only per-server detail",
+        "attacks/aiims-delhi-2022 stage 5: 'Ransom claims conflict' -> 'No specific ransom amount demanded'",
+        "attacks/aiims-delhi-2022 data_quality.gaps: removed server-count and ransom-conflict lines",
+        "attacks/aiims-delhi-2022 sources: appended The Tribune"
+      ]
+    },
+    {
+      "id": "D032",
+      "subjects": [
+        "attacks/kudankulam-2019"
+      ],
+      "topic": "Kudankulam DTrack sourcing",
+      "conflict": "Arms Control Today (source 0) never mentions DTrack; NPCIL and the plant contradicted each other 29–30 Oct; DTrack–Lazarus link is malware overlap only.",
+      "claims": [
+        {
+          "claim": "NPCIL: malware found 4 Sept on an internet-connected admin-network PC, isolated from the critical network; control-system attack 'not possible' (29 Oct denial concerned the control system); no malware family or actor named; attribution undetermined",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Cyberattack Hits Indian Nuclear Plant",
+              "url": "https://www.armscontrol.org/act/2019-12/news/cyberattack-hits-indian-nuclear-plant",
+              "publisher": "Arms Control Today"
+            },
+            {
+              "title": "Malware Discovered at Nuclear Plant in India",
+              "url": "https://www.powermag.com/malware-discovered-at-nuclear-plant-in-india/",
+              "publisher": "POWER magazine"
+            }
+          ]
+        },
+        {
+          "claim": "Sample is DTrack, a Lazarus-arsenal family; link to the plant via hard-coded KKNPP\\administrator, described by K7 as 'allegedly' related",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "RATting Out Dtrack Allegedly Related to Kudankulam",
+              "url": "https://labs.k7computing.com/?p=19305",
+              "publisher": "K7 Labs"
+            },
+            {
+              "title": "Hello! My name is Dtrack",
+              "url": "https://securelist.com/my-name-is-dtrack/93338/",
+              "publisher": "Kaspersky"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Malware at Kudankulam was identified as DTrack by researchers (not by NPCIL); NPCIL's denial concerned the control system, so the 29-30 Oct statements do not contradict; Lazarus link is malware-family overlap only, so attribution confidence is low.",
+      "basis": "Rules 1 and 5: NPCIL (tier 1) named neither malware nor actor and Arms Control Today says the actor is undetermined, so the DTrack/Lazarus wording is attributed to researchers and confidence lowered from medium to low. Deccan Herald (cited in the file) returned 403 and was not relied on.",
+      "changes": [
+        "attacks/kudankulam-2019 summary: DTrack identification attributed to security researchers; Lazarus as Kaspersky's attribution",
+        "attacks/kudankulam-2019 attribution.confidence: medium -> low",
+        "attacks/kudankulam-2019 attribution.notes: hard-coded credential 'showing it was compiled for the target' -> K7 reports the sample, allegedly related, hard-codes KKNPP\\administrator",
+        "attacks/kudankulam-2019 impact.effects: denial scoped to 'cyberattack on the plant control system'",
+        "attacks/kudankulam-2019 attack_chain.summary: sample 'researchers tied to the plant'; NPCIL named neither malware nor actor",
+        "attacks/kudankulam-2019 data_quality.gaps: removed 29-30 Oct contradiction clause; reworded DTrack-sourcing gap"
+      ]
+    },
+    {
+      "id": "D033",
+      "subjects": [
+        "attacks/bad-rabbit-2017"
+      ],
+      "topic": "Bad Rabbit geography and Mimikatz",
+      "conflict": "Summary stresses Ukraine; ESET telemetry Russia 65%, Ukraine 12%; Mimikatz per ESET/Talos vs hard-coded password list only per Kaspersky.",
+      "claims": [
+        {
+          "claim": "ESET telemetry: Russia 65%, Ukraine 12.2%, Bulgaria 10.2%, Turkey 6.4%; Mimikatz launched to harvest credentials plus hard-coded list",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Bad Rabbit: Not-Petya is back with improved ransomware",
+              "url": "https://www.eset.com/blog/en/business-topics/threat-landscape/bad-rabbit-not-petya-back",
+              "publisher": "ESET"
+            }
+          ]
+        },
+        {
+          "claim": "Talos: two mimikatz-like binaries; compromised sites in Russia, Bulgaria, Turkey",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Threat Spotlight: Follow the Bad Rabbit",
+              "url": "https://blog.talosintelligence.com/2017/10/bad-rabbit.html",
+              "publisher": "Cisco Talos"
+            }
+          ]
+        },
+        {
+          "claim": "Kaspersky: most of ~200 targets in Russia, fewer in Ukraine, Turkey, Germany; shows hard-coded credential list, no mention of Mimikatz (silence, not contradiction)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Bad Rabbit ransomware",
+              "url": "https://securelist.com/bad-rabbit-ransomware/82851/",
+              "publisher": "Kaspersky"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Most victims were in Russia (about 65% of ESET detections, about 12% in Ukraine); watering-hole sites are not described as Ukrainian; Mimikatz credential theft stands.",
+      "basis": "Rule 1/2: three Tier 2 vendors agree on Russia as the main victim country; two (ESET, Talos) document Mimikatz and Kaspersky merely does not mention it, so there is no conflict to display.",
+      "changes": [
+        "attacks/bad-rabbit-2017 summary: 'compromised Russian and Ukrainian news websites' -> 'compromised news and media websites'",
+        "attacks/bad-rabbit-2017 summary: added 'Most victims were in Russia (about 65% of ESET's detections, against about 12% in Ukraine)'",
+        "attacks/bad-rabbit-2017 attack_chain.stages[3]: removed the parenthetical about Kaspersky not mentioning Mimikatz",
+        "attacks/bad-rabbit-2017 data_quality.gaps: removed the stale Russia-vs-Ukraine prominence gap"
+      ]
+    },
+    {
+      "id": "D034",
+      "subjects": [
+        "attacks/titan-rain-2003"
+      ],
+      "topic": "Sandia verdict amount",
+      "conflict": "Sandia verdict $4.3M in one source vs ~$4.7M elsewhere.",
+      "claims": [
+        {
+          "claim": "Total >$4.7M, of which >$4.3M punitive, >$400k other damages",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Reverse hacker case gets costlier for Sandia Labs",
+              "url": "https://www.computerworld.com/article/1651697/reverse-hacker-case-gets-costlier-for-sandia-labs.html",
+              "publisher": "Computerworld"
+            },
+            {
+              "title": "Sandia verdict (Carpenter)",
+              "url": "https://www.theregister.com/2007/02/16/sandia_verdict/",
+              "publisher": "The Register"
+            }
+          ]
+        },
+        {
+          "claim": "$4.3M punitive; $350,000 emotional distress + >$36,000 lost wages",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Reverse hacker wins $4.3M in suit against Sandia Labs",
+              "url": "https://www.computerworld.com/article/2543470/reverse-hacker-wins--4-3m-in-suit-against-sandia-labs.html",
+              "publisher": "Computerworld"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Not a real conflict: more than $4.7M total including more than $4.3M punitive damages (the $4.3M headline is the punitive portion).",
+      "basis": "Rule 2: both figures are compatible components of the same verdict; the total is the later/fuller figure.",
+      "changes": [
+        "attacks/titan-rain-2003 impact.effects: '~$4.7M total, including $4.3M punitive' -> 'more than $4.7M in total, including more than $4.3M in punitive damages'",
+        "attacks/titan-rain-2003 sources: appended The Register and Computerworld follow-up (indexes 5, 6)"
+      ]
+    },
+    {
+      "id": "D035",
+      "subjects": [
+        "attacks/bangladesh-bank-2016"
+      ],
+      "topic": "Bangladesh Bank details",
+      "conflict": "\"US$10 switches\" only reported by Bangladeshi investigators; NESTEGG described generically though DOJ ties it directly (hkcmd.exe, 20 Jan 2016).",
+      "claims": [
+        {
+          "claim": "DOJ complaint: NESTEGG dropper was consistently named hkcmd.exe; forensic analysis shows a task scheduled on 20 January 2016 to install it, firewall modified ~30 s later.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "United States v. Park Jin Hyok - Criminal Complaint (OCR copy)",
+              "url": "https://nsarchive.gwu.edu/media/18208/ocr",
+              "publisher": "US DOJ via National Security Archive"
+            }
+          ]
+        },
+        {
+          "claim": "Bangladesh police told Reuters the bank used inexpensive previously owned/'rudimentary old' switches and had no firewall; '$10' appears only in Reuters' own narration, not in a police quote.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Bangladesh Bank exposed to hackers by cheap switches, no firewall: cops",
+              "url": "https://www.thedailystar.net/business/banking/bb-exposed-hackers-cheap-switches-no-firewall-cops-1212808",
+              "publisher": "The Daily Star (Reuters)"
+            },
+            {
+              "title": "Bangladesh Police Blame SWIFT for Errors That Allowed $81M Bank Heist",
+              "url": "https://fortune.com/2016/05/09/bangladesh-swift-bank-heist/",
+              "publisher": "Fortune"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "NESTEGG is stated with its hkcmd.exe dropper and 20 Jan 2016 install; the network-hygiene claim is kept but without the '$10' figure and attributed to Bangladeshi police investigators.",
+      "basis": "Rule 1: the DOJ complaint (tier 1) gives the NESTEGG specifics directly. Rules 2/3: the switch claim is single-source tier 3 (police via Reuters); the '$10' number is the reporter's, so it is reduced to 'second-hand switches and no firewall'.",
+      "changes": [
+        "attacks/bangladesh-bank-2016 tooling.malware nestegg role: added hkcmd.exe and 20 Jan 2016",
+        "kill_chain.persistence: NESTEGG dropper hkcmd.exe installed 20 Jan 2016 per DOJ complaint",
+        "timeline: added 2016-01-20 NESTEGG event",
+        "tooling.vulnerabilities name and defender_gaps: 'second-hand US$10 switches' -> 'second-hand switches'",
+        "sources: added The Daily Star/Reuters"
+      ]
+    },
+    {
+      "id": "D036",
+      "subjects": [
+        "attacks/mirai-dyn-2016",
+        "actors/mirai-authors"
+      ],
+      "topic": "Dyn attack botnet",
+      "conflict": "Dyn attack tied to a different C2 cluster than the Krebs/OVH botnet (USENIX); 107.5K IPs, 71% matched Mirai scanning; \"up to 100,000 endpoints\".",
+      "claims": [
+        {
+          "claim": "Dyn attack was run by cluster 6; the original Krebs/OVH botnet is cluster 1; clusters share no infrastructure",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Understanding the Mirai Botnet",
+              "url": "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf",
+              "publisher": "USENIX Security 2017"
+            }
+          ]
+        },
+        {
+          "claim": "Dyn supplied 107,464 attacking IPs; 71% (70.8%) matched Mirai scanning; other hosts may have been involved; overall population 200-300K, peak ~600K",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Understanding the Mirai Botnet",
+              "url": "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf",
+              "publisher": "USENIX Security 2017"
+            }
+          ]
+        },
+        {
+          "claim": "Same Mirai malware strain as Krebs attack; Flashpoint had not ruled out multiple botnets",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Hacked Cameras, DVRs Powered Today's Massive Internet Outage",
+              "url": "https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/",
+              "publisher": "KrebsOnSecurity"
+            }
+          ]
+        },
+        {
+          "claim": "'Up to 100,000 endpoints' (Dyn's own analysis) could not be opened",
+          "tier": 1,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Dyn was hit by a different Mirai C2 cluster than the original Krebs/OVH botnet; ~107,500 attacking IPs, 71% matching Mirai scanning; the 100,000-endpoint figure is dropped.",
+      "basis": "Rule 1 (peer-reviewed USENIX paper) and rule 3 (Dyn figure unopened).",
+      "changes": [
+        "attacks/mirai-dyn-2016 tooling.infrastructure_notes: replaced 'up to ~100,000 endpoints' with 107.5K IPs/71%/cluster 6 vs cluster 1",
+        "attacks/mirai-dyn-2016 disputed: removed botnet-size line",
+        "actors/mirai-authors attribution_note: added cluster 6 vs cluster 1; USENIX source appended (index 2)"
+      ]
+    },
+    {
+      "id": "D037",
+      "subjects": [
+        "attacks/buckshot-yankee-2008",
+        "actors/turla"
+      ],
+      "topic": "agent.btz and Turla",
+      "conflict": "File gives a low-confidence agent.btz → Turla link; MITRE G0010, CISA AA23-129A and Microsoft do not support it.",
+      "claims": [
+        {
+          "claim": "agent.btz belongs to the ComRAT family, which ESET believes is used exclusively by Turla; ESET does not attribute the 2008 DoD breach to Turla.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "From Agent.btz to ComRAT v4: A ten-year journey",
+              "url": "https://www.eset.com/blog/en/research/agentbtz-comratv4-ten-year-journey",
+              "publisher": "ESET"
+            }
+          ]
+        },
+        {
+          "claim": "Turla reuses agent.btz log file names and XOR key, but this is not sufficient to conclude the same origin.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Agent.btz: a Source of Inspiration?",
+              "url": "https://securelist.com/agent-btz-a-source-of-inspiration/58551/",
+              "publisher": "Kaspersky"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE G0010 and CISA AA23-129A do not mention agent.btz or Buckshot Yankee; CISA dates Snake to the FSB from late 2003.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "AA23-129A: Hunting Russian intelligence Snake malware",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-129a",
+              "publisher": "CISA"
+            },
+            {
+              "title": "Turla, G0010",
+              "url": "https://attack.mitre.org/groups/G0010/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "agent.btz is a code-lineage link to Turla's ComRAT family (ESET, Kaspersky overlaps), hedged and not conclusive; no government source attributes the 2008 DoD breach to Turla, so attribution stays low-confidence/suspected.",
+      "basis": "Rule 1 and 5: Tier 1 sources are silent on agent.btz; Tier 2 (ESET, Kaspersky) support only a hedged family link, so confidence stays low and wording stays 'suspected'. Rule 3: removed the statement that no source ties agent.btz to Turla, and the 'Moonlight Maze -> Turla/agent.btz' chain, which no source states.",
+      "changes": [
+        "attacks/buckshot-yankee-2008 tooling.malware comrat role: 'Turla RAT lineage descending from agent.btz per ESET/Kaspersky' -> 'Turla backdoor family that ESET says includes agent.btz as an early version'",
+        "attacks/buckshot-yankee-2008 attribution.attributed_by: added ESET (2020) entry with its hedged wording",
+        "attacks/buckshot-yankee-2008 relations[moonlight-maze-1996].note: dropped 'agent.btz' from the hypothesised lineage chain",
+        "attacks/buckshot-yankee-2008 sources: appended ESET (index 5)",
+        "actors/turla attribution_note: replaced 'no source I opened ties agent.btz to Turla' with ESET's finding and the absence of government attribution of the 2008 breach",
+        "actors/turla sources: appended ESET"
+      ]
+    },
+    {
+      "id": "D038",
+      "subjects": [
+        "attacks/salt-typhoon-2024",
+        "actors/salt-typhoon"
+      ],
+      "topic": "Salt Typhoon initial access",
+      "conflict": "File lists CVE-2023-20198/20273; CISA AA25-239A lists them as exploited; Talos found mostly stolen credentials and no evidence for those CVEs. First seen 2019 (MITRE) vs 2021 (advisory).",
+      "claims": [
+        {
+          "claim": "Salt Typhoon exploited Ivanti, PAN-OS, Cisco IOS XE CVE-2023-20198 + CVE-2023-20273 and Smart Install on exposed edge devices; active since at least 2021 (IP indicators from Aug 2021); no zero-days observed.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "AA25-239A",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+              "publisher": "CISA and partners"
+            }
+          ]
+        },
+        {
+          "claim": "Salt Typhoon has been active since at least 2019.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Treasury Sanctions Company Associated with Salt Typhoon",
+              "url": "https://home.treasury.gov/news/press-releases/jy2792",
+              "publisher": "US Treasury"
+            },
+            {
+              "title": "Salt Typhoon (G1045)",
+              "url": "https://attack.mitre.org/groups/G1045/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        },
+        {
+          "claim": "In Talos's cases most Cisco-device access used stolen valid credentials; Talos found no evidence for CVE-2023-20198/20273 (Smart Install CVE-2018-0171 in one case).",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Weathering the storm: In the midst of a Typhoon",
+              "url": "https://blog.talosintelligence.com/salt-typhoon-analysis/",
+              "publisher": "Cisco Talos"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "CVEs stay as exploited per AA25-239A (Tier 1); stolen credentials are attributed to Talos as the most common observed vector; active since at least 2019 (Treasury; AA25-239A's 2021 is a lower floor, not a contradiction).",
+      "basis": "Rule 1: Tier 1 AA25-239A outranks Talos on the CVEs; Talos covers only its own cases so the claims are compatible. Rule 2: both Tier 1 dates are floors ('at least'), so the earlier supported floor 2019 stands.",
+      "changes": [
+        "attacks/salt-typhoon-2024 attack_chain stage description: removed 'Talos did not confirm the IOS XE CVEs in its own cases'",
+        "attacks/salt-typhoon-2024 data_quality.gaps: trimmed Talos-vs-advisory line to 'which CVE was used against which carrier is not public'",
+        "actors/salt-typhoon T1190 note: 'Talos saw mostly stolen credentials instead' -> advisory listing plus Talos's most-common-vector observation",
+        "actors/salt-typhoon active.status_note: 2019 floor cited to US Treasury; removed MITRE-vs-advisory year conflict",
+        "actors/salt-typhoon sources: appended Treasury (index 3)"
+      ]
+    },
+    {
+      "id": "D039",
+      "subjects": [
+        "attacks/exchange-proxylogon-2021",
+        "actors/apt41"
+      ],
+      "topic": "Winnti vs APT41 in ProxyLogon",
+      "conflict": "File labels \"Winnti Group, per ESET\" under actor apt41; MITRE treats Winnti as partial overlap.",
+      "claims": [
+        {
+          "claim": "ESET: the Winnti Group (also known as BARIUM or APT41) compromised email servers of an oil company and a construction equipment company in East Asia from 2021-03-02 and had the exploit before the patch.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Exchange servers under siege from at least 10 APT groups",
+              "url": "https://www.eset.com/blog/en/research/exchange-servers-under-siege-10-apt-groups",
+              "publisher": "ESET"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE: APT41 overlaps at least partially with public reporting on BARIUM and Winnti Group; APT41 exploited CVE-2021-26855 against Exchange for initial access.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "APT41, G0096",
+              "url": "https://attack.mitre.org/groups/G0096/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The Winnti Group (tracked by ESET as also APT41/BARIUM) was one of the >10 APTs exploiting ProxyLogon; the APT41 profile now says its overlap with BARIUM/Winnti Group is at least partial (MITRE).",
+      "basis": "Rule 2: both Tier 2; the file claim is explicitly 'per ESET' and ESET itself equates the names, so the attack label is kept with ESET's wording; the profile follows MITRE's partial-overlap wording; unsourced 'Kaspersky' removed (rule 3).",
+      "changes": [
+        "attacks/exchange-proxylogon-2021 attribution.actors name: 'Winnti Group, also tracked as APT41 (one of >10 APTs exploiting ProxyLogon per ESET)'",
+        "actors/apt41 attribution_note: 'overlaps with BARIUM and Winnti (Kaspersky, ESET)' -> 'overlaps at least partially with BARIUM and Winnti Group (MITRE ATT&CK)'"
+      ]
+    },
+    {
+      "id": "D040",
+      "subjects": [
+        "attacks/poland-energy-2025",
+        "actors/dragonfly"
+      ],
+      "topic": "Poland 2025 access vector",
+      "conflict": "FortiGate VPN access attributed to the CERT Polska report, which does not mention FortiGate.",
+      "claims": [
+        {
+          "claim": "In every affected renewable facility a FortiGate served as VPN concentrator and firewall, exposed to the Internet and allowing authentication to config-defined accounts without MFA; CHP jump-host RDP logins came from an address of a FortiGate interface; the manufacturer was entered via a Fortinet perimeter device whose config had been stolen and published. Default credentials were on the field devices (e.g. RTU560 'Default' account), not described for the VPN.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Energy Sector Incident Report 29 December 2025 (full PDF)",
+              "url": "https://cert.pl/uploads/docs/CERT_Polska_Energy_Sector_Incident_Report_2025.pdf",
+              "publisher": "CERT Polska"
+            }
+          ]
+        },
+        {
+          "claim": "CERT Polska summary pages (Jan and Aug 2026) do not mention FortiGate",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Energy Sector Incident Report - 29 December 2025",
+              "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
+              "publisher": "CERT Polska"
+            },
+            {
+              "title": "Follow-Up Report",
+              "url": "https://cert.pl/en/posts/2026/08/incident-follow-up-report-energy-sector-2025/",
+              "publisher": "CERT Polska"
+            }
+          ]
+        },
+        {
+          "claim": "Press summaries relay FortiGate access (SecurityWeek adds default credentials on the FortiGate)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Poland's energy control systems were breached through exposed VPN access",
+              "url": "https://www.helpnetsecurity.com/2026/02/06/poland-cyberattacks-energy-sector-industrial-organizations/",
+              "publisher": "Help Net Security"
+            },
+            {
+              "title": "Default ICS Credentials Exploited in Destructive Attack on Polish Energy Facilities",
+              "url": "https://www.securityweek.com/default-ics-credentials-exploited-in-destructive-attack-on-polish-energy-facilities/",
+              "publisher": "SecurityWeek"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "FortiGate VPN access is supported by the full CERT Polska report: internet-exposed, config-defined accounts, no MFA. Default credentials belong to the field devices, not the FortiGate VPN. The CHP entry method is not stated (only that jump-host RDP came from a FortiGate interface address).",
+      "basis": "Rule 1: the full CERT Polska report (tier 1) addresses the point directly; the summary pages simply omit it. Press claim of default VPN credentials is not in the report and was removed.",
+      "changes": [
+        "attacks/poland-energy-2025 kill_chain.initial_access: substations via exposed FortiGate VPN without MFA",
+        "attacks/poland-energy-2025 tooling vulnerability name: removed 'default credentials' (id unchanged)",
+        "attacks/poland-energy-2025 attack_chain summary, stage 3, amplifier, defender_gaps, exploit combo wording: 'default credentials' removed from the VPN claim",
+        "attacks/poland-energy-2025 attack_chain stage 1: entry text replaced by CERT Polska's jump-host/FortiGate-interface finding; source_refs add 6",
+        "attacks/poland-energy-2025 stage 3: confidence reported -> confirmed; source_refs add 6",
+        "attacks/poland-energy-2025 sources: appended CERT Polska full PDF (index 6)",
+        "attacks/poland-energy-2025 data_quality.gaps: removed three stale lines (PDF not reviewed, device-level details unfetched, Help Net grouping)",
+        "actors/dragonfly: no change needed"
+      ]
+    },
+    {
+      "id": "D041",
+      "subjects": [
+        "attacks/operation-aurora-2009",
+        "actors/elderwood"
+      ],
+      "topic": "Elderwood nature",
+      "conflict": "File lists Elderwood as nation-state; Symantec cautious (state-backed likely); APT17 overlap and aliases from other vendors unverified.",
+      "claims": [
+        {
+          "claim": "Symantec: group probably backed by a nation state, less probably a large criminal organisation; Google more explicit about China than Symantec",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Elderwood Project: Stealthy group steals data using zero-days and watering holes",
+              "url": "https://www.theregister.com/2012/09/10/elderwood_cyberespionage/",
+              "publisher": "The Register (reporting Symantec)"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE: 'suspected Chinese cyber espionage group'; aliases Elderwood Gang, Beijing Group, Sneaky Panda; APT17 and Aurora Panda not listed; state sponsorship not stated",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Elderwood, Group G0066",
+              "url": "https://attack.mitre.org/groups/G0066/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Elderwood is a suspected China-based espionage group that Symantec judged probably nation-state backed (less probably a large criminal organisation); typed state-affiliated, attribution confidence medium; aliases limited to Elderwood Gang, Beijing Group, Sneaky Panda; no APT17 or Aurora Panda alias.",
+      "basis": "Rules 3 and 5: only MITRE and Symantec (via The Register) could be opened; neither supports APT17 or Aurora Panda, so those are removed. Symantec's hedged 'backed by a nation state' does not support an unqualified nation-state label. The Symantec PDF itself returned binary and was not read; Register's account was used.",
+      "changes": [
+        "attacks/operation-aurora-2009 attribution.actors[0].aliases: removed 'Aurora Panda' and 'APT17 (overlap)'",
+        "attacks/operation-aurora-2009 attribution.actors[0].type: nation-state -> state-affiliated",
+        "attacks/operation-aurora-2009 attribution.confidence: high -> medium",
+        "attacks/operation-aurora-2009 sources: appended The Register 2012 (index 8)",
+        "actors/elderwood summary: replaced 'widely believed ... though Symantec itself was cautious' with MITRE/Symantec wording",
+        "actors/elderwood attribution_note: aliases now those MITRE lists; removed APT17 and Aurora Panda"
+      ]
+    },
+    {
+      "id": "D042",
+      "subjects": [
+        "attacks/colonial-pipeline-2021",
+        "actors/darkside"
+      ],
+      "topic": "DarkSide → BlackMatter",
+      "conflict": "File says DarkSide widely assessed to have rebranded as BlackMatter; opened sources (Krebs, CISA) only show expected regrouping.",
+      "claims": [
+        {
+          "claim": "BlackMatter is a possible rebrand of DarkSide",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "BlackMatter Ransomware (AA21-291A)",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-291a",
+              "publisher": "CISA/FBI/NSA"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "CISA/FBI describe BlackMatter as a possible rebrand of DarkSide; the site no longer says 'widely assessed to have rebranded' or 'successor'.",
+      "basis": "Rule 1/5: Tier 1 CISA advisory AA21-291A wording ('possible rebrand') used.",
+      "changes": [
+        "attacks/colonial-pipeline-2021 attribution.actors alias: 'BlackMatter (successor)' -> 'BlackMatter (possible rebrand)'",
+        "attacks/colonial-pipeline-2021 attribution.notes: 'widely assessed to have rebranded' -> 'CISA and the FBI later described BlackMatter as a possible rebrand of DarkSide'",
+        "actors/darkside active.status_note: replaced 'none of the pages opened confirm' text with CISA/FBI 'possible rebrand'",
+        "both files sources: appended AA21-291A"
+      ]
+    },
+    {
+      "id": "D043",
+      "subjects": [
+        "attacks/cdk-global-2024",
+        "actors/blacksuit"
+      ],
+      "topic": "Royal/BlackSuit lineage",
+      "conflict": "\"Royal descended from Conti\" rests on press; CISA AA23-061A silent; rebrand date July 2023 vs \"2023\".",
+      "claims": [
+        {
+          "claim": "CISA/FBI AA23-061A: BlackSuit is 'the evolution of' Royal; Royal used ~Sept 2022 to June 2023; no rebrand date given; Conti not mentioned.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "#StopRansomware: Royal and BlackSuit Ransomware (AA23-061A)",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-061a",
+              "publisher": "CISA / FBI"
+            }
+          ]
+        },
+        {
+          "claim": "DOJ (Aug 2025) calls it 'BlackSuit (Royal)'; does not mention Conti or a rebrand date.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Justice Department announces coordinated disruption actions against BlackSuit (Royal) ransomware",
+              "url": "https://justice.gov/opa/pr/justice-department-announces-coordinated-disruption-actions-against-blacksuit-royal",
+              "publisher": "US DOJ"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "BlackSuit is the evolution of Royal (CISA/FBI); the Conti ancestry is dropped; rebrand dated only as 2023.",
+      "basis": "Rule 3 (unsupported claims go) and rule 1: only press supports the Conti link and no Tier 1/2 source we opened gives a July 2023 date; CISA's Royal-through-June-2023 supports plain '2023'.",
+      "changes": [
+        "attacks/cdk-global-2024 attribution.notes: 'rebrand of Royal, which itself descended from Conti' -> 'CISA and the FBI describe BlackSuit as the evolution of Royal ransomware'",
+        "actors/blacksuit active.status_note: removed 'Conti ancestry is press-reported, not in CISA text'"
+      ]
+    },
+    {
+      "id": "D044",
+      "subjects": [
+        "attacks/kaseya-2021",
+        "actors/revil"
+      ],
+      "topic": "Vasinskyi outcome",
+      "conflict": "File says Vasinskyi extradited, pleaded guilty and sentenced May 2024 to 13y7m; not verified; $6.1M seizure was from Polyanin.",
+      "claims": [
+        {
+          "claim": "Vasinskyi arrested in Poland Oct 2021, extradited to the US (March 2022), pleaded guilty, sentenced May 2024 to 13 years 7 months, ordered to pay over $16M",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "REvil ransomware affiliate Yaroslav Vasinskyi sentenced to nearly 14 years",
+              "url": "https://therecord.media/revil-ransomware-yaroslav-vasinskyi-prison-sentence",
+              "publisher": "The Record"
+            },
+            {
+              "title": "Ukrainian REvil ransomware affiliate gets 13 years in US prison",
+              "url": "https://www.securityweek.com/ukrainian-revil-ransomware-affiliate-gets-13-years-in-us-prison/",
+              "publisher": "SecurityWeek"
+            }
+          ]
+        },
+        {
+          "claim": "$6.1M seized in Nov 2021 was tied to Polyanin's campaigns; both men charged",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "US charges Kaseya hacker and seizes $6M from REvil ransomware gang",
+              "url": "https://techcrunch.com/2021/11/08/us-charges-kaseya-hacker-and-seizes-6m-from-revil-ransomware-gang",
+              "publisher": "TechCrunch"
+            }
+          ]
+        },
+        {
+          "claim": "DOJ sentencing and arrest releases could not be opened",
+          "tier": 1,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Vasinskyi extradited, pleaded guilty and sentenced May 2024 to 13y7m is confirmed by several independent reports; exact day dropped (1 May unsourced); $6.1M tied to Polyanin.",
+      "basis": "Rule 1 not usable (DOJ blocked); consistent Tier 3 reports (rule 2), exact date reduced per rule 3.",
+      "changes": [
+        "attacks/kaseya-2021 response.indictments: 'sentenced 1 May 2024' -> 'May 2024'; timeline date 2024-05-01 -> 2024-05",
+        "attacks/kaseya-2021 sources appended: TechCrunch, The Record",
+        "actors/revil attribution_note: added extradition/plea/sentence; The Record source appended (index 5)"
+      ]
+    },
+    {
+      "id": "D045",
+      "subjects": [
+        "attacks/pemex-2019",
+        "actors/doppel-spider"
+      ],
+      "topic": "Doppel Spider origin",
+      "conflict": "File says split from Indrik Spider in 2019; CrowdStrike: one or more members split, code a fork of BitPaymer.",
+      "claims": [
+        {
+          "claim": "Code differences 'may signify that one or more members of INDRIK SPIDER have split from the group and forked the source code of both Dridex and BitPaymer'; DoppelPaymer is a fork of the latest BitPaymer and an entirely separate operation; builds from April 2019, first victims June 2019.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "DoppelPaymer ransomware and Dridex 2",
+              "url": "https://www.crowdstrike.com/en-us/blog/doppelpaymer-ransomware-and-dridex-2/",
+              "publisher": "CrowdStrike"
+            }
+          ]
+        },
+        {
+          "claim": "Doppel Spider active since at least April 2019; DoppelPaymer based on a BitPaymer fork.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Doppel Spider",
+              "url": "https://www.crowdstrike.com/adversaries/doppel-spider",
+              "publisher": "CrowdStrike"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "A separate operation that likely began in 2019 when one or more INDRIK SPIDER members split off and forked the BitPaymer source code.",
+      "basis": "Rule 5: use CrowdStrike's hedged wording ('may signify', 'one or more members'); not upgraded to a whole-group split.",
+      "changes": [
+        "attacks/pemex-2019 attribution.notes: 'a group that split from INDRIK SPIDER ... shares most of its code' -> 'separate operation that likely began ... one or more INDRIK SPIDER members split off and forked the BitPaymer source code'",
+        "actors/doppel-spider attribution_note: added CrowdStrike's one-or-more-members split wording and the Dridex fork"
+      ]
+    },
+    {
+      "id": "D046",
+      "subjects": [
+        "attacks/snowflake-2024",
+        "attacks/salesloft-drift-2025",
+        "actors/shinyhunters"
+      ],
+      "topic": "ShinyHunters attribution",
+      "conflict": "UNC5537/UNC6395 treated as ShinyHunters; MITRE G1057 aliases only UNC6240/Bling Libra; Google does not tie UNC6395 to a group.",
+      "claims": [
+        {
+          "claim": "Mandiant tracks the Snowflake campaign as UNC5537 (members with 'associations to other tracked groups', none named); the article does not mention ShinyHunters.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
+              "publisher": "Mandiant / Google"
+            }
+          ]
+        },
+        {
+          "claim": "GTIG tracks the Drift campaign as UNC6395; no link to ShinyHunters or any named group.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Widespread Data Theft Targets Salesforce Instances via Salesloft Drift",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+              "publisher": "Google GTIG"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE G1057 ShinyHunters: aliases UNC6240, Bling Libra; no mention of UNC5537, UNC6395, Snowflake or Drift.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "ShinyHunters, G1057",
+              "url": "https://attack.mitre.org/groups/G1057/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        },
+        {
+          "claim": "DOJ-linked Krebs article on the plea attributes Snowflake extortion to Moucka and co-conspirators and never mentions ShinyHunters.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Canadian man pleads guilty in Snowflake extortions",
+              "url": "https://krebsonsecurity.com/2026/08/canadian-man-pleads-guilty-in-snowflake-extortions/",
+              "publisher": "KrebsOnSecurity"
+            }
+          ]
+        },
+        {
+          "claim": "A group using the ShinyHunters name offered Ticketmaster data for sale for $500,000 (an attacker claim).",
+          "tier": 4,
+          "sources": [
+            {
+              "title": "Hacking group claims it breached Ticketmaster and stole data for 560 million customers",
+              "url": "https://cbsnews.com/losangeles/news/ticketmaster-breach-shinyhunters-560-million-customers",
+              "publisher": "CBS News Los Angeles"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Snowflake is shown as UNC5537 (plus the DOJ-charged individuals); Salesloft Drift as UNC6395/GRUB1 with no group tie; ShinyHunters is tied by MITRE only to UNC6240, and the only Snowflake link kept is that a ShinyHunters-named group advertised Ticketmaster data.",
+      "basis": "Rule 5 and 3: no Tier 1/2 source ties UNC5537 or UNC6395 to ShinyHunters; press-only claims removed.",
+      "changes": [
+        "attacks/snowflake-2024 attribution.actors name: 'ShinyHunters / UNC5537' -> 'UNC5537'",
+        "attacks/snowflake-2024 attribution.notes: replaced brand/working-label sentences with 'a group using the ShinyHunters name advertised Ticketmaster data for sale'",
+        "attacks/snowflake-2024 disputed: removed the 'simplification' line; sources: appended CBS News",
+        "attacks/salesloft-drift-2025 attribution.actors name: 'UNC6395 (GRUB1)'; removed DataBreaches/BleepingComputer 'ShinyHunters claim' from attributed_by and the press-ShinyHunters sentence from notes",
+        "attacks/salesloft-drift-2025 stage 9 retitled 'Credential harvesting; extortion not confirmed', description without ShinyHunters; relation note and disputed line removed; stale extortion-press gap removed",
+        "actors/shinyhunters summary: brand no longer 'tied to' UNC5537 and Drift; MITRE ties it to UNC6240"
+      ]
+    },
+    {
+      "id": "D047",
+      "subjects": [
+        "attacks/indonesia-pdn-2024",
+        "actors/brain-cipher"
+      ],
+      "topic": "PDN duration, decryptor and scale",
+      "conflict": "Source says ~8 hours but its timestamps give ~2 days; free decryptor \"with apology\" unsourced; 210 vs 230+ agencies.",
+      "claims": [
+        {
+          "claim": "Defender disable attempt 23:15 WIB 17 June; malicious activity 00:54 on 20 June (about two days, not ~8 hours)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Profil Brain Cipher, hacker PDNS",
+              "url": "https://www.idntimes.com/news/indonesia/profil-brain-cipher-hacker-pdns-00-bbwlv-jt2dgh",
+              "publisher": "IDN Times"
+            }
+          ]
+        },
+        {
+          "claim": "Brain Cipher released the key on 3 July, Kominfo tested it (unlocked six data sets), and the group wrote 'we apologize for the fact that it affected everyone'",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Hacker group gives decryption key to Indonesian Government",
+              "url": "https://govinsider.asia/intl-en/article/hacker-group-gives-decryption-key-to-indonesian-government-to-restore-national-data-centre",
+              "publisher": "GovInsider"
+            },
+            {
+              "title": "Hackers of Indonesian government apologize, release decryptor",
+              "url": "https://www.theregister.com/2024/07/04/hackers_of_indonesian_government_apologize",
+              "publisher": "The Register"
+            }
+          ]
+        },
+        {
+          "claim": "Kominfo: 210 agencies affected on 24 June; 282 institutions identified as affected on 25-26 June (44 with good backups, 238 under monitoring)",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "210 Instansi Pusat dan Daerah Kena Dampak Peretasan PDN",
+              "url": "https://www.cnnindonesia.com/teknologi/20240624152147-192-1113476/210-instansi-pusat-dan-daerah-kena-dampak-peretasan-pdn",
+              "publisher": "CNN Indonesia"
+            },
+            {
+              "title": "44 instansi sudah migrasi data pulihkan layanan imbas PDNS 2",
+              "url": "https://m.antaranews.com/amp/berita/4169097/44-instansi-sudah-migrasi-data-pulihkan-layanan-imbas-pdns-2",
+              "publisher": "Antara"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Timestamps imply about two days (already stated in the stage text; no '~8 hours' text remained); decryptor released free on 3 July with an apology is sourced; 282 institutions is the later official figure (210 was the first count); the '239 lacked backups vs 43' split is not supported by opened sources and was replaced by the deputy minister's 44/238.",
+      "basis": "Rule 2 (later, final figure supersedes) with government (Kominfo) statements as the highest tier; rule 3 for the unsourced backup split. Bisnis.com (239/43) returned 403 and is not cited.",
+      "changes": [
+        "attacks/indonesia-pdn-2024 impact.effects: '(at least 210 per initial reporting; 282...)' -> '(282 institutions per Kominfo figures)'",
+        "attacks/indonesia-pdn-2024 impact.effects: '239 tenants lacked backups vs 43' -> 44 with good backups restored quickly, 238 under monitoring",
+        "attacks/indonesia-pdn-2024 attack_chain stage 6: decryptor release now stated with date and Kominfo test",
+        "attacks/indonesia-pdn-2024 notable_facts: removed unsupported 'citizens of Indonesia'; now quotes 'a penetration tester of sorts'",
+        "attacks/indonesia-pdn-2024 disputed: removed the agency-count line",
+        "attacks/indonesia-pdn-2024 data_quality.gaps: agency-figure gap reworded to Antara source",
+        "attacks/indonesia-pdn-2024 sources: appended Antara (index 7)",
+        "actors/brain-cipher attribution_note: 210 vs 230+ and 'decryptor not confirmed' replaced by 282 institutions and 3 July free decryptor with apology",
+        "actors/brain-cipher sources: appended GovInsider and The Register"
+      ]
+    },
+    {
+      "id": "D048",
+      "subjects": [
+        "attacks/solar-sunrise-1998",
+        "actors/ehud-tenenbaum"
+      ],
+      "topic": "Tenenbaum plea and sentence",
+      "conflict": "File says pleaded guilty in Israel in 2001; The Register: plea agreement Dec 2000, sentence Jun 2001 (community service, probation, suspended term, fine); Wikipedia: 18 months, ~8 served.",
+      "claims": [
+        {
+          "claim": "Plea agreement Dec 2000; June 2001 sentence: 6 months community service, 1 year probation, suspended 2-year prison term, fine about $18,000",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Solar Sunrise hacker 'Analyzer' escapes jail",
+              "url": "https://www.theregister.com/offbeat/2001/06/15/solar-sunrise-hacker-analyzer-escapes-jail/941723",
+              "publisher": "The Register"
+            }
+          ]
+        },
+        {
+          "claim": "June 2002: a Tel Aviv court raised the sentence to 18 months in prison after a prosecution appeal",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "An Israeli court stiffened the sentence of a master-hacker",
+              "url": "https://www.jta.org/archive/an-israeli-court-stiffened-the-sentence-of-a",
+              "publisher": "Jewish Telegraphic Agency"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Tenenbaum pleaded guilty in Israel under a December 2000 plea agreement; sentenced in 2001 to community service, probation, a suspended prison term and a fine; on appeal in 2002 the sentence was raised to 18 months in prison.",
+      "basis": "Rule 2 (later, final outcome supersedes earlier): the Register and JTA are not in conflict, JTA describes the later appeal outcome. 'About 8 served' rests on Wikipedia (Tier 4) alone and was dropped. No court record or Israeli primary source was found.",
+      "changes": [
+        "attacks/solar-sunrise-1998 attribution.notes: 'pleaded guilty ... in 2001' -> plea deal December 2000",
+        "attacks/solar-sunrise-1998 response.indictments[1]: plea Dec 2000, 2001 sentence, raised on appeal in 2002 to 18 months",
+        "attacks/solar-sunrise-1998 timeline: 2001 entry reworded to sentencing; added 2002 appeal entry",
+        "attacks/solar-sunrise-1998 sources: appended The Register (index 3) and JTA (index 4)",
+        "actors/ehud-tenenbaum active.status_note and attribution_note: removed 'sources differ', stated plea, 2001 sentence and 2002 18-month resentencing",
+        "actors/ehud-tenenbaum sources: appended JTA (index 3)"
+      ]
+    },
+    {
+      "id": "D049",
+      "subjects": [
+        "attacks/sharepoint-toolshell-2025",
+        "actors/storm-2603"
+      ],
+      "topic": "Storm-2603 type",
+      "conflict": "Registry type criminal, sponsor CN; Microsoft: China-based, moderate confidence; Check Point establishes no China link.",
+      "claims": [
+        {
+          "claim": "Storm-2603 assessed with moderate confidence to be China-based; no links to other known Chinese actors; deploys ransomware; objectives cannot be confidently assessed",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Disrupting active exploitation of on-premises SharePoint vulnerabilities",
+              "url": "https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/",
+              "publisher": "Microsoft"
+            }
+          ]
+        },
+        {
+          "claim": "Associated with ToolShell together with Chinese APT groups; ransomware-linked; no explicit country attribution; objectives unassessed",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Before ToolShell: Exploring Storm-2603's Previous Ransomware Operations",
+              "url": "https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/",
+              "publisher": "Check Point Research"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Storm-2603 is a ransomware-deploying actor assessed with moderate confidence as China-based; type unknown (objectives not established), no sponsor country.",
+      "basis": "Rule 5: Microsoft's wording used; 'criminal' type and sponsor_country CN overstated what the sources say.",
+      "changes": [
+        "attacks/sharepoint-toolshell-2025 attribution.actors[storm-2603]: type 'criminal' -> 'unknown', removed sponsor_country 'CN'",
+        "attacks/sharepoint-toolshell-2025 disputed: reworded to 'objectives and any state link not established; Microsoft moderate confidence China-based'",
+        "actors/storm-2603 summary: 'ransomware-focused group' -> 'ransomware-deploying threat actor ... could not confidently assess its objectives'",
+        "actors/storm-2603 attribution_note: removed 'Check Point does not establish China link' and unopened Unit 42 clause; states Microsoft and Check Point wording"
+      ]
+    },
+    {
+      "id": "D050",
+      "subjects": [
+        "attacks/shamoon-2012"
+      ],
+      "topic": "Shamoon scale and follow-on",
+      "conflict": "30,000 vs 35,000 machines; Panetta statement and APT33/APT34 link to later waves unverified.",
+      "claims": [
+        {
+          "claim": "Panetta (Oct 2012): 'More than 30,000 computers that it infected were rendered useless and had to be replaced'; Shamoon 'probably the most destructive attack that the private sector has seen to date'; Iran not named in that passage.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Remarks by Secretary Panetta on Cybersecurity (transcript)",
+              "url": "https://content.govdelivery.com/accounts/USDOD/bulletins/571813",
+              "publisher": "US Department of Defense"
+            }
+          ]
+        },
+        {
+          "claim": "Aramco confirmed ~30,000 workstations affected; no opened source supports 35,000.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Oil Giant Admits Hack of 30,000 Computers",
+              "url": "https://www.nbcnews.com/news/amp/wbna48814107",
+              "publisher": "NBC News"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "More than 30,000 Aramco workstations (floor both Tier 1 and the company support); Panetta statement stands; APT33/APT34 link removed.",
+      "basis": "Rule 2 (floor they agree on) and rule 1: Panetta (tier 1) 'more than 30,000'. Rule 3: 35,000 and the APT33/APT34 link have no source we opened (McAfee timed out, Symantec returned 403). Panetta statement was verified in the DoD transcript.",
+      "changes": [
+        "attacks/shamoon-2012 summary: '30,000-35,000' -> 'more than 30,000'",
+        "targets.organizations Aramco impact: 'More than 30,000 computers wiped'",
+        "attribution.notes: removed the sentence-tail on APT33/APT34 later waves",
+        "disputed: removed 'Number of machines' line",
+        "sources: appended DoD Panetta transcript (idx 6) and NBC News (7)"
+      ]
+    },
+    {
+      "id": "D051",
+      "subjects": [
+        "attacks/rsa-securid-2011"
+      ],
+      "topic": "Poison Ivy description",
+      "conflict": "Poison Ivy described as a GhostNet variant.",
+      "claims": [
+        {
+          "claim": "Poison Ivy is a popular RAT used by many groups; MITRE does not link it to GhostNet",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "PoisonIvy, Software S0012",
+              "url": "https://attack.mitre.org/software/S0012/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        },
+        {
+          "claim": "'Variant of the GhostNet RAT used in 2009' (iTnews phrasing of an RSA blog)",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Phishing and Flash flaw bagged RSA",
+              "url": "https://www.itnews.com.au/news/phishing-and-flash-flaw-bagged-rsa-253224",
+              "publisher": "iTnews"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Poison Ivy is described as a widely available RAT used by many groups; the GhostNet-variant claim is not used.",
+      "basis": "Rule 1: MITRE (Tier 2) over single-outlet phrasing (Tier 3); rule 3.",
+      "changes": [
+        "attacks/rsa-securid-2011 tooling.malware[poison-ivy].role: 'Widely available remote access tool (used by many groups) planted by the Flash exploit'",
+        "attacks/rsa-securid-2011 data_quality.gaps: removed GhostNet line"
+      ]
+    },
+    {
+      "id": "D052",
+      "subjects": [
+        "attacks/ukraine-grid-2015"
+      ],
+      "topic": "Ukraine 2015 access start",
+      "conflict": "E-ISAC: access more than six months before the outage; DOJ indictment: late spring 2015. Credential theft/VPN stages reported only.",
+      "claims": [
+        {
+          "claim": "Preparations commenced in and around late spring 2015 with spearphishing; BlackEnergy used to steal credentials which were used to access SCADA networks.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Indictment, United States v. Andrienko et al.",
+              "url": "https://www.justice.gov/opa/press-release/file/1328521/download",
+              "publisher": "US DOJ (D. Pa.)"
+            }
+          ]
+        },
+        {
+          "claim": "Attackers appear to have gained access more than six months before 23 Dec 2015; credential theft, lateral movement and VPN pivot.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Analysis of the Cyber Attack on the Ukrainian Power Grid",
+              "url": "https://nsarchive.gwu.edu/sites/default/files/documents/3891751/SANS-and-Electricity-Information-Sharing-and.pdf",
+              "publisher": "SANS ICS / E-ISAC"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Access began in late spring 2015, more than six months before the 23 Dec 2015 outage; the two sources are compatible.",
+      "basis": "Rule 1: the indictment (Tier 1) fixes late spring 2015; E-ISAC's 'more than six months' agrees. The earlier 2015-03 start had no support (rule 3). Credential theft with BlackEnergy is court-supported; the VPN pivot remains E-ISAC-reported and was left as is.",
+      "changes": [
+        "attacks/ukraine-grid-2015 dates.start 2015-03 -> 2015-05",
+        "attacks/ukraine-grid-2015 summary, kill_chain, timeline (2015-03 -> 2015-05), attack_chain summary and stage 'when' fields: 'spring 2015'/'~2015-03 to 2015-06' -> 'late spring 2015'",
+        "attacks/ukraine-grid-2015 stage 1 description and amplifier explanation: reworded to one agreed timing",
+        "attacks/ukraine-grid-2015 data_quality.gaps: removed the 'access dates differ' line"
+      ]
+    },
+    {
+      "id": "D053",
+      "subjects": [
+        "attacks/viasat-kasat-2022",
+        "actors/sandworm"
+      ],
+      "topic": "Viasat access and attribution",
+      "conflict": "\"Misconfigured VPN\" (Viasat) vs possible captured credentials (VB paper); consumer vs commercial DDoS partition contradictory in Viasat overview; Sandworm tie to Viasat not covered by sources opened.",
+      "claims": [
+        {
+          "claim": "Viasat: intrusion exploited a misconfiguration in a VPN appliance to reach the management segment; DDoS came from modems in 'a single consumer-oriented partition' (page later mentions a commercial-oriented partition decline, internally inconsistent); Viasat names no perpetrator.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "KA-SAT Network cyber attack overview",
+              "url": "https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/",
+              "publisher": "Viasat"
+            }
+          ]
+        },
+        {
+          "claim": "UK NCSC: 'almost certain Russia was responsible' for the Viasat attack; GRU linked only to the January defacements/WhisperGate. EU/US also said Russia without naming a unit; Estonia attributed it to the GRU.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Russia behind cyber-attack with Europe-wide impact an hour before Ukraine invasion",
+              "url": "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion",
+              "publisher": "UK NCSC / Foreign Office"
+            },
+            {
+              "title": "EU, UK blame Russia for Ukraine satellite hack",
+              "url": "https://therecord.media/eu-uk-blame-russia-for-ukraine-satellite-hack/",
+              "publisher": "The Record"
+            }
+          ]
+        },
+        {
+          "claim": "VB2024 paper: logon (potentially from captured valid credentials) to the Turin VPN concentrator via Tor; AcidRain 'appears' to be the responsibility of Sandworm (code overlap with VPNFilter); DHCP DDoS not tied to any actor.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Reviewing the 2022 KA-SAT incident and implications for distributed communication environments",
+              "url": "https://www.virusbulletin.com/uploads/pdf/conference/vb2024/papers/Reviewing-the-2022-KA-SAT-incident-and-implications-for-distributed-communication-environments.pdf",
+              "publisher": "MITRE / Virus Bulletin"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Access via a misconfigured VPN appliance (Viasat), with the VB credential/Tor detail kept as hedged; attribution is Russia (NCSC 'almost certain'), with AcidRain linked to Sandworm only by technical analysis; the claim that the UK named Russian military intelligence for Viasat is removed. The partition wording in the file is non-specific, so no change.",
+      "basis": "Rule 1/5: Viasat's own account and the UK government wording (Tier 1) set the access and attribution strength; Sandworm tie is Tier 2 'appears', so shown as technical link, not official attribution.",
+      "changes": [
+        "attacks/viasat-kasat-2022 attribution.actors name: 'Russia; AcidRain wiper linked to Sandworm (GRU) by technical analysis'",
+        "attacks/viasat-kasat-2022 attribution.notes: UK wording corrected to NCSC 'almost certain Russia'; Estonia GRU; Virus Bulletin Sandworm assessment",
+        "attacks/viasat-kasat-2022 attributed_by: appended MITRE / Virus Bulletin",
+        "actors/sandworm sources: appended the VB2024 KA-SAT paper (supports AcidRain in known_tools)"
+      ]
+    },
+    {
+      "id": "D054",
+      "subjects": [
+        "attacks/industroyer-2016"
+      ],
+      "topic": "Industroyer C2 address",
+      "conflict": "ESET and Dragos list 195.16.88.6 vs 95.16.88.6.",
+      "claims": [
+        {
+          "claim": "C2 IP 195.16.88.6 (with 46.28.200.132, 188.42.253.43, 5.39.218.152, 93.115.27.57)",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "TA17-163A indicators of compromise (CSV)",
+              "url": "https://www.cisa.gov/sites/default/files/publications/TA-17-163A_IOCs.csv",
+              "publisher": "US-CERT / CISA"
+            },
+            {
+              "title": "Win32/Industroyer white paper",
+              "url": "https://www.welivesecurity.com/wp-content/uploads/2017/06/Win32_Industroyer.pdf",
+              "publisher": "ESET"
+            }
+          ]
+        },
+        {
+          "claim": "C2 IP 95.16.88.6 (with 93.115.27.57 and 5.39.218.152)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "CRASHOVERRIDE: Analyzing the Threat to Electric Grid Operations",
+              "url": "https://nsarchive.gwu.edu/sites/default/files/documents/3869008/Dragos-CRASHOVERRIDE-Analyzing-the-Threat-to.pdf",
+              "publisher": "Dragos"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The address is 195.16.88.6; Dragos's 95.16.88.6 is a transcription variant.",
+      "basis": "Rule 1: CISA's official indicator list (tier 1) matches ESET and outranks the single Dragos spelling.",
+      "changes": [
+        "attacks/industroyer-2016 tooling.infrastructure_notes: added the C2 address 195.16.88.6 (CISA indicator list, ESET)",
+        "attacks/industroyer-2016 data_quality.gaps: removed the ESET/Dragos IP conflict clause",
+        "attacks/industroyer-2016 sources: appended CISA TA17-163A IOC CSV (index 8)"
+      ]
+    },
+    {
+      "id": "D055",
+      "subjects": [
+        "attacks/wannacry-2017"
+      ],
+      "topic": "WannaCry CVE and NHS counts",
+      "conflict": "EternalBlue CVE-2017-0144 (Check Point, DOJ) vs 0145 (CERT-EU); NHS trusts \"at least 80\" (DOJ) vs 81 of 236 (NAO).",
+      "claims": [
+        {
+          "claim": "EternalBlue is CVE-2017-0144 (MS17-010)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Brokers with Shadows: Analyzing the vulnerabilities and attacks spawned from the leaked NSA hacking tools",
+              "url": "http://research.checkpoint.com/2017/brokers-shadows-analyzing-vulnerabilities-attacks-spawned-leaked-nsa-hacking-tools/",
+              "publisher": "Check Point"
+            },
+            {
+              "title": "Microsoft Security Bulletin MS17-010",
+              "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010",
+              "publisher": "Microsoft"
+            }
+          ]
+        },
+        {
+          "claim": "At least 81 of 236 NHS trusts in England affected; 37 infected; further 603 primary care and other organisations incl. 595 GP practices",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Investigation: WannaCry cyber attack and the NHS",
+              "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+              "publisher": "National Audit Office"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "EternalBlue exploit is CVE-2017-0144; NHS England: at least 81 of 236 trusts affected (37 infected).",
+      "basis": "Rule 1/2: NAO's final audit report (Tier 1, parliamentary audit body) gives 81 of 236 and supersedes the earlier DOJ 'at least 80'. CVE-2017-0144 is Check Point's EternalBlue mapping; Microsoft's bulletin lists 0143-0148 together so 0145 is a sibling flaw in the same bulletin. Visible fields already carried these values; only the stale conflict note was removed.",
+      "changes": [
+        "attacks/wannacry-2017 data_quality.gaps[5]: removed 'sources differ on the CVE number (0144 vs 0145)'"
+      ]
+    },
+    {
+      "id": "D056",
+      "subjects": [
+        "attacks/code-red-2001"
+      ],
+      "topic": "Code Red flood trigger",
+      "conflict": "eEye: time-of-day window; CAIDA: calendar schedule (infect to 19th, flood 20–28).",
+      "claims": [
+        {
+          "claim": "Infection runs days 1-19; worm stops infecting on the 20th; DoS vs www1.whitehouse.gov from the 20th to 28th of each month",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The Spread of the Code-Red Worm (CRv2) - CAIDA analysis archive",
+              "url": "https://www.caida.org/archive/code-red/",
+              "publisher": "CAIDA / UC San Diego"
+            }
+          ]
+        },
+        {
+          "claim": "Disassembly: checks UTC time-of-day, attacks whitehouse.gov between 20:00 and 23:59 UTC; text internally inconsistent; no day-of-month check described",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "All versions of Microsoft IIS Remote buffer overflow (.ida 'Code Red' Worm) - eEye analysis",
+              "url": "https://seclists.org/bugtraq/2001/Jul/359",
+              "publisher": "eEye / Bugtraq"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Calendar schedule: spreading to the 19th, flood from the 20th to the 28th of each month.",
+      "basis": "Rule 2: same tier; CAIDA's measured/analysed behaviour (flood began 20 July, White House moved IP beforehand) supersedes eEye's same-week advisory whose own wording is inconsistent.",
+      "changes": [
+        "attacks/code-red-2001 attack_chain stage 7 description: removed time-of-day trigger, states 20th-28th calendar schedule (eEye send-loop detail kept)",
+        "attacks/code-red-2001 amplifiers: 'Calendar/time-triggered flood' -> 'Calendar-triggered flood'",
+        "attacks/code-red-2001 data_quality.gaps: removed stale eEye/CAIDA disagreement line"
+      ]
+    },
+    {
+      "id": "D057",
+      "subjects": [
+        "attacks/yahoo-2013",
+        "actors/fsb-center-18"
+      ],
+      "topic": "Yahoo intrusion scope",
+      "conflict": "Indictment covers 2014 intrusion only; 2013 theft of 3B accounts has no technical record; spearphish of a Yahoo employee not described.",
+      "claims": [
+        {
+          "claim": "DOJ indictment covers the 2014 intrusion only (Belan, FSB officers); press coverage of the indictment: the hack began with a spearphishing email to a Yahoo employee in early 2014, then a backdoor on a Yahoo server. Indictment PDF is scanned and DOJ pages blocked; 'semi-privileged' not found.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Inside the Russian Yahoo hack: how they did it",
+              "url": "https://www.computerworld.com/article/1666667/inside-the-russian-yahoo-hack-how-they-did-it.html",
+              "publisher": "Computerworld"
+            },
+            {
+              "title": "US indicts two Russian FSB officers over Yahoo hacking",
+              "url": "https://www.rferl.org/a/us-indicts-two-russia-fsb-officers-yahoo-hacking/28371740.html",
+              "publisher": "RFE/RL"
+            }
+          ]
+        },
+        {
+          "claim": "Yahoo's 2013 breach affected all ~3B accounts (names, emails, phones, birth dates, MD5 hashes); attacker not identified in the source; no technical record.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Yahoo now thinks all 3B accounts were impacted by 2013 breach",
+              "url": "https://techcrunch.com/2017/10/03/yahoo-says-all-3b-accounts-were-impacted-by-2013-breach-not-1b-as-thought/",
+              "publisher": "TechCrunch"
+            }
+          ]
+        },
+        {
+          "claim": "SEC: within days of the December 2014 intrusion Yahoo's security team learned Russian hackers stole the 'crown jewels'; SEC release does not mention 2013.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Altaba, formerly known as Yahoo!, charged with failing to disclose massive cybersecurity breach",
+              "url": "https://www.sec.gov/news/press-release/2018-71",
+              "publisher": "SEC"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "FSB attribution only for the 2014 intrusion; the 2013 theft stays unattributed with no operational detail; spearphish shown as an email to a Yahoo employee, without 'semi-privileged'.",
+      "basis": "Rule 3: 'semi-privileged' and 'Yahoo said likely a different actor' have no opened support, removed; rule 5: attribution stays at what the indictment covers. Existing summary already separated 2013 and 2014. Caveat: indictment body could not be read (scanned image).",
+      "changes": [
+        "attacks/yahoo-2013 kill_chain.initial_access: removed 'semi-privileged', 'per DOJ' -> 'as reported from the indictment'",
+        "attribution.notes: removed 'Yahoo said it was likely a different actor'",
+        "attack_chain stage 1 description: replaced the 'existing record says semi-privileged' aside with Computerworld's report",
+        "data_quality.gaps: reworded the attack-chain gap",
+        "sources: appended Computerworld (idx 3)",
+        "actors/fsb-center-18 signature_ttps T1566.001 note: removed 'one click'; secops text: 'one spearphishing click' -> 'a spearphishing email'"
+      ]
+    },
+    {
+      "id": "D058",
+      "subjects": [
+        "attacks/predatory-sparrow-steel-2022",
+        "actors/predatory-sparrow"
+      ],
+      "topic": "Predatory Sparrow tooling and fire",
+      "conflict": "Chaplin as non-wiping Meteor (Check Point, unopened); IRIB attack no GPO delivery, claimed but weakly evidenced; steel-plant fire caused by attack unverified.",
+      "claims": [
+        {
+          "claim": "Chaplin is a newer version of Meteor without data-wiping functionality (Check Point, as reported); chaplin.exe shares a codebase with Meteor",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Risky Biz News: Hackers hit Iranian steel industry",
+              "url": "https://news.risky.biz/risky-biz-news-hackers-hit-iranian-65c0ecb2a0e6da001a37e246/",
+              "publisher": "Risky Business"
+            },
+            {
+              "title": "Latest Cyberattack Against Iran Part of Ongoing Campaign",
+              "url": "https://threatpost.com/cyberattack-iran-campaign/180122/",
+              "publisher": "Threatpost"
+            }
+          ]
+        },
+        {
+          "claim": "IRIB: initial access and delivery unknown; no technical proof of Predatory Sparrow's claim (Check Point)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "EvilPlayout: attack against Iran's state broadcaster",
+              "url": "https://research.checkpoint.com/2022/evilplayout-attack-against-irans-state-broadcaster/",
+              "publisher": "Check Point Research"
+            }
+          ]
+        },
+        {
+          "claim": "Fire: shown in video published by the group; CCDCOE says causal link rests on the group's claims and video; plant CEO says no damage was done to the production line; Iranian officials cite temporary shutdown",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Predatory Sparrow operation against Iranian steel maker (2022)",
+              "url": "https://cyberlaw.ccdcoe.org/wiki/Predatory_Sparrow_operation_against_Iranian_steel_maker_(2022)",
+              "publisher": "NATO CCDCOE"
+            },
+            {
+              "title": "Latest Cyberattack Against Iran Part of Ongoing Campaign",
+              "url": "https://threatpost.com/cyberattack-iran-campaign/180122/",
+              "publisher": "Threatpost"
+            },
+            {
+              "title": "Predatory Sparrow massively disrupts steel factories",
+              "url": "https://www.threatdown.com/blog/predatory-sparrow-massively-disrupts-steel-factories-while-keeping-workers-safe/",
+              "publisher": "ThreatDown"
+            }
+          ]
+        },
+        {
+          "claim": "Check Point primary Chaplin analysis (X thread/blog) could not be opened",
+          "tier": 2,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Chaplin = non-wiping newer Meteor version (via Risky Business/Threatpost reporting of Check Point); IRIB delivery unknown and attribution unproven; the fire is presented as footage the group published and said it caused, with the plant CEO denying damage; 'halted for days' reduced to temporarily halted.",
+      "basis": "Rule 4 (attacker claims stay claims) and rule 3 (multi-day halt unsupported); Chaplin point supported by two reports, Check Point primary unopened.",
+      "changes": [
+        "attacks/predatory-sparrow-steel-2022 summary, KSC impact, impact.basis/downtime/effects, payload_effect, severity rationale, timeline, attack_chain summary/stage 4: fire as group-published/claimed, 'temporarily halted', CEO denial added to stage 4",
+        "attacks/predatory-sparrow-steel-2022 severity rationale: 'confirmed' -> 'claimed' cyber-induced destruction",
+        "attacks/predatory-sparrow-steel-2022 data_quality.gaps: Chaplin source lines merged; Threatpost source appended",
+        "actors/predatory-sparrow IRIB TTP note: 'weak proof' -> no technical proof (Check Point); steel-mill note reworded; attribution_note: replaced 'could not open' with Risky Business/Threatpost Chaplin-Meteor statement; Risky Business and Threatpost sources appended (5, 6)"
+      ]
+    },
+    {
+      "id": "D059",
+      "subjects": [
+        "attacks/shadow-brokers-2016",
+        "actors/shadow-brokers"
+      ],
+      "topic": "Shadow Brokers investigation",
+      "conflict": "Nghia Pho mentioned as investigated, unverified.",
+      "claims": [
+        {
+          "claim": "Pho (NSA TAO developer) pleaded guilty to willful retention of national defense information and was sentenced to 5.5 years on 25 Sep 2018; no mention of the Shadow Brokers.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Former NSA employee who kept top secret information at home sentenced",
+              "url": "https://www.cbsnews.com/news/nghia-hoang-pho-former-nsa-employee-who-kept-top-secret-information-at-home-sentenced-to-prison-today/",
+              "publisher": "CBS News"
+            }
+          ]
+        },
+        {
+          "claim": "'It is unknown if Pho's case is in any way related' to the Shadow Brokers trove (later corrected to 'unclear'); Martin: up to 50 TB, nine-year sentence, no direct link made.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Nghia Pho sentence",
+              "url": "https://www.cyberscoop.com/nghia-pho-sentence-nsa-leaks-shadow-brokers-kaspersky/",
+              "publisher": "CyberScoop"
+            },
+            {
+              "title": "Ex-NSA contractor sentenced to nine years",
+              "url": "https://cyberscoop.com/hal-martin-sentence-nsa-shadow-brokers/",
+              "publisher": "CyberScoop"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Martin and Pho were convicted of retaining classified material; no source links either to the Shadow Brokers (no claim that they were 'investigated' as the source).",
+      "basis": "Rule 3: no opened source supports Pho being investigated for the leak; DOJ pages could not be fetched, so only journalism (tier 3) was available. Reduced to what is supported.",
+      "changes": [
+        "attacks/shadow-brokers-2016 attribution.notes: 'were investigated, but neither was publicly charged' -> convicted of retaining classified material, no source links either to the Shadow Brokers; Pho described as former NSA TAO developer (not contractor); 'Aug 2016' -> '2016'",
+        "attacks/shadow-brokers-2016 sources: appended CyberScoop (Martin), CyberScoop (Pho), CBS News"
+      ]
+    },
+    {
+      "id": "D060",
+      "subjects": [
+        "attacks/iloveyou-2000",
+        "actors/onel-de-guzman"
+      ],
+      "topic": "ILOVEYOU authorship",
+      "conflict": "2000: de Guzman would not say he wrote it, admitted accidental release; 2020: admitted authorship (Geoff White via Wikipedia).",
+      "claims": [
+        {
+          "claim": "2020: de Guzman admitted creating the Love Bug, said he was its sole creator, wrote it to steal internet-access passwords and did not expect global spread.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Love Bug's creator tracked down to repair shop in Manila",
+              "url": "https://www.bbc.com/news/technology-52458765",
+              "publisher": "BBC News (Geoff White)"
+            }
+          ]
+        },
+        {
+          "claim": "2000: de Guzman said he 'may have released the virus by accident' and declined to say whether he wrote it; charges dropped (law not retroactive).",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Love Bug Suspect Off The Hook",
+              "url": "https://www.cbsnews.com/news/love-bug-suspect-off-the-hook/",
+              "publisher": "CBS News"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "De Guzman admitted in 2020 that he created the worm; the 2000 refusal is superseded.",
+      "basis": "Rule 2: same tier, the later first-hand admission supersedes the earlier evasive statement; now cited to the BBC original rather than Wikipedia.",
+      "changes": [
+        "actors/onel-de-guzman summary: removed the 2000 refusal clause; now 'told Geoff White he created it, never intended global spread'",
+        "actors/onel-de-guzman attribution_note: admission cited to BBC (Geoff White), removed 'as reported by Wikipedia' and the 2000 refusal",
+        "actors/onel-de-guzman sources: appended BBC article",
+        "attacks/iloveyou-2000: no edit needed (already states the 2020 admission)"
+      ]
+    },
+    {
+      "id": "D061",
+      "subjects": [
+        "attacks/norsk-hydro-2019",
+        "actors/lockergoga-megacortex-group"
+      ],
+      "topic": "LockerGoga campaign window and FIN6 link",
+      "conflict": "DOJ window Jul 2019–Jun 2020 (as summarised) excludes Mar 2019 Hydro attack; FIN6/TrickBot link MITRE-only.",
+      "claims": [
+        {
+          "claim": "DOJ: Dec 2018-Oct 2021 overall window for LockerGoga/MegaCortex/Nefilim; Jul 2019-Jun 2020 is when LockerGoga/MegaCortex compromised 250+ US companies; no mention of Norsk Hydro, FIN6 or TrickBot",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "LockerGoga, MegaCortex and Nefilim ransomware administrator charged",
+              "url": "https://www.justice.gov/opa/pr/lockergoga-megacortex-and-nefilim-ransomware-administrator-charged-ransomware-attacks",
+              "publisher": "US DOJ"
+            }
+          ]
+        },
+        {
+          "claim": "The Record: Dec 2018-Oct 2021; LockerGoga best known for Norsk Hydro; no FIN6/TrickBot",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "US unseals indictment against alleged LockerGoga, MegaCortex, Nefilim ransomware operator",
+              "url": "https://therecord.media/lockergoga-megacortex-nefilim-ransomware-ukrainian-indictment-unsealed",
+              "publisher": "The Record"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE lists FIN6 as using LockerGoga, citing only FireEye's 'Pick-Six' blog ('tied to Ryuk and LockerGoga')",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "LockerGoga, Software S0372",
+              "url": "https://attack.mitre.org/software/S0372/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The campaign window is Dec 2018-Oct 2021 (covers March 2019 Hydro; the Jul 2019-Jun 2020 span is only the US-victim count). The FIN6/TrickBot link is dropped from the visible fields: Tier 1 attributes to the Tymoshchuk group without it and the only support is a single vendor association.",
+      "basis": "Rules 1 and 3: DOJ (tier 1) addresses the actor and window directly; the FIN6 claim is not backed by any tier 1 source and is not required to explain Hydro.",
+      "changes": [
+        "attacks/norsk-hydro-2019 attribution.notes: removed 'Some early TrickBot/FIN6 links...' sentence",
+        "attacks/norsk-hydro-2019 disputed: removed FIN6/TrickBot line",
+        "attacks/norsk-hydro-2019 sources: appended DOJ press release (index 9)",
+        "actors/lockergoga-megacortex-group attribution_note: removed the MITRE FIN6 sentence"
+      ]
+    },
+    {
+      "id": "D062",
+      "subjects": [
+        "attacks/transnet-2021",
+        "actors/hellokitty"
+      ],
+      "topic": "HelloKitty aliases and dates",
+      "conflict": "\"Death Kitty\" alias shaky (DeathRansom relation unclear); first seen Nov 2020 vs Jan 2021; FiveHands naming via FBI flash.",
+      "claims": [
+        {
+          "claim": "FBI FLASH CU-000154-MW (28 Oct 2021) names the ransomware 'Hello Kitty/FiveHands' and says the FBI first observed it in January 2021",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Tactics, Techniques, and Indicators of Compromise Associated with Hello Kitty/FiveHands Ransomware",
+              "url": "https://www.ic3.gov/CSA/2021/211029.pdf",
+              "publisher": "FBI"
+            }
+          ]
+        },
+        {
+          "claim": "Emsisoft: HelloKitty first observed early November 2020 (MalwareHunterTeam); DeathRansom relation 'still not fully clear'",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "HelloKitty ransomware group likely responsible for CD Projekt attack, here's why",
+              "url": "https://www.emsisoft.com/en/blog/37783/hellokitty-ransomware-group-likely-responsible-for-cd-projekt-attack-heres-why/",
+              "publisher": "Emsisoft"
+            }
+          ]
+        },
+        {
+          "claim": "TechCentral: strains known variously as 'Death Kitty', 'Hello Kitty' and 'Five Hands'; Security Affairs: active since January 2021",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Transnet likely hit by 'Death Kitty' ransomware attack: experts",
+              "url": "https://techcentral.co.za/transnet-likely-hit-by-death-kitty-ransomware-attack-experts/109642",
+              "publisher": "TechCentral"
+            },
+            {
+              "title": "The source code of the 2020 variant of HelloKitty ransomware was leaked on a cybercrime forum",
+              "url": "https://securityaffairs.com/152182/malware/hellokitty-ransomware-source-code-leaked.html",
+              "publisher": "Security Affairs"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "The ransomware is HelloKitty, also named FiveHands by the FBI; first seen November 2020 (the FBI first observed it in January 2021). 'Death Kitty' is dropped as an alias or actor name; no source opened ties it to DeathRansom or to the operators.",
+      "basis": "Rule 1: the FBI (Tier 1) gives 'Hello Kitty/FiveHands' and its own first observation in January 2021, which does not contradict Emsisoft's earlier public sighting in November 2020; the earliest documented sighting is shown. Rule 3: 'Death Kitty' appears only in press quoting experts, so it was removed from names and aliases. The Bloomberg citations in the file could not be opened and were re-attributed to TechCentral which was opened.",
+      "changes": [
+        "attacks/transnet-2021 summary: 'Death Kitty / HelloKitty' -> Hello Kitty family (also called FiveHands)",
+        "attacks/transnet-2021 attribution.actors[0]: name HelloKitty / FiveHands operators, aliases Hello Kitty and FiveHands (dropped Death Kitty and '(related)')",
+        "attacks/transnet-2021 attribution.attributed_by and notes: Bloomberg references replaced with TechCentral-cited experts",
+        "attacks/transnet-2021 tooling.malware[0] name/role and infrastructure_notes: HelloKitty / FiveHands, TechCentral",
+        "attacks/transnet-2021 attack_chain summary, stages[1], disputed[0]: Death Kitty wording replaced",
+        "actors/hellokitty attribution_note: replaced Death Kitty/DeathRansom uncertainty with FBI naming and first-observed dates",
+        "actors/hellokitty sources: appended FBI FLASH CU-000154-MW (index 3); first_seen kept at 2020-11"
+      ]
+    },
+    {
+      "id": "D063",
+      "subjects": [
+        "attacks/marks-spencer-2025",
+        "actors/dragonforce",
+        "actors/scattered-spider"
+      ],
+      "topic": "M&S attribution and DragonForce lineage",
+      "conflict": "Scattered Spider link to M&S not officially confirmed; DragonForce code Conti-derived (Acronis) vs not (Sophos); distinct from DragonForce Malaysia unsourced.",
+      "claims": [
+        {
+          "claim": "M&S attack publicly attributed to GOLD HARVEST (Scattered Spider), not officially confirmed; reportedly deployed DragonForce ransomware",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "DragonForce targets rivals in a play for dominance",
+              "url": "https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance",
+              "publisher": "Sophos"
+            }
+          ]
+        },
+        {
+          "claim": "DragonForce code overlaps extensively with leaked Conti v3; initially associated with DragonForce Malaysia but concrete evidence limited; M&S attributed to Scattered Spider-DragonForce operations, not confirmed",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "The DragonForce cartel: Scattered Spider at the gate",
+              "url": "https://www.acronis.com/en/tru/posts/the-dragonforce-cartel-scattered-spider-at-the-gate.md",
+              "publisher": "Acronis TRU"
+            }
+          ]
+        },
+        {
+          "claim": "NCA names no group, only an 'organised crime group'",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Retail cyber attacks: NCA arrest four for attacks on M&S, Co-op and Harrods",
+              "url": "https://nationalcrimeagency.gov.uk/news/retail-cyber-attacks-nca-arrest-four-for-attacks-on-m-s-co-op-and-harrods",
+              "publisher": "UK National Crime Agency"
+            }
+          ]
+        },
+        {
+          "claim": "Sophos is silent on Conti origin (no conflict)",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "DragonForce targets rivals in a play for dominance",
+              "url": "https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance",
+              "publisher": "Sophos"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Attribution stays hedged (Scattered Spider-linked intruders with DragonForce ransomware, no official naming; disputed line kept as genuinely unresolved). DragonForce encryptor is Conti-derived (Acronis). The unsourced 'distinct from DragonForce Malaysia' claim is removed; Acronis only says the link is not evidenced.",
+      "basis": "Rule 3 (unsupported 'distinct' claim removed), Rule 5 (no upgrade of attribution), Rule 2 (Sophos silence is not a contradiction of Acronis).",
+      "changes": [
+        "attacks/marks-spencer-2025 attribution.notes: removed 'DragonForce ransomware is distinct from DragonForce Malaysia' sentence",
+        "actors/dragonforce attribution_note: replaced 'distinct from DragonForce Malaysia' and 'Sophos does not say Conti' text with Acronis statements (Conti v3 overlap; initial Malaysia association, evidence limited)"
+      ]
+    },
+    {
+      "id": "D064",
+      "subjects": [
+        "attacks/change-healthcare-2024",
+        "actors/ransomhub"
+      ],
+      "topic": "RansomHub and Change Healthcare",
+      "conflict": "RansomHub re-extortion link unconfirmed; shutdown 03/03/2025 (Sophos) vs 1 April 2025.",
+      "claims": [
+        {
+          "claim": "RansomHub posted samples of the Change Healthcare data and threatened to sell it unless paid ('we have the data and not ALPHV'); a link to the scammed ALPHV affiliate rests on RansomHub's and the affiliate's own statements and is unconfirmed.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "RansomHub publishes Change Healthcare stolen patient data",
+              "url": "https://techcrunch.com/2024/04/15/ransomhub-change-healthcare-stolen-patient-data",
+              "publisher": "TechCrunch"
+            }
+          ]
+        },
+        {
+          "claim": "RansomHub leak site: 'R.I.P 03/03/2025' message and went offline shortly after (Sophos); offline in late March, operations ceased at the start of April (Rapid7); ceased abruptly in early April (Check Point).",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "DragonForce targets rivals in a play for dominance",
+              "url": "https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance",
+              "publisher": "Sophos"
+            },
+            {
+              "title": "Q2 2025 ransomware trends analysis: boom and bust",
+              "url": "https://www.rapid7.com/blog/post/q2-2025-ransomware-trends-analysis-boom-and-bust/",
+              "publisher": "Rapid7"
+            },
+            {
+              "title": "The State of Ransomware Q2 2025",
+              "url": "https://research.checkpoint.com/2025/the-state-of-ransomware-q2-2025/",
+              "publisher": "Check Point Research"
+            }
+          ]
+        },
+        {
+          "claim": "CISA AA24-242A: RansomHub active since February 2024, formerly Cyclops and Knight; does not mention Change Healthcare.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "#StopRansomware: RansomHub Ransomware (AA24-242A)",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-242a",
+              "publisher": "CISA / FBI / MS-ISAC / HHS"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "RansomHub posted samples and demanded a second payment in April 2024; its leak site went offline between late March and early April 2025 (the 03/03/2025 'R.I.P.' message is a message, not a shutdown date). The affiliate link stays only as an open `disputed` line on the attack.",
+      "basis": "Rule 2: tier 2 vendors give a range, not one date (Sophos: R.I.P. message dated 3 Mar then offline; Rapid7: late March/start of April; Check Point: early April), so the range is shown. The affiliate link is genuinely unresolved and material, so the attack file keeps its disputed line (rule 6) but the visible notes no longer carry conflict text.",
+      "changes": [
+        "attacks/change-healthcare-2024 attribution.notes: replaced the unconfirmed-affiliate-link sentence with the sourced RansomHub claim and demand (disputed line kept)",
+        "actors/ransomhub summary: 'went dark in March or April 2025' -> 'leak site went offline between late March and early April 2025'",
+        "active.status_note: single consolidated statement, removed '1 April' vs 03/03 contrast",
+        "attribution_note: removed 'unconfirmed (our attack file)' sentence",
+        "sources: appended Check Point and Rapid7"
+      ]
+    },
+    {
+      "id": "D065",
+      "subjects": [
+        "actors/apt10"
+      ],
+      "topic": "APT10 activity end",
+      "conflict": "last_seen 2018, but MITRE lists later tooling (SodaMaster, HUI Loader).",
+      "claims": [
+        {
+          "claim": "A41APT campaign ran March 2019 to end of December 2020; Kaspersky assesses with high confidence APT10 is behind it",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "APT10: sophisticated multi-layered loader Ecipekac discovered in A41APT campaign",
+              "url": "https://securelist.com/apt10-sophisticated-multi-layered-loader-ecipekac-discovered-in-a41apt-campaign/101519/",
+              "publisher": "Kaspersky GReAT"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE lists SodaMaster (2021 Kaspersky report), HUI Loader (2022 Secureworks report), Pulse Secure and ZeroLogon (2020 Symantec) without dating menuPass use after 2020",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "menuPass, G0045",
+              "url": "https://attack.mitre.org/groups/G0045/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "last_seen 2020, backed by Kaspersky's dated high-confidence attribution; later reports are cited as tooling MITRE lists, not as dated activity.",
+      "basis": "Rule 1/rule 3: latest activity with a date in an opened source is Dec 2020; no opened source dates later APT10 activity.",
+      "changes": [
+        "actors/apt10 active.last_seen: 2018 -> 2020",
+        "actors/apt10 active.status_note rewritten around the A41APT dates",
+        "actors/apt10 sources: Kaspersky A41APT appended (index 4)"
+      ]
+    },
+    {
+      "id": "D066",
+      "subjects": [
+        "actors/violet-typhoon",
+        "actors/aquatic-panda"
+      ],
+      "topic": "Violet Typhoon and Aquatic Panda metadata",
+      "conflict": "\"Judgment Panda\" alias not on MITRE; Aquatic Panda nation-state vs state-affiliated, MITRE: suspected China-based.",
+      "claims": [
+        {
+          "claim": "MITRE G0128: ZIRCONIUM, aliases APT31 and Violet Typhoon only; active since at least 2017; 'Judgment Panda' not listed.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "APT31, Violet Typhoon (G0128)",
+              "url": "https://attack.mitre.org/groups/G0128/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        },
+        {
+          "claim": "Microsoft: Violet Typhoon activity group dedicated to espionage since 2015.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Disrupting active exploitation of on-premises SharePoint vulnerabilities",
+              "url": "https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/",
+              "publisher": "Microsoft"
+            }
+          ]
+        },
+        {
+          "claim": "Treasury: HSSD established Wuhan XRZ in 2010 as a front for cyber operations; APT31 works on behalf of HSSD. Neither Treasury nor UK page names 'Judgment Panda'.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "Treasury Sanctions Chinese Cyber Espionage Company and Individuals (APT31)",
+              "url": "https://home.treasury.gov/news/press-releases/jy2205",
+              "publisher": "US Treasury"
+            },
+            {
+              "title": "UK holds China state-affiliated organisations responsible",
+              "url": "https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity",
+              "publisher": "UK FCDO/NCSC"
+            }
+          ]
+        },
+        {
+          "claim": "Aquatic Panda: 'suspected China-based threat group' (MITRE); 'China-based targeted intrusion adversary', active since at least May 2020 (CrowdStrike); neither says nation-state/state-sponsored.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Aquatic Panda (G0143)",
+              "url": "https://attack.mitre.org/groups/G0143/",
+              "publisher": "MITRE ATT&CK"
+            },
+            {
+              "title": "OverWatch Exposes AQUATIC PANDA",
+              "url": "https://www.crowdstrike.com/blog/overwatch-exposes-aquatic-panda-in-possession-of-log-4-shell-exploit-tools/",
+              "publisher": "CrowdStrike"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Violet Typhoon: active since at least 2015 (Microsoft; MITRE's 2017 is a floor), front company dated 2010 (Treasury), aliases APT31/Zirconium only. Aquatic Panda: suspected China-based, not nation-state.",
+      "basis": "Rule 2/5: earlier floor 2015 stands (not contradicted by MITRE's 'at least 2017'); Aquatic Panda actor file already says suspected China-based. 'Judgment Panda' has no opened source (rule 3).",
+      "changes": [
+        "actors/violet-typhoon attribution_note: removed 'Sources disagree on first-seen year' sentence; now states Microsoft 2015 and Treasury's 2010 front-company date",
+        "No change to actors/aquatic-panda (already 'suspected China-based').",
+        "attacks/sharepoint-toolshell-2025 attribution.actors[violet-typhoon].aliases: removed unsupported 'Judgment Panda'",
+        "shared/actors aquatic-panda type: nation-state -> state-affiliated; attacks/log4shell-2021 attribution.actors[aquatic-panda].type kept state-affiliated (not upgraded to nation-state)"
+      ]
+    },
+    {
+      "id": "D067",
+      "subjects": [
+        "actors/volt-typhoon"
+      ],
+      "topic": "Volt Typhoon motive",
+      "conflict": "Attack file motive military/geopolitical/espionage vs CISA/Microsoft pre-positioning + espionage.",
+      "claims": [
+        {
+          "claim": "CISA/NSA/FBI assess with high confidence Volt Typhoon is pre-positioning on IT networks for disruptive or destructive attacks; targets and behaviour 'not consistent with traditional cyber espionage or intelligence gathering'.",
+          "tier": 1,
+          "sources": [
+            {
+              "title": "PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure (AA24-038A)",
+              "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+              "publisher": "CISA/NSA/FBI"
+            }
+          ]
+        },
+        {
+          "claim": "Microsoft: typically focuses on espionage and information gathering; moderate confidence it is developing capabilities to disrupt critical communications.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Volt Typhoon targets US critical infrastructure with living-off-the-land techniques",
+              "url": "https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/",
+              "publisher": "Microsoft"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Motive is pre-positioning for disruption; espionage is dropped as a listed motive.",
+      "basis": "Rule 1/5: CISA AA24-038A (Tier 1, high confidence) explicitly rejects the traditional-espionage reading; Microsoft (Tier 2) loses. Note the conflicting 'military/geopolitical/espionage' motive sits in attacks/volt-typhoon-2023, which was outside my subjects and was not edited.",
+      "changes": [
+        "actors/volt-typhoon motivation: removed 'espionage', leaving ['pre-positioning']"
+      ]
+    },
+    {
+      "id": "D068",
+      "subjects": [
+        "actors/moonlight-maze-actor",
+        "actors/turla"
+      ],
+      "topic": "Moonlight Maze dates and Turla link",
+      "conflict": "PBS: probing from March 1998; Kaspersky samples late 1996; Turla link called premature by researchers.",
+      "claims": [
+        {
+          "claim": "Campaign began in 1996 (samples compiled late 1996; visibility window 1998-1999); Turla link is a working hypothesis and a firm conclusion is premature.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Penquin's Moonlit Maze",
+              "url": "https://securelist.com/penquins-moonlit-maze/77883/",
+              "publisher": "Kaspersky"
+            },
+            {
+              "title": "The hunt for the dawn of APTs",
+              "url": "https://www.kaspersky.com/about/press-releases/the-hunt-for-the-dawn-of-apts-a-20-year-old-attack-that-remains-relevant",
+              "publisher": "Kaspersky"
+            }
+          ]
+        },
+        {
+          "claim": "Moonlight Maze probing had begun in March 1998 (when US officials discovered it); sponsor unknown, Russia denies; no Turla mention.",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Cyber War! Warnings: Moonlight Maze",
+              "url": "https://www.pbs.org/wgbh/pages/frontline/shows/cyberwar/warnings/",
+              "publisher": "PBS Frontline"
+            }
+          ]
+        },
+        {
+          "claim": "MITRE G0010 lists Penquin as Turla software but does not mention Moonlight Maze.",
+          "tier": 2,
+          "sources": [
+            {
+              "title": "Turla, G0010",
+              "url": "https://attack.mitre.org/groups/G0010/",
+              "publisher": "MITRE ATT&CK"
+            }
+          ]
+        }
+      ],
+      "status": "resolved",
+      "consensus": "Intrusions from about 1996 (Kaspersky), discovered 1998; Turla link shown only as a working hypothesis the researchers call premature to conclude.",
+      "basis": "Rule 1: Tier 2 Kaspersky (direct analysis of samples) outranks Tier 3 PBS on start date; PBS's March 1998 is the discovery/probing observed by officials, not a contradiction of an earlier start. The files already carry this wording, so no change was needed.",
+      "changes": [
+        "No edits: actors/moonlight-maze-actor (first_seen 1996, hypothesis wording) and actors/turla already carry only the consensus."
+      ]
+    },
+    {
+      "id": "D069",
+      "subjects": [
+        "attacks/blaster-2003"
+      ],
+      "topic": "Blaster infection count",
+      "conflict": "impact.effects showed 'at least 8 million (possibly >16 million)' from Microsoft cleanup-tool/Windows Update data 'versus ~500,000 estimated from scan probes in August 2003'.",
+      "claims": [
+        {
+          "claim": "At least 8 million PCs infected, possibly over 16 million (Microsoft cleanup-tool and Windows Update data, April 2004).",
+          "tier": 3,
+          "sources": [
+            {
+              "title": "Blaster hits 8m PCs (Microsoft data)",
+              "url": "https://www.theregister.com/2004/04/05/blaster_hits_8m_pcs/",
+              "publisher": "The Register"
+            }
+          ]
+        },
+        {
+          "claim": "About 500,000 infected hosts, estimated from scan probes in August 2003.",
+          "tier": 2,
+          "sources": []
+        }
+      ],
+      "status": "resolved",
+      "consensus": "At least 8 million (possibly more than 16 million) PCs infected, per Microsoft's cleanup-tool and Windows Update data.",
+      "basis": "Rule 2: Microsoft's later count from its own removal-tool telemetry supersedes the early scan-probe estimate, which could only see actively scanning hosts.",
+      "changes": [
+        "attacks/blaster-2003 impact.effects[0]: dropped the 'versus ~500,000' comparison"
+      ]
+    }
+  ]
+}

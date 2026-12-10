@@ -5,7 +5,7 @@
     "HSE cyber attack",
     "Conti HSE attack"
   ],
-  "summary": "On 14 May 2021 Conti ransomware was detonated across Ireland's national Health Service Executive after an intrusion that began on 18 March 2021 when a staff member opened a malicious Excel attachment. The HSE shut down all of its IT systems nationwide, forcing hospitals back to paper for weeks, cancelling appointments and delaying diagnostics; about 700 GB of data was stolen. Conti later handed over a decryptor for free but still threatened to leak data.",
+  "summary": "On 14 May 2021 Conti ransomware was detonated across Ireland's national Health Service Executive after an intrusion that began on 18 March 2021 when a staff member opened a malicious Excel attachment. The HSE shut down all of its IT systems nationwide, forcing hospitals back to paper for weeks, cancelling appointments and delaying diagnostics; Conti later shared samples of HSE and hospital data, and some of it was published. Conti handed over a decryptor for free but still threatened to leak data.",
   "why_it_matters": "The largest known cyberattack on a national health service, it demonstrated that ransomware can paralyse an entire country's healthcare system, and its frank independent post-incident review (PwC) became a widely used case study on missed warnings and a 'frail' IT estate.",
   "dates": {
     "start": "2021-03-18",
@@ -63,7 +63,7 @@
         "name": "Health Service Executive (HSE)",
         "country": "IE",
         "sector": "healthcare",
-        "impact": "Around 80% of IT environment encrypted; all national and local systems shut down; ~700 GB exfiltrated."
+        "impact": "Around 80% of IT environment encrypted; all national and local systems shut down; Conti shared samples of HSE and hospital data and some data was published."
       },
       {
         "name": "Department of Health (Ireland)",
@@ -96,7 +96,7 @@
     ],
     "payload_effect": [
       "Conti ransomware executed 14 May 2021",
-      "Data exfiltration (~700 GB) and leak threat"
+      "Data-leak threat: samples shared and some data published"
     ],
     "mitre_techniques": [
       "T1566.001",
@@ -149,7 +149,7 @@
     "effects": [
       "Hospitals and community services reverted to pen and paper for weeks",
       "Outpatient, radiology and maternity appointments cancelled nationwide; radiotherapy disrupted",
-      "Personal and medical data of patients and staff stolen; some later published",
+      "Personal and medical data of patients and staff exposed to the attacker; some later published",
       "HSE notified data subjects and faced class-action style data-protection claims",
       "Independent PwC review made major recommendations and found the HSE had a 'frail' IT estate"
     ]
@@ -429,7 +429,7 @@
     "gaps": [
       "Exact number of patients whose data was published",
       "Patient-harm outcomes not systematically studied",
-      "PwC redacted the CVSS-10 exploit used against Hospitals A and B and the Outlook-harvesting malware family; the report found no conclusive evidence of exfiltration despite Conti's ~700 GB claim"
+      "PwC redacted the CVSS-10 exploit used against Hospitals A and B and the Outlook-harvesting malware family"
     ],
     "last_reviewed": "2026-11-30"
   }

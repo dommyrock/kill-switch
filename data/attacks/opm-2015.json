@@ -6,7 +6,7 @@
     "OPM data breach",
     "SF-86 breach"
   ],
-  "summary": "Between 2013 and 2015, hackers widely attributed to China stole highly sensitive records from the US Office of Personnel Management: personnel files of about 4.2 million current and former federal employees and the background-investigation records of about 21.5 million people (22.1 million unique individuals in total), including every SF-86 security-clearance questionnaire filed since 2000 and roughly 5.6 million fingerprint records. The attackers first stole network manuals in 2013-2014 (actor 'X1'), then used credentials of a background-check contractor (KeyPoint) to enter and deploy PlugX/Hikit-family malware (actor 'X2'), exfiltrating data before OPM detected the intrusion in April 2015.",
+  "summary": "Between 2013 and 2015, hackers widely attributed to China stole highly sensitive records from the US Office of Personnel Management: personnel files of about 4.2 million current and former federal employees and the background-investigation records of about 21.5 million people (22.1 million unique individuals in total), including every SF-86 security-clearance questionnaire filed since 2000 and roughly 5.6 million fingerprint records. The attackers first stole network manuals in 2013-2014 (actor 'X1'), then used credentials of a background-check contractor (KeyPoint) to enter and deploy PlugX and Sakula malware (actor 'X2'), exfiltrating data before OPM detected the intrusion in April 2015.",
   "why_it_matters": "Probably the most damaging counterintelligence breach in US government history: it gave a foreign intelligence service the detailed life histories, contacts, vulnerabilities and fingerprints of millions of cleared personnel, including covert officers, data that cannot be changed. It led to the OPM director's resignation, a 30-day federal 'Cybersecurity Sprint', creation of the National Background Investigations Bureau and was a backdrop to the 2015 US-China cyber agreement.",
   "dates": {
     "start": "2013-11",
@@ -27,7 +27,7 @@
         "name": "PRC state-sponsored actors ('X1' and 'X2' in House report)",
         "aliases": [
           "Deep Panda / APT19 (vendor association)",
-          "Sakula/Hikit users",
+          "Sakula users",
           "MSS-linked (press reporting)"
         ],
         "type": "nation-state",
@@ -104,7 +104,7 @@
       "Lateral movement to the background investigation (PIPS/EPIC) systems and to the Interior Department-hosted personnel database"
     ],
     "persistence": [
-      "PlugX malware and Hikit-family rootkit; spoofed domains such as opm-security.org"
+      "PlugX and Sakula malware; spoofed domains such as opm-security.org"
     ],
     "payload_effect": [
       "Exfiltration of SF-86 forms, adjudication records, personnel files and fingerprint data"
@@ -130,13 +130,6 @@
         "mitre_software": "S0013"
       },
       {
-        "id": "hikit",
-        "name": "Hikit",
-        "kind": "rootkit",
-        "role": "Rootkit/backdoor on OPM servers (House report)",
-        "mitre_software": "S0009"
-      },
-      {
         "id": "sakula",
         "name": "Sakula",
         "kind": "rat-backdoor",
@@ -150,7 +143,7 @@
         "name": "Remote access to the internal network without multi-factor authentication"
       }
     ],
-    "infrastructure_notes": "OPM detected the intrusion after noticing SSL traffic to opmsecurity.org, a domain spoofing the agency. The House report concluded OPM lacked multi-factor authentication for remote access and had ignored repeated Inspector General warnings."
+    "infrastructure_notes": "OPM detected the intrusion after noticing SSL traffic to opm-security.org, a domain spoofing the agency. The House report concluded OPM lacked multi-factor authentication for remote access and had ignored repeated Inspector General warnings."
   },
   "impact": {
     "economic_loss_usd": {
@@ -208,16 +201,20 @@
       "event": "Actor 'X2' logs in with KeyPoint contractor credentials and installs malware."
     },
     {
+      "date": "2014-07",
+      "event": "Background investigation records (SF-86 files) exfiltrated (Jul-Aug 2014)."
+    },
+    {
       "date": "2014-12",
       "event": "Personnel records exfiltrated from Interior-hosted database."
     },
     {
       "date": "2015-03",
-      "event": "Background investigation records exfiltrated."
+      "event": "Fingerprint records begin to be exfiltrated."
     },
     {
       "date": "2015-04-15",
-      "event": "OPM detects suspicious traffic to opmsecurity.org."
+      "event": "OPM detects suspicious traffic to opm-security.org."
     },
     {
       "date": "2015-06-04",
@@ -336,13 +333,11 @@
   "data_quality": {
     "confidence": "medium",
     "gaps": [
-      "House report PDF is image-based; detailed findings (X1/X2, KeyPoint, Hikit) are from prior knowledge of the report and were not text-verified in this review",
+      "House report PDF is image-based; detailed findings (X1/X2, KeyPoint) are from prior knowledge of the report and were not text-verified in this review",
       "Fingerprint revision (5.6M) and Yu Pingan arrest not verified against a primary source here",
       "No authoritative total cost",
       "Attack chain: the House report PDF is image-only; its findings were read through KrebsOnSecurity's summary, CSO Online and the June 2015 hearing transcript (only the first ~100k characters)",
-      "Attack chain: Hikit appears in the existing tooling but no source read confirms its use at OPM; it is not used in any stage",
-      "Attack chain: how the KeyPoint credential was stolen, and how X1 first got in, are unknown; Active Directory escalation and PlugX/Sakula placement are single-source (CSO)",
-      "Existing timeline puts background-investigation theft in 2015-03; the House report (via Krebs) says Jul-Aug 2014 (fingerprints Mar 2015) - existing fields not changed"
+      "Attack chain: how the KeyPoint credential was stolen, and how X1 first got in, are unknown; Active Directory escalation and PlugX/Sakula placement are single-source (CSO)"
     ],
     "last_reviewed": "2026-11-30"
   },
@@ -394,7 +389,7 @@
         "seq": 3,
         "tactic": "execution",
         "title": "PlugX and Sakula on OPM servers",
-        "description": "X2 installed PlugX on several OPM servers including the administrative jump server used to log in to other servers, and the Sakula RAT at about the same time; malware was also placed on a KeyPoint web server on 2014-06-05. An OPM researcher later found the beacon coming from mcutil.dll, which cloaked PlugX. The House report's mention of Hikit was not confirmed in the text sources read.",
+        "description": "X2 installed PlugX on several OPM servers including the administrative jump server used to log in to other servers, and the Sakula RAT at about the same time; malware was also placed on a KeyPoint web server on 2014-06-05. An OPM researcher later found the beacon coming from mcutil.dll, which cloaked PlugX.",
         "techniques": [
           "T1219",
           "T1574.002"
@@ -467,7 +462,7 @@
         "seq": 7,
         "tactic": "exfiltration",
         "title": "Background-investigation files stolen",
-        "description": "In Jul-Aug 2014 security-clearance background investigation files (SF-86 forms) were exfiltrated; per the House report this is when the 21.5M-person theft occurred, not Mar 2015.",
+        "description": "In Jul-Aug 2014 security-clearance background investigation files (SF-86 forms) were exfiltrated; per the House report this is when the 21.5M-person theft occurred.",
         "techniques": [
           "T1005",
           "T1041"

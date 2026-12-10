@@ -3,10 +3,9 @@
   "name": "Transnet ports ransomware attack",
   "aliases": [
     "Transnet cyberattack",
-    "Transnet Port Terminals attack",
-    "Death Kitty Transnet"
+    "Transnet Port Terminals attack"
   ],
-  "summary": "On 22 July 2021 ransomware disrupted IT systems of Transnet, South Africa's state-owned port, rail and pipeline operator, forcing its container terminals in Durban, Cape Town, Ngqura and Port Elizabeth to revert to manual, paper-based processes. Transnet declared force majeure at its container terminals — the first such declaration at South African ports due to a cyberattack — until systems were restored and the declaration lifted on 2 August 2021. The ransomware was identified by researchers as Death Kitty / HelloKitty.",
+  "summary": "On 22 July 2021 ransomware disrupted IT systems of Transnet, South Africa's state-owned port, rail and pipeline operator, forcing its container terminals in Durban, Cape Town, Ngqura and Port Elizabeth to revert to manual, paper-based processes. Transnet declared force majeure at its container terminals — the first such declaration at South African ports due to a cyberattack — until systems were restored and the declaration lifted on 2 August 2021. The ransomware was identified by researchers as the Hello Kitty ransomware family (also called FiveHands).",
   "why_it_matters": "A rare ransomware attack on a developing country's national port system, coming days after deadly civil unrest in KwaZulu-Natal, it showed how a single IT compromise can freeze the main trade gateway of an entire regional economy.",
   "dates": {
     "start": "2021-07-22",
@@ -22,23 +21,23 @@
     "actors": [
       {
         "id": "hellokitty",
-        "name": "HelloKitty / Death Kitty ransomware operators",
+        "name": "HelloKitty / FiveHands ransomware operators",
         "aliases": [
-          "Death Kitty",
-          "FiveHands (related)"
+          "Hello Kitty",
+          "FiveHands"
         ],
         "type": "criminal"
       }
     ],
     "confidence": "low",
     "attributed_by": [
-      "Bloomberg-cited researchers",
+      "Researchers cited by TechCentral",
       "CrowdStrike (comment on likely Eastern European origin)"
     ],
     "motive": [
       "financial"
     ],
-    "notes": "Transnet never publicly confirmed the ransomware family. A ransom note seen by Bloomberg pointed to Death Kitty; CrowdStrike's Adam Meyers said the operators were likely Eastern European or Russian. No government attribution."
+    "notes": "Transnet never publicly confirmed the ransomware family. Experts cited by TechCentral tied the ransom note to the strains known as Hello Kitty and Five Hands; CrowdStrike's Adam Meyers said the operators were likely Eastern European or Russian. No government attribution."
   },
   "geography": {
     "origin_countries": [],
@@ -89,16 +88,16 @@
     "malware": [
       {
         "id": "hellokitty",
-        "name": "HelloKitty / Death Kitty ransomware",
+        "name": "HelloKitty / FiveHands ransomware",
         "kind": "ransomware",
-        "role": "Encryption payload (per ransom note reported by Bloomberg)"
+        "role": "Encryption payload (per ransom note, as reported by TechCentral)"
       }
     ],
     "vulnerabilities": [],
-    "infrastructure_notes": "Transnet did not disclose technical details; the ransomware identification rests on a ransom note reported by Bloomberg."
+    "infrastructure_notes": "Transnet did not disclose technical details; the ransomware identification rests on a ransom note, as reported by TechCentral."
   },
   "attack_chain": {
-    "summary": "Little technical detail was published. On 22 July 2021 ransomware, identified from its ransom note as the Death Kitty / HelloKitty family, encrypted Transnet systems, and the note pointed victims to a dark-web chat portal to negotiate. The disruption hit the Navis container terminal operating system, so container terminals at Durban, Cape Town, Ngqura and Port Elizabeth fell back to manual, paper-based processing and Transnet declared force majeure until the automated terminal system was reinstated. Initial access, lateral movement and any data theft are unknown.",
+    "summary": "Little technical detail was published. On 22 July 2021 ransomware, identified from its ransom note as the Hello Kitty (FiveHands) family, encrypted Transnet systems, and the note pointed victims to a dark-web chat portal to negotiate. The disruption hit the Navis container terminal operating system, so container terminals at Durban, Cape Town, Ngqura and Port Elizabeth fell back to manual, paper-based processing and Transnet declared force majeure until the automated terminal system was reinstated. Initial access, lateral movement and any data theft are unknown.",
     "stages": [
       {
         "seq": 1,
@@ -116,7 +115,7 @@
         "seq": 2,
         "tactic": "impact",
         "title": "Ransomware encrypts Transnet systems",
-        "description": "On 22 July 2021 files were encrypted; the ransom note claimed '1TB of personal data, financial reports and other documents' were encrypted and sent victims to a dark-web chat portal to negotiate. Researchers linked the note to Death Kitty / Hello Kitty / Five Hands. Whether data was also stolen for leak extortion was not reported.",
+        "description": "On 22 July 2021 files were encrypted; the ransom note claimed '1TB of personal data, financial reports and other documents' were encrypted and sent victims to a dark-web chat portal to negotiate. Researchers linked the note to the Hello Kitty / Five Hands strains. Whether data was also stolen for leak extortion was not reported.",
         "techniques": [
           "T1486"
         ],
@@ -247,7 +246,7 @@
     "Occurred within two weeks of the July 2021 unrest that also blocked logistics routes around Durban."
   ],
   "disputed": [
-    "Ransomware family (Death Kitty/HelloKitty) was never confirmed by Transnet.",
+    "Ransomware family (HelloKitty/FiveHands) was never confirmed by Transnet.",
     "Exact date force majeure was declared versus its effective date varies across reports."
   ],
   "sources": [

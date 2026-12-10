@@ -5,7 +5,7 @@
     "first_seen": "2009",
     "last_seen": "ongoing",
     "status": "active",
-    "status_note": "Funds the regime through theft; FBI attributed the Bybit theft (Feb 2025) to TraderTraitor."
+    "status_note": "Funds the regime through theft; FBI attributed the Bybit theft (Feb 2025) and the Binance theft (Oct 2026) to TraderTraitor."
   },
   "motivation": [
     "financial",
@@ -84,10 +84,11 @@
     {
       "technique": "T1657",
       "name": "Financial theft via stolen keys and fraud",
-      "note": "Steals private keys or abuses signing flows to push fraudulent blockchain transactions; FBI says Bybit (~US$1.5B, Feb 2025) was TraderTraitor and urges blocking its laundering addresses.",
+      "note": "Steals private keys or abuses signing flows to push fraudulent blockchain transactions; FBI says Bybit (~US$1.5B, Feb 2025) and Binance (Oct 2026) were TraderTraitor and urges blocking its laundering addresses.",
       "source_refs": [
         3,
-        4
+        4,
+        7
       ]
     }
   ],
@@ -202,6 +203,13 @@
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-207a",
       "type": "government",
       "date": "2024-07-25"
+    },
+    {
+      "title": "FBI blames TraderTraitor for Binance hack",
+      "publisher": "The Record",
+      "url": "https://therecord.media/fbi-blames-tradertraitor-for-binance-hack",
+      "type": "journalism",
+      "date": "2026-11-02"
     }
   ]
 }

@@ -23,7 +23,7 @@
     "actors": [
       {
         "id": "sandworm",
-        "name": "Russian military intelligence (GRU); AcidRain overlaps with Sandworm/VPNFilter tooling",
+        "name": "Russia; AcidRain wiper linked to Sandworm (GRU) by technical analysis",
         "aliases": [
           "GRU"
         ],
@@ -40,12 +40,13 @@
       "US State Department",
       "Canada",
       "Australia",
-      "SentinelLabs (technical overlap, reported via BleepingComputer)"
+      "SentinelLabs (technical overlap, reported via BleepingComputer)",
+      "MITRE / Virus Bulletin 2024 (technical link of AcidRain to Sandworm)"
     ],
     "motive": [
       "military"
     ],
-    "notes": "On 10 May 2022 the UK said Russian military intelligence was 'almost certainly' responsible and the EU and US attributed it to Russia. Governments did not name the GRU unit publicly. SentinelLabs reported AcidRain shares wiping IOCTLs and code similarities with the VPNFilter 'dstr' wiper module, which the US tied to Sandworm/APT28-linked GRU operators; the actor id here reflects that technical link and should be read as GRU-level attribution."
+    "notes": "On 10 May 2022 the UK NCSC assessed it was 'almost certain' that Russia was responsible, and the EU and US also attributed it to Russia; Estonia attributed it to the GRU, and no government statement named a unit. SentinelLabs reported AcidRain shares wiping IOCTLs and code similarities with the VPNFilter 'dstr' wiper module, which the US tied to Sandworm/APT28-linked GRU operators; a 2024 Virus Bulletin analysis by MITRE's Joe Slowik concludes AcidRain 'appears' to be Sandworm's responsibility. The actor id here reflects that technical link."
   },
   "geography": {
     "origin_countries": [

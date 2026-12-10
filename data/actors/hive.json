@@ -119,7 +119,7 @@
     "Cobalt Strike",
     "HiveLeaks"
   ],
-  "attribution_note": "Government-confirmed (CISA/FBI/HHS AA22-321A; DOJ takedown). The Costa Rica CCSS attack was claimed by Hive; links between Hive and ex-Conti members come from press and our attack file, not from the sources opened here.",
+  "attribution_note": "Government-confirmed (CISA/FBI/HHS AA22-321A; DOJ takedown). The Costa Rica CCSS attack was claimed by Hive; AdvIntel, via KrebsOnSecurity, named Hive among the Conti-loyal groups Conti's leaders were dispersing to; Hive later said it was not affiliated with Conti, and the CISA advisory does not mention Conti.",
   "sources": [
     {
       "title": "#StopRansomware: Hive Ransomware (AA22-321A)",
@@ -141,6 +141,13 @@
       "url": "https://www.bitdefender.com/en-gb/blog/businessinsights/hive-ransomwares-offspring-hunters-international-takes-the-stage",
       "type": "vendor-report",
       "date": "2023-11"
+    },
+    {
+      "title": "Costa Rica May Be Pawn in Conti Ransomware Group's Bid to Rebrand, Evade Sanctions",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2022/05/costa-rica-may-be-pawn-in-conti-ransomware-groups-bid-to-rebrand-evade-sanctions/",
+      "type": "journalism",
+      "date": "2022-05-31"
     }
   ]
 }

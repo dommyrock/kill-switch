@@ -10,7 +10,7 @@
     "DoubleZero",
     "2022 Ukraine wiper wave"
   ],
-  "summary": "Before and during Russia's full-scale invasion of Ukraine, Russian military intelligence units unleashed an unprecedented series of destructive wipers against Ukrainian government, financial, energy, IT and logistics organisations. WhisperGate (13-14 January 2022, fake ransomware with defacements of ~70 government websites) was followed by HermeticWiper on 23 February, IsaacWiper on 24 February, CaddyWiper from 14 March and further families (DoubleZero, AwfulShred, Prestige, RansomBoggs) through 2022. Most families shared no code, suggesting multiple teams and rapid tool turnover.",
+  "summary": "Before and during Russia's full-scale invasion of Ukraine, Russian military intelligence units unleashed an unprecedented series of destructive wipers against Ukrainian government, financial, energy, IT and logistics organisations. WhisperGate (13-14 January 2022, fake ransomware, with about 70 government websites affected and defaced) was followed by HermeticWiper on 23 February, IsaacWiper on 24 February, CaddyWiper from 14 March and further families (DoubleZero, AwfulShred, Prestige, RansomBoggs) through 2022. Most families shared no code, suggesting multiple teams and rapid tool turnover.",
   "why_it_matters": "The first time destructive cyber operations were used at scale in direct support of a conventional invasion. More distinct wiper families were deployed in Ukraine in 2022 than had been seen worldwide in prior years, yet strategic effect was limited by Ukrainian defences and Western private-sector support — reshaping assumptions about 'cyber war'.",
   "dates": {
     "start": "2022-01-13",
@@ -279,7 +279,7 @@
     "physical_damage": false,
     "casualties": "None directly attributed.",
     "effects": [
-      "Defacement of ~70 Ukrainian government websites and wiping of government and IT-provider systems in January 2022",
+      "About 70 Ukrainian government websites affected and defaced, and wiping of government and IT-provider systems in January 2022",
       "Hundreds of machines in Ukraine (and a few in Latvia and Lithuania) wiped on the eve of the invasion",
       "Microsoft reported nearly 40 destructive attacks on hundreds of systems at Ukrainian organisations from 23 Feb to early April 2022",
       "Wipers paired with kinetic strikes against the same sectors in some cases (Microsoft)"
@@ -316,7 +316,7 @@
     },
     {
       "date": "2022-01-14",
-      "event": "~70 Ukrainian government websites defaced."
+      "event": "About 70 Ukrainian government websites affected and defaced."
     },
     {
       "date": "2022-01-15",
@@ -483,6 +483,26 @@
       "supports": [
         "response.indictments"
       ]
+    },
+    {
+      "title": "Russian military cyber actors target US and global critical infrastructure (AA24-249A)",
+      "publisher": "CISA, FBI, NSA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a",
+      "type": "government",
+      "date": "2024-09-05",
+      "supports": [
+        "attribution"
+      ]
+    },
+    {
+      "title": "Cyberattack in Ukraine targets government websites",
+      "publisher": "PBS NewsHour (AP)",
+      "url": "https://www.pbs.org/newshour/world/cyberattack-in-ukraine-targets-government-websites",
+      "type": "journalism",
+      "supports": [
+        "summary",
+        "impact.effects"
+      ]
     }
   ],
   "data_quality": {
@@ -491,7 +511,6 @@
       "Victim counts per wiper family largely unpublished",
       "Economic impact unknown",
       "Initial access for WhisperGate, HermeticWiper, IsaacWiper and CaddyWiper is not described in the sources read",
-      "ESET attributes most operations to Sandworm; the file's DOJ attribution of WhisperGate to GRU Unit 29155 differs by unit, and the DOJ pages and Microsoft Cadet Blizzard post were not re-read for this chain",
       "Industroyer2 internals are not covered in the cited sources"
     ],
     "last_reviewed": "2026-11-30"

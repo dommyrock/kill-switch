@@ -3,9 +3,9 @@
   "summary": "APT10 (menuPass, Stone Panda) is a Chinese espionage group that US prosecutors link to the MSS Tianjin State Security Bureau through the front company Huaying Haitai. It is best known for Operation Cloud Hopper: breaching managed IT service providers to reach their clients in many countries.",
   "active": {
     "first_seen": "2006",
-    "last_seen": "2018",
+    "last_seen": "2020",
     "status": "unknown",
-    "status_note": "Two members indicted in December 2018; MITRE lists later tooling (SodaMaster, HUI Loader) and Pulse Secure use, so activity under other names is possible."
+    "status_note": "Two members indicted in December 2018. Kaspersky assessed with high confidence that APT10 ran the A41APT campaign against Japanese companies from March 2019 to the end of December 2020; MITRE also lists SodaMaster, HUI Loader, Pulse Secure and ZeroLogon use."
   },
   "motivation": [
     "espionage"
@@ -145,6 +145,13 @@
       "url": "https://www.techtarget.com/searchsecurity/news/252454897/DOJ-indicts-two-Chinese-nationals-for-APT10-group-cyberattacks",
       "type": "journalism",
       "date": "2018-12"
+    },
+    {
+      "title": "APT10: sophisticated multi-layered loader Ecipekac discovered in A41APT campaign",
+      "publisher": "Kaspersky GReAT",
+      "url": "https://securelist.com/apt10-sophisticated-multi-layered-loader-ecipekac-discovered-in-a41apt-campaign/101519/",
+      "type": "vendor-report",
+      "date": "2021-03-30"
     }
   ]
 }

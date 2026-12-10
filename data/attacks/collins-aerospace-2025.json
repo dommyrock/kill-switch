@@ -326,14 +326,14 @@
       "End date (29 Sept) reflects Brussels' replacement rollout; full MUSE restoration date not confirmed.",
       "Everest claim date (17 Oct 2025) taken from search-result snippet of aviation press, not the leak site.",
       "Outcome of the NCA investigation unknown as of review.",
-      "Everest's access date, data volumes and negotiation timeline are attacker claims; sources disagree on volume (50+ GB per heise vs 9 GB SQL dump / 1.5M records per Hudson Rock).",
-      "Hudson Rock's two-attack reading is a vendor interpretation; heise says it is unresolved whether it was one handled-poorly incident or two. Hudson Rock's FTP usernames are not reproduced here.",
+      "Everest's access date, data volumes and negotiation timeline are attacker claims; no authority has confirmed them.",
+      "Whether the extortion and the ransomware shutdown were one incident or two is not established by any authority. Hudson Rock's FTP usernames are not reproduced here.",
       "Whether any MUSE ransomware operator used the 2022 credentials is not established."
     ],
     "last_reviewed": "2026-11-30"
   },
   "attack_chain": {
-    "summary": "Public information describes two overlapping events. Hudson Rock traced default-style FTP credentials for ftp.arinc.com to a February 2022 RedLine infostealer infection on a Collins employee's PC; the credentials were never rotated, and Everest says it used them around 10 September 2025 to take data (50+ GB per Everest/heise; Hudson Rock lists a 9 GB SQL dump, ~1.5 million passenger records and 3,637 employee records). Separately, ransomware hit the MUSE passenger-processing environment on 19 September, knocking out check-in at Heathrow, Brussels, Berlin and Dublin. Hudson Rock argues these were different actors; the ransomware's entry path is unknown and the strain (HardBit) is unconfirmed.",
+    "summary": "Public information describes a data-theft claim and a ransomware shutdown that overlapped. Hudson Rock traced default-style FTP credentials for ftp.arinc.com to a February 2022 RedLine infostealer infection on a Collins employee's PC; the credentials were never rotated, and Everest says it used them around 10 September 2025 to take data (Everest claims more than 50 GB, including a 9 GB SQL dump, ~1.5 million passenger records and 3,637 employee records; none of this is confirmed). Separately, ransomware hit the MUSE passenger-processing environment on 19 September, knocking out check-in at Heathrow, Brussels, Berlin and Dublin. no authority has said whether one actor was behind both; the ransomware's entry path is unknown and the strain (HardBit) is unconfirmed.",
     "stages": [
       {
         "seq": 1,
@@ -383,7 +383,7 @@
         "seq": 3,
         "tactic": "exfiltration",
         "title": "Data from FTP server claimed stolen",
-        "description": "Everest claims 50+ GB (heise) / about 1.5 million passenger records, a 9 GB SQL dump, 3,637 employee records and audit logs (Hudson Rock). Dublin Airport Authority confirmed August boarding-pass data was compromised. Everest contacted RTX on 15 Sept and negotiations reportedly broke off 18-24 Sept.",
+        "description": "Everest claims more than 50 GB, including about 1.5 million passenger records, a 9 GB SQL dump, 3,637 employee records and audit logs; none of this is confirmed by Collins or RTX. Dublin Airport Authority confirmed August boarding-pass data was compromised. Everest contacted RTX on 15 Sept and negotiations reportedly broke off 18-24 Sept.",
         "techniques": [
           "T1048",
           "T1567"
@@ -400,7 +400,7 @@
         "seq": 4,
         "tactic": "initial-access",
         "title": "MUSE environment access by the ransomware operator",
-        "description": "How the operator reached MUSE systems is not public. Acronis lists possibilities (direct compromise or third-party supply chain) without evidence; Hudson Rock thinks it was a different actor from Everest and found no encryption tied to Everest. RTX says MUSE airport systems operate outside the RTX enterprise network.",
+        "description": "How the operator reached MUSE systems is not public. Acronis lists possibilities (direct compromise or third-party supply chain) without evidence; Hudson Rock found no encryption tied to Everest, which says it does not use ransomware. RTX says MUSE airport systems operate outside the RTX enterprise network.",
         "layer": "enterprise-application",
         "when": "before 2025-09-19",
         "confidence": "assessed",

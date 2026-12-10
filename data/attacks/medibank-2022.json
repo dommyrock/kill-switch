@@ -5,7 +5,7 @@
     "Medibank hack",
     "Medibank cybercrime event"
   ],
-  "summary": "In October 2022 a REvil-linked Russian criminal used credentials stolen from a third-party IT contractor to log into Medibank's VPN, which lacked multi-factor authentication, and exfiltrated about 520 GB of data on 9.7 million current and former customers of Australia's largest private health insurer, including health claims data for ~480,000 people. Medibank refused a ransom demand of about US$10M ($1 per customer), and the attackers published the data, including records related to abortions, mental health and drug treatment, on a dark-web leak site.",
+  "summary": "Between August and October 2022 Russian criminals believed linked to REvil used credentials stolen from a third-party IT contractor to log into Medibank's VPN, which lacked multi-factor authentication, and exfiltrated about 520 GB of data on 9.7 million current and former customers of Australia's largest private health insurer, including health claims data for ~480,000 people. Medibank refused a ransom demand of about US$10M ($1 per customer), and the attackers published the data, including records related to abortions, mental health and drug treatment, on a dark-web leak site.",
   "why_it_matters": "Exposure of sensitive health records of over a third of Australia's population. It triggered Australia's first use of its autonomous cyber sanctions framework (against Aleksandr Ermakov, jointly with the US and UK), a major privacy-law penalty overhaul and Federal Court civil-penalty proceedings by the privacy regulator.",
   "dates": {
     "start": "2022-08-07",
@@ -34,8 +34,7 @@
         "name": "Aleksandr Gennadievich Ermakov",
         "aliases": [
           "blade_runner",
-          "GustaveDore",
-          "JimJones"
+          "GustaveDore"
         ],
         "type": "individual",
         "sponsor_country": "RU"
@@ -129,7 +128,7 @@
     "infrastructure_notes": "Data was published on a leak site ('Extortion Gang' blog) linked to former REvil infrastructure; the gang asked $10M, later offered at $9.7M, i.e. $1 per affected customer."
   },
   "attack_chain": {
-    "summary": "Per the OAIC's allegations as reported by BleepingComputer and The Record, a Medibank IT service-desk contractor saved his Medibank credentials, including an admin account, in a personal browser profile on his work computer, which synced them to his home computer. Information-stealing malware on that home machine harvested them around 7 August 2022; on 12 August the actor used them against Medibank's Exchange server and then the Palo Alto GlobalProtect VPN, which required no MFA. The admin account reached most systems; EDR alerts on 24-25 August were not triaged, and from 25 August to 13 October about 520 GB was exfiltrated from the MARS database and MPLFiler. The data was then used for extortion and published on a dark-web leak site; the US sanctioned Aleksandr Ermakov for the intrusion, exfiltration and release.",
+    "summary": "Per the OAIC's allegations as reported by BleepingComputer and The Record, a Medibank IT service-desk contractor saved his Medibank credentials, including an admin account, in a personal browser profile on his work computer, which synced them to his home computer. Information-stealing malware on that home machine harvested them around 7 August 2022; the actor then tried them against Medibank's Exchange server and logged into the Palo Alto GlobalProtect VPN, which required no MFA. The admin account reached most systems; EDR alerts in late August were not triaged, and over roughly six weeks until the intrusion was uncovered in October about 520 GB was exfiltrated from the MARS database and MPLFiler. The data was then used for extortion and published on a dark-web leak site; the US sanctioned Aleksandr Ermakov for the intrusion, exfiltration and release.",
     "stages": [
       {
         "seq": 1,
@@ -171,7 +170,7 @@
         "seq": 3,
         "tactic": "initial-access",
         "title": "Stolen credentials used on Exchange then GlobalProtect VPN",
-        "description": "On 12 Aug 2022 the actor authenticated to Medibank's Microsoft Exchange server and then logged into the Palo Alto GlobalProtect VPN. The VPN accepted a device certificate or just a username and password; no MFA was enforced, so valid stolen credentials were sufficient.",
+        "description": "In August 2022 the actor tried the credentials on Medibank's Microsoft Exchange server and then logged into the Palo Alto GlobalProtect VPN. The VPN accepted a device certificate or just a username and password; no MFA was enforced, so valid stolen credentials were sufficient.",
         "techniques": [
           "T1078",
           "T1133"
@@ -180,7 +179,7 @@
           "medibank-vpn-no-mfa"
         ],
         "layer": "network-edge",
-        "when": "2022-08-12",
+        "when": "2022-08",
         "amplifier": true,
         "amplifier_note": "Single-factor remote access meant a stolen password was a full network login.",
         "confidence": "reported",
@@ -210,9 +209,9 @@
         "seq": 5,
         "tactic": "defense-evasion",
         "title": "EDR alerts not triaged or escalated",
-        "description": "EDR flagged suspicious behaviour on 24-25 Aug 2022, but alerts were not appropriately triaged or escalated (OAIC). Exfiltration began the same period and ran about seven weeks unchallenged.",
+        "description": "EDR flagged suspicious behaviour in late August 2022, but alerts were not appropriately triaged or escalated (OAIC). Exfiltration began in the same period and ran about six weeks unchallenged until the intrusion was uncovered in October.",
         "layer": "endpoint-os",
-        "when": "2022-08-24",
+        "when": "2022-08",
         "amplifier": true,
         "amplifier_note": "Missed early alerts let the intrusion run for roughly seven weeks.",
         "confidence": "reported",
@@ -225,13 +224,13 @@
         "seq": 6,
         "tactic": "exfiltration",
         "title": "~520 GB taken from MARS database and MPLFiler",
-        "description": "Between about 25 Aug and 13 Oct 2022 roughly 520 GB was exfiltrated from the MARS database and MPLFiler systems: names, dates of birth, contact details, Medicare and passport numbers, health and claims data for ~9.7 million customers. The exfiltration tooling and channel are not described in the sources read.",
+        "description": "From late August until the intrusion was uncovered in October 2022 roughly 520 GB was exfiltrated from the MARS database and MPLFiler systems: names, dates of birth, contact details, Medicare and passport numbers, health and claims data for ~9.7 million customers. The exfiltration tooling and channel are not described in the sources read.",
         "techniques": [
           "T1530",
           "T1041"
         ],
         "layer": "database-data-store",
-        "when": "2022-08-25 to 2022-10-13",
+        "when": "2022-08 to 2022-10",
         "amplifier": true,
         "amplifier_note": "Long-running bulk exfiltration of an entire customer and claims data set.",
         "confidence": "reported",
@@ -284,7 +283,7 @@
       },
       {
         "factor": "Alerts not acted on",
-        "explanation": "EDR alerts on 24-25 Aug were not triaged; the intrusion continued about seven weeks.",
+        "explanation": "EDR alerts in late August were not triaged; the intrusion continued about six weeks.",
         "stages": [
           5,
           6
@@ -476,6 +475,16 @@
       "type": "journalism",
       "supports": [
         "kill_chain.initial_access"
+      ]
+    },
+    {
+      "title": "Medibank allegedly missed EDR alerts before data breach",
+      "publisher": "iTnews",
+      "url": "https://www.itnews.com.au/news/medibank-allegedly-missed-edr-alerts-before-data-breach-608922",
+      "type": "journalism",
+      "date": "2024-06",
+      "supports": [
+        "timeline"
       ]
     }
   ],

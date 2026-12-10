@@ -293,8 +293,7 @@
       "FTC and GAO pages blocked automated fetch; settlement terms via IAPP/Consumer Reports.",
       "Actor id 'pla-54th-research-institute' is new (no canonical id for this PLA unit).",
       "Equifax 10-K cost figures not re-opened.",
-      "Attack chain: how long the inspection certificate was expired differs between sources - the House report says 19 months; the research notes record GAO as saying 10 months (GAO page not opened here)",
-      "Attack chain: Mandiant found no direct link between the 2017-03-10 probes and the intrusion that began 2017-05-13; the intruder's precise tooling beyond Struts/web shells is not public"
+      "Attack chain: the intruder's precise tooling beyond Struts/web shells is not public"
     ],
     "last_reviewed": "2026-11-30"
   },

@@ -6,7 +6,7 @@
     "Diskcoder.D (ESET)",
     "Win32/Diskcoder.D"
   ],
-  "summary": "On 24 October 2017 a ransomware outbreak spread through drive-by downloads on compromised Russian and Ukrainian news websites that offered a fake Adobe Flash installer. Once run, Bad Rabbit used a modified EternalRomance exploit, Mimikatz-style credential theft and SMB brute-forcing to spread internally, then encrypted files and the disk with abused DiskCryptor code, demanding 0.05 BTC. Victims included the Interfax and Fontanka media outlets in Russia and the Kyiv Metro, Odesa International Airport and the Ministry of Infrastructure in Ukraine.",
+  "summary": "On 24 October 2017 a ransomware outbreak spread through drive-by downloads on compromised news and media websites that offered a fake Adobe Flash installer. Once run, Bad Rabbit used a modified EternalRomance exploit, Mimikatz-style credential theft and SMB brute-forcing to spread internally, then encrypted files and the disk with abused DiskCryptor code, demanding 0.05 BTC. Most victims were in Russia (about 65% of ESET's detections, against about 12% in Ukraine); they included the Interfax and Fontanka media outlets in Russia and the Kyiv Metro, Odesa International Airport and the Ministry of Infrastructure in Ukraine.",
   "why_it_matters": "A smaller, more targeted follow-on to NotPetya by the same operators that showed the code base being iterated (ESET: 'Not-Petya is back with improved ransomware'). Unlike NotPetya, decryption was possible with the key, and the use of watering holes rather than a supply chain kept it largely contained to Russia and Ukraine, illustrating deliberate control over blast radius.",
   "dates": {
     "start": "2017-10-24",
@@ -347,8 +347,7 @@
       "UK NCSC Oct 2018 statement page has been removed from ncsc.gov.uk and could not be re-opened.",
       "No loss figures.",
       "How the news sites were compromised is not published.",
-      "ESET speculates (unconfirmed) that attackers may already have been inside some target networks and used the watering hole as a decoy.",
-      "Kaspersky KSN showed almost 200 targets mostly in Russia, ESET telemetry 65% Russia, so Ukrainian prominence reflects high-profile victims rather than volume."
+      "ESET speculates (unconfirmed) that attackers may already have been inside some target networks and used the watering hole as a decoy."
     ],
     "last_reviewed": "2026-11-30"
   },
@@ -421,7 +420,7 @@
         "seq": 4,
         "tactic": "credential-access",
         "title": "Mimikatz-style dumping and hard-coded passwords",
-        "description": "ESET and Talos report Mimikatz-like tooling harvesting credentials from memory, plus a built-in list of common username/password pairs tried over NTLM. (Kaspersky's write-up describes the hard-coded list and does not mention Mimikatz.)",
+        "description": "ESET and Talos report Mimikatz-like tooling harvesting credentials from memory, plus a built-in list of common username/password pairs tried over NTLM.",
         "techniques": [
           "T1003.001",
           "T1110.001"

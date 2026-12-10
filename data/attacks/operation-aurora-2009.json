@@ -27,16 +27,14 @@
         "aliases": [
           "Elderwood Gang",
           "Beijing Group",
-          "Sneaky Panda",
-          "Aurora Panda",
-          "APT17 (overlap)"
+          "Sneaky Panda"
         ],
-        "type": "nation-state",
+        "type": "state-affiliated",
         "sponsor_country": "CN",
         "mitre_group": "G0066"
       }
     ],
-    "confidence": "high",
+    "confidence": "medium",
     "attributed_by": [
       "Google (origin in China)",
       "McAfee",
@@ -587,6 +585,16 @@
       "date": "2010-03-03",
       "supports": [
         "attack_chain"
+      ]
+    },
+    {
+      "title": "Elderwood Project: Stealthy group steals data using zero-days and watering holes",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2012/09/10/elderwood_cyberespionage/",
+      "type": "journalism",
+      "date": "2012-09-10",
+      "supports": [
+        "attribution"
       ]
     }
   ],

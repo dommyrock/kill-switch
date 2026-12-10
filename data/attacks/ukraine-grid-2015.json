@@ -6,10 +6,10 @@
     "BlackEnergy grid attack",
     "Prykarpattyaoblenergo blackout"
   ],
-  "summary": "On December 23, 2015, Russian military intelligence hackers remotely opened breakers at substations of three Ukrainian regional distribution companies (Prykarpattyaoblenergo, Kyivoblenergo, Chernivtsioblenergo), cutting power to about 225,000 customers for one to six hours. The intruders had entered via spear-phishing with macro-laden Office documents delivering BlackEnergy 3 in spring 2015, harvested credentials, and used VPN access and the utilities' own distribution management systems to operate the grid. They simultaneously bricked serial-to-Ethernet gateways with malicious firmware, disabled control-center UPS units, flooded call centers with a telephone DoS and wiped workstations with KillDisk.",
+  "summary": "On December 23, 2015, Russian military intelligence hackers remotely opened breakers at substations of three Ukrainian regional distribution companies (Prykarpattyaoblenergo, Kyivoblenergo, Chernivtsioblenergo), cutting power to about 225,000 customers for one to six hours. The intruders had entered via spear-phishing with macro-laden Office documents delivering BlackEnergy 3 in late spring 2015, harvested credentials, and used VPN access and the utilities' own distribution management systems to operate the grid. They simultaneously bricked serial-to-Ethernet gateways with malicious firmware, disabled control-center UPS units, flooded call centers with a telephone DoS and wiped workstations with KillDisk.",
   "why_it_matters": "The first confirmed cyberattack to cause a power outage for civilians. It showed that a state could use ordinary IT intrusion tradecraft plus deep operational reconnaissance to hijack the operator's own control tools, and that destroying field-device firmware could prolong recovery for months. It became the reference case for grid security planning worldwide and the opening move in Sandworm's escalating campaign against Ukraine (Industroyer 2016, NotPetya 2017, Industroyer2 2022).",
   "dates": {
-    "start": "2015-03",
+    "start": "2015-05",
     "end": "2015-12-23",
     "discovered": "2015-12-23",
     "disclosed": "2015-12-23",
@@ -107,7 +107,7 @@
   ],
   "kill_chain": {
     "initial_access": [
-      "Spear-phishing emails to IT staff and system administrators with malicious Microsoft Office (Excel/Word) attachments requiring macro enablement, delivering BlackEnergy 3 (spring 2015)"
+      "Spear-phishing emails to IT staff and system administrators with malicious Microsoft Office (Excel/Word) attachments requiring macro enablement, delivering BlackEnergy 3 (late spring 2015)"
     ],
     "propagation": [
       "Credential harvesting with BlackEnergy plugins and keylogging; Windows domain compromise",
@@ -269,7 +269,7 @@
       "event": "BlackEnergy campaigns against Ukrainian government and energy targets observed (ESET, F-Secure)."
     },
     {
-      "date": "2015-03",
+      "date": "2015-05",
       "event": "Spear-phishing campaign with macro-enabled Office documents begins against IT staff of distribution companies (late spring 2015 per DOJ)."
     },
     {
@@ -427,19 +427,18 @@
       "Identity of the serial-to-Ethernet gateway vendor(s) not officially disclosed",
       "Ukraine 2015 attack_chain: BlackEnergy's exact role is unresolved (CISA: role unknown, may have been used to acquire credentials), and the E-ISAC/SANS report's credential-theft, directory-service and UPS-preparation steps are analytic inferences from partial forensics.",
       "The ESET SSHBearDoor article does not say which utility hosts carried the backdoored Dropbear server; stage 2 records it as part of the same campaign, not as confirmed on each oblenergo.",
-      "Whether the serial-to-Ethernet firmware was pre-staged on all three companies' devices and the number of affected substations (E-ISAC: 'at least 27', probably higher) are not officially consolidated; the Wired and other press accounts in sources[] were not opened for this chain.",
-      "Access dates differ in wording: E-ISAC says more than six months before 23 Dec 2015; the FBI indictment says preparations began late spring 2015 with spearphishing."
+      "Whether the serial-to-Ethernet firmware was pre-staged on all three companies' devices and the number of affected substations (E-ISAC: 'at least 27', probably higher) are not officially consolidated; the Wired and other press accounts in sources[] were not opened for this chain."
     ],
     "last_reviewed": "2026-11-30"
   },
   "attack_chain": {
-    "summary": "From about spring 2015 Sandworm sent spearphishing emails with macro-laden Office files that installed BlackEnergy 3 on the IT networks of three Ukrainian distribution companies, harvested credentials and mapped the networks. Over several months they used the credentials to reach the ICS networks through VPNs that appear to have lacked two-factor authentication, learned each company's different distribution management system, and built and tested malicious firmware for substation serial-to-Ethernet gateways. On 23 December 2015, within about 30 minutes across three companies, operators-at-a-distance used the utilities' own HMIs and remote-admin tools to open breakers at at least 27 substations (about 225,000 customers), while UPS disconnects, gateway firmware overwrites, a telephone flood on call centres and KillDisk wiping delayed recovery. None of the malware itself caused the outage; the direct manipulation of the ICS did.",
+    "summary": "From late spring 2015 Sandworm sent spearphishing emails with macro-laden Office files that installed BlackEnergy 3 on the IT networks of three Ukrainian distribution companies, harvested credentials and mapped the networks. Over several months they used the credentials to reach the ICS networks through VPNs that appear to have lacked two-factor authentication, learned each company's different distribution management system, and built and tested malicious firmware for substation serial-to-Ethernet gateways. On 23 December 2015, within about 30 minutes across three companies, operators-at-a-distance used the utilities' own HMIs and remote-admin tools to open breakers at at least 27 substations (about 225,000 customers), while UPS disconnects, gateway firmware overwrites, a telephone flood on call centres and KillDisk wiping delayed recovery. None of the malware itself caused the outage; the direct manipulation of the ICS did.",
     "stages": [
       {
         "seq": 1,
         "tactic": "initial-access",
         "title": "Spearphishing with macro-enabled Office documents",
-        "description": "Emails with Word or Excel documents embedding BlackEnergy 3 went to IT staff and system administrators of the three distribution companies. A popup urged users to enable macros, which installed BlackEnergy 3 using ordinary Office functionality, with no exploit code observed. The FBI indictment dates the campaign to late spring 2015; E-ISAC says access began more than six months before the outage.",
+        "description": "Emails with Word or Excel documents embedding BlackEnergy 3 went to IT staff and system administrators of the three distribution companies. A popup urged users to enable macros, which installed BlackEnergy 3 using ordinary Office functionality, with no exploit code observed. The FBI indictment dates the campaign to late spring 2015, more than six months before the outage.",
         "techniques": [
           "T1566.001",
           "T1204.002"
@@ -449,7 +448,7 @@
           "office-macro-abuse"
         ],
         "layer": "email-collaboration",
-        "when": "~2015-03 to 2015-06",
+        "when": "late spring 2015",
         "confidence": "confirmed",
         "source_refs": [
           1,
@@ -471,7 +470,7 @@
           "dropbear-ssh-backdoor"
         ],
         "layer": "endpoint-os",
-        "when": "2015-spring to 2015-12",
+        "when": "late spring to 2015-12",
         "confidence": "reported",
         "source_refs": [
           0,
@@ -493,7 +492,7 @@
           "blackenergy-3"
         ],
         "layer": "identity-auth",
-        "when": "2015-spring to 2015-12",
+        "when": "late spring to 2015-12",
         "confidence": "reported",
         "source_refs": [
           0,
@@ -677,7 +676,7 @@
     "amplifiers": [
       {
         "factor": "Months of undetected access",
-        "explanation": "E-ISAC says access started more than six months before the outage, giving time to learn three different DMS platforms.",
+        "explanation": "Access started in late spring 2015, more than six months before the outage, giving time to learn three different DMS platforms.",
         "stages": [
           1,
           3,
