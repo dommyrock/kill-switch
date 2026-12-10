@@ -5,7 +5,7 @@
     "first_seen": "1998",
     "last_seen": "2012",
     "status": "arrested",
-    "status_note": "Israeli plea deal Dec 2000, sentenced 2001 (community service, probation, fine). Arrested again in Canada in 2008 on credit-card fraud charges; US sentence 2012 per reporting."
+    "status_note": "Israeli plea deal Dec 2000, sentenced 2001 (community service, probation, suspended prison term, fine), raised on appeal in 2002 to 18 months in prison. Arrested again in Canada in 2008 on credit-card fraud charges; US sentence 2012 per reporting."
   },
   "motivation": [
     "notoriety"
@@ -64,7 +64,7 @@
       ]
     }
   ],
-  "attribution_note": "Identified by the FBI with Israeli police in 1998. He pleaded guilty in Israel (Dec 2000 deal). Sources differ on the sentence: The Register (2001) reports community service, probation and a fine; Wikipedia reports 18 months, about 8 served.",
+  "attribution_note": "Identified by the FBI with Israeli police in 1998. He pleaded guilty in Israel under a December 2000 plea agreement. The Register (2001) reported six months of community service, one year of probation, a suspended two-year prison term and a fine of about $18,000; JTA reported in June 2002 that a Tel Aviv court raised this to 18 months in prison after a prosecution appeal.",
   "sources": [
     {
       "title": "Solar Sunrise",
@@ -84,6 +84,13 @@
       "url": "https://nsarchive.gwu.edu/node/4144",
       "type": "other",
       "publisher": "National Security Archive"
+    },
+    {
+      "title": "An Israeli court stiffened the sentence of a master-hacker",
+      "url": "https://www.jta.org/archive/an-israeli-court-stiffened-the-sentence-of-a",
+      "type": "journalism",
+      "publisher": "Jewish Telegraphic Agency",
+      "date": "2002-06-07"
     }
   ]
 }

@@ -6,7 +6,7 @@
     "Starwood breach",
     "SPG reservation database breach"
   ],
-  "summary": "Attackers broke into Starwood Hotels' guest reservation database in 2014 and remained undetected for four years, including two years after Marriott acquired Starwood in 2016. A database-monitoring alert on 8 September 2018 exposed the intrusion; Marriott disclosed it on 30 November 2018 as affecting up to 500 million guests, later revised to about 383 million guest records including 5.25 million unencrypted passport numbers and 8.6 million encrypted payment cards. US officials attributed it to Chinese state intelligence as part of a bulk personal-data collection effort.",
+  "summary": "Attackers broke into Starwood Hotels' guest reservation database in 2014 and remained undetected for four years, including two years after Marriott acquired Starwood in 2016. A database-monitoring alert raised on 7 September 2018 and passed to Marriott on 8 September exposed the intrusion; Marriott disclosed it on 30 November 2018 as affecting up to 500 million guests, and the UK ICO later found about 339 million guest records exposed, including 5.25 million unencrypted passport numbers and 8.6 million encrypted payment cards. US officials attributed it to Chinese state intelligence as part of a bulk personal-data collection effort.",
   "why_it_matters": "One of the largest personal-data breaches ever and a textbook case of acquired cyber risk in M&A: Marriott inherited a compromised network and was fined under GDPR for failing to detect it. Passport and travel histories at this scale are a counter-intelligence goldmine, and the case is a key data point in the pattern of Chinese bulk collection on Westerners (OPM, Anthem, Equifax).",
   "dates": {
     "start": "2014-07",
@@ -66,7 +66,7 @@
         "name": "Marriott International (Starwood Hotels & Resorts)",
         "country": "US",
         "sector": "hospitality-gaming",
-        "impact": "~383M guest records exposed; GBP 18.4M ICO fine; FTC order and US$52M state settlement (2024)."
+        "impact": "~339M guest records exposed; GBP 18.4M ICO fine; FTC order and US$52M state settlement (2024)."
       }
     ],
     "critical_infrastructure": false
@@ -128,7 +128,7 @@
       }
     ],
     "vulnerabilities": [],
-    "infrastructure_notes": "Detected via an IBM Guardium database-monitoring alert on a query by an administrator account on 8 Sept 2018; attackers had encrypted extracted data files before exfiltration."
+    "infrastructure_notes": "Detected via an IBM Guardium database-monitoring alert on a query by an administrator account on 7 Sept 2018 and relayed to Marriott on 8 Sept; attackers had encrypted extracted data files before exfiltration."
   },
   "impact": {
     "economic_loss_usd": {
@@ -141,13 +141,13 @@
     "stolen_usd": null,
     "systems_affected": null,
     "organizations_affected": 1,
-    "records_exposed": 383000000,
+    "records_exposed": 339000000,
     "people_affected": null,
     "downtime": null,
     "physical_damage": false,
     "casualties": "None.",
     "effects": [
-      "~383M guest records (upper bound) including 5.25M unencrypted and ~20M encrypted passport numbers and ~8.6M encrypted payment cards.",
+      "~339M guest records (per the UK ICO) including 5.25M unencrypted and ~20M encrypted passport numbers and ~8.6M encrypted payment cards.",
       "UK ICO fined Marriott GBP 18.4M (Oct 2020), reduced from a proposed GBP 99M.",
       "FTC order (Oct/Dec 2024) requiring a 20-year security program across three Marriott breaches affecting >344M customers; separate US$52M multistate settlement.",
       "UK class action and US multidistrict litigation."
@@ -184,7 +184,7 @@
     },
     {
       "date": "2018-09-08",
-      "event": "Database monitoring alert flags unusual query."
+      "event": "Marriott is alerted to an unusual query flagged on 7 September by database monitoring."
     },
     {
       "date": "2018-11-30",
@@ -319,8 +319,7 @@
       "Economic total is a rough estimate.",
       "Marriott news page content (figures) not rendered for automated fetch; figures from widely reported Jan 2019 update.",
       "Attack chain: the ICO penalty notice PDF returned HTTP 403; the chain comes from two law-firm summaries of it, which differ slightly (the dump-period and memory-scraper claims appear only in Simmons & Simmons)",
-      "Attack chain: initial vector for the web shell, RAT names, exfiltration channel and the exact dates of the memory-scraping stage are not public; attribution to China is reported, not formally confirmed",
-      "ICO figure is ~339M guest records; the existing record carries other counts (500M originally, ~383M revised by Marriott) - existing fields not changed; the Guardium alert is dated 2018-09-07 in the ICO summaries, existing record says 2018-09-08 (the date Accenture alerted Marriott)"
+      "Attack chain: initial vector for the web shell, RAT names, exfiltration channel and the exact dates of the memory-scraping stage are not public; attribution to China is reported, not formally confirmed"
     ],
     "last_reviewed": "2026-11-30"
   },

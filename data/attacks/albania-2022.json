@@ -4,7 +4,7 @@
   "aliases": [
     "HomeLand Justice attacks on Albania",
     "Albania cyberattack 2022",
-    "ROADSWEEP / ZeroCleare Albania"
+    "ROADSWEEP and ZeroCleare Albania attack"
   ],
   "summary": "Iranian state actors, operating behind the 'HomeLand Justice' persona, deployed ROADSWEEP ransomware and a ZeroCleare-variant wiper against Albanian government networks on 15-18 July 2022, knocking out the e-Albania portal and many state websites and services, after having been inside some networks for about 14 months. The timing targeted a planned conference of the exiled Iranian opposition group MEK, hosted in Albania. Albania severed diplomatic relations with Iran on 7 September 2022; a second wave on 9 September hit the border-control (TIMS) system.",
   "why_it_matters": "The first time a state is known to have cut diplomatic relations with another state over a cyberattack, and a test of NATO's collective response to destructive state cyber operations against a member.",
@@ -149,7 +149,7 @@
         "id": "zerocleare",
         "name": "ZeroCleare",
         "kind": "wiper",
-        "role": "Disk wiper abusing EldoS RawDisk driver"
+        "role": "cl.exe disk wiper abusing the EldoS RawDisk driver; CISA calls it a version of ZeroCleare and Microsoft found it reuses the ZeroCleare RawDisk licence key"
       },
       {
         "id": "mimikatz",
@@ -367,8 +367,7 @@
     "gaps": [
       "Costs and number of affected institutions not public",
       "CISA does not say how VPN accounts were compromised or whether MFA existed",
-      "Mapping of GoXml.exe to Mandiant's ROADSWEEP name rests on the existing file; Mandiant was not re-read for this chain",
-      "CISA lists ZeroCleare but not ROADSWEEP; Microsoft calls cl.exe the wiper, so naming differs across sources"
+      "Mapping of GoXml.exe to Mandiant's ROADSWEEP name rests on matching behaviour (RC4 block encryption, Albanian-targeted note); neither CISA nor Microsoft uses the ROADSWEEP name"
     ],
     "last_reviewed": "2026-11-30"
   },

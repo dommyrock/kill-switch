@@ -32,7 +32,7 @@
     {
       "technique": "T1491",
       "name": "Broadcast hijacking",
-      "note": "Jan 2022 IRIB attack looped video via SimplePlayout.exe/MPlatform SDK and audio via Avar.exe; batch scripts overwrote broadcast software. Check Point notes weak proof of the group's claim.",
+      "note": "Jan 2022 IRIB attack looped video via SimplePlayout.exe/MPlatform SDK and audio via Avar.exe; batch scripts overwrote broadcast software. Check Point found no technical proof of the group's attribution to the attack.",
       "source_refs": [
         2
       ]
@@ -57,7 +57,7 @@
     },
     {
       "name": "Physical-effect operations at industrial sites",
-      "note": "June 2022 steel mills: published CCTV of a fire; reportedly caused by the attack but not independently verified. Dec 2023: most Iranian fuel stations disabled, pumped manually.",
+      "note": "June 2022 steel mills: published CCTV of a fire it said it caused; the Khouzestan Steel CEO said no damage was done to the production line. Dec 2023: most Iranian fuel stations disabled, pumped manually.",
       "source_refs": [
         3,
         4
@@ -116,7 +116,7 @@
     "HttpCallbackService",
     "HttpService"
   ],
-  "attribution_note": "Mostly self-claimed on social media. Widely believed to be Israel-linked, but Israel has never confirmed it; Iranian officials blamed Israel and the US, and for the 2022 IRIB attack some blamed the MEK, which denied it. Check Point (IRIB analysis) found tool similarities with the Indra actor that hit Iranian railways, and notes some claims lack technical proof. We could not open Check Point's Chaplin/Meteor report, so that link is only from our attack file.",
+  "attribution_note": "Mostly self-claimed on social media. Widely believed to be Israel-linked, but Israel has never confirmed it; Iranian officials blamed Israel and the US, and for the 2022 IRIB attack some blamed the MEK, which denied it. Check Point (IRIB analysis) found tool similarities with the Indra actor that hit Iranian railways, and notes some claims lack technical proof. Risky Business and Threatpost, reporting Check Point's analysis, describe the 2022 steel-mill malware Chaplin as a newer, non-wiping version of the Meteor wiper.",
   "sources": [
     {
       "title": "Pro-Israel hackers hit Iran's Bank Sepah and Nobitex (CyberScoop)",
@@ -151,6 +151,18 @@
       "url": "https://time.com/6548680/iran-hacker-gas-station-cyberattack-israel",
       "type": "journalism",
       "date": "2023-12"
+    },
+    {
+      "title": "Risky Biz News: Hackers hit Iranian steel industry",
+      "url": "https://news.risky.biz/risky-biz-news-hackers-hit-iranian-65c0ecb2a0e6da001a37e246/",
+      "type": "journalism",
+      "publisher": "Risky Business"
+    },
+    {
+      "title": "Latest Cyberattack Against Iran Part of Ongoing Campaign",
+      "url": "https://threatpost.com/cyberattack-iran-campaign/180122/",
+      "type": "journalism",
+      "publisher": "Threatpost"
     }
   ]
 }

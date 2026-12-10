@@ -124,7 +124,7 @@
     "Splashtop",
     "TeamViewer"
   ],
-  "attribution_note": "DragonForce ransomware was named in the M&S case by its chairman to Parliament; Sophos and Acronis link it to Scattered Spider (GOLD HARVEST), but Sophos says the M&S attribution has not been officially confirmed. The ransomware is distinct from 'DragonForce Malaysia', a hacktivist group that some media conflated (our M&S file). Sophos does not say the code is Conti-derived; Acronis does. Some analysts doubt the cartel framing.",
+  "attribution_note": "DragonForce ransomware was named in the M&S case by its chairman to Parliament; Sophos and Acronis link it to Scattered Spider (GOLD HARVEST), but Sophos says the M&S attribution has not been officially confirmed. Acronis reports that its code overlaps extensively with leaked Conti v3 source, and that the operation was initially associated with the hacktivist group DragonForce Malaysia, though concrete evidence linking the two is limited. Some analysts doubt the cartel framing.",
   "sources": [
     {
       "title": "DragonForce targets rivals in a play for dominance",

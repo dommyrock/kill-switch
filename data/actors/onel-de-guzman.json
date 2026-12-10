@@ -1,6 +1,6 @@
 {
   "id": "onel-de-guzman",
-  "summary": "Onel de Guzman was a student at AMA Computer College in Manila who is credited with the ILOVEYOU worm of May 2000. His thesis proposal for a password-stealing program had been rejected. In 2020 he told journalist Geoff White he wrote it; in 2000 he refused to say whether he did. Charges were dropped because the Philippines had no suitable law.",
+  "summary": "Onel de Guzman was a student at AMA Computer College in Manila who is credited with the ILOVEYOU worm of May 2000. His thesis proposal for a password-stealing program had been rejected. In 2020 he told journalist Geoff White he created it, saying he never intended it to spread globally. Charges were dropped because the Philippines had no suitable law.",
   "active": {
     "first_seen": "2000",
     "last_seen": "2000",
@@ -57,7 +57,7 @@
       ]
     }
   ],
-  "attribution_note": "Suspected after professors linked his rejected thesis to the worm and ISPs traced it to his phone line (CBS, 2000). He refused to say he wrote it then; he admitted it in 2020 (Geoff White, as reported by Wikipedia).",
+  "attribution_note": "Suspected after professors linked his rejected thesis to the worm and ISPs traced it to his phone line (CBS, 2000). He admitted creating the worm in a 2020 interview with Geoff White (BBC), saying he was its sole creator.",
   "sources": [
     {
       "title": "ILOVEYOU",
@@ -71,6 +71,13 @@
       "type": "journalism",
       "publisher": "CBS News",
       "date": "2000-08"
+    },
+    {
+      "title": "Love Bug's creator tracked down to repair shop in Manila",
+      "url": "https://www.bbc.com/news/technology-52458765",
+      "type": "journalism",
+      "publisher": "BBC News",
+      "date": "2020-05-03"
     }
   ]
 }

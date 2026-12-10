@@ -40,7 +40,7 @@
     "motive": [
       "financial"
     ],
-    "notes": "DOJ charged Ukrainian national Volodymyr Viktorovich Tymoshchuk as an administrator of LockerGoga, MegaCortex and Nefilim (Dec 2018-Oct 2021); The Record notes LockerGoga was best known for the Norsk Hydro attack. In Oct 2021 a Europol/Norway-led operation targeted 12 suspects in Ukraine and Switzerland linked to LockerGoga, MegaCortex and Dharma. Some early TrickBot/FIN6 links were suggested by vendors; the US later offered up to US$11M for Tymoshchuk, who remains a fugitive."
+    "notes": "DOJ charged Ukrainian national Volodymyr Viktorovich Tymoshchuk as an administrator of LockerGoga, MegaCortex and Nefilim (Dec 2018-Oct 2021); The Record notes LockerGoga was best known for the Norsk Hydro attack. In Oct 2021 a Europol/Norway-led operation targeted 12 suspects in Ukraine and Switzerland linked to LockerGoga, MegaCortex and Dharma. The US later offered up to US$11M for Tymoshchuk, who remains a fugitive."
   },
   "geography": {
     "origin_countries": [
@@ -202,8 +202,7 @@
     "Insurance covered only a small fraction of losses in the first months."
   ],
   "disputed": [
-    "Loss figures vary by period and exchange rate (US$35M first week to ~US$71-80M overall).",
-    "Early vendor speculation linked LockerGoga deployment to FIN6/TrickBot affiliates."
+    "Loss figures vary by period and exchange rate (US$35M first week to ~US$71-80M overall)."
   ],
   "sources": [
     {
@@ -299,6 +298,17 @@
       "supports": [
         "impact",
         "timeline"
+      ]
+    },
+    {
+      "title": "LockerGoga, MegaCortex and Nefilim ransomware administrator charged",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/lockergoga-megacortex-and-nefilim-ransomware-administrator-charged-ransomware-attacks",
+      "type": "court-indictment",
+      "date": "2025-09-09",
+      "supports": [
+        "attribution.notes",
+        "response.indictments"
       ]
     }
   ],

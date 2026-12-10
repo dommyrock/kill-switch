@@ -1,6 +1,6 @@
 {
   "id": "shinyhunters",
-  "summary": "A data-theft and extortion brand that sells or leaks stolen databases and extorts victims. It sits in the 'Com' scene alongside Scattered Spider and LAPSUS$, and used the 'Scattered Lapsus$ Hunters' name in 2025. The brand is tied to the Snowflake customer thefts (UNC5537), Salesforce vishing (UNC6040/UNC6240), and reportedly the Salesloft Drift token theft. Arrests followed in 2024 to 2026, but it was still operating in late 2026.",
+  "summary": "A data-theft and extortion brand that sells or leaks stolen databases and extorts victims. It sits in the 'Com' scene alongside Scattered Spider and LAPSUS$, and used the 'Scattered Lapsus$ Hunters' name in 2025. MITRE ties the brand to the Salesforce vishing extortion (UNC6240); a group using the name also advertised Ticketmaster data from the Snowflake thefts. Arrests followed in 2024 to 2026, but it was still operating in late 2026.",
   "active": {
     "first_seen": "2019",
     "last_seen": "2026-10",

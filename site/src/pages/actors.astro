@@ -159,13 +159,15 @@ import Base from '../layouts/Base.astro';
   let kind = 'all', query = '', selected = '';
   const listEl = document.getElementById('ag-list')!, detEl = document.getElementById('ag-d')!;
 
-  const isPlaceholder = (x: any) => x.id === 'unknown' || x.id.endsWith('-unknown') || x.type === 'unknown';
+  // placeholders stand for 'no attribution'; a named group of unclear affiliation (Storm-2603) is a real attacker
+  const isPlaceholder = (x: any) => x.id === 'unknown' || x.id.endsWith('-unknown');
   const GROUPS: [string, (x: any) => boolean][] = [
     ['STATE & STATE-LINKED', (x) => x.kind === 'state' && !isPlaceholder(x)],
     ['CRIMINAL', (x) => x.kind === 'criminal' && !isPlaceholder(x)],
     ['HACKTIVIST', (x) => x.kind === 'hacktivist' && !isPlaceholder(x)],
     ['INDIVIDUALS', (x) => x.kind === 'individual' && !isPlaceholder(x)],
-    ['UNATTRIBUTED', (x) => isPlaceholder(x) || !['state', 'criminal', 'hacktivist', 'individual'].includes(x.kind)],
+    ['UNCLEAR AFFILIATION', (x) => !isPlaceholder(x) && !['state', 'criminal', 'hacktivist', 'individual'].includes(x.kind)],
+    ['UNATTRIBUTED', (x) => isPlaceholder(x)],
   ];
   const visible = () => actors.filter((x: any) => (kind === 'all' || x.kind === kind) && (!query || x.search.includes(query)));
   const range = (p: string, q: string) => (!q || p === q ? p : `${p}–${q}`);
@@ -205,7 +207,7 @@ import Base from '../layouts/Base.astro';
           ${mitre}
         </div>
         ${act?.status_note ? `<p class="note2">${esc(act.status_note)}</p>` : ''}
-        ${p ? `<p class="lead">${esc(p.summary)}</p>` : `<p class="note2">${x.kind === 'unknown' || x.id.includes('unknown') ? 'A placeholder for attacks with no firm attribution. The patterns below come from those attacks.' : 'Profile not written yet. The patterns below come from the attacks in this index.'}</p>`}
+        ${p ? `<p class="lead">${esc(p.summary)}</p>` : `<p class="note2">${isPlaceholder(x) ? 'A placeholder for attacks with no firm attribution. The patterns below come from those attacks.' : 'Profile not written yet. The patterns below come from the attacks in this index.'}</p>`}
         ${p?.targets ? `<p><span class="kicker">TARGETS&nbsp;</span> ${esc(p.targets)}</p>` : ''}
       </div>
 

@@ -5,7 +5,7 @@
     "2026 Binance hack",
     "Binance $6.3 billion theft"
   ],
-  "summary": "On 29 October 2026 attackers drained Binance hot wallets on ten blockchains of roughly US$6.3-6.4 billion in crypto-assets, most of it in about 20 minutes. Binance traced access to compromised engineer workstations (including a fake job interview lure) that yielded a deployment permission token, and on Ethereum the attacker abused pre-signed EIP-7702 authorizations to turn the hot wallet into an attacker-controlled sweeper. The FBI attributed the theft to North Korea's TraderTraitor cluster on 31 October; stablecoin issuers froze roughly US$2.7-3 billion and Binance covered user losses from its own reserves.",
+  "summary": "On 29 October 2026 attackers drained Binance hot wallets on ten blockchains of roughly US$6.3-6.4 billion in crypto-assets, most of it in about 20 minutes. Binance traced access to compromised engineer workstations (including a fake job interview lure) that yielded a deployment permission token, and on Ethereum the attacker abused EIP-7702 authorizations signed with the hot wallet's key to turn the hot wallet into an attacker-controlled sweeper. The FBI attributed the theft to North Korea's TraderTraitor cluster on 31 October; stablecoin issuers froze roughly US$2.7-3 billion and Binance covered user losses from its own reserves.",
   "why_it_matters": "The largest theft of any kind on record - about four times the Bybit heist eight months earlier - and proof that the DPRK's social-engineering-to-signing-infrastructure playbook scales from a single exchange wallet to an exchange's entire multi-chain hot-wallet estate. It also showed that issuer freezes (Tether, Circle, Ripple, WLF) and chain-governance intervention (Arbitrum Security Council) are now a material part of incident response for crypto theft.",
   "dates": {
     "start": "2026-06",
@@ -101,11 +101,11 @@
       "September 2026: a second engineer approached via a fake job interview on an external job platform; malware went undetected"
     ],
     "propagation": [
-      "Actor took control of a further engineer's computer (reportedly via an internal AI tool) and recovered a deployment permission token",
+      "Actor took control of a further engineer's computer (via one of Binance's internal AI tools) and recovered a deployment permission token",
       "Token used from a third engineer's machine to reach a service container that submits withdrawal transactions"
     ],
     "persistence": [
-      "Pre-signed EIP-7702 authorizations for ~50 consecutive nonces delegated the Ethereum hot wallet to an attacker sweeper contract, so halting Binance's own systems did not stop repeated sweeps"
+      "EIP-7702 authorizations for 50 consecutive nonces, signed with the hot wallet's key, delegated the Ethereum hot wallet to an attacker sweeper contract, so halting Binance's own systems did not stop repeated sweeps"
     ],
     "payload_effect": [
       "Ordinary signed transfers drained hot wallets on Bitcoin, Tron, XRPL, Solana, Avalanche, Polygon, Arbitrum, Optimism, Base",
@@ -142,7 +142,7 @@
       },
       {
         "id": "tech-eip-7702-delegation-abuse",
-        "name": "EIP-7702 account delegation with pre-signed authorizations across consecutive nonces",
+        "name": "EIP-7702 account delegation with signed authorizations across consecutive nonces",
         "vendor": "Ethereum",
         "product": "EIP-7702",
         "zero_day": false
@@ -314,6 +314,26 @@
         "impact.effects",
         "disputed"
       ]
+    },
+    {
+      "title": "How North Korean hackers interviewed their way into Binance",
+      "publisher": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/how-north-korean-hackers-interviewed-their-way-into-binance-a-33290",
+      "type": "journalism",
+      "supports": [
+        "kill_chain.propagation",
+        "attack_chain"
+      ]
+    },
+    {
+      "title": "FBI blames TraderTraitor for Binance hack",
+      "publisher": "The Record",
+      "url": "https://therecord.media/fbi-blames-tradertraitor-for-binance-hack",
+      "type": "journalism",
+      "date": "2026-11-02",
+      "supports": [
+        "attribution"
+      ]
     }
   ],
   "data_quality": {
@@ -324,8 +344,7 @@
       "Final net loss depends on eventual release of frozen stablecoins and recovery of laundered ETH/BTC",
       "Event is one month old at review; figures may still move",
       "Stages 1-4 come from the Binance post-mortem as relayed by Wikipedia; the original post-mortem and FBI alert were not opened",
-      "TRM and Elliptic differ on how Binance's wallet came to sign the authorizations (TRM: Binance signed 50; Elliptic: signed by hot wallet 'Binance 14'; no root cause published)",
-      "Wikipedia says the actor used the job platform's internal AI tool to take over engineer A's computer; the file says 'an internal AI tool' - the tool owner is unclear",
+      "No root cause published for how the attacker obtained the hot-wallet signatures on the 50 authorizations or how the internal AI tool was misused",
       "Final stolen, frozen and recovered totals still moving"
     ],
     "last_reviewed": "2026-11-30"
@@ -376,7 +395,7 @@
         "seq": 3,
         "tactic": "credential-access",
         "title": "Control of engineer A's PC and deployment token theft",
-        "description": "Per the post-mortem as relayed, the attackers used the job platform's internal AI tool to take control of A's computer and found a deployment permission token. The wording differs from the file (an 'internal AI tool'), so the exact abuse is unclear.",
+        "description": "Per the post-mortem as relayed, the attackers used one of Binance's internal AI tools to take control of A's computer and found a deployment permission token.",
         "techniques": [
           "T1528",
           "T1078"
@@ -509,7 +528,7 @@
         "why_it_worked": "Reported chain: trojanised engineer endpoints yielded a deployment token that reached the service which submits withdrawals, so no key theft was needed and signatures were valid on all ten chains."
       },
       {
-        "name": "Pre-signed EIP-7702 authorizations + sweeper contract",
+        "name": "Signed EIP-7702 authorizations + sweeper contract",
         "components": [
           "tech-eip-7702-delegation-abuse",
           "eip7702-sweeper-contract"

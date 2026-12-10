@@ -857,14 +857,6 @@
     ]
   },
   {
-    "id": "fofa",
-    "name": "FOFA",
-    "kind": "legit-tool-abused",
-    "attacks": [
-      "france-refrigeration-2026"
-    ]
-  },
-  {
     "id": "doshttp",
     "name": "DoSHTTP",
     "kind": "legit-tool-abused",
@@ -874,7 +866,7 @@
   },
   {
     "id": "machbot",
-    "name": "Machbot / BlackEnergy-family botnets",
+    "name": "Machbot botnet controller",
     "kind": "botnet",
     "attacks": [
       "georgia-2008"
@@ -1450,15 +1442,6 @@
     ]
   },
   {
-    "id": "hikit",
-    "name": "Hikit",
-    "kind": "rootkit",
-    "mitre_software": "S0009",
-    "attacks": [
-      "opm-2015"
-    ]
-  },
-  {
     "id": "sakula",
     "name": "Sakula",
     "kind": "rat-backdoor",
@@ -1974,7 +1957,7 @@
   },
   {
     "id": "hellokitty",
-    "name": "HelloKitty / Death Kitty ransomware",
+    "name": "HelloKitty / FiveHands ransomware",
     "kind": "ransomware",
     "attacks": [
       "transnet-2021"

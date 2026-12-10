@@ -1,11 +1,11 @@
 {
   "id": "blacksuit",
-  "summary": "BlackSuit is the 2023 rename of Royal ransomware (September 2022), run by a private group. It targeted critical infrastructure and demanded $1M to $60M, over $500M in total per CISA. In July 2025 law enforcement seized its sites; Talos assesses the Chaos ransomware is a rebrand or run by former members.",
+  "summary": "BlackSuit is the 2023 rename of Royal ransomware (September 2022), run by a private group. It targeted critical infrastructure and demanded typically $1M–10M and up to $60M, over $500M in total per CISA. In July 2025 law enforcement seized its sites; Talos assesses the Chaos ransomware is a rebrand or run by former members.",
   "active": {
     "first_seen": "2022-09",
     "last_seen": "2025-07",
     "status": "rebranded",
-    "status_note": "Royal from Sep 2022, renamed BlackSuit (CISA updated Aug 2024). Servers, 9 domains and about $1.09M seized 24 Jul 2025 (DOJ). Chaos is a likely successor (Talos, moderate confidence). Conti ancestry is press-reported, not in CISA text."
+    "status_note": "Royal from Sep 2022, renamed BlackSuit (CISA updated Aug 2024). Servers, 9 domains and about $1.09M seized 24 Jul 2025 (DOJ). Chaos is a likely successor (Talos, moderate confidence)."
   },
   "motivation": [
     "financial",

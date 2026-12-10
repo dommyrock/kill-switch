@@ -236,7 +236,7 @@
       "DHSC GBP 92M NHS cost cited via US Treasury's US$112M figure; the DHSC PDF itself was not opened.",
       "WannaCry attack_chain: how the first hosts were infected on 12 May 2017 was never established (Symantec: initial vector 'unconfirmed'); stage 3 is assessed.",
       "The Lazarus link rests on code/infrastructure overlap in early versions (FakeTLS table shared with Contopee and NESTEGG, Bravonc C2 IP compromised by Brambul; Symantec: 'not a definitive link'); the FBI complaint asserts authorship, but this is an investigative assessment, not an adjudicated finding.",
-      "DoublePulsar handling (check MultiplexID 0x51, reuse of pre-planted implants, else install via EternalBlue) is from Sophos/Check Point static analysis; Mandiant's profile does not mention DoublePulsar, and sources differ on the CVE number (0144 vs 0145) for the exploit used."
+      "DoublePulsar handling (check MultiplexID 0x51, reuse of pre-planted implants, else install via EternalBlue) is from Sophos/Check Point static analysis; Mandiant's profile does not mention DoublePulsar."
     ],
     "last_reviewed": "2026-11-30"
   },

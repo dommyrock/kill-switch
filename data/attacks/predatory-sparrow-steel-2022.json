@@ -6,7 +6,7 @@
     "Khouzestan Steel cyberattack",
     "Chaplin malware attack"
   ],
-  "summary": "On 27 June 2022 the hacker persona Predatory Sparrow (Gonjeshke Darande) attacked three state-owned Iranian steelmakers — Khouzestan Steel, Mobarakeh Steel and Hormozgan Steel — accusing them of IRGC ties and sanctions evasion. At Khouzestan Steel a machine malfunctioned and spewed molten steel, starting a fire shown in CCTV footage the group published, and production halted for days. The group said it had warned emergency services in advance and acted carefully to avoid harming people; Check Point linked the 'Chaplin' malware to the Meteor wiper used against Iran's railways in 2021.",
+  "summary": "On 27 June 2022 the hacker persona Predatory Sparrow (Gonjeshke Darande) attacked three state-owned Iranian steelmakers — Khouzestan Steel, Mobarakeh Steel and Hormozgan Steel — accusing them of IRGC ties and sanctions evasion. The group published CCTV footage it said showed a machine at Khouzestan Steel spewing molten steel and starting a fire, and production was temporarily halted. The group said it had warned emergency services in advance and acted carefully to avoid harming people; Check Point linked the 'Chaplin' malware to the Meteor wiper used against Iran's railways in 2021.",
   "why_it_matters": "One of very few publicly documented cyberattacks causing physical destruction in heavy industry, and the clearest case of a self-styled hacktivist persona — widely suspected to front for a state (Israel) — openly claiming cyber-physical damage while stressing restraint.",
   "dates": {
     "start": "2022-06-27",
@@ -69,7 +69,7 @@
         "name": "Khouzestan Steel Company (KSC)",
         "country": "IR",
         "sector": "metals-mining",
-        "impact": "Machine malfunction caused molten-steel spill and fire; production halted for several days; website offline."
+        "impact": "Group-published footage shows a molten-steel spill and fire; production temporarily halted; website offline."
       },
       {
         "name": "Mobarakeh Steel Company (MSC)",
@@ -100,7 +100,7 @@
     "persistence": [],
     "payload_effect": [
       "'Chaplin' malware disconnected machines from the network, logged off users and locked screens with a message pointing to the Supreme Leader's office phone number (64411)",
-      "Manipulation of plant equipment at KSC leading to molten steel spill and fire",
+      "Plant-equipment malfunction at KSC, claimed by the group, with a molten-steel spill and fire shown in its published footage",
       "Exfiltration and publication of ~20 GB of internal documents and emails alleging IRGC links and sanctions evasion"
     ],
     "mitre_techniques": [
@@ -144,7 +144,7 @@
       "low": null,
       "high": null,
       "best_estimate": null,
-      "basis": "No public estimate; KSC production halted for several days."
+      "basis": "No public estimate; KSC production temporarily halted."
     },
     "ransom_paid_usd": null,
     "stolen_usd": null,
@@ -152,12 +152,12 @@
     "organizations_affected": 3,
     "records_exposed": null,
     "people_affected": null,
-    "downtime": "KSC production line halted for several days.",
+    "downtime": "KSC production temporarily halted.",
     "physical_damage": true,
     "casualties": "None reported.",
     "effects": [
-      "Fire and molten-steel spill at Khouzestan Steel captured on CCTV and published by the attackers",
-      "KSC production halted for days",
+      "Fire and molten-steel spill at Khouzestan Steel shown in CCTV footage published by the attackers",
+      "KSC production temporarily halted",
       "Internal documents leaked to support claims of IRGC links and sanctions evasion"
     ]
   },
@@ -170,7 +170,7 @@
       "strategic": 3,
       "novelty": 3
     },
-    "rationale": "Economic 1: damage and lost production likely modest, undisclosed. Physical 3: equipment damage and fire at an industrial plant. Scale 2: three companies in one sector. Societal 1: no public-service disruption. Strategic 3: rare open claim of cyber-physical sabotage in the Israel-Iran shadow war; raised questions under international law about use of force. Novelty 3: one of very few confirmed cyber-induced physical destruction events in heavy industry, executed with publicised restraint."
+    "rationale": "Economic 1: damage and lost production likely modest, undisclosed. Physical 3: equipment malfunction and fire at an industrial plant, as shown in the group's footage. Scale 2: three companies in one sector. Societal 1: no public-service disruption. Strategic 3: rare open claim of cyber-physical sabotage in the Israel-Iran shadow war; raised questions under international law about use of force. Novelty 3: one of very few claimed cyber-induced physical destruction events in heavy industry, executed with publicised restraint."
   },
   "response": {
     "indictments": [],
@@ -191,7 +191,7 @@
     },
     {
       "date": "2022-06-27",
-      "event": "Attacks on KSC, MSC and HOSCO; video of fire published."
+      "event": "Attacks on KSC, MSC and HOSCO; group publishes video it says shows a fire."
     },
     {
       "date": "2022-06-28",
@@ -253,22 +253,31 @@
         "tooling.malware",
         "timeline"
       ]
+    },
+    {
+      "title": "Latest Cyberattack Against Iran Part of Ongoing Campaign",
+      "publisher": "Threatpost",
+      "url": "https://threatpost.com/cyberattack-iran-campaign/180122/",
+      "type": "journalism",
+      "supports": [
+        "tooling.malware",
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "medium",
     "gaps": [
-      "Check Point's 2022 Chaplin analysis available only via secondary reporting",
+      "Check Point's 2022 Chaplin analysis was read only through Risky Business and Threatpost reporting",
       "Physical cause of fire not independently verified",
       "Initial access unknown",
       "Mechanism by which the KSC machine was made to malfunction is not described in any source reviewed",
-      "Check Point's Chaplin report was not retrievable; Chaplin details come from Risky Business and CCDCOE/ThreatDown secondary reporting",
       "Initial access, how Chaplin was spread, and whether OT was reached directly are unknown"
     ],
     "last_reviewed": "2026-11-30"
   },
   "attack_chain": {
-    "summary": "Predatory Sparrow attacked three Iranian steelmakers on 27 June 2022, hours before dawn. The entry route is unknown; Certfa pointed to a shared industrial-IT provider's control panel. The group leaked about 20 GB of internal documents, ran Chaplin (a non-wiping successor to the 2021 Meteor wiper) to disconnect and lock IT machines, and at Khouzestan Steel a machine spilled molten steel in a fire that halted production for days. How the physical malfunction was triggered is not public, so the chain is mostly reported or assessed.",
+    "summary": "Predatory Sparrow attacked three Iranian steelmakers on 27 June 2022, hours before dawn. The entry route is unknown; Certfa pointed to a shared industrial-IT provider's control panel. The group leaked about 20 GB of internal documents, ran Chaplin (a non-wiping successor to the 2021 Meteor wiper) to disconnect and lock IT machines, and the group's footage showed a machine at Khouzestan Steel spilling molten steel in a fire, with production temporarily halted. How the physical malfunction was triggered is not public, so the chain is mostly reported or assessed.",
     "stages": [
       {
         "seq": 1,
@@ -337,7 +346,7 @@
         "seq": 4,
         "tactic": "impact",
         "title": "Equipment malfunction, molten steel and fire at KSC",
-        "description": "At Khouzestan Steel an industrial machine malfunctioned and spewed molten steel and fire across the floor; production stopped for days. The mechanism is not described in any source: Check Point could not say whether Chaplin had any modules interacting with OT, and the fire's cause is not independently verified. The group said it warned emergency services; reports say workers had already left because plants ran reduced night hours due to power restrictions.",
+        "description": "The group's CCTV footage showed an industrial machine at Khouzestan Steel spewing molten steel and fire across the floor; production was temporarily halted, while the plant's CEO said the attack failed and no damage was done to the production line. The mechanism is not described in any source, and Check Point could not say whether Chaplin had any modules interacting with OT. The group said it warned emergency services; reports say workers had already left because plants ran reduced night hours due to power restrictions.",
         "techniques": [
           "T0831",
           "T0879"

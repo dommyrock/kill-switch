@@ -118,7 +118,7 @@
       "Stolen DCCC employee credentials used to enter DCCC network, then pivot to DNC via VPN"
     ],
     "propagation": [
-      "Credential harvesting (Mimikatz), keylogging and screenshots on ~10 DCCC computers; lateral movement to DNC servers"
+      "Credential harvesting (Mimikatz), keylogging and screenshots on DCCC computers (about 29 compromised); lateral movement to DNC servers"
     ],
     "persistence": [
       "X-Agent implant on DCCC/DNC hosts; X-Tunnel encrypted tunnelling to an Arizona-leased server; later access to DNC cloud analytics (Sept 2016)"
@@ -369,8 +369,7 @@
       "DOJ indictment press release and ODNI ICA PDF blocked automated fetch; facts taken from the Mueller report and knowledge of the indictment.",
       "No economic figures.",
       "Attack chain: DOJ GRU indictment page returned an HTML error; the chain relies on the Mueller report (which cites the Netyksho indictment paragraphs) and CrowdStrike",
-      "Attack chain: MFA status of the phished accounts and how the GRU selected targets (redacted in the Mueller report as 'Investigative Technique') are not public",
-      "Existing kill_chain text says Mimikatz and keylogging on ~10 DCCC computers; the Mueller report says about 29 DCCC computers were compromised (existing fields not changed)"
+      "Attack chain: MFA status of the phished accounts and how the GRU selected targets (redacted in the Mueller report as 'Investigative Technique') are not public"
     ],
     "last_reviewed": "2026-11-30"
   },

@@ -231,7 +231,7 @@
         "seq": 7,
         "tactic": "impact",
         "title": "Scheduled flood against the White House",
-        "description": "The worm stops spreading and floods the White House web server (198.137.240.91 in eEye's analysis; www1.whitehouse.gov per CAIDA) on port 80. Triggers are stated differently: eEye's disassembly reads time-of-day, with threads sending ~100 kB to the target between 20:00 and 23:59 UTC then sleeping ~4.5 hours (and notes its own wording is inconsistent); CAIDA's archive describes a calendar schedule where infection stops on the 20th and the DoS runs from the 20th to the 28th of each month. The White House changed its IP address ahead of the 20 July flood.",
+        "description": "On the 20th the worm stops spreading and floods the White House web server (198.137.240.91 in eEye's analysis; www1.whitehouse.gov per CAIDA) on port 80. Infection stops on the 20th of each month and the DoS runs from the 20th to the 28th (CAIDA); eEye describes infected threads sending ~100 kB to the target then sleeping ~4.5 hours between sends. The White House changed its IP address ahead of the 20 July flood.",
         "techniques": [
           "T1498.001"
         ],
@@ -309,7 +309,7 @@
         ]
       },
       {
-        "factor": "Calendar/time-triggered flood",
+        "factor": "Calendar-triggered flood",
         "explanation": "A pre-programmed global flood against a fixed target created a predictable, coordinated DDoS with no C&C.",
         "stages": [
           7
@@ -332,7 +332,7 @@
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["Author never identified.", "Code Red II infection count not separately measured.", "Attack chain: eEye and CAIDA disagree on when the White House flood starts (eEye: time-of-day window 20:00-23:59 UTC, with its own text internally inconsistent; CAIDA: days 20-28 of the month); both are stated in stage 7", "Attack chain: Code Red II internals (root.exe, explorer.exe trojan) rely on the file's existing kill_chain and a CAIDA one-line summary; no CRII teardown was opened"],
+    "gaps": ["Author never identified.", "Code Red II infection count not separately measured.", "Attack chain: Code Red II internals (root.exe, explorer.exe trojan) rely on the file's existing kill_chain and a CAIDA one-line summary; no CRII teardown was opened"],
     "last_reviewed": "2026-11-30"
   }
 }

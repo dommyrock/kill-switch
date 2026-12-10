@@ -34,7 +34,7 @@
     },
     {
       "name": "Rogue wildcard certificate for MITM",
-      "note": "A *.google.com certificate drew OCSP requests from about 300,000 unique IPs, over 99% in Iran, between 4 and 29 Aug 2011.",
+      "note": "A *.google.com certificate drew OCSP requests from about 300,000 unique IPs, 95% in Iran, between 4 and 29 Aug 2011.",
       "source_refs": [
         1
       ]
@@ -65,7 +65,7 @@
       ]
     }
   ],
-  "attribution_note": "Identified only by his own Pastebin posts; the alias 'Ich Sun' is in our registry but I found it in none of the sources opened. Comodo called the March 2011 attack 'likely to be a state-driven attack'. Robert Graham found the lone-hacker story credible while F-Secure's Hypponen doubted a loner could do it. Fox-IT linked DigiNotar to Comodo only by shared script text. State involvement is not established.",
+  "attribution_note": "Identified only by his own Pastebin posts; Comodo called the March 2011 attack 'likely to be a state-driven attack'. Robert Graham found the lone-hacker story credible while F-Secure's Hypponen doubted a loner could do it. Fox-IT linked DigiNotar to Comodo only by shared script text. State involvement is not established.",
   "sources": [
     {
       "title": "Comodo fraud incident report (update 31 March 2011)",

@@ -38,7 +38,7 @@
     "motive": [
       "financial"
     ],
-    "notes": "CrowdStrike assesses DoppelPaymer is operated by DOPPEL SPIDER, a group that split from INDRIK SPIDER (Evil Corp, BitPaymer) in 2019 and shares most of its code with BitPaymer. An internal Pemex memo initially referred to Ryuk; analysis of the ransom portal pointed to DoppelPaymer."
+    "notes": "CrowdStrike assesses DoppelPaymer is operated by DOPPEL SPIDER, a separate operation that likely began in 2019 when one or more INDRIK SPIDER (Evil Corp) members split off and forked the BitPaymer source code. An internal Pemex memo initially referred to Ryuk; analysis of the ransom portal pointed to DoppelPaymer."
   },
   "geography": {
     "origin_countries": [],

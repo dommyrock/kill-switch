@@ -223,7 +223,7 @@
         "seq": 6,
         "tactic": "monetization",
         "title": "US$8M ransom demand, refused",
-        "description": "Brain Cipher demanded US$8 million (about Rp131 billion), promising restoration within 4-6 hours of payment; the minister refused to pay. The later free release of the decryptor (3 Jul 2024) is recorded in the file's timeline but was not re-read here.",
+        "description": "Brain Cipher demanded US$8 million (about Rp131 billion), promising restoration within 4-6 hours of payment; the minister refused to pay. The group released a decryptor for free on 3 Jul 2024; Kominfo reported on 4 Jul that the key had unlocked sample data.",
         "techniques": [
           "T1657"
         ],
@@ -284,10 +284,10 @@
     "physical_damage": false,
     "casualties": "None reported.",
     "effects": [
-      "Hundreds of central and regional government services disrupted (at least 210 per initial reporting; 282 agency tenants per Kominfo figures)",
+      "Hundreds of central and regional government services disrupted (282 institutions per Kominfo figures)",
       "Airport immigration checks and passport/visa processing disrupted",
       "Online school and university enrolment disrupted",
-      "About 98% of data at the affected site reported as not backed up; Kominfo said 239 tenants lacked backups vs 43 that recovered quickly",
+      "About 98% of data at the affected site reported as not backed up; Kominfo's deputy minister said 44 institutions with good backups could be restored quickly while the other 238 remained under monitoring",
       "Government refused to pay $8 million ransom; Brain Cipher released decryptor free on 3 July 2024"
     ]
   },
@@ -340,12 +340,11 @@
   ],
   "relations": [],
   "notable_facts": [
-    "The attackers apologised to 'citizens of Indonesia' and claimed a penetration-test motive when releasing the key",
+    "The attackers apologised and described themselves as 'a penetration tester of sorts' when releasing the key",
     "Disaster-recovery backup at PDNS 2 had been optional for tenant agencies",
     "A public petition calling for the communications minister's resignation drew more than 18,000 signatures"
   ],
   "disputed": [
-    "Count of affected agencies: reporting ranges from 'at least 210 services' to 282 tenants (239 without backup + 43 with); 282 is used here",
     "Ransom figure sometimes reported as $13 million; $8 million (IDR 131 billion) is the government-stated figure",
     "Whether the free decryptor was genuine goodwill, a response to pressure, or reflected exfiltration and other leverage is unclear"
   ],
@@ -415,6 +414,17 @@
       "supports": [
         "attack_chain"
       ]
+    },
+    {
+      "title": "44 instansi sudah migrasi data pulihkan layanan imbas PDNS 2",
+      "publisher": "Antara",
+      "url": "https://m.antaranews.com/amp/berita/4169097/44-instansi-sudah-migrasi-data-pulihkan-layanan-imbas-pdns-2",
+      "type": "journalism",
+      "date": "2024-06-26",
+      "supports": [
+        "impact.effects",
+        "targets.organizations"
+      ]
     }
   ],
   "data_quality": {
@@ -423,7 +433,7 @@
       "No technical incident report published by BSSN",
       "Initial access vector only described as suspected password negligence",
       "No economic cost estimate",
-      "Affected-agency figures (282/239/43) come from Kominfo statements relayed by Indonesian press (Bisnis.com) that could not be opened directly",
+      "Affected-institution figure (282) comes from a Kominfo deputy minister's statement of 26 June 2024 as reported by Antara; no later official tally was opened",
       "Whether data was exfiltrated is not established",
       "Start of intrusion (pre-encryption dwell time) not published",
       "Attack chain: timeline (Defender disable attempt 17 Jun, activity 20 Jun) is the minister's account to parliament as reported by IDN Times; no BSSN technical report",

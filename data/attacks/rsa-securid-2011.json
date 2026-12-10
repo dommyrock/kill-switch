@@ -137,7 +137,7 @@
         "id": "poison-ivy",
         "name": "Poison Ivy",
         "kind": "rat-backdoor",
-        "role": "Remote access implant planted by the Flash exploit",
+        "role": "Widely available remote access tool (used by many groups) planted by the Flash exploit",
         "mitre_software": "S0012"
       },
       {
@@ -319,8 +319,7 @@
       "Full remediation cost and number of customers whose tokens were replaced not disclosed",
       "Extent of success of follow-on intrusions at defense contractors unknown",
       "attack_chain: RSA's own 'Anatomy of an Attack' blog (blogs.rsa.com) did not resolve and Adobe's APSA11-01 returned 403; details rely on iTnews/ISC summaries of it.",
-      "attack_chain: how the follow-on use of seeds against Lockheed Martin worked is reported in the Wired feature (not opened in this pass).",
-      "attack_chain: the Poison Ivy to GhostNet link in iTnews is the outlet's phrasing, not verified."
+      "attack_chain: how the follow-on use of seeds against Lockheed Martin worked is reported in the Wired feature (not opened in this pass)."
     ],
     "last_reviewed": "2026-11-30"
   },

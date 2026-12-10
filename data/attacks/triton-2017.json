@@ -4,14 +4,13 @@
   "aliases": [
     "TRITON",
     "TRISIS",
-    "HatMan",
-    "Petro Rabigh SIS attack"
+    "HatMan"
   ],
-  "summary": "In 2017 attackers inside a Saudi Arabian petrochemical facility - widely reported as Petro Rabigh - deployed TRITON, malware built to reprogram Schneider Electric Triconex safety instrumented system (SIS) controllers, the last automated layer that shuts a plant down before an explosion or toxic release. A coding error caused controllers to fail safe and trip the plant in June and again on 4 August 2017, which led to the discovery. Mandiant disclosed the malware in December 2017, later linked its development to Russia's state-owned Central Scientific Research Institute of Chemistry and Mechanics (CNIIHM), and the US sanctioned the institute and indicted one of its employees.",
+  "summary": "In 2017 attackers inside a petrochemical facility in the Middle East (reported to be in Saudi Arabia) deployed TRITON, malware built to reprogram Schneider Electric Triconex safety instrumented system (SIS) controllers, the last automated layer that shuts a plant down before an explosion or toxic release. A coding error caused controllers to fail safe and trip the plant in August 2017, which led to the discovery. Mandiant disclosed the malware in December 2017 and later assessed with high confidence that the intrusion activity was supported by Russia's state-owned Central Scientific Research Institute of Chemistry and Mechanics (CNIIHM); the US sanctioned the institute and indicted one of its employees.",
   "why_it_matters": "The first known malware designed to disable a safety instrumented system - i.e. intended to enable a physical incident that could kill people - crossing a line no previous ICS attack had. It showed a state actor willing to target human safety in critical infrastructure and prompted global reassessment of SIS security, which had been considered immune because of independence from control systems.",
   "dates": {
     "start": "2014",
-    "end": "2017-08-04",
+    "end": "2017-08",
     "discovered": "2017-08",
     "disclosed": "2017-12-14",
     "precision": "approx"
@@ -34,10 +33,10 @@
         "mitre_group": "G0088"
       }
     ],
-    "confidence": "confirmed",
+    "confidence": "high",
     "attributed_by": [
-      "Mandiant/FireEye (Oct 2018: CNIIHM most likely built tools)",
-      "US Treasury OFAC (Oct 2020 sanctions on CNIIHM)",
+      "Mandiant/FireEye (Oct 2018: high confidence that CNIIHM supported the intrusion activity)",
+      "US Treasury OFAC (Oct 2020 sanctions on CNIIHM for supporting the attack)",
       "US DOJ (Mar 2022 indictment of Evgeny Gladkikh)",
       "Dragos (XENOTIME)"
     ],
@@ -46,7 +45,7 @@
       "geopolitical",
       "testing"
     ],
-    "notes": "Mandiant tied TEMP.Veles activity to a CNIIHM IP address, an individual linked to the institute and working patterns consistent with Moscow time; it assessed with high confidence CNIIHM supported the intrusion but could not rule out other organisations. DOJ alleged Gladkikh and co-conspirators also attempted in 2018 to access a US refinery. Dragos later observed XENOTIME probing US and APAC electric utilities (2019)."
+    "notes": "Mandiant tied TEMP.Veles activity to a CNIIHM IP address, an individual linked to the institute and working patterns consistent with Moscow time; it assessed with high confidence CNIIHM supported the intrusion but had no specific evidence that CNIIHM did or did not develop TRITON itself. Treasury described the institute as responsible for building customized tools that enabled the attack. DOJ alleged Gladkikh and co-conspirators also attempted in 2018 to access a US refinery. Dragos later observed XENOTIME probing US and APAC electric utilities (2019)."
   },
   "geography": {
     "origin_countries": [
@@ -56,7 +55,7 @@
       {
         "country": "SA",
         "role": "primary",
-        "note": "Petrochemical facility (reported as Petro Rabigh, Rabigh)."
+        "note": "Petrochemical facility in the Middle East (Saudi Arabia per press reports)."
       },
       {
         "country": "US",
@@ -75,10 +74,10 @@
     ],
     "organizations": [
       {
-        "name": "Petro Rabigh (Saudi Aramco / Sumitomo Chemical JV) - as reported",
+        "name": "Undisclosed petrochemical facility (Middle East)",
         "country": "SA",
         "sector": "chemicals",
-        "impact": "SIS-triggered plant shutdowns in June and on 4 Aug 2017."
+        "impact": "SIS-triggered plant shutdown in 2017 (Treasury: August 2017)."
       },
       {
         "name": "Schneider Electric Triconex",
@@ -190,14 +189,14 @@
         "zero_day": true
       }
     ],
-    "infrastructure_notes": "Engineering workstation on the SIS network was reachable from IT; controllers were left in 'PROGRAM' key-switch mode, allowing remote writes."
+    "infrastructure_notes": "Engineering workstation on the SIS network was reachable from IT; the TriStation protocol accepted program downloads without authentication."
   },
   "impact": {
     "economic_loss_usd": {
       "low": null,
       "high": null,
       "best_estimate": null,
-      "basis": "No public estimate; plant downtime from two trips not disclosed."
+      "basis": "No public estimate; plant downtime not disclosed."
     },
     "ransom_paid_usd": null,
     "stolen_usd": null,
@@ -205,11 +204,11 @@
     "organizations_affected": 1,
     "records_exposed": null,
     "people_affected": null,
-    "downtime": "Two unplanned plant shutdowns (June and Aug 2017), duration not disclosed.",
+    "downtime": "Unplanned plant shutdown in 2017 (Treasury: August 2017), duration not disclosed.",
     "physical_damage": false,
     "casualties": "None; the intended effect (disabling safety systems) could plausibly have caused loss of life had it succeeded.",
     "effects": [
-      "Safety controllers tripped, shutting down plant operations twice.",
+      "Safety controllers tripped, shutting down plant operations.",
       "Industry-wide SIS security reviews; Schneider and ICS-CERT advisories."
     ]
   },
@@ -243,12 +242,8 @@
       "event": "Earliest reported attacker presence in the facility's IT network."
     },
     {
-      "date": "2017-06",
-      "event": "First unexplained SIS trip at the plant."
-    },
-    {
-      "date": "2017-08-04",
-      "event": "Second SIS trip; investigation finds malware."
+      "date": "2017-08",
+      "event": "SIS controllers trip the plant; investigation finds malware."
     },
     {
       "date": "2017-12-14",
@@ -256,7 +251,7 @@
     },
     {
       "date": "2018-10-23",
-      "event": "Mandiant attributes TRITON tool development to CNIIHM."
+      "event": "Mandiant assesses with high confidence that CNIIHM supported the TRITON intrusion activity."
     },
     {
       "date": "2019-06",
@@ -284,8 +279,7 @@
     "Dubbed 'the world's most murderous malware' by MIT Technology Review."
   ],
   "disputed": [
-    "Victim identity: Petro Rabigh is named in press reports, not in Mandiant or US government documents.",
-    "Ultimate operator: CNIIHM built tools per Mandiant/US Treasury; whether another organisation ran operations is not fully public.",
+    "Ultimate operator: Mandiant assesses CNIIHM supported the activity (high confidence); which organisation ran operations is not fully public.",
     "Start date of the intrusion is uncertain (reports range from 2014 to 2017)."
   ],
   "sources": [
@@ -375,12 +369,10 @@
     "confidence": "medium",
     "gaps": [
       "DOJ indictment press release blocked automated fetch; indictment details from memory.",
-      "Victim name only from press.",
       "Vulnerability CVE mapping not confirmed (CVE-2018-7522 is sometimes cited); recorded with a slug instead.",
       "MIT Technology Review quote not re-verified.",
-      "TRITON attack_chain: how the attackers first entered the victim's IT network (Mandiant gives only the Cryptcat backdoor and Exchange webshells, not the entry method) and how they reached the SIS engineering workstation is unpublished; the victim's name and the exact trip dates are not given in any opened primary source.",
-      "Mandiant's 2019 TTP report merges several TRITON incident responses including a second facility, so stages 2-4 (IT tooling) are marked reported for this specific victim; Mandiant's Dec 2017 report states no intrusion timeline.",
-      "The 'PROGRAM key-switch mode' claim in tooling.infrastructure_notes was not found in the Mandiant Dec 2017 report text read here (it appears there only as a recommendation); CISA says post-implant commands are accepted regardless of key position."
+      "TRITON attack_chain: how the attackers first entered the victim's IT network (Mandiant gives only the Cryptcat backdoor and Exchange webshells, not the entry method) and how they reached the SIS engineering workstation is unpublished; the victim's name is not given in any opened primary source.",
+      "Mandiant's 2019 TTP report merges several TRITON incident responses including a second facility, so stages 2-4 (IT tooling) are marked reported for this specific victim; Mandiant's Dec 2017 report states no intrusion timeline."
     ],
     "last_reviewed": "2026-11-30"
   },
@@ -588,7 +580,7 @@
         "seq": 10,
         "tactic": "impact",
         "title": "Controllers fail safe and trip the plant",
-        "description": "Some SIS controllers entered a failed safe state and shut the process down: the application code between the redundant processing units failed a validation check, producing an MP diagnostic failure, which Mandiant assesses with moderate confidence was an inadvertent result of the attacker's modification of application memory. The trip led the owner to investigate and uncover TRITON. The existing record dates the trips to June and 4 August 2017.",
+        "description": "Some SIS controllers entered a failed safe state and shut the process down: the application code between the redundant processing units failed a validation check, producing an MP diagnostic failure, which Mandiant assesses with moderate confidence was an inadvertent result of the attacker's modification of application memory. The trip led the owner to investigate and uncover TRITON. Treasury dates the attack to August 2017.",
         "techniques": [
           "T0827",
           "T0813"
@@ -671,7 +663,7 @@
     ],
     "defender_gaps": [
       "SIS engineering workstation reachable remotely from the DCS/IT side (dual-homed or poorly segmented)",
-      "Triconex key left in PROGRAM mode and unaudited key state (Mandiant recommendation; the actual state is not confirmed)",
+      "No audit of Triconex key-switch state; Mandiant recommends keys not be left in PROGRAM mode outside scheduled programming",
       "Tricon MP 3008 firmware 10.0-10.4 vulnerable to privilege escalation (zero-day at the time)",
       "TriStation UDP 1502 reachable without ACLs; no ICS network monitoring for unexpected flows",
       "Exchange servers and IT hosts compromised for about a year without detection; no application whitelisting on engineering workstations"

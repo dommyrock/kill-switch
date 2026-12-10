@@ -92,7 +92,7 @@
         "zero_day": false
       }
     ],
-    "infrastructure_notes": "C2 over HTTPS via Tor and internal proxies; activation time hard-coded. Industroyer's protocol modules were written from the specifications rather than using vendor libraries."
+    "infrastructure_notes": "C2 over HTTPS via Tor and internal proxies (one listed C2 address: 195.16.88.6, per the CISA indicator list and ESET); activation time hard-coded. Industroyer's protocol modules were written from the specifications rather than using vendor libraries."
   },
   "impact": {
     "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No public estimate."},
@@ -154,12 +154,13 @@
     {"title": "New TeleBots backdoor: First evidence linking Industroyer to NotPetya", "publisher": "ESET WeLiveSecurity", "url": "https://www.welivesecurity.com/2018/10/11/new-telebots-backdoor-linking-industroyer-notpetya/", "type": "vendor-report", "date": "2018-10-11", "supports": ["relations"]},
     {"title": "Industroyer - Crash Override (2016)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Industroyer_-_Crash_Override_(2016)", "type": "academic", "supports": ["targets.organizations", "impact"]},
     {"title": "2016 Ukraine Electric Power Attack, Campaign C0025", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/campaigns/C0025/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]},
-    {"title": "Industroyer, Software S0604", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0604/", "type": "standards-body", "supports": ["tooling.malware"]}
+    {"title": "Industroyer, Software S0604", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0604/", "type": "standards-body", "supports": ["tooling.malware"]},
+    {"title": "TA17-163A indicators of compromise (CSV)", "publisher": "US-CERT / CISA", "url": "https://www.cisa.gov/sites/default/files/publications/TA-17-163A_IOCs.csv", "type": "government", "date": "2017-06-12", "supports": ["tooling.infrastructure_notes"]}
   ],
   "data_quality": {"confidence": "high", "gaps": ["ICS ATT&CK technique ids chosen from MITRE campaign page categories, not exhaustively re-checked.", "No economic estimate.",
       "Industroyer attack_chain: the initial access vector into the Ukrenergo network is unknown (ESET: 'infection vector remains unknown'; CISA: stage-one TTPs not described); the FBI indictment says the network had been compromised since about April 2016 but gives no method.",
       "Whether the 101, 104, 61850 or OPC payload (or all) opened the breakers at Pivnichna on 17 Dec 2016, and whether the SIPROTEC DoS tool was run, is not confirmed publicly; Dragos called the 2016 effect closer to proof-of-concept than the malware's full capability, and ESET said it was 'not confirmed' as the direct cause, only very probable.",
-      "Dragos could not independently confirm the SIPROTEC DoS module (it had only independent evidence it exists); ESET and Dragos give different C2 IP lists (195.16.88.6 vs 95.16.88.6 for one address); both are cited as written in the respective reports.",
+      "Dragos could not independently confirm the SIPROTEC DoS module (it had only independent evidence it exists).",
       "The ESET welivesecurity blog (source 0) and the CCDCOE/MITRE pages were not opened for this chain; stage claims rely on the ESET white paper (1), Dragos (2), CISA (3) and the DOJ indictment (4)."
     ], "last_reviewed": "2026-11-30"},
   "attack_chain": {

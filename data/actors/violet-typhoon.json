@@ -115,7 +115,7 @@
     "Python-based implants",
     "Dropbox-based C2"
   ],
-  "attribution_note": "US DOJ and Treasury (March 2024) tie APT31 to the Hubei State Security Department; Treasury calls Wuhan XRZ an MSS front company. Microsoft names the group Violet Typhoon. China denies involvement. Sources disagree on first-seen year: MITRE says 2017, Microsoft says 2015, and the front company dates to 2010.",
+  "attribution_note": "US DOJ and Treasury (March 2024) tie APT31 to the Hubei State Security Department; Treasury calls Wuhan XRZ an MSS front company. Microsoft names the group Violet Typhoon. China denies involvement. Microsoft dates the activity group to 2015; Treasury says the front company Wuhan XRZ was established in 2010.",
   "sources": [
     {
       "title": "Treasury Sanctions Chinese Cyber Espionage Company and Individuals (APT31)",

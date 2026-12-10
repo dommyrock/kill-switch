@@ -44,7 +44,7 @@
       "espionage",
       "military"
     ],
-    "notes": "The Washington Post reported, citing Western officials, that the US and Israel jointly developed Flame to map Iranian networks in preparation for sabotage operations. Kaspersky found Flame code (Resource 207) inside a 2009 Stuxnet variant and judged Flame a parallel project by a separate team with access to the same exploits. Israel is a co-developer per those reports."
+    "notes": "The Washington Post reported, citing Western officials, that the US and Israel jointly developed Flame to map Iranian networks in preparation for sabotage operations. Kaspersky found a Flame-platform module (Resource 207) inside a 2009 Stuxnet variant and concluded the two were built by separate teams, with Stuxnet's module derived from Flame source code and the platforms developed independently since 2010. Israel is a co-developer per those reports."
   },
   "geography": {
     "origin_countries": [
@@ -147,7 +147,7 @@
     "payload_effect": [
       "Audio recording via microphone, screenshots, keylogging, network sniffing",
       "Bluetooth discovery of nearby devices and beacon mode",
-      "Exfiltration to ~80 C2 domains; remote 'suicide' module issued by operators in late May/June 2012"
+      "Exfiltration to ~80 C2 domains; operators can remotely uninstall Flame with the 'browse32' module"
     ],
     "mitre_techniques": [
       "T1091",
@@ -216,7 +216,7 @@
         "zero_day": false
       }
     ],
-    "infrastructure_notes": "Kaspersky and Symantec sinkholed parts of an infrastructure of roughly 80 domains and ~20 servers; operators issued a self-destruct ('browse32') command shortly after exposure. The file WAVESUP3.DRV was first seen in Europe on Dec 5, 2007 (CrySyS), suggesting possible earlier activity."
+    "infrastructure_notes": "Kaspersky and Symantec sinkholed parts of an infrastructure of roughly 80 domains and ~20 servers; operators can push a self-removal ('browse32') module. The file WAVESUP3.DRV was first seen in Europe on Dec 5, 2007 (CrySyS), suggesting possible earlier activity."
   },
   "impact": {
     "economic_loss_usd": {
@@ -501,7 +501,7 @@
         "seq": 9,
         "tactic": "defense-evasion",
         "title": "Remote removal via browse32 module",
-        "description": "Flame has no self-destruct timer, but operators can push the 'browse32' module to uninstall it completely. The file's infrastructure notes record that this was sent shortly after exposure; that timing is not taken from the sources read here. Microsoft revoked the three abused CA certificates on 3 June 2012.",
+        "description": "Flame has no self-destruct timer, but operators can push the 'browse32' module to uninstall it completely. Microsoft revoked the three abused CA certificates on 3 June 2012.",
         "techniques": [
           "T1070"
         ],
@@ -646,6 +646,17 @@
       "date": "2012-06",
       "supports": [
         "attack_chain"
+      ]
+    },
+    {
+      "title": "Back to Stuxnet: the missing link",
+      "publisher": "Kaspersky / Securelist",
+      "url": "https://securelist.com/back-to-stuxnet-the-missing-link/33174/",
+      "type": "vendor-report",
+      "date": "2012-06-11",
+      "supports": [
+        "attribution.notes",
+        "relations"
       ]
     }
   ],

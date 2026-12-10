@@ -272,7 +272,6 @@
     "The espionage malware specifically searched for terms such as 'Key Resolve' (a US-ROK exercise) and 'Joint Chiefs of Staff'."
   ],
   "disputed": [
-    "Machine count: 48,000 (government) vs ~32,000 in early reporting.",
     "Economic loss figures in Korean media are unverified.",
     "Palo Alto Unit 42 noted North Korean involvement was not independently proven by public technical evidence beyond the Korean government probe."
   ],
@@ -345,6 +344,16 @@
         "kill_chain",
         "tooling.malware",
         "attack_chain"
+      ]
+    },
+    {
+      "title": "Pyongyang responsible for recent hacking attacks",
+      "publisher": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/southkorea/20130410/pyongyang-responsible-for-recent-hacking-attacks",
+      "type": "journalism",
+      "date": "2013-04-10",
+      "supports": [
+        "impact.systems_affected"
       ]
     }
   ],

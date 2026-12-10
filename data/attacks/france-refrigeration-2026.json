@@ -46,7 +46,7 @@
       "geopolitical",
       "retaliation"
     ],
-    "notes": "Formal French government attribution on 9 Nov 2026 citing reuse of unit infrastructure for Schneider Electric reconnaissance, FOFA usage, Farsi traces and publicity by unit-linked outlet CyberbanNews on 13 Oct. CERT-FR also names sister unit Shahid Shoostari in the broader IRGC activity report. Iran denied. France attributes only the October wave; the November European wave and EFS incident are unattributed. Some researchers suggested the trivial exploit fits non-state actors too."
+    "notes": "Formal French government attribution on 9 Nov 2026 citing reuse of unit infrastructure for Schneider Electric reconnaissance, Farsi traces and publicity by unit-linked outlet CyberbanNews on 13 Oct. CERT-FR also names sister unit Shahid Shoostari in the broader IRGC activity report. Iran denied. France attributes only the October wave; the November European wave and EFS incident are unattributed. Some researchers suggested the trivial exploit fits non-state actors too."
   },
   "geography": {
     "origin_countries": [
@@ -164,7 +164,7 @@
   ],
   "kill_chain": {
     "initial_access": [
-      "Internet-exposed web interfaces of refrigeration system managers found via FOFA",
+      "Internet-exposed web interfaces of refrigeration system managers",
       "Weak/predictable credentials (reportedly 'admin' with a date-derived password) and/or authentication bypass in unpatched or end-of-life Danfoss AK-SM800/AK-SC355 units; Copeland/Dixell XWEB also cited"
     ],
     "propagation": [
@@ -184,14 +184,7 @@
     ]
   },
   "tooling": {
-    "malware": [
-      {
-        "id": "fofa",
-        "name": "FOFA",
-        "kind": "legit-tool-abused",
-        "role": "Internet device search used for target discovery (per French attribution)"
-      }
-    ],
+    "malware": [],
     "vulnerabilities": [
       {
         "id": "CVE-2025-41450",
@@ -368,6 +361,16 @@
         "timeline",
         "disputed"
       ]
+    },
+    {
+      "title": "Iranian-affiliated cyber actors exploit programmable logic controllers across US critical infrastructure (AA26-097A)",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+      "type": "government",
+      "date": "2026-04-07",
+      "supports": [
+        "attribution"
+      ]
     }
   ],
   "data_quality": {
@@ -378,7 +381,6 @@
       "Country list for the November wave comes from Wikipedia's compilation of press reports, not reviewed individually",
       "Relationship between French October wave, November European wave and US commissary freezer incidents is unresolved",
       "Vector and per-site timeline come from Wikipedia's compilation and third-party analysis; CERT-FR PDF and French prosecutor material were not accessed",
-      "The FOFA discovery claim in tooling was not found in the reopened MFA, CERT-FR page, CISA fact sheet or Wikipedia; BleepingComputer returned HTTP 503",
       "Whether any controller beyond Danfoss was compromised in the October wave is unclear"
     ],
     "last_reviewed": "2026-11-30"
@@ -390,14 +392,12 @@
         "seq": 1,
         "tactic": "reconnaissance",
         "title": "Finding internet-exposed refrigeration controllers",
-        "description": "The targeted Danfoss AK-SM800/AK-SM800A, AK-SC355 (and Copeland/Dixell XWEB) controllers expose a web management panel to the internet. A Shodan-style search found 4,764 AK-SM 800A panels, 2,850 of them in France. The existing file says French authorities cited FOFA for target discovery; that claim was not found on the pages reopened here.",
+        "description": "The targeted Danfoss AK-SM800/AK-SM800A, AK-SC355 (and Copeland/Dixell XWEB) controllers expose a web management panel to the internet. A Shodan-style search found 4,764 AK-SM 800A panels, 2,850 of them in France.",
         "techniques": [
           "T1595.002",
           "T1590"
         ],
-        "uses": [
-          "fofa"
-        ],
+        "uses": [],
         "layer": "internet-infrastructure",
         "when": "before 2026-10-11",
         "confidence": "assessed",

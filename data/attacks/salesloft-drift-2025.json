@@ -23,25 +23,24 @@
   "attribution": {
     "actors": [
       {
-        "id": "shinyhunters",
-        "name": "UNC6395 (suspected ShinyHunters overlap)",
+        "id": "unc6395",
+        "name": "UNC6395 (GRUB1)",
         "aliases": [
           "UNC6395",
           "GRUB1"
         ],
-        "type": "criminal"
+        "type": "unknown"
       }
     ],
     "confidence": "low",
     "attributed_by": [
       "Google GTIG (UNC6395, no group link)",
-      "Cloudflare Cloudforce One (GRUB1)",
-      "DataBreaches.net / BleepingComputer (ShinyHunters claim)"
+      "Cloudflare Cloudforce One (GRUB1)"
     ],
     "motive": [
       "financial"
     ],
-    "notes": "Google tracks the operator as UNC6395 and Cloudflare as GRUB1; neither formally ties it to a known group. Press reported ShinyHunters involvement and private extortion of victims; Google noted only some overlap. Mapping to the shinyhunters actor id is provisional."
+    "notes": "Google tracks the operator as UNC6395 and Cloudflare as GRUB1; neither ties it to a known group."
   },
   "geography": {
     "origin_countries": [],
@@ -390,8 +389,8 @@
       {
         "seq": 9,
         "tactic": "monetization",
-        "title": "Private extortion of victims (reported)",
-        "description": "Press reporting tied the campaign to ShinyHunters-linked actors who privately extorted some victims; GTIG and Cloudflare describe the intent as credential harvesting and do not confirm extortion.",
+        "title": "Credential harvesting; extortion not confirmed",
+        "description": "GTIG and Cloudflare describe the intent as credential harvesting and do not confirm extortion of victims.",
         "techniques": [
           "T1657"
         ],
@@ -555,7 +554,7 @@
     {
       "target": "snowflake-2024",
       "type": "inspired",
-      "note": "Same mass-SaaS-tenant theft model; actor explicitly hunted Snowflake tokens; suspected ShinyHunters overlap"
+      "note": "Same mass-SaaS-tenant theft model; actor explicitly hunted Snowflake tokens"
     }
   ],
   "notable_facts": [
@@ -564,7 +563,6 @@
     "Cloudflare found 104 of its own API tokens in exfiltrated case data"
   ],
   "disputed": [
-    "Attribution to ShinyHunters is press-reported; Google/Cloudflare use uncategorised names (UNC6395, GRUB1)",
     "Victim count: 700+ potentially affected (Google) vs a few dozen publicly confirmed"
   ],
   "sources": [
@@ -632,7 +630,6 @@
       "No aggregate count of confirmed victims or records",
       "Attribution unresolved",
       "attack_chain: how the actor got from the Salesloft GitHub account into Drift's AWS environment (stolen secrets in repos, CI credentials, or something else) has not been published",
-      "attack_chain: the extortion/monetization stage rests on press reports (DataBreaches.net/BleepingComputer) not in the sources list",
       "attack_chain: per-victim query sequence is generalised from Cloudflare's single-tenant timeline and GTIG's query samples"
     ],
     "last_reviewed": "2026-11-30"

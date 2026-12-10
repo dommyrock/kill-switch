@@ -5,7 +5,7 @@
     "first_seen": "2019",
     "last_seen": "2025-08",
     "status": "active",
-    "status_note": "MITRE says since at least 2019; the joint advisory (Aug 2025) says since at least 2021. Still reported active in the August 2025 advisory."
+    "status_note": "US Treasury (Jan 2025) says active since at least 2019. Still reported active in the August 2025 advisory."
   },
   "motivation": [
     "espionage"
@@ -21,7 +21,7 @@
     {
       "technique": "T1190",
       "name": "Exploit Public-Facing Application",
-      "note": "Edge CVEs: Ivanti CVE-2024-21887/CVE-2023-46805, PAN-OS CVE-2024-3400, Cisco IOS XE CVE-2023-20198/-20273, Smart Install CVE-2018-0171. Talos saw mostly stolen credentials instead.",
+      "note": "Edge CVEs: Ivanti CVE-2024-21887/CVE-2023-46805, PAN-OS CVE-2024-3400, Cisco IOS XE CVE-2023-20198/-20273, Smart Install CVE-2018-0171 (per AA25-239A). Talos found stolen device credentials the most common way into Cisco devices.",
       "source_refs": [
         0,
         1,
@@ -154,6 +154,13 @@
       "url": "https://blog.talosintelligence.com/salt-typhoon-analysis/",
       "type": "vendor-report",
       "date": "2025-02-20"
+    },
+    {
+      "title": "Treasury Sanctions Company Associated with Salt Typhoon and Hacker Associated with Treasury Compromise",
+      "publisher": "US Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/jy2792",
+      "type": "government",
+      "date": "2025-01-17"
     }
   ]
 }

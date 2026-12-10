@@ -6,7 +6,7 @@
     "Stryker wiper attack"
   ],
   "summary": "On 11 March 2026 attackers who had obtained a privileged account at US medical-device maker Stryker created a new Global Administrator and used Microsoft Intune's built-in remote-wipe command to erase tens of thousands of corporate and BYOD devices in hours, causing a 'global disruption to the Company's Microsoft environment'. Order processing, manufacturing and shipping were disrupted for about three weeks and some health systems delayed surgeries that needed patient-specific Stryker products. The Iranian MOIS-linked faketivist persona Handala claimed the attack as retaliation amid US-Iran hostilities; Stryker later reported a material impact on Q1 2026 operations.",
-  "why_it_matters": "A destructive state-linked attack on a major US healthcare supplier carried out with no malware at all - the victim's own endpoint management plane was the weapon. It made MDM/Intune admin rights a recognised wiper-class risk (CISA alert, Microsoft guidance) and showed Iranian wartime retaliation reaching the Western medical supply chain.",
+  "why_it_matters": "A destructive state-linked attack on a major US healthcare supplier carried out with no wiper malware - the victim's own endpoint management plane was the weapon. It made MDM/Intune admin rights a recognised wiper-class risk (CISA alert, Microsoft guidance) and showed Iranian wartime retaliation reaching the Western medical supply chain.",
   "dates": {
     "start": "2026-03-11",
     "end": "2026-04-03",
@@ -96,8 +96,7 @@
       "Global Administrator account"
     ],
     "payload_effect": [
-      "Intune remote-wipe issued to corporate and enrolled BYOD devices; ~80,000 devices erased within hours (per source to BleepingComputer)",
-      "Login pages defaced with Handala logo (per WSJ as reported)",
+      "Intune remote-wipe issued to corporate and enrolled BYOD devices; reportedly almost 80,000 devices erased within hours (anonymous source to BleepingComputer)",
       "Electronic ordering offline; customers forced to order via sales reps; surgeries delayed at some hospitals"
     ],
     "mitre_techniques": [
@@ -126,7 +125,7 @@
         "zero_day": false
       }
     ],
-    "infrastructure_notes": "Stryker: 'no indication of ransomware or malware'. Palo Alto Networks reported a malicious non-malware file used to abuse Intune. Handala leak sites (handala-hack.to, handala-redwanted.to) seized by DOJ 19 Mar 2026 along with MOIS-linked justicehomeland.org."
+    "infrastructure_notes": "Stryker initially reported 'no indication of ransomware or malware'; on 23 March it said that, working with Palo Alto Networks Unit 42, it found the attacker used a malicious file to run commands that hid its activity, and that the file could not spread. Handala leak sites (handala-hack.to, handala-redwanted.to) seized by DOJ 19 Mar 2026 along with MOIS-linked justicehomeland.org."
   },
   "impact": {
     "economic_loss_usd": {
@@ -161,7 +160,7 @@
       "strategic": 3,
       "novelty": 3
     },
-    "rationale": "Economic 3: no figure disclosed, but a 'material' Q1 impact for a ~US$25B-revenue company and three weeks of disrupted manufacturing/shipping implies >US$100M - inferred, not reported. Physical 1: manufacturing halted, no equipment damage. Scale 1: single large multinational. Societal 2: knock-on surgical delays at hospitals, not a national service outage. Strategic 3: DOJ seizure of MOIS persona infrastructure, CISA alert, part of Iran's wartime retaliation against US firms. Novelty 3: first mass wipe of this scale via a cloud MDM with no malware."
+    "rationale": "Economic 3: no figure disclosed, but a 'material' Q1 impact for a ~US$25B-revenue company and three weeks of disrupted manufacturing/shipping implies >US$100M - inferred, not reported. Physical 1: manufacturing halted, no equipment damage. Scale 1: single large multinational. Societal 2: knock-on surgical delays at hospitals, not a national service outage. Strategic 3: DOJ seizure of MOIS persona infrastructure, CISA alert, part of Iran's wartime retaliation against US firms. Novelty 3: first mass wipe of this scale via a cloud MDM with no wiper malware."
   },
   "response": {
     "indictments": [],
@@ -208,13 +207,11 @@
     }
   ],
   "notable_facts": [
-    "No malware: the wipe used Intune's own remote-wipe function",
+    "No wiper malware: the wipe used Intune's own remote-wipe function; Stryker later said a non-spreading malicious file was used to run commands and hide activity",
     "Employees' personal BYOD phones enrolled in Intune were reportedly wiped too",
     "Handala claimed 200,000+ devices and 50 TB stolen; investigators reportedly found no evidence of exfiltration"
   ],
   "disputed": [
-    "Devices wiped: ~80,000 (anonymous source to BleepingComputer) vs 200,000+ (Handala claim)",
-    "Data theft: Handala claimed 50 TB; investigators reportedly found no exfiltration",
     "Attribution: no government statement explicitly names Stryker as the MOIS/Handala victim",
     "Financial impact: undisclosed; ~US$310M Q1 shortfall circulates only in secondary commentary"
   ],
@@ -284,6 +281,17 @@
         "impact.systems_affected",
         "disputed"
       ]
+    },
+    {
+      "title": "Customer Updates: Stryker Network Disruption",
+      "publisher": "Stryker",
+      "url": "https://www.stryker.com/us/en/about/news/2026/a-message-to-our-customers-03-2026.html",
+      "type": "company-disclosure",
+      "date": "2026-03-23",
+      "supports": [
+        "tooling.infrastructure_notes",
+        "kill_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -295,12 +303,12 @@
       "Extent of hospital/surgical disruption not quantified",
       "Stages 1-3 rest on one anonymous source relayed by BleepingComputer/TechRadar; BleepingComputer was not opened",
       "DOJ page seizing Handala domains does not name Stryker; attribution of Stryker to Handala rests on Handala's claim and press",
-      "The file's 'Palo Alto Networks reported malicious non-malware file' and WSJ defacement claims were not verified in this pass; 8-K/A gives no device count, order-processing details, or exfiltration finding"
+      "The 8-K/A gives no device count, order-processing details, or exfiltration finding"
     ],
     "last_reviewed": "2026-11-30"
   },
   "attack_chain": {
-    "summary": "Attackers, claiming as Handala, reportedly compromised an Intune administrator account at Stryker by an unknown route, created a new Global Administrator in Entra ID and used Intune's built-in remote wipe on an estimated 80,000 devices within hours on 11 March 2026. No malware was involved (per Stryker). Order processing and manufacturing were disrupted for about three weeks, and Stryker reported a material Q1 impact. CISA responded with Intune hardening advice and DOJ seized MOIS-linked domains; the chain after the first account rests on a single anonymous source.",
+    "summary": "Attackers, claiming as Handala, reportedly compromised an Intune administrator account at Stryker by an unknown route, created a new Global Administrator in Entra ID and used Intune's built-in remote wipe on an estimated 80,000 devices within hours on 11 March 2026. Stryker later said the attacker also used a malicious file, unable to spread, to run commands and hide its activity. Order processing and manufacturing were disrupted for about three weeks, and Stryker reported a material Q1 impact. CISA responded with Intune hardening advice and DOJ seized MOIS-linked domains; the chain after the first account rests on a single anonymous source.",
     "stages": [
       {
         "seq": 1,
@@ -346,7 +354,7 @@
         "seq": 3,
         "tactic": "impact",
         "title": "Mass Intune remote wipe",
-        "description": "From the new account the attackers issued Intune's native remote-wipe command to corporate and enrolled devices; reportedly almost 80,000 devices within hours (anonymous source; Handala claimed 200,000+). Stryker said it has no indication of ransomware or malware, and CISA described misuse of legitimate endpoint management software without naming the tool.",
+        "description": "From the new account the attackers issued Intune's native remote-wipe command to corporate and enrolled devices; reportedly almost 80,000 devices within hours (anonymous source; Handala claimed 200,000+). Stryker said there was no evidence of ransomware or deployed wiper malware, and CISA described misuse of legitimate endpoint management software without naming the tool.",
         "techniques": [
           "T1072",
           "T1485",
@@ -358,7 +366,7 @@
         "layer": "cloud-saas",
         "when": "2026-03-11 shortly after midnight",
         "amplifier": true,
-        "amplifier_note": "A trusted management plane distributes the wipe command with no malware to block, to every enrolled device including personal phones.",
+        "amplifier_note": "A trusted management plane distributes the wipe command with no wiper malware to block, to every enrolled device including personal phones.",
         "confidence": "reported",
         "source_refs": [
           5,
@@ -412,7 +420,7 @@
           "microsoft-intune",
           "tech-privileged-account-compromise"
         ],
-        "why_it_worked": "No exploit or malware was needed: a valid privileged identity plus a legitimate fleet-wide wipe action combined to achieve destruction invisible to antivirus."
+        "why_it_worked": "No exploit or wiper malware was needed: a valid privileged identity plus a legitimate fleet-wide wipe action combined to achieve destruction invisible to antivirus."
       }
     ],
     "amplifiers": [

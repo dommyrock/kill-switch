@@ -107,7 +107,7 @@
     "Cobalt Strike",
     "Metasploit"
   ],
-  "attribution_note": "US DOJ (E.D.N.Y. superseding indictment, unsealed 9 Sep 2025) names Tymoshchuk (deadforz, Boba, msfv, farnetwork). MITRE lists FIN6 as associated with LockerGoga on FireEye reporting; DOJ does not mention FIN6.",
+  "attribution_note": "US DOJ (E.D.N.Y. superseding indictment, unsealed 9 Sep 2025) names Tymoshchuk (deadforz, Boba, msfv, farnetwork).",
   "sources": [
     {
       "title": "LockerGoga, MegaCortex and Nefilim ransomware administrator charged",

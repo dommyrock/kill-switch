@@ -2,7 +2,7 @@
   "id": "olympic-destroyer-2018",
   "name": "Olympic Destroyer (PyeongChang 2018 Winter Olympics)",
   "aliases": ["Olympic Destroyer", "PyeongChang Olympics cyberattack"],
-  "summary": "During the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018, a destructive worm wiped and disabled thousands of computers belonging to the organising committee and its IT provider, knocking out Wi-Fi, the official website, ticket printing, IPTV in the press centre and access-gate systems for about 12 hours. The malware stole credentials and spread via PsExec and WMI, then deleted backups and shut systems down. It was packed with false flags - including a forged Rich header imitating North Korea's Lazarus Group and code fragments resembling Chinese groups - before being attributed by the UK and the US DOJ to Russian GRU Unit 74455.",
+  "summary": "During the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018, a destructive worm wiped and disabled thousands of computers belonging to the organising committee and its IT provider, knocking out Wi-Fi, the official website, ticket printing, IPTV in the press centre and access-gate systems for about 12 hours. The malware stole credentials and spread via PsExec and WMI, then deleted backups and shut systems down. It was packed with false flags - including a forged Rich header imitating North Korea's Lazarus Group and disguises as Chinese hackers - before being attributed by the UK and the US DOJ to Russian GRU Unit 74455.",
   "why_it_matters": "The most elaborate false-flag operation publicly documented in cyber history: it deliberately planted evidence pointing at North Korea and China, testing how the security industry attributes attacks. It was a revenge operation for Russia's Olympic ban over state doping, and demonstrated that a mega-event's IT backbone is a high-value target for disruption in front of a global audience.",
   "dates": {"start": "2017-11", "end": "2018-02-10", "discovered": "2018-02-09", "disclosed": "2018-02-12", "precision": "day"},
   "categories": ["destruction-wiper", "worm"],
@@ -85,7 +85,7 @@
   "timeline": [
     {"date": "2017-11-09", "event": "GRU reconnaissance on South Korea and the Games begins (DOJ)."},
     {"date": "2017-12-05", "event": "IOC bans Russia from PyeongChang over doping."},
-    {"date": "2018-02-09", "event": "Malware detonates during the opening ceremony (~20:00 KST)."},
+    {"date": "2018-02-09", "event": "Malware detonates during the opening ceremony."},
     {"date": "2018-02-12", "event": "Cisco Talos publishes 'Olympic Destroyer'."},
     {"date": "2018-03-08", "event": "Kaspersky reveals forged Rich header false flag."},
     {"date": "2020-10-19", "event": "UK attributes to GRU; DOJ unseals indictment."}
@@ -245,7 +245,7 @@
         "seq": 7,
         "tactic": "defense-evasion",
         "title": "False flag: forged Lazarus Rich header",
-        "description": "Kaspersky's similarity system matched the wiper's PE Rich header 100% to known Lazarus components with no overlap with other files, but hand checks showed the header did not fit the actual code, so it had been forged. A wiper sample with an original header was uploaded from France (location of victim Atos) with a compile timestamp of 2018-02-09 10:42:19. Kaspersky judged the header a deliberate false flag and noted North Korean involvement was unlikely (the malware used the weak password '123'); the existing record also lists code fragments resembling Chinese groups, which is not re-verified here.",
+        "description": "Kaspersky's similarity system matched the wiper's PE Rich header 100% to known Lazarus components with no overlap with other files, but hand checks showed the header did not fit the actual code, so it had been forged. A wiper sample with an original header was uploaded from France (location of victim Atos) with a compile timestamp of 2018-02-09 10:42:19. Kaspersky judged the header a deliberate false flag and noted North Korean involvement was unlikely (the malware used the weak password '123'); the UK government later said the GRU attempted to disguise itself as North Korean and Chinese hackers.",
         "techniques": [
           "T1036",
           "T1027"
@@ -353,5 +353,5 @@
     {"title": "Olympic Destroyer (2018)", "publisher": "NATO CCDCOE International Cyber Law: Interactive Toolkit", "url": "https://cyberlaw.ccdcoe.org/wiki/Olympic_Destroyer_(2018)", "type": "academic", "supports": ["attribution"]},
     {"title": "Olympic Destroyer, Software S0365", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/software/S0365/", "type": "standards-body", "supports": ["kill_chain.mitre_techniques"]}
   ],
-  "data_quality": {"confidence": "high", "gaps": ["No loss estimate.", "Exact number of compromised machines not public (DOJ: thousands).", "Attack chain: the exact first foothold in IT Company 1 and IT Company 2 is not described in the sources read (Talos: initial vector unknown). Kaspersky's telemetry puts an attacker entry on 6 February 2018, while the DOJ indictment dates compromise of IT Company 1 to 21 December 2017; these probably concern different hosts. Code fragments resembling Chinese groups (existing summary) were not re-verified."], "last_reviewed": "2026-11-30"}
+  "data_quality": {"confidence": "high", "gaps": ["No loss estimate.", "Exact number of compromised machines not public (DOJ: thousands).", "Attack chain: the exact first foothold in IT Company 1 and IT Company 2 is not described in the sources read (Talos: initial vector unknown)."], "last_reviewed": "2026-11-30"}
 }

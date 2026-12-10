@@ -5,7 +5,7 @@
     "AIIMS cyberattack",
     "AIIMS server hack"
   ],
-  "summary": "On 23 November 2022 a ransomware attack encrypted servers running the NIC e-Hospital system at the All India Institute of Medical Sciences (AIIMS) in New Delhi, India's premier public hospital, forcing it to run outpatient registration, admissions, billing and lab reporting manually for about two weeks. The government told Parliament five servers and about 1.3 TB of data were encrypted; the investigation was led by Delhi Police's IFSO unit with CERT-In and the NIA, and the perpetrators were not publicly identified.",
+  "summary": "On 23 November 2022 a ransomware attack encrypted servers running the NIC e-Hospital system at the All India Institute of Medical Sciences (AIIMS) in New Delhi, India's premier public hospital, forcing it to run outpatient registration, admissions, billing and lab reporting manually for about two weeks. The government told Parliament that five physical servers hosting the NIC e-Hospital application were affected and about 1.3 TB of data was encrypted; the investigation was led by Delhi Police's IFSO unit with CERT-In and the NIA, and the perpetrators were not publicly identified.",
   "why_it_matters": "The most prominent cyberattack on Indian public healthcare, it exposed the fragility of centralised government hospital IT serving VIPs and millions of patients, and spurred India's push on healthcare cybersecurity and incident reporting.",
   "dates": {
     "start": "2022-11-23",
@@ -30,7 +30,7 @@
     "motive": [
       "unknown"
     ],
-    "notes": "No official attribution. Indian media, citing unnamed officials, reported that the attack was traced to China/Hong Kong-linked email addresses or infrastructure, but the Minister of State for IT gave no attribution in Parliament, and Delhi Police denied media reports of a Rs 200 crore ransom demand."
+    "notes": "No official attribution. Indian media, citing unnamed officials, reported that the attack was traced to China/Hong Kong-linked email addresses or infrastructure, but the Minister of State for IT gave no attribution in Parliament, and the Minister of State for Health told Parliament that no specific ransom amount was demanded."
   },
   "geography": {
     "origin_countries": [],
@@ -158,7 +158,7 @@
   "relations": [],
   "notable_facts": [
     "AIIMS treats senior politicians and officials, raising national-security concerns about patient data.",
-    "Delhi Police publicly denied a widely reported Rs 200 crore crypto ransom demand."
+    "The government told Parliament that no specific ransom amount was demanded by the attackers."
   ],
   "disputed": [
     "Reports of Chinese involvement come from unnamed sources and have not been officially confirmed.",
@@ -238,6 +238,17 @@
         "timeline",
         "disputed"
       ]
+    },
+    {
+      "title": "AIIMS cyber attack: no ransom was demanded, most data restored, government states in Parliament",
+      "publisher": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/delhi/aiims-cyber-attack-no-ransom-was-demanded-most-data-restored-government-states-in-parliament-461633",
+      "type": "journalism",
+      "date": "2022-12",
+      "supports": [
+        "impact.effects",
+        "attack_chain"
+      ]
     }
   ],
   "data_quality": {
@@ -247,14 +258,12 @@
       "Initial access and ransomware family unknown",
       "Attribution unconfirmed",
       "Stage-level reconstruction is thin: no ransomware family, entry vector, dates of first compromise or technical report are public.",
-      "Server counts differ: government says five servers; Scroll describes the main e-Hospital server, two LIS servers and the UHID database.",
-      "Ransom demand reports conflict (Rs 200 crore, 30 BTC, or none per police).",
       "Press-reported Hong Kong/China email origins and WannaCry/Mimikatz mentions were not verified from opened sources."
     ],
     "last_reviewed": "2026-11-30"
   },
   "attack_chain": {
-    "summary": "The public record is thin: no ransomware family, entry vector or technical report has been published. Official statements say five servers (about 1.3 TB) of the NIC-run e-Hospital and lab systems were encrypted, and that CERT-In attributed the spread to improper network segmentation. Press reported files with changed extensions on the main e-Hospital and lab information system servers on the morning of 23 November, while two secondary-copy servers stayed uncorrupted because they were detached. The chain below is therefore mostly reported or assessed.",
+    "summary": "The public record is thin: no ransomware family, entry vector or technical report has been published. Official statements say five physical servers (about 1.3 TB) hosting the NIC e-Hospital application were affected, and that CERT-In attributed the spread to improper network segmentation. The chain below is therefore mostly reported or assessed.",
     "stages": [
       {
         "seq": 1,
@@ -299,7 +308,7 @@
         "seq": 3,
         "tactic": "impact",
         "title": "e-Hospital and lab servers encrypted",
-        "description": "At about 06:45 on 23 November the emergency lab could not view reports in the NIC lab information system; the main e-Hospital database server's files were corrupted with changed extensions, two LIS database and application servers and the UHID database were also affected. The government told Parliament five servers and ~1.3 TB of data were encrypted.",
+        "description": "At about 06:45 on 23 November the emergency lab could not view reports in the NIC lab information system; the government later told Parliament that five physical servers hosting the NIC e-Hospital application were affected and about 1.3 TB of data was encrypted.",
         "techniques": [
           "T1486"
         ],
@@ -335,8 +344,8 @@
       {
         "seq": 5,
         "tactic": "monetization",
-        "title": "Ransom claims conflict",
-        "description": "Reports varied: PTI cited a Rs 200 crore crypto demand, a later email claimed 30 BTC with a 5 December deadline, while a police official told Reuters no ransom was demanded. A Delhi Police FIR cites extortion (IPC 385) and cyber-terrorism (IT Act 66F). There is no confirmation of payment.",
+        "title": "No specific ransom amount demanded",
+        "description": "The Minister of State for Health told Parliament that no specific ransom amount was demanded, and a message on the server indicated a cyberattack. A Delhi Police FIR cites extortion (IPC 385) and cyber-terrorism (IT Act 66F). There is no confirmation of payment.",
         "techniques": [
           "T1657"
         ],

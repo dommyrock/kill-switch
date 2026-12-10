@@ -56,7 +56,7 @@
     {
       "technique": "T1651",
       "name": "Cloud admin command: Intune remote wipe",
-      "note": "Stryker (11 Mar 2026): reportedly a stolen admin account created a new Global Administrator and used Intune wipe on about 80,000 devices with no malware. Stryker confirms no malware; the mechanism comes from one unnamed source.",
+      "note": "Stryker (11 Mar 2026): reportedly a stolen admin account created a new Global Administrator and used Intune wipe on about 80,000 devices with no wiper malware. Stryker later said a non-spreading malicious file was used to run commands and hide activity.",
       "source_refs": [
         2,
         4
@@ -73,7 +73,7 @@
   "secops_takeaways": [
     {
       "point": "Enable Intune Multi Admin Approval for wipes, script and app deployment and RBAC changes; use PIM and phishing-resistant MFA for Global Admins.",
-      "why": "CISA's post-Stryker guidance: Handala-style attackers wipe devices with legitimate MDM commands, not malware.",
+      "why": "CISA's post-Stryker guidance: Handala-style attackers wipe devices with legitimate MDM commands, not wiper malware.",
       "source_refs": [
         3,
         4
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "point": "Pre-plan a response to inflated leak claims: Handala claimed 200,000+ devices and 50 TB where reporting shows about 80,000 devices.",
+      "point": "Pre-plan a response to inflated leak claims: Handala claimed 200,000+ devices and 50 TB where reporting cites about 80,000 devices.",
       "why": "Claims are part of the psychological operation and may be exaggerated; verify before notifying.",
       "source_refs": [
         4,

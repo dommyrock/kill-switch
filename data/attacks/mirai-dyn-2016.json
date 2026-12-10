@@ -53,7 +53,7 @@
       {"id": "iot-default-credentials", "name": "Factory-default Telnet credentials on IoT devices", "vendor": "Various (incl. Hangzhou XiongMai)", "product": "IP cameras, DVRs, routers", "zero_day": false},
       {"id": "tech-iot-firmware-hardcoded-credentials", "name": "Hard-coded Telnet/SSH credentials in IoT firmware that users cannot change", "vendor": "Various (incl. Hangzhou XiongMai components)", "product": "IP cameras, DVRs", "zero_day": false}
     ],
-    "infrastructure_notes": "C2 written in Go; bots in C. Source released on HackForums 30 Sept 2016, spawning many competing Mirai botnets. Dyn estimated up to ~100,000 malicious endpoints in the attack."
+    "infrastructure_notes": "C2 written in Go; bots in C. Source released on HackForums 30 Sept 2016, spawning many competing Mirai botnets. Dyn supplied about 107,500 attacking IP addresses, 71% of which matched Mirai scanning seen by the USENIX network telescope; the Dyn attack came from a different C2 cluster (cluster 6) than the original Krebs/OVH botnet (cluster 1)."
   },
   "impact": {
     "economic_loss_usd": {"low": null, "high": null, "best_estimate": null, "basis": "No credible aggregate estimate; Dyn reportedly lost a portion of customers. Jha et al. ordered to pay ~US$8.6M restitution for a separate Rutgers DDoS case."},
@@ -98,7 +98,7 @@
     "Krebs's investigation identified Paras Jha as Anna-senpai in January 2017.",
     "Mirai's creators were later credited with helping the FBI on other cases as part of their sentence."
   ],
-  "disputed": ["Who directed the Dyn attack and why remains unknown.", "Botnet size estimates vary (Dyn: up to 100,000 endpoints in the Dyn attack; USENIX: ~600,000 peak overall)."],
+  "disputed": ["Who directed the Dyn attack and why remains unknown."],
   "attack_chain": {
     "summary": "Mirai spread by statelessly SYN-scanning random IPv4 addresses for Telnet on TCP 23 and 2323, trying 10 username/password pairs drawn from a built-in list of 62 factory defaults, and reporting hits to a report server whose loader then installed an architecture-specific bot. Bots hid by deleting their binary and renaming their process, killed rival malware and exposed Telnet/SSH ports, then waited for commands from a C2 while continuing to scan, reaching a transient peak of about 600,000 devices. After the 620 Gbps-class attack on KrebsOnSecurity and the OVH attack, the source code was released on 30 September 2016, spawning many independent botnets. On 21 October 2016 one of them, a different C2 cluster from the Krebs/OVH botnet, issued 23 attack commands against Dyn's DNS servers between 11:07 and 16:55 UTC, mostly short SYN floods on TCP/53 followed by hour-long ones; because thousands of sites depended on Dyn for name resolution, they became unreachable.",
     "stages": [

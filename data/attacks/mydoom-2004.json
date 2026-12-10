@@ -37,7 +37,7 @@
       "financial",
       "unknown"
     ],
-    "notes": "Never attributed despite $250,000 rewards from both SCO and Microsoft. Earliest messages reportedly originated from Russian IP space. Suspected motives include building a spam botnet, with the SCO DDoS possibly a diversion or an anti-SCO (Linux-licensing dispute) gesture; the worm's code contained the string 'andy; I'm just doing my job, nothing personal, sorry'."
+    "notes": "Never attributed despite $250,000 rewards from both SCO and Microsoft. Earliest messages reportedly originated from Russian IP space. Suspected motives include building a spam botnet, with the SCO DDoS possibly a diversion or an anti-SCO (Linux-licensing dispute) gesture; the MyDoom.B code contained the string 'andy; I'm just doing my job, nothing personal, sorry'."
   },
   "geography": {
     "origin_countries": [],
@@ -206,7 +206,7 @@
     }
   ],
   "notable_facts": [
-    "Code contained the text 'andy; I'm just doing my job, nothing personal, sorry', fuelling speculation it was commissioned.",
+    "MyDoom.B code contained the text 'andy; I'm just doing my job, nothing personal, sorry', fuelling speculation it was commissioned.",
     "MyDoom is frequently cited as the costliest malware outbreak ever, but the figure underlying that claim is unverified."
   ],
   "disputed": [
@@ -301,7 +301,7 @@
         "seq": 5,
         "tactic": "command-and-control",
         "title": "Backdoor proxy on TCP ports",
-        "description": "MyDoom drops a component that opens a range of TCP ports (3127-3198 per the file's existing kill_chain; Doomjuice confirms 3127), letting a remote attacker use the host as a proxy or upload and run programs. This became the spam-relay/botnet base.",
+        "description": "MyDoom drops a component that opens TCP ports 3127-3198 (F-Secure: the first available port in that range; Doomjuice targets 3127), letting a remote attacker use the host as a proxy or upload and run programs. This became the spam-relay/botnet base.",
         "techniques": [
           "T1090",
           "T1105",
@@ -483,14 +483,13 @@
       ]
     },
     {"title": "F-Secure Virus Description: Mydoom (Novarg)", "publisher": "F-Secure", "url": "https://www.f-secure.com/v-descs/novarg.shtml", "type": "vendor-report", "supports": ["attack_chain"]},
-    {"title": "F-Secure Virus Description: Doomjuice (Mydoom.C)", "publisher": "F-Secure", "url": "https://www.f-secure.com/v-descs/doomjuice.shtml", "type": "vendor-report", "supports": ["attack_chain"]}
+    {"title": "F-Secure Virus Description: Doomjuice (Mydoom.C)", "publisher": "F-Secure", "url": "https://www.f-secure.com/v-descs/doomjuice.shtml", "type": "vendor-report", "supports": ["attack_chain"]},
+    {"title": "F-Secure Virus Description: Mydoom.B", "publisher": "F-Secure", "url": "https://www.f-secure.com/v-descs/mydoom-b", "type": "vendor-report", "supports": ["attribution.notes", "notable_facts"]}
   ],
   "data_quality": {
     "confidence": "medium",
     "gaps": [
       "No credible damage figure.",
-      "Backdoor port range and 'andy' string from vendor write-ups recalled, not re-fetched.",
-      "Attack chain: backdoor port range (3127-3198), 'andy' text, shimgapi.dll/TaskMon and exact DoS mechanics come from the existing file and were not verified in the F-Secure/US-CERT pages read (F-Secure says only 'a range of TCP ports'; Doomjuice page confirms port 3127; SA04-028A page confirms ctfmon.dll/explorer.exe for MyDoom.B)",
       "Attack chain: how many SCO requests/infected hosts actually took part in the 1 February flood is not documented in the sources read"
     ],
     "last_reviewed": "2026-11-30"

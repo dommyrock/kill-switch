@@ -5,7 +5,7 @@
     "first_seen": "2023-10",
     "last_seen": "2026-10",
     "status": "active",
-    "status_note": "CISA AA26-097A (Apr/Jul 2026) calls the 2026 Rockwell PLC campaign a separate but related Iranian group; the France Oct 2026 retail-freezer attack is attributed by the French government and is recorded in our attack file."
+    "status_note": "CISA AA26-097A (2026) attributes a similar Rockwell PLC campaign to unnamed Iranian-affiliated APT actors; France attributed the Oct 2026 retail-freezer attacks to Shahid Kaveh (IRGC-CEC), which CISA lists as an alias of CyberAv3ngers. The attack is recorded in our attack file."
   },
   "motivation": [
     "sabotage",
@@ -55,8 +55,8 @@
     },
     {
       "technique": "T1190",
-      "name": "Exposed Rockwell PLCs (related 2026 activity)",
-      "note": "CISA says a separate but related Iranian group in 2026 reached CompactLogix and Micro850 PLCs on ports 44818, 2222, 102 and 502, pulled .ACD files and altered logic and HMI data.",
+      "name": "Exposed Rockwell PLCs (similar 2026 activity)",
+      "note": "CISA says a group of Iranian-affiliated APT actors, not named in the advisory, reached CompactLogix and Micro850 PLCs on ports 44818, 2222, 102 and 502, pulled .ACD files and altered logic and HMI data.",
       "source_refs": [
         3
       ]
@@ -94,7 +94,7 @@
     },
     {
       "point": "For Rockwell controllers set the physical mode switch to RUN, block 44818/2222/102/502 from the internet and diff AOIs against known-good.",
-      "why": "CISA's 2026 advisory describes related Iranian actors uploading malicious project files and altering safety logic on exposed PLCs.",
+      "why": "CISA's 2026 advisory describes Iranian-affiliated actors uploading malicious project files and altering safety logic on exposed PLCs.",
       "source_refs": [
         3
       ]
@@ -105,7 +105,7 @@
     "Unitronics VisiLogic abuse (no malware)",
     "Telegram claims channel"
   ],
-  "attribution_note": "AA23-335A (CISA) attributes the activity to IRGC-affiliated actors using the CyberAv3ngers persona. Treasury (Feb 2024) sanctioned six IRGC-CEC officials for it. Claroty says IOCONTROL is 'believed' linked to IRGC-CEC, based on timing, Telegram claims and targeting overlap, not hard forensics. CISA does not tie the 2026 Rockwell campaign to the persona.",
+  "attribution_note": "AA23-335A (CISA) attributes the activity to IRGC-affiliated actors using the CyberAv3ngers persona. Treasury (Feb 2024) sanctioned six IRGC-CEC officials for it. Claroty says IOCONTROL is 'believed' linked to IRGC-CEC, based on timing, Telegram claims and targeting overlap, not hard forensics. CISA's AA26-097A calls the Shahid Kaveh Group an alias of CyberAv3ngers and attributes the 2026 Rockwell PLC campaign only to unnamed Iranian-affiliated APT actors. France (MFA, 9 Nov 2026) attributed the October 2026 refrigeration attacks to Shahid Kaveh, an IRGC-CEC unit.",
   "sources": [
     {
       "title": "Iranian IRGC-affiliated cyber actors exploit PLCs in multiple sectors (AA23-335A)",

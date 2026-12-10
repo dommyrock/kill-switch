@@ -1,11 +1,11 @@
 {
   "id": "ransomhub",
-  "summary": "A ransomware-as-a-service operation launched in February 2024, formerly known as Cyclops and Knight. It attracted affiliates from LockBit and ALPHV and hit over 210 victims in its first months, per the FBI and CISA. It went dark in March or April 2025, and affiliates moved on, mostly reported to Qilin and DragonForce.",
+  "summary": "A ransomware-as-a-service operation launched in February 2024, formerly known as Cyclops and Knight. It attracted affiliates from LockBit and ALPHV and hit over 210 victims in its first months, per the FBI and CISA. Its leak site went offline between late March and early April 2025, and affiliates moved on, mostly reported to Qilin and DragonForce.",
   "active": {
     "first_seen": "2024-02",
     "last_seen": "2025-04",
     "status": "dormant",
-    "status_note": "Its leak site showed a 'RansomHub R.I.P 03/03/2025' message (Sophos); other reporting dates the outage to 1 April 2025. DragonForce claimed to have absorbed RansomHub; Sophos calls that closer to a hostile takeover. No arrests."
+    "status_note": "Its leak site went offline between late March and early April 2025 and showed a 'RansomHub R.I.P 03/03/2025' message (Sophos, Rapid7, Check Point). DragonForce claimed to have absorbed RansomHub; Sophos calls that closer to a hostile takeover. No arrests."
   },
   "motivation": ["financial", "extortion"],
   "targets": "Any critical-infrastructure sector, with at least 210 victims by Aug 2024 across healthcare, government, IT and others, mainly in the US.",
@@ -87,11 +87,13 @@
     }
   ],
   "known_tools": ["RansomHub ransomware", "EDRKillShifter", "Cobalt Strike", "Sliver", "Metasploit", "Mimikatz", "Rclone", "NetScan"],
-  "attribution_note": "Described by FBI/CISA/MS-ISAC/HHS advisory AA24-242A; Trend Micro analysed an incident. Symantec has been reported as assessing RansomHub as a rebrand of Knight (not verified here). Because it is an affiliate operation, different intruders use different access methods. In the Change Healthcare case RansomHub re-extorted data after ALPHV's exit scam; how it was connected to the affiliate is unconfirmed (our attack file).",
+  "attribution_note": "Described by FBI/CISA/MS-ISAC/HHS advisory AA24-242A; Trend Micro analysed an incident. Symantec has been reported as assessing RansomHub as a rebrand of Knight (not verified here). Because it is an affiliate operation, different intruders use different access methods. In the Change Healthcare case RansomHub posted samples of the stolen data and demanded a second payment in April 2024.",
   "sources": [
     { "title": "#StopRansomware: RansomHub Ransomware (AA24-242A)", "publisher": "CISA / FBI / MS-ISAC / HHS", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-242a", "type": "government", "date": "2024-08-29" },
     { "title": "How RansomHub ransomware uses EDRKillShifter to disable EDR and AV", "publisher": "Trend Micro", "url": "https://www.trendmicro.com/en/research/24/i/how-ransomhub-ransomware-uses-edrkillshifter-to-disable-edr-and-.html", "type": "vendor-report", "date": "2024-09-20" },
     { "title": "DragonForce targets rivals in a play for dominance", "publisher": "Sophos", "url": "https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance", "type": "vendor-report", "date": "2025-05" },
-    { "title": "Qilin ransomware surges into 2026", "publisher": "Barracuda", "url": "https://blog.barracuda.com/2026/01/15/qilin-ransomware-surges-into-2026", "type": "vendor-report", "date": "2026-01-15" }
+    { "title": "Qilin ransomware surges into 2026", "publisher": "Barracuda", "url": "https://blog.barracuda.com/2026/01/15/qilin-ransomware-surges-into-2026", "type": "vendor-report", "date": "2026-01-15" },
+    { "title": "The State of Ransomware Q2 2025", "publisher": "Check Point Research", "url": "https://research.checkpoint.com/2025/the-state-of-ransomware-q2-2025/", "type": "vendor-report", "date": "2025-07" },
+    { "title": "Q2 2025 ransomware trends analysis: boom and bust", "publisher": "Rapid7", "url": "https://www.rapid7.com/blog/post/q2-2025-ransomware-trends-analysis-boom-and-bust/", "type": "vendor-report", "date": "2025-07" }
   ]
 }

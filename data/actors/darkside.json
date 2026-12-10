@@ -5,7 +5,7 @@
     "first_seen": "2020-08",
     "last_seen": "2021-05",
     "status": "disbanded",
-    "status_note": "Announced closure after losing servers and funds, May 2021. Press widely linked successor BlackMatter; none of the pages opened here confirm that, Intel 471 only expected regrouping."
+    "status_note": "Announced closure after losing servers and funds, May 2021. CISA and the FBI describe BlackMatter as a possible rebrand of DarkSide."
   },
   "motivation": [
     "financial",
@@ -101,6 +101,13 @@
       "url": "https://krebsonsecurity.com/2021/05/darkside-ransomware-gang-quits-after-servers-bitcoin-stash-seized/",
       "type": "journalism",
       "date": "2021-05-14"
+    },
+    {
+      "title": "BlackMatter Ransomware (AA21-291A)",
+      "publisher": "CISA/FBI/NSA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-291a",
+      "type": "government",
+      "date": "2021-10-18"
     }
   ]
 }

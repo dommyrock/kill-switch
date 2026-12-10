@@ -120,7 +120,7 @@
     "MiniPocket",
     "PowerStallion"
   ],
-  "attribution_note": "CISA and partners (AA23-129A) attribute Snake to a unit in FSB Center 16 and Turla; Microsoft tracks it as Secret Blizzard. Our Buckshot Yankee file links agent.btz only with low confidence; no source I opened ties agent.btz to Turla.",
+  "attribution_note": "CISA and partners (AA23-129A) attribute Snake to a unit in FSB Center 16 and Turla; Microsoft tracks it as Secret Blizzard. ESET (2020) treats agent.btz as an early member of the ComRAT family, which it believes is used exclusively by Turla; no government source attributes the 2008 DoD breach to Turla.",
   "sources": [
     {
       "title": "Turla, G0010",
@@ -141,6 +141,13 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2024/12/04/frequent-freeloader-part-i-secret-blizzard-compromising-storm-0156-infrastructure-for-espionage/",
       "type": "vendor-report",
       "date": "2024-12-04"
+    },
+    {
+      "title": "From Agent.btz to ComRAT v4: A ten-year journey",
+      "publisher": "ESET",
+      "url": "https://www.eset.com/blog/en/research/agentbtz-comratv4-ten-year-journey",
+      "type": "vendor-report",
+      "date": "2020-05-26"
     }
   ]
 }

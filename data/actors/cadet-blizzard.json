@@ -32,7 +32,7 @@
     {
       "technique": "T1190",
       "name": "Exploit internet-facing services",
-      "note": "Confluence CVE-2022-26134 and CVE-2022-26138, Dahua cameras CVE-2021-33044/33045, Sophos Firewall CVE-2022-3236; Microsoft adds Exchange ProxyShell and CVE-2021-26084.",
+      "note": "Confluence CVE-2022-26134 and CVE-2022-26138, Dahua cameras CVE-2021-33044/33045, Sophos Firewall CVE-2022-3236; Microsoft adds Exchange ProxyShell. CISA saw the group obtain, but not use, exploit scripts for CVE-2021-26084.",
       "source_refs": [
         2,
         1

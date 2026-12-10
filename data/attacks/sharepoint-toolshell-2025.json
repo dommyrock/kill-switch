@@ -39,8 +39,7 @@
         "name": "Violet Typhoon",
         "aliases": [
           "APT31",
-          "Zirconium",
-          "Judgment Panda"
+          "Zirconium"
         ],
         "type": "nation-state",
         "sponsor_country": "CN",
@@ -49,8 +48,7 @@
       {
         "id": "storm-2603",
         "name": "Storm-2603",
-        "type": "criminal",
-        "sponsor_country": "CN"
+        "type": "unknown"
       }
     ],
     "confidence": "high",
@@ -656,7 +654,7 @@
   "disputed": [
     "Whether exploitation stemmed from a MAPP leak: exploitation began around 7 July, hours after MAPP partners were notified; Microsoft investigated but has not confirmed a leak.",
     "Victim counts vary (85+ early, ~400 servers, 396 systems/145 orgs/41 countries) depending on scan date and method; true totals including non-internet-scannable compromises are unknown.",
-    "Storm-2603's status (criminal vs state-linked) is unresolved; Microsoft gives only moderate confidence it is China-based.",
+    "Storm-2603's objectives and any state link are not established; Microsoft assesses with moderate confidence that it is China-based.",
     "The exact number of US federal agencies affected ranged in reporting from four to more than a dozen."
   ],
   "sources": [

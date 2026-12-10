@@ -169,6 +169,13 @@
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-110a",
       "type": "government",
       "date": "2022-04"
+    },
+    {
+      "title": "Reviewing the 2022 KA-SAT incident and implications for distributed communication environments",
+      "publisher": "MITRE / Virus Bulletin",
+      "url": "https://www.virusbulletin.com/uploads/pdf/conference/vb2024/papers/Reviewing-the-2022-KA-SAT-incident-and-implications-for-distributed-communication-environments.pdf",
+      "type": "academic",
+      "date": "2024-10"
     }
   ]
 }

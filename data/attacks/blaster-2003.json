@@ -20,7 +20,7 @@
     "confidence": "low",
     "attributed_by": ["US DOJ (Blaster.B variant only)"],
     "motive": ["notoriety", "unknown"],
-    "notes": "The original Blaster.A author was never identified despite a $250,000 Microsoft bounty. Minnesota teenager Jeffrey Lee Parson released the Blaster.B ('teekids') variant, infecting more than 48,000 computers per prosecutors, and was sentenced to 18 months. A Romanian, Dan Dumitru Ciobanu, was charged for the Blaster.F variant."
+    "notes": "The original Blaster.A author was never identified despite a $250,000 Microsoft bounty. Minnesota teenager Jeffrey Lee Parson released the Blaster.B ('teekids') variant, which prosecutors said reached more than 48,000 computers (he admitted commandeering about 50 machines that then attacked them), and was sentenced to 18 months. A Romanian, Dan Dumitru Ciobanu, was charged for the Blaster.F variant."
   },
   "geography": {
     "origin_countries": [],
@@ -41,7 +41,7 @@
   "layers": ["endpoint-os", "internet-infrastructure"],
   "kill_chain": {
     "initial_access": ["Exploit of DCOM RPC interface buffer overflow over TCP/135"],
-    "propagation": ["Sequential/random scanning of /24 networks for TCP/135", "Remote shell on TCP/4444 instructs victim to fetch msblast.exe from attacker via TFTP (UDP/69)"],
+    "propagation": ["Scanning of TCP/135 in sequential blocks of 20 addresses (20 threads) from a start address chosen 60% at random and 40% in the host's local /16", "Remote shell on TCP/4444 instructs victim to fetch msblast.exe from attacker via TFTP (UDP/69)"],
     "persistence": ["Registry Run key 'windows auto update' launching msblast.exe"],
     "payload_effect": ["RPC service crash forcing repeated system shutdown countdowns/reboots", "SYN flood against windowsupdate.com on/after 16 August and months Sept–Dec"],
     "mitre_techniques": ["T1210", "T1046", "T1105", "T1547.001", "T1498.001", "T1529"]
@@ -70,7 +70,7 @@
     "physical_damage": false,
     "casualties": "None.",
     "effects": [
-      "At least 8 million (possibly >16 million) PCs infected per Microsoft cleanup-tool and Windows Update data, versus ~500,000 estimated from scan probes in August 2003",
+      "At least 8 million (possibly >16 million) PCs infected per Microsoft cleanup-tool and Windows Update data.",
       "Mass reboot loops on home and enterprise Windows XP/2000 machines",
       "Welchia counter-worm compounded network congestion, e.g. in enterprise and government networks"
     ]
@@ -335,11 +335,12 @@
     {"title": "Minneapolis Man Sentenced to Prison for Releasing Blaster Computer Worm Variant", "publisher": "US Department of Justice", "url": "https://www.justice.gov/archive/criminal/cybercrime/press-releases/2005/parsonSent.htm", "type": "court-indictment", "date": "2005-01-28", "supports": ["attribution", "response.indictments"]},
     {"title": "Blaster hits 8m PCs (Microsoft data)", "publisher": "The Register", "url": "https://www.theregister.com/2004/04/05/blaster_hits_8m_pcs/", "type": "journalism", "date": "2004-04-05", "supports": ["impact.systems_affected", "disputed"]},
     {"title": "The Blaster Worm: Then and Now (Bailey, Cooke, Jahanian, Watson, Nazario; IEEE Security & Privacy 2005)", "publisher": "University of Michigan / IEEE", "url": "https://vhosts.eecs.umich.edu/fjgroup/pubs/blaster-ieeesp.pdf", "type": "academic", "date": "2005", "supports": ["impact.economic_loss_usd", "kill_chain"]},
-    {"title": "RPC DCOM WORM (MSBLASTER) — ISC diary", "publisher": "SANS Internet Storm Center", "url": "https://isc.sans.edu/diary/RPC+DCOM+WORM+MSBLASTER/25", "type": "vendor-report", "date": "2003-08-11", "supports": ["kill_chain", "dates"]}
+    {"title": "RPC DCOM WORM (MSBLASTER) — ISC diary", "publisher": "SANS Internet Storm Center", "url": "https://isc.sans.edu/diary/RPC+DCOM+WORM+MSBLASTER/25", "type": "vendor-report", "date": "2003-08-11", "supports": ["kill_chain", "dates"]},
+    {"title": "Blaster kiddie pleads guilty", "publisher": "The Register", "url": "https://www.theregister.com/2004/08/12/blaster_kiddie_pleads_guilty/", "type": "journalism", "date": "2004-08-12", "supports": ["attribution.notes"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["No reliable global cost estimate.", "Original author unidentified.", "IEEE S&P paper PDF retrieved but not machine-parsed; figure taken from search excerpt.", "Attack chain: the file's kill_chain says 'sequential/random scanning of /24 networks'; the IEEE S&P paper (Bailey et al.) describes a local /16 start with 60% random / 40% local choice and 20 threads over sequential addresses; the chain follows the paper", "Attack chain: 'windows auto update' Run key and the 16 August trigger come from the ISC diary; the paper only says the DoS starts 'on certain system dates'"],
+    "gaps": ["No reliable global cost estimate.", "Original author unidentified.", "IEEE S&P paper PDF retrieved but not machine-parsed; figure taken from search excerpt.", "Attack chain: 'windows auto update' Run key and the 16 August trigger come from the ISC diary; the paper only says the DoS starts 'on certain system dates'"],
     "last_reviewed": "2026-11-30"
   }
 }

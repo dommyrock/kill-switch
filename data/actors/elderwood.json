@@ -1,6 +1,6 @@
 {
   "id": "elderwood",
-  "summary": "Elderwood is the name Symantec gave in 2012 to a group behind Operation Aurora (2009) and later zero-day and watering-hole campaigns. It is widely believed to be China-based and state-backed, though Symantec itself was cautious. Its signature is a steady supply of zero-days and attacks on defense-supply-chain firms.",
+  "summary": "Elderwood is the name Symantec gave in 2012 to a group behind Operation Aurora (2009) and later zero-day and watering-hole campaigns. MITRE describes it as a suspected Chinese espionage group; Symantec judged it probably backed by a nation state and, less probably, by a large criminal organization. Its signature is a steady supply of zero-days and attacks on defense-supply-chain firms.",
   "active": {
     "first_seen": "2009",
     "last_seen": "2013",
@@ -92,7 +92,7 @@
     "VPTray.exe",
     "movie.swf exploit"
   ],
-  "attribution_note": "Symantec named the group and called it likely nation-state backed, less probably a large criminal organization. Google effectively tied Aurora to China in 2010. Aliases (Beijing Group, Sneaky Panda, Aurora Panda) and the APT17 overlap come from other vendors and are not firm. No indictment known.",
+  "attribution_note": "Symantec named the group and called it likely nation-state backed, less probably a large criminal organization. Google effectively tied Aurora to China in 2010. MITRE lists the aliases Elderwood Gang, Beijing Group and Sneaky Panda. No indictment known.",
   "sources": [
     {
       "title": "Elderwood Project: Stealthy group steals data using zero-days and watering holes",

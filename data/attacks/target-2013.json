@@ -102,7 +102,7 @@
     ],
     "payload_effect": [
       "RAM scraping of card track data on POS terminals",
-      "Staging on internal compromised servers and exfiltration via FTP to external drop servers (US, Brazil, Russia)"
+      "Staging on internal compromised servers and exfiltration via FTP to external drop servers (compromised servers in Miami and Brazil, and at least one Russia-based server)"
     ],
     "mitre_techniques": [
       "T1199",
@@ -340,7 +340,7 @@
       "Perpetrators never identified or charged",
       "FY2015 net figure ($39M) from 10-K as summarized in search results",
       "Attack chain: the Senate Commerce kill-chain report PDF is blocked; it was read as reproduced in the GPO hearing record (first ~100k characters), which itself relies on public reporting (Bloomberg, SecureWorks, Seculert)",
-      "Attack chain: the pivot from vendor access to POS (Ariba/Active Directory) is speculation in Krebs and the Senate report; Citadel on Fazio was reported by two sources but unconfirmed; the existing 'Russia' drop-server claim was only reported, Krebs says Miami and Brazil",
+      "Attack chain: the pivot from vendor access to POS (Ariba/Active Directory) is speculation in Krebs and the Senate report; Citadel on Fazio was reported by two sources but unconfirmed",
       "Attack chain: Krebs says Fazio's malware began 'at least two months' before the theft; the existing timeline's '2013-09' is therefore an estimate"
     ],
     "last_reviewed": "2026-11-30"
@@ -512,7 +512,7 @@
         "seq": 9,
         "tactic": "exfiltration",
         "title": "FTP to external drop servers",
-        "description": "From 2013-12-02 (Seculert, cited in the Senate report) the malware sent stolen data to an external FTP server; the transfers were reported between 10:00 and 18:00 CST (Dell SecureWorks). Sources told Krebs the data went to several compromised 'drop' computers, one at a business in Miami and one in Brazil.",
+        "description": "From 2013-12-02 (Seculert, cited in the Senate report) the malware sent stolen data to an external FTP server; the transfers were reported between 10:00 and 18:00 CST (Dell SecureWorks). Sources told Krebs the data went to several compromised 'drop' computers, one at a business in Miami and one in Brazil, and the Senate staff report adds at least one Russia-based server.",
         "techniques": [
           "T1048.003",
           "T1041"

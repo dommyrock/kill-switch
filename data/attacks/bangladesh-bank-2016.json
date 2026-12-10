@@ -40,7 +40,7 @@
   "kill_chain": {
     "initial_access": ["Spearphishing emails with fake resumes to Bangladesh Bank employees (29 Jan 2015 onward) - DOJ complaint"],
     "propagation": ["Year-long reconnaissance and lateral movement to the SWIFT Alliance Access server; credential theft of SWIFT operators"],
-    "persistence": ["Backdoors and a custom toolset installed on bank servers (e.g. Nestegg, 'sysmon' trojan variants per BAE/Kaspersky)"],
+    "persistence": ["Backdoors and a custom toolset installed on bank servers (e.g. NESTEGG dropper hkcmd.exe installed 20 Jan 2016 per DOJ complaint; 'sysmon' trojan variants per BAE/Kaspersky)"],
     "payload_effect": [
       "35 fraudulent MT103 payment orders worth ~US$951M sent via SWIFT on 4 Feb 2016 (Thursday night, before the Bangladeshi weekend and a Lunar New Year holiday in the Philippines)",
       "Malware (evtdiag.exe) patched SWIFT Alliance Access to bypass transaction checks and delete outgoing records from the database",
@@ -52,11 +52,11 @@
   "tooling": {
     "malware": [
       {"id": "evtdiag-swift-malware", "name": "evtdiag.exe SWIFT Alliance Access tamperer", "kind": "other", "role": "Modified SWIFT software checks and hid fraudulent messages"},
-      {"id": "nestegg", "name": "Nestegg", "kind": "rat-backdoor", "role": "BlueNoroff backdoor used in SWIFT-related intrusions"},
+      {"id": "nestegg", "name": "Nestegg", "kind": "rat-backdoor", "role": "In-memory backdoor installed at Bangladesh Bank on 20 Jan 2016 via a dropper named hkcmd.exe (DOJ complaint)"},
       {"id": "macktruck-faketls-backdoor", "name": "MACKTRUCK / FakeTLS backdoor", "kind": "rat-backdoor", "role": "Backdoor speaking a custom binary protocol disguised as TLS on port 443; file transfer, zip archiving, execution; used at Bangladesh Bank from March 2015"}
     ],
     "vulnerabilities": [
-      {"id": "bangladesh-bank-swift-hygiene", "name": "Poor network segmentation; SWIFT terminal on general network with second-hand US$10 switches and no firewall (as reported by Bangladeshi investigators)", "vendor": "Bangladesh Bank", "product": "SWIFT Alliance Access deployment", "zero_day": false},
+      {"id": "bangladesh-bank-swift-hygiene", "name": "Poor network segmentation; SWIFT terminal on general network with second-hand switches and no firewall (as reported by Bangladeshi police investigators)", "vendor": "Bangladesh Bank", "product": "SWIFT Alliance Access deployment", "zero_day": false},
       {"id": "tech-swift-operator-impersonation", "name": "SWIFT message creation reachable from the compromised bank network with operator-level access", "vendor": "Bangladesh Bank", "product": "SWIFTLIVE / SWIFT Alliance Access", "zero_day": false}
     ],
     "infrastructure_notes": "Funds sent to four RCBC accounts opened in May 2015 with fake identities; one transfer flagged in Sri Lanka because 'Foundation' was misspelled 'Fandation'. NY Fed review of the remaining instructions was reportedly triggered because 'Jupiter' (the RCBC branch street) matched a sanctioned entity name."
@@ -93,6 +93,7 @@
   "timeline": [
     {"date": "2015-01-29", "event": "Spearphishing emails sent to Bangladesh Bank employees (DOJ)."},
     {"date": "2015-05", "event": "Four RCBC accounts opened with fake identities."},
+    {"date": "2016-01-20", "event": "NESTEGG backdoor installed via scheduled task (dropper hkcmd.exe); firewall opened for it (DOJ complaint)."},
     {"date": "2016-02-04", "event": "35 fraudulent SWIFT payment orders sent to the NY Fed (~US$951M)."},
     {"date": "2016-02-05", "event": "Five transfers (US$101M) executed; 30 blocked."},
     {"date": "2016-02-08", "event": "Bangladesh Bank discovers the fraud and attempts to stop payments; RCBC funds withdrawn on 9 Feb."},
@@ -355,7 +356,7 @@
       }
     ],
     "defender_gaps": [
-      "SWIFT Alliance Access server reachable from the general corporate network, with the attackers able to log in (reported by Bangladeshi investigators: second-hand US$10 switches and no firewall)",
+      "SWIFT Alliance Access server reachable from the general corporate network, with the attackers able to log in (reported by Bangladeshi investigators: second-hand switches and no firewall)",
       "FakeTLS command-and-control not detected for roughly ten months",
       "No integrity monitoring of SWIFT application libraries (liboradb.dll) or the Oracle message tables",
       "Reconciliation depended on the same host's local database and printer rather than an independent view of messages sent",
@@ -370,6 +371,7 @@
     {"title": "APT38: Details on New North Korean Regime-Backed Threat Group", "publisher": "Mandiant (Google Cloud)", "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt38-details-on-new-north-korean-regime-backed-threat-group/", "type": "vendor-report", "date": "2018-10-03", "supports": ["attribution.actors"]},
     {"title": "The Lazarus heist: How North Korea almost pulled off a billion-dollar hack", "publisher": "BBC News", "url": "https://www.bbc.com/news/stories-57520169", "type": "journalism", "date": "2021-06-21", "supports": ["impact", "notable_facts", "targets.organizations"]},
     {"title": "Bangladesh Police Blame SWIFT for Errors That Allowed $81M Bank Heist", "publisher": "Fortune", "url": "https://fortune.com/2016/05/09/bangladesh-swift-bank-heist/", "type": "journalism", "date": "2016-05-09", "supports": ["tooling.vulnerabilities", "disputed"]},
+    {"title": "Bangladesh Bank exposed to hackers by cheap switches, no firewall: cops", "publisher": "The Daily Star (Reuters)", "url": "https://www.thedailystar.net/business/banking/bb-exposed-hackers-cheap-switches-no-firewall-cops-1212808", "type": "journalism", "date": "2016-04-22", "supports": ["tooling.vulnerabilities"]},
     {"title": "Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups", "publisher": "US Department of the Treasury", "url": "https://home.treasury.gov/news/press-releases/sm774", "type": "government", "date": "2019-09-13", "supports": ["response.sanctions"]},
     {"title": "APT38, Group G0082", "publisher": "MITRE ATT&CK", "url": "https://attack.mitre.org/groups/G0082/", "type": "standards-body", "supports": ["attribution.actors"]}
   ],

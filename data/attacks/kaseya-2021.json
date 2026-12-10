@@ -104,7 +104,7 @@
   },
   "response": {
     "indictments": [
-      "Aug 2021 (unsealed Nov 2021): Yaroslav Vasinskyi indicted in ND Texas; sentenced 1 May 2024 to 13 years 7 months",
+      "Aug 2021 (unsealed Nov 2021): Yaroslav Vasinskyi indicted in ND Texas; sentenced May 2024 to 13 years 7 months",
       "Nov 2021: Russian national Yevgeniy Polyanin charged as REvil affiliate; $6.1M seized"
     ],
     "sanctions": ["Nov 2021: US State Department reward up to $10M for REvil/Sodinokibi leaders"],
@@ -120,7 +120,7 @@
     {"date": "2021-07-22", "event": "Kaseya obtains universal decryptor from a 'trusted third party'."},
     {"date": "2021-10-08", "event": "Vasinskyi arrested at Polish border."},
     {"date": "2021-11-08", "event": "DOJ announces charges against Vasinskyi and Polyanin."},
-    {"date": "2024-05-01", "event": "Vasinskyi sentenced to 13 years 7 months."}
+    {"date": "2024-05", "event": "Vasinskyi sentenced to 13 years 7 months."}
   ],
   "relations": [
     {"target": "jbs-2021", "type": "same-actor", "note": "Both REvil operations in mid-2021 that drove US pressure on Russia over ransomware."}
@@ -275,7 +275,9 @@
     {"title": "Coop supermarket closes hundreds of stores after Kaseya supply chain ransomware attack", "publisher": "Security Affairs", "url": "https://securityaffairs.com/119663/cyber-crime/coop-supermarket-kaseya-ransomware-attack.html", "type": "journalism", "date": "2021-07-03", "supports": ["targets.organizations"]},
     {"title": "REvil hacker behind Kaseya ransomware attack gets 13 years in prison", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/legal/revil-hacker-behind-kaseya-ransomware-attack-gets-13-years-in-prison/", "type": "journalism", "date": "2024-05-01", "supports": ["response.indictments"]},
     {"title": "How the Kaseya VSA Zero Day Exploit Worked", "publisher": "Truesec", "url": "https://www.truesec.com/hub/blog/kaseya-vsa-zero-day-exploit", "type": "vendor-report", "date": "2021-07-06", "supports": ["attack_chain", "tooling.vulnerabilities"]},
-    {"title": "Independence Day: REvil uses supply chain exploit to attack hundreds of businesses", "publisher": "Sophos", "url": "https://www.sophos.com/en-us/blog/independence-day-revil-uses-supply-chain-exploit-to-attack-hundreds-of-businesses/", "type": "vendor-report", "date": "2021-07-04", "supports": ["attack_chain", "tooling.malware"]}
+    {"title": "Independence Day: REvil uses supply chain exploit to attack hundreds of businesses", "publisher": "Sophos", "url": "https://www.sophos.com/en-us/blog/independence-day-revil-uses-supply-chain-exploit-to-attack-hundreds-of-businesses/", "type": "vendor-report", "date": "2021-07-04", "supports": ["attack_chain", "tooling.malware"]},
+    {"title": "US charges Kaseya hacker and seizes $6M from REvil ransomware gang", "publisher": "TechCrunch", "url": "https://techcrunch.com/2021/11/08/us-charges-kaseya-hacker-and-seizes-6m-from-revil-ransomware-gang", "type": "journalism", "date": "2021-11-08", "supports": ["response.indictments"]},
+    {"title": "REvil ransomware affiliate Yaroslav Vasinskyi sentenced to nearly 14 years", "publisher": "The Record", "url": "https://therecord.media/revil-ransomware-yaroslav-vasinskyi-prison-sentence", "type": "journalism", "date": "2024-05-02", "supports": ["attribution.notes", "response.indictments"]}
   ],
   "data_quality": {
     "confidence": "high",

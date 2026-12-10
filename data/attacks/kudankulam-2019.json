@@ -5,7 +5,7 @@
     "KKNPP cyberattack",
     "Kudankulam malware incident"
   ],
-  "summary": "In 2019 a variant of DTrack, a backdoor associated with North Korea's Lazarus Group, was found on the administrative network of the Kudankulam Nuclear Power Plant in Tamil Nadu, India's largest nuclear plant. CERT-In alerted the operator NPCIL on 4 September 2019 after analyst Pukhraj Singh relayed a third-party tip that Kudankulam and the Indian Space Research Organisation had been targeted. After a public denial on 29 October, NPCIL confirmed on 30 October that malware was found on an internet-connected administrative computer and said the reactor control network was isolated and unaffected.",
+  "summary": "In 2019 malware that security researchers identified as a variant of DTrack, a backdoor Kaspersky attributes to North Korea's Lazarus Group, was found on the administrative network of the Kudankulam Nuclear Power Plant in Tamil Nadu, India's largest nuclear plant. CERT-In alerted the operator NPCIL on 4 September 2019 after analyst Pukhraj Singh relayed a third-party tip that Kudankulam and the Indian Space Research Organisation had been targeted. After a public denial on 29 October, NPCIL confirmed on 30 October that malware was found on an internet-connected administrative computer and said the reactor control network was isolated and unaffected.",
   "why_it_matters": "A rare publicly confirmed intrusion into a nuclear power operator's network, by a state-linked espionage toolkit, in a country with nuclear weapons. The botched denial-then-admission exposed weaknesses in Indian critical-infrastructure incident disclosure and spurred debate on air-gap assumptions and nuclear-sector cyber governance in India.",
   "dates": {
     "start": "2019",
@@ -30,7 +30,7 @@
         "mitre_group": "G0032"
       }
     ],
-    "confidence": "medium",
+    "confidence": "low",
     "attributed_by": [
       "Security researchers via DTrack malware-family overlap (Kaspersky tracks DTrack as Lazarus)",
       "Indian officials did not attribute"
@@ -38,7 +38,7 @@
     "motive": [
       "espionage"
     ],
-    "notes": "Attribution rests on the DTrack malware family, which Kaspersky attributes to Lazarus and found targeting Indian financial institutions and research centres in 2019. A DTrack sample uploaded to VirusTotal reportedly contained hard-coded credentials for the KKNPP network, showing it was compiled for the target. The Indian government and NPCIL did not name an actor; Arms Control Today reports attribution was undetermined. Some researchers speculated about interest in India's thorium-based reactor research."
+    "notes": "Attribution rests on the DTrack malware family, which Kaspersky attributes to Lazarus and found targeting Indian financial institutions and research centres in 2019. K7 Labs reported that a DTrack sample uploaded to VirusTotal, allegedly related to the incident, hard-codes the account KKNPP\\administrator. The Indian government and NPCIL did not name an actor; Arms Control Today reports attribution was undetermined. Some researchers speculated about interest in India's thorium-based reactor research."
   },
   "geography": {
     "origin_countries": [
@@ -139,7 +139,7 @@
     "physical_damage": false,
     "casualties": "None.",
     "effects": [
-      "NPCIL first denied any cyberattack (29 Oct 2019), then confirmed malware the next day.",
+      "NPCIL first denied that a cyberattack on the plant control system was possible (29 Oct 2019), then confirmed malware the next day.",
       "Department of Atomic Energy investigation; parliamentary questions."
     ]
   },
@@ -279,15 +279,15 @@
       "NPCIL press release PDF no longer online.",
       "Hard-coded credential claim from researcher reporting, not re-verified.",
       "Initial access unknown.",
-      "NPCIL and Kudankulam statements contradict each other on 29-30 Oct; Singh's 'domain controller-level access' claim is disputed by plant officials and unverified.",
-      "K7 describes the hard-coded KKNPP\\administrator link as the main tie of the sample to the plant, and calls it 'allegedly' related; the Arms Control Today article does not name DTrack.",
+      "Singh's 'domain controller-level access' claim is disputed by plant officials and unverified.",
+      "The identification of the sample as DTrack rests on researcher analysis (K7, Cyberbit); K7 calls its link to the plant 'allegedly' related, and NPCIL did not name the malware.",
       "Initial access, persistence and who received the staged data are unknown; Cyberbit and K7 analysed a single sample.",
       "Rappler suggested the infection could be accidental (not opened); Cyberbit and K7 read it as targeted."
     ],
     "last_reviewed": "2026-11-30"
   },
   "attack_chain": {
-    "summary": "A DTrack-family backdoor sample with the hard-coded account KKNPP\\administrator and internal IPs was found on the Kudankulam administrative network; NPCIL says one internet-connected administrative PC was affected and the reactor control network is isolated. Public analysis shows a stripped-down collector that harvests network, process and browser data, lists files, packs them in a password-protected zip and copies them to an internal staging share using hard-coded domain-admin credentials. The hard-coded credentials and IPs indicate that the operators already held a foothold and credentials, so this appears to be a later phase; the initial access is unknown.",
+    "summary": "A DTrack-family backdoor sample with the hard-coded account KKNPP\\administrator and internal IPs, which researchers tied to the plant incident, was reported on the Kudankulam administrative network; NPCIL itself named neither the malware nor an actor; NPCIL says one internet-connected administrative PC was affected and the reactor control network is isolated. Public analysis shows a stripped-down collector that harvests network, process and browser data, lists files, packs them in a password-protected zip and copies them to an internal staging share using hard-coded domain-admin credentials. The hard-coded credentials and IPs indicate that the operators already held a foothold and credentials, so this appears to be a later phase; the initial access is unknown.",
     "stages": [
       {
         "seq": 1,

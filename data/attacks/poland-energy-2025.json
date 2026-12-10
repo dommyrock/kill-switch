@@ -118,7 +118,7 @@
   ],
   "kill_chain": {
     "initial_access": [
-      "Renewable substations: access to internal grid-connection networks; follow-up report identifies abuse of a private APN in which arbitrary devices could reach one another",
+      "Renewable substations: internet-exposed FortiGate VPN interfaces accepting accounts without MFA gave access to internal grid-connection networks; follow-up report identifies abuse of a private APN in which arbitrary devices could reach one another",
       "CHP plant: long-term infiltration with theft of operational information and privileged accounts (method not published)"
     ],
     "propagation": [
@@ -200,7 +200,7 @@
       },
       {
         "id": "tech-fortigate-vpn-no-mfa-default-creds",
-        "name": "Internet-exposed FortiGate VPN with config-defined accounts, default credentials and no MFA",
+        "name": "Internet-exposed FortiGate VPN with config-defined accounts and no MFA",
         "vendor": "Fortinet",
         "product": "FortiGate (operator configuration)",
         "zero_day": false
@@ -230,13 +230,13 @@
     "infrastructure_notes": "CERT Polska: compromised VPS servers and routers plus anonymisation infrastructure overlapping with the FSB Center 16 cluster. ESET: rsocx connected to a server likely compromised at a Vladivostok programming school. DynoWiper PDB path contains user 'vagrant'."
   },
   "attack_chain": {
-    "summary": "The operation had two tracks that converged on 29 December 2025. At a large CHP plant the actor sat from about March 2025, stealing operational data and privileged Active Directory credentials, then on 26 and 29 December tried three successive DynoWiper builds pushed by Group Policy from a domain controller and run from a network share, all stopped by EDR. At 30+ wind and solar grid-connection substations the actor came in through internet-exposed FortiGate VPN concentrators with MFA-less, default-credential accounts (and, per CERT Polska's follow-up, through a private APN that let any device reach any other), then ran a partially automated plan that used default credentials on Hitachi Energy RTU560s (uploading corrupted firmware), Relion 650 relays (via a default FTP account), Mikronika controllers and Moxa NPort serial servers (factory reset, password change, IP reassignment), and wiped the Windows HMI hosts. The combination of firmware destruction plus HMI wiping removed both remote and local visibility for the DSO, echoing Sandworm's 2015 Ukraine playbook, while generation itself continued.",
+    "summary": "The operation had two tracks that converged on 29 December 2025. At a large CHP plant the actor sat from about March 2025, stealing operational data and privileged Active Directory credentials, then on 26 and 29 December tried three successive DynoWiper builds pushed by Group Policy from a domain controller and run from a network share, all stopped by EDR. At 30+ wind and solar grid-connection substations the actor came in through internet-exposed FortiGate VPN concentrators with config-defined accounts and no MFA (and, per CERT Polska's follow-up, through a private APN that let any device reach any other), then ran a partially automated plan that used default credentials on Hitachi Energy RTU560s (uploading corrupted firmware), Relion 650 relays (via a default FTP account), Mikronika controllers and Moxa NPort serial servers (factory reset, password change, IP reassignment), and wiped the Windows HMI hosts. The combination of firmware destruction plus HMI wiping removed both remote and local visibility for the DSO, echoing Sandworm's 2015 Ukraine playbook, while generation itself continued.",
     "stages": [
       {
         "seq": 1,
         "tactic": "initial-access",
         "title": "Long-term foothold at large CHP plant",
-        "description": "From about March 2025 the actor had access to the CHP plant's IT network, conducting reconnaissance, unauthorised data access and credential harvesting (detected through July 2025) and stealing sensitive operational information. The entry vector is not given on CERT Polska's summary page; Help Net Security's summary groups it with internet-exposed FortiGate VPN access.",
+        "description": "From about March 2025 the actor had access to the CHP plant's IT network, conducting reconnaissance, unauthorised data access and credential harvesting (detected through July 2025) and stealing sensitive operational information. CERT Polska's full report shows the first activity was RDP logins to a jump host from an address assigned to an interface of a FortiGate perimeter device; the method of initial entry is not stated.",
         "techniques": [
           "T1133",
           "T1078"
@@ -248,6 +248,7 @@
         "when": "~2025-03",
         "confidence": "assessed",
         "source_refs": [
+          6,
           0,
           4,
           5
@@ -281,7 +282,7 @@
         "seq": 3,
         "tactic": "initial-access",
         "title": "FortiGate VPN logins at 30+ renewable substations",
-        "description": "Each affected wind/PV grid-connection site had an internet-exposed FortiGate acting as VPN concentrator and firewall; the VPN allowed authentication to accounts defined in the device configuration with default credentials and no MFA.",
+        "description": "Each affected wind/PV grid-connection site had an internet-exposed FortiGate acting as VPN concentrator and firewall; the VPN interface was exposed to the Internet and allowed authentication to accounts defined in the device configuration without MFA.",
         "techniques": [
           "T1133",
           "T1078.001"
@@ -293,8 +294,9 @@
         "when": "before 2025-12-29 (date not published)",
         "amplifier": true,
         "amplifier_note": "The same weak remote-access pattern repeated across 30+ independently operated sites allowed one coordinated strike",
-        "confidence": "reported",
+        "confidence": "confirmed",
         "source_refs": [
+          6,
           4,
           5
         ]
@@ -491,7 +493,7 @@
     "amplifiers": [
       {
         "factor": "Replicated weak remote access at many small operators",
-        "explanation": "Dozens of independently run renewable sites used the same FortiGate VPN pattern with default credentials and no MFA, letting one actor hit them all in one morning.",
+        "explanation": "Dozens of independently run renewable sites used the same FortiGate VPN pattern without MFA, letting one actor hit them all in one morning.",
         "stages": [
           3,
           6
@@ -523,7 +525,7 @@
       }
     ],
     "defender_gaps": [
-      "FortiGate VPN accounts with default credentials and no MFA exposed to the internet at substations",
+      "FortiGate VPN accounts without MFA exposed to the internet at substations",
       "Vendor default credentials and default FTP accounts left on RTUs, relays, Moxa NPort servers and HMI hosts",
       "RTU560 firmware-update protection not enabled and CVE-2024-2617 unpatched",
       "Private APN without client isolation between devices",
@@ -681,18 +683,26 @@
         "attack_chain",
         "tooling.malware"
       ]
+    },
+    {
+      "title": "Energy Sector Incident Report - 29 December 2025 (full report, PDF)",
+      "publisher": "CERT Polska",
+      "url": "https://cert.pl/uploads/docs/CERT_Polska_Energy_Sector_Incident_Report_2025.pdf",
+      "type": "government",
+      "date": "2026-01-30",
+      "supports": [
+        "attack_chain",
+        "tooling.vulnerabilities"
+      ]
     }
   ],
   "data_quality": {
     "confidence": "medium",
     "gaps": [
-      "CERT Polska PDF (device vendors/models, full TTPs, IoCs) not reviewed; only summary pages",
       "Initial access to the CHP plant not published",
       "No cost figures",
       "Names of affected operators withheld",
       "Polish government political statements not directly sourced",
-      "attack_chain: device-level details (Hitachi RTU560/Relion 650, Mikronika, Moxa NPort, CVE-2024-2617, FortiGate default credentials) come from SecurityWeek and Help Net Security summaries of the CERT Polska PDF, which could not be fetched (HTTP 522)",
-      "attack_chain: how the CHP plant was first entered is not stated on CERT Polska's summary page; Help Net Security's summary groups it with FortiGate VPN access",
       "attack_chain: wiper at the manufacturer conflicts - CERT Polska summary page says identical to the CHP wiper (DynoWiper), Help Net Security reports LazyWiper (PowerShell)",
       "attack_chain: which sites were reached via the private APN versus FortiGate VPN, and how the attacker entered the APN, are not public in reviewed sources",
       "attack_chain: name of the HMI wiper and the mechanism of the turbine/water-treatment shutdown at the smaller CHP plant not published in reviewed sources"

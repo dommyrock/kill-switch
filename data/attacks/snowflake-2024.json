@@ -25,7 +25,7 @@
     "actors": [
       {
         "id": "shinyhunters",
-        "name": "ShinyHunters / UNC5537",
+        "name": "UNC5537 (data sold under the ShinyHunters name)",
         "aliases": [
           "UNC5537",
           "Judische",
@@ -43,7 +43,7 @@
     "motive": [
       "financial"
     ],
-    "notes": "Mandiant assesses with moderate confidence that UNC5537 has members in North America and works with a member in Turkey. The indictment charges Connor Riley Moucka ('Judische'/'Waifu', Kitchener, Ontario), arrested in Canada on 30 Oct 2024, and John Erin Binns, detained in Turkey. Moucka pleaded guilty in Aug 2026 to four counts. Binns was reportedly released in Turkey and has obtained Turkish citizenship. US soldier Cameron Wagenius ('Kiberphant0m') separately pleaded guilty to extorting AT&T and Verizon with related data. The ShinyHunters brand was used to sell Ticketmaster and other data. The overlap between UNC5537 and ShinyHunters is a working label, not a formal designation."
+    "notes": "Mandiant assesses with moderate confidence that UNC5537 has members in North America and works with a member in Turkey. The indictment charges Connor Riley Moucka ('Judische'/'Waifu', Kitchener, Ontario), arrested in Canada on 30 Oct 2024, and John Erin Binns, detained in Turkey. Moucka pleaded guilty in Aug 2026 to four counts. Binns was reportedly released in Turkey and has obtained Turkish citizenship. US soldier Cameron Wagenius ('Kiberphant0m') separately pleaded guilty to extorting AT&T and Verizon with related data. A group using the ShinyHunters name advertised Ticketmaster data for sale."
   },
   "geography": {
     "origin_countries": [
@@ -485,8 +485,7 @@
     "Victim count: Mandiant cites about 165 potentially exposed organisations. The DOJ plea release says 'over 165' and 'over 150' in different places.",
     "Total individuals affected: the DOJ says 'at least 100 million'. Media claims of 560M Ticketmaster records come from the attackers' sale posts and are unverified.",
     "Early claims (May 2024) that Snowflake itself was breached through an employee's demo account were rejected by Snowflake and Mandiant.",
-    "The AT&T ransom payment (about $370k) is reported, not confirmed.",
-    "Treating UNC5537 as the same actor as ShinyHunters is a simplification. UNC5537 is Mandiant's cluster, and ShinyHunters is a brand used to sell the data."
+    "The AT&T ransom payment (about $370k) is reported, not confirmed."
   ],
   "sources": [
     {
@@ -536,6 +535,16 @@
       "date": "2024-07-12",
       "supports": [
         "targets.organizations"
+      ]
+    },
+    {
+      "title": "Hacking group claims it breached Ticketmaster and stole data for 560 million customers",
+      "publisher": "CBS News Los Angeles",
+      "url": "https://cbsnews.com/losangeles/news/ticketmaster-breach-shinyhunters-560-million-customers",
+      "type": "journalism",
+      "date": "2024-05",
+      "supports": [
+        "attribution.notes"
       ]
     }
   ],

@@ -2,7 +2,7 @@
   "id": "conficker-2008",
   "name": "Conficker",
   "aliases": ["Downadup", "Downup", "Kido", "Worm:Win32/Conficker", "W32.Downadup"],
-  "summary": "A Windows worm first seen in November 2008 that exploited the Server service RPC flaw MS08-067 (patched one month earlier out-of-band), later adding brute-forcing of admin shares and USB autorun propagation. Successive variants used a domain generation algorithm (250 domains/day for A/B, 50,000/day across 110 TLDs for C), RSA-signed updates and peer-to-peer channels to build one of the largest botnets ever, with millions of infected PCs including networks of the French Navy and UK military. Its authors largely refrained from using it, aside from an April 2009 push of Waledac spam bots and fake antivirus.",
+  "summary": "A Windows worm first seen in November 2008 that exploited the Server service RPC flaw MS08-067 (patched one month earlier out-of-band), later adding brute-forcing of admin shares and USB autorun propagation. Successive variants used a domain generation algorithm (250 domains/day for A/B, 50,000/day across 110 TLDs for C), RSA-signed updates and peer-to-peer channels to build one of the largest botnets ever, with millions of infected PCs including networks of the French Navy and UK military. Its authors largely refrained from using it, aside from an April 2009 update (Conficker.E) that reportedly delivered Waledac spam bots and fake antivirus.",
   "why_it_matters": "Conficker showed how resilient botnet command-and-control could become and triggered an unprecedented private-public coalition (the Conficker Working Group with ICANN and TLD registries) to pre-emptively block tens of thousands of domains a day—the model for later botnet takedowns—while its authors were never prosecuted.",
   "dates": {
     "start": "2008-11-20",
@@ -47,13 +47,13 @@
     "initial_access": ["Exploit of MS08-067 Server service RPC path-canonicalisation overflow over SMB (TCP/445)"],
     "propagation": ["Network scanning for MS08-067", "Brute-forcing ADMIN$/IPC$ shares with 240+ common passwords (B onward)", "USB autorun.inf ('Open folder to view files') (B onward)"],
     "persistence": ["Service DLL registered under svchost", "Disables Windows Update, security services and blocks AV vendor domains", "Patches MS08-067 in memory to prevent reinfection by rivals"],
-    "payload_effect": ["Botnet C2 via DGA (250 domains/day A/B; 50,000/day in C) and P2P", "April 2009: pushed Waledac spam bot and SpyProtect 2009 scareware (E variant)", "Account lockouts in enterprises from password brute-forcing"],
+    "payload_effect": ["Botnet C2 via DGA (250 domains/day A/B; 50,000/day in C) and P2P", "April 2009: reportedly pushed Waledac spam bot and SpyProtect 2009 scareware (E variant)", "Account lockouts in enterprises from password brute-forcing"],
     "mitre_techniques": ["T1210", "T1110.001", "T1021.002", "T1091", "T1568.002", "T1562.001", "T1543.003", "T1105"]
   },
   "tooling": {
     "malware": [
       {"id": "conficker", "name": "Conficker / Downadup", "kind": "worm", "role": "Self-propagating botnet worm", "mitre_software": "S0608"},
-      {"id": "waledac", "name": "Waledac", "kind": "botnet", "role": "Spam botnet payload pushed via Conficker.E (April 2009)"},
+      {"id": "waledac", "name": "Waledac", "kind": "botnet", "role": "Spam botnet payload reportedly pushed via Conficker.E (April 2009)"},
       {"id": "spyprotect-2009", "name": "SpyProtect 2009 / Spyware Protect 2009 rogue antivirus", "kind": "other", "role": "Scareware pushed via the Conficker P2P update (Conficker.E), $49.95 fake clean-up"}
     ],
     "vulnerabilities": [
@@ -100,7 +100,7 @@
     {"date": "2009-02-12", "event": "Microsoft announces industry coalition and $250,000 reward."},
     {"date": "2009-03-04", "event": "Conficker.C (aka D) appears with 50,000-domain DGA and P2P."},
     {"date": "2009-04-01", "event": "C variant activates its new DGA; no large-scale attack follows."},
-    {"date": "2009-04-08", "event": "E variant pushes Waledac and SpyProtect 2009 scareware."},
+    {"date": "2009-04-08", "event": "E variant reportedly pushes Waledac and SpyProtect 2009 scareware."},
     {"date": "2010-06-17", "event": "CWG Lessons Learned report published."}
   ],
   "relations": [
@@ -116,7 +116,7 @@
     "Attribution to Ukrainian criminals is circumstantial only."
   ],
   "attack_chain": {
-    "summary": "Conficker exploited MS08-067 (a crafted RPC request over TCP/445 triggering a path-canonicalisation overflow in the Server service) on unpatched Windows machines and then, to keep rivals out, patched the hole in memory while leaving a path for its own reinfection. Variant B added a dictionary of 240+ common passwords against network shares and an autorun.inf USB vector, which took the worm into patched but weakly protected networks. Compromised hosts rendezvoused with the authors through a pseudo-random domain generator (250 domains per 3 h in A, 2 h in B, then 50,000 domains a day across 110 TLDs with 500 queried in C), accepted only payloads signed with 1024-bit (A) and 4096-bit (B/C) RSA keys, and added a P2P channel in C. It disabled Windows Defender, Windows Update, BITS and error reporting, killed 23 security tools and hooked the DNS API so security vendor domains failed to resolve. After the 1 April 2009 DGA activation, the only seen use was a P2P-delivered update (Conficker.E) that pushed a Waledac trojan and the SpyProtect 2009 rogue AV.",
+    "summary": "Conficker exploited MS08-067 (a crafted RPC request over TCP/445 triggering a path-canonicalisation overflow in the Server service) on unpatched Windows machines and then, to keep rivals out, patched the hole in memory while leaving a path for its own reinfection. Variant B added a dictionary of 240+ common passwords against network shares and an autorun.inf USB vector, which took the worm into patched but weakly protected networks. Compromised hosts rendezvoused with the authors through a pseudo-random domain generator (250 domains per 3 h in A, 2 h in B, then 50,000 domains a day across 110 TLDs with 500 queried in C), accepted only payloads signed with 1024-bit (A) and 4096-bit (B/C) RSA keys, and added a P2P channel in C. It disabled Windows Defender, Windows Update, BITS and error reporting, killed 23 security tools and hooked the DNS API so security vendor domains failed to resolve. After the 1 April 2009 DGA activation, the only seen use was a P2P-delivered update (Conficker.E) that reportedly pushed a Waledac trojan and the SpyProtect 2009 rogue AV.",
     "stages": [
       {
         "seq": 1,
@@ -255,7 +255,7 @@
         "seq": 7,
         "tactic": "impact",
         "title": "E variant: Waledac and SpyProtect 2009",
-        "description": "About a week after the C algorithm became active, hosts updated via P2P to Conficker.E (an EXE with a May 3, 2009 self-destruct), which downloaded an encrypted Waledac trojan and the SpyProtect 2009 rogue antivirus. This was the only visible monetisation; no large-scale attack followed.",
+        "description": "About a week after the C algorithm became active, hosts updated via P2P to Conficker.E (an EXE with a May 3, 2009 self-destruct), which reportedly downloaded an encrypted Waledac trojan and the SpyProtect 2009 rogue antivirus. This was the only visible monetisation; no large-scale attack followed.",
         "techniques": [
           "T1105",
           "T1583.005"
@@ -335,11 +335,13 @@
     {"title": "Microsoft Collaborates With Industry to Disrupt Conficker Worm", "publisher": "Microsoft News Center", "url": "https://news.microsoft.com/2009/02/12/microsoft-collaborates-with-industry-to-disrupt-conficker-worm/", "type": "company-disclosure", "date": "2009-02-12", "supports": ["response", "timeline"]},
     {"title": "Conficker worm sinks French Navy network", "publisher": "Computerworld (Robert McMillan)", "url": "https://www.computerworld.com/article/1479818/conficker-worm-sinks-french-navy-network.html", "type": "journalism", "date": "2009-02-09", "supports": ["targets.organizations", "disputed"]},
     {"title": "An Analysis of Conficker C (SRI addendum)", "publisher": "SRI International (Porras, Saidi, Yegneswaran)", "url": "https://www.csl.sri.com/users/vinod/papers/Conficker/addendumC/index.html", "type": "vendor-report", "date": "2009-03-18", "supports": ["attack_chain"]},
-    {"title": "Conficker.E appears (April 9, 2009)", "publisher": "SonicWall Threat Research", "url": "https://www.sonicwall.com/blog/conficker-e-appears-april-9-2009", "type": "vendor-report", "date": "2009-04-09", "supports": ["attack_chain"]}
+    {"title": "Conficker.E appears (April 9, 2009)", "publisher": "SonicWall Threat Research", "url": "https://www.sonicwall.com/blog/conficker-e-appears-april-9-2009", "type": "vendor-report", "date": "2009-04-09", "supports": ["attack_chain"]},
+    {"title": "Alert TA09-088A: Conficker Worm Targets Microsoft Windows Systems", "publisher": "US-CERT (CISA)", "url": "https://www.cisa.gov/ncas/alerts/TA09-088A", "type": "government", "date": "2009-03-29", "supports": ["kill_chain", "tooling", "timeline", "attack_chain"]},
+    {"title": "Conficker botnet update (Symantec, Trend Micro and F-Secure comments on Waledac)", "publisher": "The Register", "url": "https://www.theregister.com/2009/04/09/conficker_botnet_update/", "type": "journalism", "date": "2009-04-09", "supports": ["kill_chain", "tooling", "timeline"]}
   ],
   "data_quality": {
     "confidence": "high",
-    "gaps": ["CWG Lessons Learned PDF unreachable at time of review (connection refused); its findings cited via secondary coverage only and not listed as a source.", "No sound economic estimate.", "Variant C/E details (50,000 domains, Waledac) from widely documented vendor analyses not re-fetched.", "Attack chain: the existing kill_chain mentions a 'service DLL registered under svchost' and an 'Open folder to view files' autorun lure; neither was confirmed in the SRI pages read for this chain", "Attack chain: Waledac/SpyProtect push is from the SonicWall note (a vendor blog that other vendors disputed on the Waledac link); the Conficker authors' purpose and identity remain unknown"],
+    "gaps": ["CWG Lessons Learned PDF unreachable at time of review (connection refused); its findings cited via secondary coverage only and not listed as a source.", "No sound economic estimate.", "Variant C/E details (50,000 domains, Waledac) from widely documented vendor analyses not re-fetched.", "The Conficker authors' purpose and identity remain unknown"],
     "last_reviewed": "2026-11-30"
   }
 }

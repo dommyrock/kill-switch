@@ -1,0 +1,155 @@
+{
+  "id": "unc6395",
+  "summary": "UNC6395 is Google's tracking name (Cloudflare: GRUB1) for the unidentified actor behind the August 2025 theft of Salesloft Drift OAuth tokens. It used them to bulk-export Salesforce data from hundreds of organizations and mined it for credentials. No government or known criminal group has been publicly tied to it.",
+  "active": {
+    "first_seen": "2025-03",
+    "last_seen": "2025-08",
+    "status": "unknown",
+    "status_note": "Salesloft's GitHub access ran March to June 2025 and the Salesforce theft 8 to 18 August 2025; all Drift tokens were revoked on 20 August. No later activity is documented in the sources used."
+  },
+  "motivation": [
+    "financial"
+  ],
+  "targets": "Companies whose Salesforce (and a few Google Workspace) accounts were linked to Salesloft Drift, mostly US technology and security vendors.",
+  "specialization": [
+    "Supply-chain access: steals OAuth tokens held by an integration vendor, not the victims' own logins",
+    "Scripted multi-tenant Salesforce export: one operator drained hundreds of orgs in about ten days",
+    "Mines CRM support cases for AWS keys, Snowflake tokens and passwords to reach victims' clouds",
+    "Cleans up after itself by deleting Bulk API query jobs"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1528",
+      "name": "Steal Application Access Token",
+      "note": "After months in Salesloft's GitHub, reached Drift's AWS environment and took customers' Salesforce and 'Drift Email' Google Workspace OAuth access and refresh tokens (Mandiant findings via Salesloft).",
+      "source_refs": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1550.001",
+      "name": "Application Access Token replay",
+      "note": "Replayed Drift tokens against customer Salesforce APIs from Tor exit nodes plus AWS and DigitalOcean hosts, using python-requests and aiohttp clients; also read mail in a few Workspace accounts.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1087.004",
+      "name": "Cloud account and object discovery",
+      "note": "Ran SELECT COUNT() on Account, Opportunity, User and Case, listed sObjects, pulled the 20 most recently active Users and checked API limits before exporting.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1213",
+      "name": "Data from Information Repositories",
+      "note": "Exported Case, Account, User and Opportunity objects in bulk; at Cloudflare the Case text came out in just over three minutes via a Bulk API 2.0 job. User-Agents included Salesforce-Multi-Org-Fetcher/1.0.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1070",
+      "name": "Indicator Removal",
+      "note": "Deleted the Bulk API query jobs after export. Event Monitoring logs were unaffected, which let victims reconstruct the queries.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1552",
+      "name": "Unsecured Credentials",
+      "note": "Searched exported data for AKIA keys, snowflakecomputing.com tokens, passwords and VPN/SSO URLs. A TruffleHog-labelled request tried a Cloudflare API token on 9 Aug; Cloudflare found 104 of its tokens in its cases.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Set Connected Apps to 'Enforce IP restrictions', limit scopes (no 'full') and keep 'API Enabled' to permission sets.",
+      "why": "Stolen Drift tokens worked from Tor and cloud VPS IPs because most integrations had no IP restriction.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Alert on integration-user logins from Tor or hosting IPs and on large Bulk API 2.0 exports; review UniqueQuery events.",
+      "why": "The actor deleted its query jobs, but the event logs still showed the COUNT, User and Case queries.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Scan support cases and CRM text for AKIA keys, Snowflake URLs, passwords and VPN/SSO links with TruffleHog, then rotate hits.",
+      "why": "The actor's goal was harvesting credentials from case bodies for follow-on access.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "On a vendor breach, revoke and rotate every token and secret that vendor or its integrations held, not only the one named.",
+      "why": "The theft spread from the Salesforce integration to Drift Email and other Drift integrations, so Google advised treating all Drift-connected tokens as compromised.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Watch vendor GitHub-style source control for new guest users and workflows, and keep customer token stores apart from CI and repos.",
+      "why": "The actor sat in Salesloft's GitHub for about three months, adding a guest user and workflows, before reaching Drift's AWS.",
+      "source_refs": [
+        2,
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "TruffleHog",
+    "Salesforce-Multi-Org-Fetcher/1.0 (User-Agent)",
+    "Salesforce-CLI/1.0 (User-Agent)",
+    "Tor"
+  ],
+  "attribution_note": "UNC6395 is an uncategorised Google cluster and Cloudflare tracks the same activity as GRUB1; neither links it to a named group or state. Press outlets have reported that it is ShinyHunters, but Google has not confirmed this and this profile does not treat it as established.",
+  "sources": [
+    {
+      "title": "Widespread Data Theft Targets Salesforce Instances via Salesloft Drift",
+      "publisher": "Google Threat Intelligence Group",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+      "type": "vendor-report",
+      "date": "2025-08"
+    },
+    {
+      "title": "The impact of the Salesloft Drift breach on Cloudflare and our customers",
+      "publisher": "Cloudflare",
+      "url": "https://blog.cloudflare.com/response-to-salesloft-drift-incident/",
+      "type": "company-disclosure",
+      "date": "2025-09"
+    },
+    {
+      "title": "Salesloft says Drift customer data thefts linked to March GitHub account hack",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2025/09/08/salesloft-says-drift-customer-data-thefts-linked-to-march-github-account-hack/",
+      "type": "journalism",
+      "date": "2025-09-08"
+    },
+    {
+      "title": "Salesloft hacker broke into GitHub in March",
+      "publisher": "The Record",
+      "url": "https://therecord.media/salesloft-hacker-broke-into-github",
+      "type": "journalism",
+      "date": "2025-09-08"
+    }
+  ]
+}

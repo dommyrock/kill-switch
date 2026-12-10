@@ -211,12 +211,8 @@
   "elderwood": {
    "id": "elderwood",
    "name": "Elderwood",
-   "type": "nation-state",
-   "sponsor_country": "CN",
-   "aliases": [
-    "Aurora Panda",
-    "APT17 (overlap)"
-   ]
+   "type": "state-affiliated",
+   "sponsor_country": "CN"
   },
   "china-state-unknown": {
    "id": "china-state-unknown",
@@ -494,8 +490,7 @@
   "storm-2603": {
    "id": "storm-2603",
    "name": "Storm-2603",
-   "type": "criminal",
-   "sponsor_country": "CN"
+   "type": "unknown"
   },
   "handala": {
    "id": "handala",
@@ -653,6 +648,14 @@
    "id": "unknown",
    "name": "Unattributed",
    "type": "unknown"
+  },
+  "unc6395": {
+   "id": "unc6395",
+   "name": "UNC6395",
+   "type": "unknown",
+   "aliases": [
+    "GRUB1"
+   ]
   }
  }
 }

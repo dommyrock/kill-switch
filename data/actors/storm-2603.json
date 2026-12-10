@@ -1,6 +1,6 @@
 {
   "id": "storm-2603",
-  "summary": "Storm-2603 is a ransomware-focused group that Microsoft assesses with moderate confidence to be China-based, with no established link to other Chinese actors. It exploited SharePoint 'ToolShell' in July 2025 and pushed Warlock ransomware via Group Policy; earlier it also used LockBit Black. It is known for DLL side-loading, driver-based antivirus killing and a custom C2 framework.",
+  "summary": "Storm-2603 is a ransomware-deploying threat actor that Microsoft assesses with moderate confidence to be China-based, with no identified link to other Chinese threat actors; Microsoft could not confidently assess its objectives. It exploited SharePoint 'ToolShell' in July 2025 and pushed Warlock ransomware via Group Policy; earlier it also used LockBit Black. It is known for DLL side-loading, driver-based antivirus killing and a custom C2 framework.",
   "active": {
     "first_seen": "2024",
     "last_seen": "2025-08",
@@ -126,7 +126,7 @@
     "SharpHostInfo",
     "xd.exe reverse proxy"
   ],
-  "attribution_note": "Microsoft's China-based assessment is moderate confidence and it found no links to other Chinese actors. Check Point's report on earlier operations does not itself establish a China link. Palo Alto Unit 42 tracks overlapping activity as CL-CRI-1040 and could not confirm Warlock and X2anylock are the same strain (not opened here). Check Point misspells the name once as 'Storm-2306'.",
+  "attribution_note": "Microsoft's China-based assessment is moderate confidence; it found no links to other Chinese threat actors and could not confidently assess the actor's objectives. Check Point describes it as a ransomware-linked group seen alongside Chinese APT groups in ToolShell exploitation without attributing it to a country. Check Point misspells the name once as 'Storm-2306'.",
   "sources": [
     {
       "title": "Disrupting active exploitation of on-premises SharePoint vulnerabilities",
