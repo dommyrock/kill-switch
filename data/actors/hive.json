@@ -1,0 +1,146 @@
+{
+  "id": "hive",
+  "summary": "Hive was a ransomware-as-a-service active from June 2021 that hit more than 1,300 victims and collected about $100M, per CISA, with a heavy focus on healthcare. The FBI secretly infiltrated it in July 2022 and, with Germany and the Netherlands, seized its servers and leak site on 26 January 2023.",
+  "active": {
+    "first_seen": "2021-06",
+    "last_seen": "2023-01",
+    "status": "disbanded",
+    "status_note": "FBI takedown announced 26 Jan 2023 after six months inside Hive; no arrests. Hunters International (Oct 2023) reuses Hive code, claiming it bought it; researchers differ on rebrand vs. purchase."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Healthcare, government, critical manufacturing and IT firms worldwide; hit Costa Rica's social security fund CCSS in 2022.",
+  "specialization": [
+    "Affiliates who walk in through single-factor VPN/RDP or MFA bypass",
+    "Encryptors for Windows, Linux, VMware ESXi and FreeBSD",
+    "Re-attacked victims who restored without paying",
+    "Rclone-to-Mega exfiltration plus HiveLeaks name-and-shame site"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1133",
+      "name": "FortiOS MFA bypass (CVE-2020-12812)",
+      "note": "Changed the case of the username to skip the FortiToken second factor on FortiOS servers.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exchange server exploitation",
+      "note": "Exploited CVE-2021-31207, CVE-2021-34473 and CVE-2021-34523 on Exchange for initial access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1133",
+      "name": "Single-factor VPN and RDP",
+      "note": "Logs in over RDP, VPN and other remote protocols with credentials that have no MFA.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "Rclone and Mega exfiltration",
+      "note": "Likely Rclone and Mega.nz for theft; other anonymous sharing sites for publishing leaks.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1490",
+      "name": "Disable backups and defences",
+      "note": "Kills backup, AV and file-copy processes, deletes shadow copies, clears event logs, disables Defender via registry.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "Hive key file and re-infection",
+      "note": "Writes a *.key file in the root and HOW_TO_DECRYPT.txt in each directory; reinfected networks restored without payment.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch FortiOS for CVE-2020-12812 and alert on logons where username case differs from the directory name.",
+      "why": "Hive bypassed FortiToken MFA by changing username case.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Patch Exchange for the three 2021 CVEs and keep Exchange off direct internet exposure.",
+      "why": "Hive used them for initial access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Before restoring, confirm access is gone: rotate credentials, rebuild from clean images, then restore.",
+      "why": "Hive re-attacked networks that were restored without paying.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on Rclone and Mega traffic, and on files named *.key in C:\\ or /root.",
+      "why": "Hive exfiltrates with Rclone/Mega and drops a key file in the root.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Keep encrypted, immutable offline backups and a tested ESXi recovery path.",
+      "why": "Hive encryptors target VMware ESXi and Linux as well as Windows.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Report to the FBI early: decryption keys can exist even without payment.",
+      "why": "The FBI gave 300 keys to victims under attack and 1,000 to earlier ones.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Hive locker",
+    "Rclone",
+    "Mega.nz",
+    "Cobalt Strike",
+    "HiveLeaks"
+  ],
+  "attribution_note": "Government-confirmed (CISA/FBI/HHS AA22-321A; DOJ takedown). The Costa Rica CCSS attack was claimed by Hive; links between Hive and ex-Conti members come from press and our attack file, not from the sources opened here.",
+  "sources": [
+    {
+      "title": "#StopRansomware: Hive Ransomware (AA22-321A)",
+      "publisher": "CISA/FBI/HHS",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-321a",
+      "type": "government",
+      "date": "2022-11-17"
+    },
+    {
+      "title": "FBI hacked into Hive ransomware gang, disrupted operations",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/cybersecurity/news/252529635/FBI-hacked-into-Hive-ransomware-gang-disrupted-operations",
+      "type": "journalism",
+      "date": "2023-01-26"
+    },
+    {
+      "title": "Hive Ransomware's Offspring: Hunters International Takes the Stage",
+      "publisher": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-gb/blog/businessinsights/hive-ransomwares-offspring-hunters-international-takes-the-stage",
+      "type": "vendor-report",
+      "date": "2023-11"
+    }
+  ]
+}

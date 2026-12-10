@@ -1,0 +1,139 @@
+{
+  "id": "blacksuit",
+  "summary": "BlackSuit is the 2023 rename of Royal ransomware (September 2022), run by a private group. It targeted critical infrastructure and demanded $1M to $60M, over $500M in total per CISA. In July 2025 law enforcement seized its sites; Talos assesses the Chaos ransomware is a rebrand or run by former members.",
+  "active": {
+    "first_seen": "2022-09",
+    "last_seen": "2025-07",
+    "status": "rebranded",
+    "status_note": "Royal from Sep 2022, renamed BlackSuit (CISA updated Aug 2024). Servers, 9 domains and about $1.09M seized 24 Jul 2025 (DOJ). Chaos is a likely successor (Talos, moderate confidence). Conti ancestry is press-reported, not in CISA text."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Critical manufacturing, healthcare, government facilities, commercial facilities and software providers in North America and Europe.",
+  "specialization": [
+    "Partial encryption: operator chooses how much of each file to encrypt, for speed and evasion",
+    "Linux and VMware ESXi lockers",
+    "Disables AV from a domain controller through Group Policy",
+    "Very large demands, up to $60M for one victim"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566",
+      "name": "Phishing, RDP and access brokers",
+      "note": "Phishing (malicious PDFs, malvertising) is most common; RDP about 13%; public-facing apps; VPN credentials from stealer logs sold by brokers.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1219",
+      "name": "RMM and tunnelling tools",
+      "note": "AnyDesk, ScreenConnect, Atera, Chisel, SystemBC, Gootloader and Cobalt Strike for access and C2.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1484.001",
+      "name": "Group Policy to disable AV",
+      "note": "Uses a valid admin account on a domain controller to change GPO and disable antivirus; GMER and PowerTool kill processes.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1567",
+      "name": "Exfiltration with Rclone",
+      "note": "Data stolen via Rclone, Cobalt Strike, Ursnif/Gozi and Brute Ratel before encryption.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "Partial encryption and shadow deletion",
+      "note": "Operator-set encryption percentage; Restart Manager frees files in use; vssadmin deletes shadow copies; esxi_encryptor for VMware.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on GPO changes made from domain controllers that disable Defender/AV, and on new GPOs pushed to all hosts.",
+      "why": "BlackSuit used a valid admin to alter Group Policy and disable antivirus.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on new RMM tools (AnyDesk, ScreenConnect, Atera) and on Chisel, SystemBC and PuTTY tunnels.",
+      "why": "These are the access and C2 tools named by CISA/FBI.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Check stealer-log exposure of VPN credentials and enforce MFA on all remote access.",
+      "why": "Access brokers sell VPN credentials harvested from stealer logs.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on Rclone and large outbound transfers to US-based IPs before encryption.",
+      "why": "Exfiltration comes first; CISA says the first hop is usually a US IP.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Add ESXi to detection: restrict SSH, monitor esxi_encryptor-like processes and keep immutable VM backups.",
+      "why": "BlackSuit/Royal ship an ESXi encryptor.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "Royal",
+    "BlackSuit locker",
+    "Chisel",
+    "SystemBC",
+    "Gootloader",
+    "Cobalt Strike",
+    "Brute Ratel",
+    "Rclone",
+    "Mimikatz",
+    "SharpShares",
+    "GMER",
+    "PowerTool"
+  ],
+  "attribution_note": "CISA/FBI (AA23-061A, updated Aug 2024) and DOJ (Aug 2025) treat Royal and BlackSuit as one operation. Attribution of the CDK Global attack to BlackSuit rests on press and blockchain analysis, not on a government statement.",
+  "sources": [
+    {
+      "title": "#StopRansomware: Royal and BlackSuit Ransomware (AA23-061A)",
+      "publisher": "CISA/FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-061a",
+      "type": "government",
+      "date": "2024-08-07"
+    },
+    {
+      "title": "Justice Department announces coordinated disruption actions against BlackSuit (Royal) ransomware",
+      "publisher": "US Department of Justice",
+      "url": "https://justice.gov/opa/pr/justice-department-announces-coordinated-disruption-actions-against-blacksuit-royal",
+      "type": "government",
+      "date": "2025-08-11"
+    },
+    {
+      "title": "BlackSuit ransomware group transitioning to Chaos amid leak site seizure",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/blacksuit-ransomware-group-transitioning-to-chaos-amid-leak-site-seizure/",
+      "type": "journalism",
+      "date": "2025-07"
+    }
+  ]
+}

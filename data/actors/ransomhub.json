@@ -1,0 +1,97 @@
+{
+  "id": "ransomhub",
+  "summary": "A ransomware-as-a-service operation launched in February 2024, formerly known as Cyclops and Knight. It attracted affiliates from LockBit and ALPHV and hit over 210 victims in its first months, per the FBI and CISA. It went dark in March or April 2025, and affiliates moved on, mostly reported to Qilin and DragonForce.",
+  "active": {
+    "first_seen": "2024-02",
+    "last_seen": "2025-04",
+    "status": "dormant",
+    "status_note": "Its leak site showed a 'RansomHub R.I.P 03/03/2025' message (Sophos); other reporting dates the outage to 1 April 2025. DragonForce claimed to have absorbed RansomHub; Sophos calls that closer to a hostile takeover. No arrests."
+  },
+  "motivation": ["financial", "extortion"],
+  "targets": "Any critical-infrastructure sector, with at least 210 victims by Aug 2024 across healthcare, government, IT and others, mainly in the US.",
+  "specialization": [
+    "Affiliate programme that drew in experienced LockBit and ALPHV operators",
+    "Fast exploitation of public edge-device CVEs (Citrix, Fortinet, F5, ActiveMQ)",
+    "Kills EDR with a custom BYOVD tool (EDRKillShifter) before encrypting",
+    "Double extortion with 3 to 90 day deadlines"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploiting edge and server CVEs",
+      "note": "Affiliates used public PoCs against Citrix ADC (CVE-2023-3519), FortiOS (CVE-2023-27997), ActiveMQ (CVE-2023-46604), Confluence (CVE-2023-22515), F5 BIG-IP (CVE-2023-46747) and FortiClientEMS (CVE-2023-48788).",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1110.003",
+      "name": "Password spraying and phishing",
+      "note": "Sprays credentials from earlier breaches and phishes; in one Trend Micro case a single compromised user account was the entry.",
+      "source_refs": [0, 1]
+    },
+    {
+      "technique": "T1068",
+      "name": "Zerologon for privilege escalation",
+      "note": "Used CVE-2020-1472 (Netlogon) and possibly CVE-2020-0787 to reach domain admin, along with Mimikatz.",
+      "source_refs": [0, 1]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "EDRKillShifter BYOVD and Defender-off scripts",
+      "note": "Loader needs a '-pass' argument, drops a vulnerable signed driver, kills AV/EDR and adds service KB20240815. Batch files also disable Defender and clear logs.",
+      "source_refs": [1, 0]
+    },
+    {
+      "technique": "T1219",
+      "name": "Remote tools and C2 frameworks",
+      "note": "Uses AnyDesk, ConnectWise, N-able, Cobalt Strike, Sliver and Metasploit; NetScan for discovery; Task Manager to dump LSASS.",
+      "source_refs": [0, 1]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "Exfiltration with Rclone and WinSCP",
+      "note": "Copies pdf, docx and sql files to remote servers with Rclone, WinSCP, PuTTY or AWS S3, depending on the affiliate.",
+      "source_refs": [0, 1]
+    },
+    {
+      "technique": "T1486",
+      "name": "Intermittent encryption with Curve25519",
+      "note": "Encrypts large files in blocks and small ones fully, using a per-victim Curve25519 key. Needs '-pass' to run, deletes shadow copies with vssadmin, drops 'How To Restore Your Files.txt'.",
+      "source_refs": [0, 1]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch internet-facing Citrix, Fortinet, F5, ActiveMQ and Confluence within days and check for compromise before and after patching.",
+      "why": "Affiliates reached networks by exploiting these specific CVEs soon after public PoCs appeared.",
+      "source_refs": [0]
+    },
+    {
+      "point": "Enforce Netlogon secure channel settings, patch CVE-2020-1472, and alert on domain-controller account password resets.",
+      "why": "Zerologon is a named RansomHub escalation route.",
+      "source_refs": [0, 1]
+    },
+    {
+      "point": "Enable vulnerable-driver blocking and alert on new kernel drivers, new services like KB20240815, and security services stopped.",
+      "why": "EDRKillShifter loads a vulnerable signed driver to kill EDR right before encryption.",
+      "source_refs": [1]
+    },
+    {
+      "point": "Alert on Task Manager creating lsass.DMP, unapproved AnyDesk, ConnectWise or N-able, and Rclone or WinSCP to unknown hosts.",
+      "why": "These are the hands-on steps used between access and encryption.",
+      "source_refs": [0, 1]
+    },
+    {
+      "point": "Keep multiple offline, immutable, tested backups and a decision plan for payment demands with 3 to 90 day deadlines.",
+      "why": "Backups are the only protection against the encryptor, which also deletes shadow copies, and the data may be re-sold (Change Healthcare).",
+      "source_refs": [0]
+    }
+  ],
+  "known_tools": ["RansomHub ransomware", "EDRKillShifter", "Cobalt Strike", "Sliver", "Metasploit", "Mimikatz", "Rclone", "NetScan"],
+  "attribution_note": "Described by FBI/CISA/MS-ISAC/HHS advisory AA24-242A; Trend Micro analysed an incident. Symantec has been reported as assessing RansomHub as a rebrand of Knight (not verified here). Because it is an affiliate operation, different intruders use different access methods. In the Change Healthcare case RansomHub re-extorted data after ALPHV's exit scam; how it was connected to the affiliate is unconfirmed (our attack file).",
+  "sources": [
+    { "title": "#StopRansomware: RansomHub Ransomware (AA24-242A)", "publisher": "CISA / FBI / MS-ISAC / HHS", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-242a", "type": "government", "date": "2024-08-29" },
+    { "title": "How RansomHub ransomware uses EDRKillShifter to disable EDR and AV", "publisher": "Trend Micro", "url": "https://www.trendmicro.com/en/research/24/i/how-ransomhub-ransomware-uses-edrkillshifter-to-disable-edr-and-.html", "type": "vendor-report", "date": "2024-09-20" },
+    { "title": "DragonForce targets rivals in a play for dominance", "publisher": "Sophos", "url": "https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance", "type": "vendor-report", "date": "2025-05" },
+    { "title": "Qilin ransomware surges into 2026", "publisher": "Barracuda", "url": "https://blog.barracuda.com/2026/01/15/qilin-ransomware-surges-into-2026", "type": "vendor-report", "date": "2026-01-15" }
+  ]
+}

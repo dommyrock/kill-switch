@@ -1,0 +1,119 @@
+{
+  "id": "elderwood",
+  "summary": "Elderwood is the name Symantec gave in 2012 to a group behind Operation Aurora (2009) and later zero-day and watering-hole campaigns. It is widely believed to be China-based and state-backed, though Symantec itself was cautious. Its signature is a steady supply of zero-days and attacks on defense-supply-chain firms.",
+  "active": {
+    "first_seen": "2009",
+    "last_seen": "2013",
+    "status": "dormant",
+    "status_note": "Last Elderwood-linked zero-day in our sources is CVE-2012-4792 (Dec 2012, reported Jan 2013)."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Defense supply-chain manufacturers, human rights NGOs, IT service providers and think tanks, mainly in the US.",
+  "specialization": [
+    "Steady stream of zero-days (Symantec counted eight in the 2012 report)",
+    "Watering-hole attacks on sites its targets visit",
+    "Targeting weaker defense suppliers as stepping stones to big contractors",
+    "Shared exploit and delivery infrastructure, the 'Elderwood platform'"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1189",
+      "name": "Watering-hole compromise",
+      "note": "Injected exploit redirects into sites such as Amnesty International Hong Kong (CVE-2012-1875) and the Council on Foreign Relations (CVE-2012-4792).",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1203",
+      "name": "Browser and plugin zero-days",
+      "note": "Chained fresh zero-days in IE, Flash, Java and MSXML, for example CVE-2012-1889 then a Java exploit (CVE-2012-1723) weeks after its patch.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1566.002",
+      "name": "Spear-phishing links",
+      "note": "Earlier attacks (Aurora, 2009) sent tailored links by email or instant message; Symantec says the group later shifted toward watering holes.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1199",
+      "name": "Supply-chain stepping stones",
+      "note": "Targets smaller defense suppliers with weaker security as stepping stones to larger contractors.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Run browsers and plugins with exploit mitigation (DEP/ASLR, sandboxing); remove Flash and Java from browsers",
+      "why": "Elderwood leans on zero-day and fresh n-day browser, Flash and Java exploits; mitigations break reliability even when no patch exists.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Isolate browsing for staff at high-value targets and monitor outbound connections from browser processes to rare hosts",
+      "why": "Watering-hole attacks serve exploits from trusted sites, so the lure never reaches the mail gateway.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Include suppliers and subsidiaries in threat monitoring and require them to report compromises",
+      "why": "Symantec found the group goes after weaker defense suppliers as stepping stones to the true target.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Patch third-party plugins within days of disclosure, and track CISA/vendor zero-day advisories for IE, Flash and Java",
+      "why": "The group used a Java exploit less than a month after Oracle patched it, so slow patching still lets the older bugs work.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Hydraq (Aurora)",
+    "VPTray.exe",
+    "movie.swf exploit"
+  ],
+  "attribution_note": "Symantec named the group and called it likely nation-state backed, less probably a large criminal organization. Google effectively tied Aurora to China in 2010. Aliases (Beijing Group, Sneaky Panda, Aurora Panda) and the APT17 overlap come from other vendors and are not firm. No indictment known.",
+  "sources": [
+    {
+      "title": "Elderwood Project: Stealthy group steals data using zero-days and watering holes",
+      "publisher": "The Register (reporting Symantec)",
+      "url": "https://www.theregister.com/2012/09/10/elderwood_cyberespionage/",
+      "type": "journalism",
+      "date": "2012-09-10"
+    },
+    {
+      "title": "Espionage Hackers Target 'Watering Hole' Sites",
+      "publisher": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/2012/09/espionage-hackers-target-watering-hole-sites/",
+      "type": "journalism",
+      "date": "2012-09-25"
+    },
+    {
+      "title": "Recent IE zero-day tied to notorious Elderwood gang, Symantec says",
+      "publisher": "SecurityWeek",
+      "url": "https://www.securityweek.com/recent-ie-zero-day-tied-notorious-elderwood-gang-symantec-says/",
+      "type": "journalism",
+      "date": "2013-01"
+    }
+  ]
+}

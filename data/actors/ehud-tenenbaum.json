@@ -1,0 +1,89 @@
+{
+  "id": "ehud-tenenbaum",
+  "summary": "Ehud Tenenbaum, known as 'The Analyzer', was an Israeli teenager who mentored two Californian teens in the Solar Sunrise intrusions into US military systems in February 1998. He said he wanted to show the systems were insecure. He was later reported to be involved in other cybercrime cases.",
+  "active": {
+    "first_seen": "1998",
+    "last_seen": "2012",
+    "status": "arrested",
+    "status_note": "Israeli plea deal Dec 2000, sentenced 2001 (community service, probation, fine). Arrested again in Canada in 2008 on credit-card fraud charges; US sentence 2012 per reporting."
+  },
+  "motivation": [
+    "notoriety"
+  ],
+  "targets": "Unclassified US Air Force and Navy systems, universities and ISPs; Israeli government computers also accessed.",
+  "specialization": [
+    "Known for guiding younger hackers through remote root intrusions",
+    "Used university and foreign relays (including Emirnet) to hide the source"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploit Solaris statd for root",
+      "note": "FBI memo (25 Feb 1998): the intruder targeted domain name servers and got root via the 'statd' flaw in Solaris 2.4.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1040",
+      "name": "Install sniffer and trojan",
+      "note": "Reportedly placed a packet analyzer and a trojan on servers he hacked.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1090",
+      "name": "Route through relay hosts",
+      "note": "Hopped via several nodes, including Emirnet in the UAE, which made the origin look Middle Eastern.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch or retire rpc.statd and block RPC portmapper access from the internet on Unix servers.",
+      "why": "Solar Sunrise got root on DoD name servers through one known statd flaw.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Alert on new packet sniffers and promiscuous interfaces on DNS and other servers.",
+      "why": "He installed sniffers to harvest credentials for the next hop.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Do not attribute to a state from relay-hop geography alone.",
+      "why": "Routing through Emirnet during an Iraq build-up first looked like state activity; it was teenagers.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "attribution_note": "Identified by the FBI with Israeli police in 1998. He pleaded guilty in Israel (Dec 2000 deal). Sources differ on the sentence: The Register (2001) reports community service, probation and a fine; Wikipedia reports 18 months, about 8 served.",
+  "sources": [
+    {
+      "title": "Solar Sunrise",
+      "url": "https://en.wikipedia.org/wiki/Solar_Sunrise",
+      "type": "other",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Solar Sunrise hacker 'Analyzer' escapes jail",
+      "url": "https://www.theregister.com/offbeat/2001/06/15/solar-sunrise-hacker-analyzer-escapes-jail/941723",
+      "type": "journalism",
+      "publisher": "The Register",
+      "date": "2001-06-15"
+    },
+    {
+      "title": "Solar Sunrise documents",
+      "url": "https://nsarchive.gwu.edu/node/4144",
+      "type": "other",
+      "publisher": "National Security Archive"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "olympic-games",
+  "summary": "Operation Olympic Games is the reported US-Israeli programme of cyber sabotage against Iran's Natanz enrichment plant, producing Stuxnet. It began under President Bush around 2006 and continued under Obama. Neither government has officially acknowledged it, so everything below comes from anonymous officials, journalists and vendor code analysis.",
+  "active": {
+    "first_seen": "2006",
+    "last_seen": "2012",
+    "status": "unknown",
+    "status_note": "Exposed 2010-2012 after Stuxnet escaped; no public information on later activity."
+  },
+  "motivation": [
+    "sabotage",
+    "military",
+    "espionage"
+  ],
+  "targets": "Iran's nuclear programme (Natanz) and Iranian networks mapped for follow-on sabotage; air-gapped industrial control systems.",
+  "specialization": [
+    "Crossing air gaps through insiders, contractors and USB media",
+    "Sabotage payloads tailored to one site's Siemens PLC configuration",
+    "Parallel toolsets: sabotage (Stuxnet) and espionage (Flame) built by separate teams",
+    "Burning zero-days and a forged certificate chain to spread inside Windows networks"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1091",
+      "name": "Air-gap crossing via USB and carried-in code",
+      "note": "Reported first version spread only by USB flash drive; an AIVD-recruited insider gave access in about 2007, and the 2009-10 version rode in on employees of five Iranian contractors.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "name": "Target tailoring from insider-collected data",
+      "note": "An engineer recruited by Dutch intelligence reportedly collected configuration data at Natanz that was used to update the code; Germany reportedly supplied Siemens specifications. Anonymous sources.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1210",
+      "name": "Network spread via print spooler and USB (Flame)",
+      "note": "Flame spread by USB (Autorun Infector, Euphoria), the MS10-061 print spooler flaw and backdoor accounts created on domain controllers.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1070.006",
+      "name": "Falsified file dates",
+      "note": "Kaspersky found Flame's creators faked file dates to suggest 1992-1995, although the project dates from 2010 at the earliest.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "name": "Espionage mapping ahead of sabotage",
+      "note": "Washington Post reporting (cited in Wikipedia's summary) says Flame was part of Olympic Games; Kaspersky judged it a separate parallel project, not part of the Stuxnet code base.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Stage contractor laptops and USB media at a scanning kiosk before they reach OT; disable autorun and LNK icon handling.",
+      "why": "The program relied on carried-in media and contractor machines to cross the air gap, and Flame spread via USB.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Compare running PLC logic and parameters against an offline golden copy on a schedule, not via the engineering workstation.",
+      "why": "Stuxnet rewrote PLC code at Natanz while hiding it from operators, so HMI values alone could not be trusted.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on new local or domain accounts created on domain controllers and on WPAD or NBNS spoofing in server VLANs.",
+      "why": "Flame created backdoor accounts on domain controllers and hijacked update traffic to spread.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Treat large, modular unsigned implants (Lua VM, SQLite libs, audio and Bluetooth modules) as nation-state until proven otherwise.",
+      "why": "Flame was about 20 MB with a Lua VM, microphone, screenshot and Bluetooth modules and stayed undetected for years.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "Stuxnet",
+    "Stuxnet 0.5 (S7-417 variant)",
+    "Flame (Flamer, sKyWIper)"
+  ],
+  "attribution_note": "Not officially acknowledged by the US or Israel; CIA and Mossad did not respond to Yahoo News and the Dutch AIVD declined comment. Attribution rests on anonymous US officials (Sanger, NYT 2012; Washington Post 2012) and 2019 Yahoo/Volkskrant reporting. Vendor-assessed: Kaspersky found Flame shares exploits and code with Stuxnet and judged it a separate parallel project, but said no code evidence ties Flame to a specific nation. Links to Equation Group are researcher assessments.",
+  "sources": [
+    {
+      "title": "Operation Olympic Games",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Olympic_Games",
+      "type": "other"
+    },
+    {
+      "title": "Revealed: How a secret Dutch mole aided the U.S.-Israeli Stuxnet cyberattack on Iran",
+      "publisher": "Yahoo News (Zetter, Modderkolk)",
+      "url": "https://www.yahoo.com/news/revealed-how-a-secret-dutch-mole-aided-the-us-israeli-stuxnet-cyber-attack-on-iran-160026018.html",
+      "type": "journalism",
+      "date": "2019-09-02"
+    },
+    {
+      "title": "The Flame: Questions and Answers",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/the-flame-questions-and-answers/34344/",
+      "type": "vendor-report",
+      "date": "2012-05-28"
+    }
+  ]
+}

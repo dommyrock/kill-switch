@@ -1,0 +1,61 @@
+{
+  "id": "brain-cipher",
+  "summary": "A ransomware group first seen in June 2024, when it encrypted Indonesia's Temporary National Data Centre and demanded USD 8 million. Its encryptor is built from the leaked LockBit 3.0 builder with little change, so it is not LockBit itself. Operators and nationality are unknown, and later demands were reported in the lower six figures.",
+  "active": {
+    "first_seen": "2024-06",
+    "last_seen": "2024-08",
+    "status": "unknown",
+    "status_note": "WatchGuard lists victims in the US, Israel, France and others until Aug 2024. Tracker snippets suggest later claims, but they were not opened, so current status is unknown."
+  },
+  "motivation": ["financial", "extortion"],
+  "targets": "Opportunistic: government (Indonesia), manufacturing, finance, legal, healthcare and IT in about 13 listed victims across several countries.",
+  "specialization": [
+    "Uses the leaked LockBit 3.0 builder, so samples look like LockBit",
+    "Big first strike on a government data centre with no tested backups",
+    "Double extortion with Tor site, email and Tox contact, and varying demands"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1486",
+      "name": "LockBit 3.0 builder encryptor",
+      "note": "Encrypts with Salsa20 and protects keys with RSA-1024, like LockBit 3.0; adds a seven-character name and nine-character extension and drops 'How To Restore Your Files.txt'.",
+      "source_refs": [1, 2]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "Windows Defender disabled before encryption",
+      "note": "Indonesia's cyber agency said the attackers likely disabled Windows Defender, then deployed the malware, deleted files and stopped running services.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1657",
+      "name": "Extortion with inconsistent demands",
+      "note": "Demanded 131 billion IDR (about USD 8M) from Indonesia; other observed demands were about USD 150,000. One supplied Bitcoin wallet had never received funds. Contact via Tor, email and Tox.",
+      "source_refs": [0, 1]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Turn on tamper protection for Defender or EDR and alert when real-time protection or services are disabled on servers.",
+      "why": "Indonesia's agency said Windows Defender was likely disabled before the encryptor ran.",
+      "source_refs": [0]
+    },
+    {
+      "point": "Keep tested, offline backups for government and shared-hosting platforms, and test restore times.",
+      "why": "The group's biggest impact came from encrypting a data centre whose agencies had no backups; the Indonesian government would not pay.",
+      "source_refs": [0]
+    },
+    {
+      "point": "Detect LockBit-built encryptors by behaviour and note format, and do not treat a LockBit-style note as proof of LockBit.",
+      "why": "The leaked LockBit 3.0 builder is reused by several crews, so Brain Cipher samples look like LockBit.",
+      "source_refs": [0, 1, 2]
+    }
+  ],
+  "known_tools": ["Leaked LockBit 3.0 (Black) builder"],
+  "attribution_note": "Indonesia's cyber agency (BSSN) and communications ministry identified the encryptor as Brain Cipher, a LockBit 3.0 variant. The Record notes other groups, such as SEXi, also use the leaked builder, that the identity of the attackers is unconfirmed and that Indonesia did not appear on LockBit's site. WatchGuard and FortiGuard describe a LockBit 3.0 lineage. Agencies affected are reported as 210 (The Record) versus over 230 in some outlets. A free decryptor release is stated in our attack file but was not confirmed in the sources opened.",
+  "sources": [
+    { "title": "Indonesia's national data centre hacked (Brain Cipher ransomware)", "publisher": "The Record", "url": "https://therecord.media/indonesia-national-data-centre-hacked", "type": "journalism", "date": "2024-06" },
+    { "title": "Ransomware tracker: Brain Cipher", "publisher": "WatchGuard", "url": "https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/brain-cipher", "type": "vendor-report" },
+    { "title": "Brain Cipher ransomware attack (threat signal report)", "publisher": "FortiGuard Labs", "url": "https://fortiguard.fortinet.com/threat-signal-report/5479", "type": "vendor-report", "date": "2024-06" }
+  ]
+}

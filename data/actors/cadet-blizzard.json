@@ -1,0 +1,171 @@
+{
+  "id": "cadet-blizzard",
+  "summary": "Cadet Blizzard (DEV-0586, Ember Bear) is GRU Unit 29155, a unit separate from APT28 and Sandworm. It deployed the WhisperGate wiper against Ukraine in January 2022, runs hack-and-leak, and compromises IT providers to reach many victims. It has been active since at least 2020.",
+  "active": {
+    "first_seen": "2020",
+    "last_seen": "2024-09",
+    "status": "active",
+    "status_note": "CISA advisory and DOJ indictment of five GRU officers, Sept 2024."
+  },
+  "motivation": [
+    "sabotage",
+    "espionage",
+    "influence"
+  ],
+  "targets": "Ukrainian government, law enforcement, telecom and IT providers; NATO members, the EU, Central Asia and Latin America, especially those backing Ukraine.",
+  "specialization": [
+    "Fake-ransomware wipers aimed at Ukrainian state bodies (WhisperGate)",
+    "Exploiting edge services and compromised IT suppliers to reach many victims",
+    "Hack-and-leak through personas such as Free Civilian",
+    "Wide scanning for vulnerable hosts across NATO members"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1561.002",
+      "name": "WhisperGate wiper",
+      "note": "Two-stage MBR overwrite with a fake ransom note, plus WhisperKill file wiper; payloads hosted on Discord. Deployed from 13 Jan 2022.",
+      "source_refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit internet-facing services",
+      "note": "Confluence CVE-2022-26134 and CVE-2022-26138, Dahua cameras CVE-2021-33044/33045, Sophos Firewall CVE-2022-3236; Microsoft adds Exchange ProxyShell and CVE-2021-26084.",
+      "source_refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "technique": "T1505.003",
+      "name": "Web shells in the DMZ",
+      "note": "P0wnyshell, reGeorg, P.A.S. and b374k or WSO shells on perimeter servers.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1003.001",
+      "name": "Renamed tools for LSASS dumping",
+      "note": "Procdump renamed dump64.exe, reg save of hives, Impacket secretsdump; GOST renamed java for tunnels.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "DNS tunneling and Rclone exfiltration",
+      "note": "dnscat2 and Iodine for C2, and Rclone to cloud storage such as mega.nz.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1595.002",
+      "name": "Mass scanning",
+      "note": "FBI saw more than 14,000 domain scans across at least 26 NATO members using Nmap, MASSCAN, Acunetix and Shodan.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1199",
+      "name": "Supply chain via IT providers",
+      "note": "'Compromise one, compromise many' access through IT service providers and developers.",
+      "source_refs": [
+        1,
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch internet-facing Confluence, Exchange, Sophos and Dahua devices fast and scan DMZ servers for web shells like P.A.S. and reGeorg.",
+      "why": "Cadet Blizzard enters through edge CVEs and drops web shells on perimeter hosts.",
+      "source_refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "point": "Enable controlled folder access and alert on raw-disk or MBR writes from non-system processes.",
+      "why": "WhisperGate overwrites the master boot record to destroy systems.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Detect renamed tools by PE original filename or hash: procdump as dump64.exe, GOST as java; alert on LSASS access.",
+      "why": "The group renames tools to evade name-based rules.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "point": "Monitor DNS for tunneling (long TXT/NULL queries) and egress to mega.nz.",
+      "why": "dnscat2, Iodine and Rclone are its C2 and exfiltration route.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Change default credentials on IP cameras, patch Dahua devices and keep them off the internet.",
+      "why": "The group exploited Dahua cameras and abused default camera credentials.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "point": "Review third-party IT provider access; enforce MFA and block PsExec/WMI process creation from provider accounts.",
+      "why": "Cadet Blizzard uses IT service providers as a way into their customers.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "WhisperGate",
+    "WhisperKill",
+    "SaintBot",
+    "Raspberry Robin",
+    "Impacket",
+    "BloodHound",
+    "CrackMapExec",
+    "Rclone",
+    "GOST",
+    "dnscat2",
+    "Iodine",
+    "reGeorg",
+    "P.A.S. webshell"
+  ],
+  "attribution_note": "CISA, FBI and NSA attribute it to GRU Unit 29155 (AA24-249A); Microsoft says only that it is GRU-linked and distinct from other GRU groups. MITRE notes that overlap with Saint Bear/UAC-0056 is debated.",
+  "sources": [
+    {
+      "title": "Ember Bear, G1003",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1003/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Cadet Blizzard emerges as a novel and distinct Russian threat actor",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/",
+      "type": "vendor-report",
+      "date": "2023-06-14"
+    },
+    {
+      "title": "AA24-249A: Russian military cyber actors target US and global critical infrastructure (GRU Unit 29155)",
+      "publisher": "CISA, FBI, NSA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a",
+      "type": "government",
+      "date": "2024-09"
+    }
+  ]
+}

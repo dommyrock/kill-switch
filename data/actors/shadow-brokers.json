@@ -1,0 +1,88 @@
+{
+  "id": "shadow-brokers",
+  "summary": "The Shadow Brokers are an unidentified persona that from August 2016 to 2017 leaked and tried to auction hacking tools said to be from the Equation Group, widely suspected to be NSA. Their April 2017 release of Windows exploits was reused within weeks by WannaCry and NotPetya. Who they are, and whether an insider or a foreign service was behind them, is still unknown.",
+  "active": {
+    "first_seen": "2016-08",
+    "last_seen": "2017",
+    "status": "unknown",
+    "status_note": "Went quiet in 2017; identity never established."
+  },
+  "motivation": [
+    "influence",
+    "financial",
+    "notoriety"
+  ],
+  "targets": "Not a hacking group in the usual sense: the leaks targeted the NSA/Equation Group and, indirectly, every unpatched Windows and network-device user.",
+  "specialization": [
+    "Staged public leaks and a mock auction of stolen NSA-linked exploit tools",
+    "Timing releases and messaging for political effect"
+  ],
+  "signature_ttps": [
+    {
+      "name": "Staged leaks of an exploit archive",
+      "note": "13 Aug 2016: encrypted archive posted via Twitter, Pastebin and GitHub; 31 Oct 2016: server list and seven tools; 8 Apr 2017: password for older files; 14 Apr 2017: EternalBlue, DanderSpritz, DoublePulsar.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "name": "Authentic material, unknown source",
+      "note": "Kaspersky judged the leak genuine from matching quirks in the RC6 code; the newest files date from June 2013. How they were obtained (insider, staging server) is unknown.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "name": "Politically framed releases",
+      "note": "The April 2017 post tied the release partly to a US strike on a Syrian airfield; Snowden and others saw circumstantial pointers to Russia, unproven.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Disable SMBv1, apply MS17-010 and detect EternalBlue exploitation and the DoublePulsar backdoor with IDS signatures.",
+      "why": "The April 2017 dump gave every attacker EternalBlue, which WannaCry and NotPetya used within weeks; some flaws were patched only in March 2017.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Keep a watchlist of leaked-tool names and CVEs and treat their release as a patch-now event for exposed assets.",
+      "why": "Symantec saw China-linked Buckeye using the tools at least a year before the leak, so exposure can exist before publication.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Alert on bulk copying and removal of tooling or classified-style data from engineering and red-team repositories (DLP, egress limits).",
+      "why": "The leak origin is unresolved (insider or external); Harold Martin took about 50 TB though no link to the leak was proven.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "attribution_note": "Identity unknown. Hypotheses: Russian state involvement (Snowden, circumstantial; NYT read it as a warning amid the DNC hacks) and an insider such as ex-contractor Harold Martin, whom CyberScoop says has no established link to the leak (sentenced to nine years in 2019 for retaining documents). The persona is a single unverified entity; the stolen material is attributed to Equation Group/NSA TAO by researchers, not officially.",
+  "sources": [
+    {
+      "title": "The Shadow Brokers",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Shadow_Brokers",
+      "type": "other"
+    },
+    {
+      "title": "Ex-NSA contractor sentenced to nine years; no link to Shadow Brokers established",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/hal-martin-sentence-nsa-shadow-brokers/",
+      "type": "journalism",
+      "date": "2019-07-19"
+    },
+    {
+      "title": "Equation Group",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Equation_Group",
+      "type": "other"
+    }
+  ]
+}

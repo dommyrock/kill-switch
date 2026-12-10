@@ -248,7 +248,6 @@
     "id": "rhysida",
     "name": "Rhysida",
     "type": "criminal",
-    "mitre_group": "G1047",
     "attacks": [
       "british-library-2023"
     ]

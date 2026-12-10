@@ -216,13 +216,21 @@ export async function initMaze() {
 
   // ---------- focus / hover ----------
   let selected = null;
+  let group = null; // search result for an attacker / tool / exploit: { e: entry, ids: Set of attack ids }
   const tip = $('tip');
+  // class toggles only where the state actually changes: every SVG class write invalidates style/raster
+  const tog = (sel, cls, f) => sel.each(function (d) { const v = f(d); if (this.classList.contains(cls) !== v) this.classList.toggle(cls, v); });
+  const NONE = () => false;
+  // id → that attack + its neighbours; no id → the active search group (if any), else the resting view
   function highlight(id) {
+    const g = !id && group ? group.ids : null;
     const nb = id ? neighbors.get(id) : null;
-    host.classList.toggle('focusing', !!id);
-    nodeSel.classed('on', (n) => !!id && (n.id === id || nb.has(n.id))).classed('me', (n) => n.id === id);
-    labelSel.classed('on', (n) => !!id && (n.id === id || nb.has(n.id))).classed('me', (n) => n.id === id);
-    linkSel.classed('on', (l) => !!id && (l.source.id === id || l.target.id === id));
+    const on = id ? (n) => n.id === id || nb.has(n.id) : g ? (n) => g.has(n.id) : NONE;
+    const me = id ? (n) => n.id === id : NONE;
+    const hit = group ? (n) => group.ids.has(n.id) : NONE;
+    host.classList.toggle('focusing', !!(id || g));
+    for (const sel of [nodeSel, labelSel]) { tog(sel, 'on', on); tog(sel, 'me', me); tog(sel, 'hit', hit); }
+    tog(linkSel, 'on', id ? (l) => l.source.id === id || l.target.id === id : g ? (l) => g.has(l.source.id) && g.has(l.target.id) : NONE);
   }
   nodeSel
     .on('mouseenter focus', (e, n) => {
@@ -244,7 +252,7 @@ export async function initMaze() {
     tip.style.left = `${Math.max(0, Math.min(x + 16, b.width - 340))}px`;
     tip.style.top = `${Math.max(0, Math.min(y + 16, b.height - 200))}px`;
   }
-  svg.on('click', (e) => { if (e.target === svg.node() && (selected || ring.length)) clearFocus(); }); // nothing focused: don't re-heat the layout
+  svg.on('click', (e) => { if (e.target === svg.node() && (selected || group || ring.length)) clearFocus(); }); // nothing focused: don't re-heat the layout
 
   // ---------- ego ring: focused attack + its neighbours laid out so titles never collide ----------
   let ring = []; // nodes currently pinned into the ring (incl. the focused one)
@@ -294,6 +302,8 @@ export async function initMaze() {
     const n = N.get(id);
     if (!n) return;
     selected = id;
+    group = null;
+    $('q').value = n.a.n; // the box names what is shown (a stale attacker/tool term would reopen its suggestions)
     history.replaceState(null, '', `#${id}`);
     highlight(id);
     renderDossier(n);
@@ -305,12 +315,42 @@ export async function initMaze() {
     relayout(0.15, 90, 420, zoomTo ? camera(zoomIdentity.translate(visibleW / 2 - n.x * k, height / 2 - n.y * k).scale(k), 560) : null);
   }
   function clearFocus(then = null) {
+    const groupOnly = group && !ring.length; // nothing was pinned: no layout to undo, don't re-heat it
     selected = null;
+    group = null;
     history.replaceState(null, '', location.pathname);
     highlight(null);
     $('dossier').classList.remove('open');
+    $('q').value = '';
     releaseRing();
-    relayout(0.4, 120, 520, then);
+    if (groupOnly) { svg.interrupt(); then?.(); } else relayout(0.4, 120, 520, then);
+  }
+
+  // ---------- search group: all attacks of one attacker / tool / exploit ----------
+  function showGroup(e) {
+    svg.interrupt(); // no class writes under a running camera move
+    selected = null;
+    group = { e, ids: new Set(e.ids) };
+    history.replaceState(null, '', location.pathname);
+    highlight(null);
+    renderGroup(e);
+    const fit = () => camera(fitTo(e.ids.map((id) => N.get(id))), 560)();
+    if (ring.length) { releaseRing(); relayout(0.4, 120, 520, fit); } // unpin the old ego ring first, camera once it has landed
+    else { finishTween(); fit(); }
+  }
+  // camera transform that frames the given nodes (titles included) in the area left of the dossier
+  function fitTo(list) {
+    const vis = list.filter((n) => n.x != null && tiers[n.a.t]);
+    const ns = vis.length ? vis : list.filter((n) => n.x != null);
+    if (!ns.length) return committed;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    ns.forEach((n) => {
+      x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r + 6 + Math.min(36, n.a.n.length) * 7.5);
+      y0 = Math.min(y0, n.y - n.r - 10); y1 = Math.max(y1, n.y + n.r + 10);
+    });
+    const visibleW = width - Math.min(420, width * 0.5), pad = 50;
+    const k = Math.max(0.35, Math.min(1.4, visibleW / (x1 - x0 + 2 * pad), height / (y1 - y0 + 2 * pad)));
+    return zoomIdentity.translate(visibleW / 2 - ((x0 + x1) / 2) * k, height / 2 - ((y0 + y1) / 2) * k).scale(k);
   }
 
   // ---------- dossier ----------
@@ -331,6 +371,21 @@ export async function initMaze() {
         <a class="full" href="/attack/${F.id}">OPEN FULL CHAIN, EXPLOITS &amp; AMPLIFIERS →</a></div>
       <div class="sect"><span class="kicker">CONNECTED TO · ${conns.length}</span>${conns.map((l) => { const o = l.source.id === n.id ? l.target : l.source; return `<button class="conn" data-id="${o.id}"><i class="k-${l.kind}"></i><span class="cn">${esc(o.a.n)} <small>${o.a.y}</small></span><span class="cw">${esc(l.why.slice(0, 2).join(' · '))}</span></button>`; }).join('') || '<p>No strong links.</p>'}</div>
       <div class="sect"><span class="kicker">SOURCES · ${F.src}</span><ul>${F.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.p ? ` <span class="pub">— ${esc(s.p)}</span>` : ''}</li>`).join('')}</ul></div>`;
+    $('dossier').classList.add('open');
+  }
+  function renderGroup(e) {
+    const list = e.ids.map((id) => byId.get(id)).sort((p, q) => p.y - q.y || q.s - p.s);
+    const plural = (k) => `${k} ATTACK${k === 1 ? '' : 'S'}`;
+    const dl = e.kind === 'attacker'
+      ? [['TYPE', e.meta[1]], ['SPONSOR', d.countries?.[e.meta[2]]?.[0] || e.meta[2]]]
+      : [['TYPE', e.sub && e.sub !== 'cve' ? e.sub.replace(/-/g, ' ') : e.kind], ['ID', e.id]];
+    $('dossier-body').scrollTop = 0;
+    $('dossier-body').innerHTML = `
+      <div class="d-top"><span class="kind">${e.kind.toUpperCase()}</span><span class="num">${plural(list.length)}</span></div>
+      <h1>${esc(e.name)}</h1>${e.al.length ? `<p class="al">a.k.a. ${esc(e.al.join(' · '))}</p>` : ''}
+      <dl>${dl.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${e.kind === 'attacker' ? `<a class="full" href="/actors#${encodeURIComponent(e.id)}">ATTACKER PROFILE →</a>` : ''}
+      <div class="sect"><span class="kicker">${plural(list.length)} · ${e.kind === 'attacker' ? 'ATTRIBUTED' : 'USED IN'}</span>${list.map((a) => `<button class="conn" data-id="${a.id}"><span class="tier t-${a.t}">${a.t}</span><span class="cn">${esc(a.n)} <small>${a.y}</small></span><span class="cw">${a.s}/100 · ${esc(a.an.join(', ') || 'unattributed')}</span></button>`).join('')}</div>`;
     $('dossier').classList.add('open');
   }
   $('dossier-body').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) focusNode(b.dataset.id, true); });
@@ -355,13 +410,98 @@ export async function initMaze() {
   });
   $('reset').addEventListener('click', () => clearFocus(camera(zoomIdentity, 500)));
 
-  const dl = $('attack-list');
-  dl.innerHTML = A.map((a) => `<option value="${esc(a.n)}"></option>`).join('');
-  $('q').addEventListener('change', (e) => {
-    const v = e.target.value.trim().toLowerCase();
-    if (!v) return; // '' would match every name via includes()
-    const hit = A.find((a) => a.n.toLowerCase() === v) || A.find((a) => a.n.toLowerCase().includes(v) || a.id.includes(v) || a.ac.some((x) => x.includes(v)));
-    if (hit) focusNode(hit.id, true);
+  // ---------- search: attacks, attackers, exploits, tools (+ their aliases / CVE ids) ----------
+  const norm = (s) => String(s).toLowerCase().replace(/[-_\s]+/g, ' ').trim();
+  const KIND_ORDER = { attack: 0, attacker: 1, exploit: 2, tool: 3 };
+  const entries = A.map((a) => ({ kind: 'attack', id: a.id, name: a.n, al: a.al, ids: [a.id], y: a.y, keys: [a.n, a.id, ...a.al] }));
+  const invert = (get) => {
+    const m = new Map();
+    A.forEach((a) => new Set(get(a)).forEach((x) => { if (!m.has(x)) m.set(x, []); m.get(x).push(a.id); }));
+    return m;
+  };
+  invert((a) => a.ac).forEach((ids, id) => {
+    if (id === 'unknown') return;
+    const g = d.ag?.[id] ?? [id, '', '', []];
+    entries.push({ kind: 'attacker', id, name: g[0], al: g[3], meta: g, ids, keys: [g[0], id, ...g[3]] });
+  });
+  invert((a) => [...a.tl, ...a.v]).forEach((ids, id) => {
+    const [nm, k] = d.tk?.[id] ?? [id, 'tool'];
+    const name = nm || id; // some CVEs carry only an id
+    const kind = k === 'cve' || k === 'exploit' ? 'exploit' : 'tool';
+    entries.push({ kind, id, name, al: [], sub: k, ids, cve: /^cve-/i.test(id) ? id : '', keys: [name, id] });
+  });
+  entries.forEach((e) => { e.nk = e.keys.map(norm); e.n = e.ids.length; });
+  function search(raw) {
+    const v = norm(raw);
+    if (!v) return [];
+    const out = [];
+    for (const e of entries) {
+      let best = 9, via = -1;
+      e.nk.forEach((k, i) => {
+        const s = k === v ? 0 : k.startsWith(v) ? 1 : k.includes(' ' + v) || k.includes('(' + v) ? 2 : k.includes(v) ? 3 : 9;
+        if (s < best) { best = s; via = i; }
+      });
+      if (best < 9) out.push({ e, s: best, via: via > 0 && e.nk[via] !== norm(e.name) && e.keys[via] !== e.id ? e.keys[via] : '' });
+    }
+    return out.sort((p, q) => p.s - q.s || KIND_ORDER[p.e.kind] - KIND_ORDER[q.e.kind] || q.e.n - p.e.n || p.e.name.localeCompare(q.e.name)).slice(0, 12);
+  }
+  const optHtml = ({ e, via }, i) => {
+    const what = e.kind === 'attack' ? 'attack' : `${e.kind} · ${e.n} attack${e.n === 1 ? '' : 's'}`;
+    const name = e.kind === 'attack' ? `${esc(e.name)} <small>(${e.y})</small>` : `${esc(e.name)}${e.cve && e.cve !== e.name ? ` <small>${esc(e.cve)}</small>` : ''}`;
+    return `<li role="option" id="qo-${i}" class="qo" data-i="${i}" aria-selected="false"><span class="qn">${name}</span><span class="qk">— ${what}</span>${via ? `<span class="qa">matches “${esc(via)}”</span>` : ''}</li>`;
+  };
+  const q = $('q'), qList = $('q-list');
+  let hits = [], act = -1;
+  function setAct(i) {
+    if (act >= 0) qList.children[act]?.setAttribute('aria-selected', 'false');
+    act = i;
+    const li = act >= 0 ? qList.children[act] : null;
+    if (li) { li.setAttribute('aria-selected', 'true'); li.scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', li.id); }
+    else q.removeAttribute('aria-activedescendant');
+  }
+  function closeList() {
+    hits = []; act = -1;
+    qList.hidden = true; qList.innerHTML = '';
+    q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant');
+  }
+  function suggest() {
+    hits = search(q.value);
+    if (!hits.length) return closeList();
+    qList.innerHTML = hits.map(optHtml).join('');
+    qList.hidden = false; q.setAttribute('aria-expanded', 'true');
+    act = -1; setAct(0);
+  }
+  function pick(h) {
+    if (!h) return;
+    closeList();
+    q.value = h.e.name;
+    if (h.e.kind === 'attack') focusNode(h.e.id, true);
+    else showGroup(h.e);
+  }
+  q.addEventListener('input', suggest);
+  q.addEventListener('focus', () => { if (q.value.trim()) suggest(); });
+  q.addEventListener('blur', closeList);
+  q.addEventListener('keydown', (e) => {
+    const open = !qList.hidden;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) return suggest();
+      setAct((act + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!open) suggest();
+      pick(hits[Math.max(0, act)]);
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault(); e.stopPropagation(); // close the list only; a second Escape clears the view
+      closeList();
+    }
+  });
+  // keep focus in the input while tapping/clicking an option (otherwise blur closes the list before the click lands)
+  qList.addEventListener('pointerdown', (e) => e.preventDefault());
+  qList.addEventListener('mousedown', (e) => e.preventDefault());
+  qList.addEventListener('click', (e) => { const li = e.target.closest('[data-i]'); if (li) { pick(hits[+li.dataset.i]); q.blur(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !e.defaultPrevented && (selected || group || ring.length)) clearFocus();
   });
 
   // settle the layout off-screen (chunked so the main thread stays responsive), then show it already calm

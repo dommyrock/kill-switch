@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Attacker profile (data/actors/<id>.json)",
+  "description": "Narrative profile of one attacker in data/shared/actors.json. Patterns derived from our own attack files (shared tools, CVEs, tactics, targets) are computed at build time and do NOT go here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "summary", "active", "specialization", "signature_ttps", "secops_takeaways", "sources"],
+  "properties": {
+    "id": { "type": "string", "description": "Same id as in data/shared/actors.json." },
+    "summary": { "type": "string", "description": "2-4 sentences: who they are, who backs them, what they are known for. Plain English." },
+    "active": {
+      "type": "object", "additionalProperties": false, "required": ["first_seen"],
+      "properties": {
+        "first_seen": { "type": "string", "description": "YYYY or YYYY-MM, earliest publicly documented activity." },
+        "last_seen": { "type": "string", "description": "YYYY or YYYY-MM of latest documented activity, or 'ongoing'." },
+        "status": { "type": "string", "enum": ["active", "dormant", "disbanded", "arrested", "rebranded", "unknown"] },
+        "status_note": { "type": "string", "description": "e.g. 'rebranded as BlackSuit in 2023', 'convicted 1990'." }
+      }
+    },
+    "motivation": { "type": "array", "items": { "type": "string", "enum": ["espionage", "sabotage", "pre-positioning", "financial", "extortion", "hacktivism", "influence", "notoriety", "research-accident", "military"] } },
+    "targets": { "type": "string", "description": "One sentence: sectors and regions they typically go after." },
+    "specialization": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" }, "description": "What they are distinctively good at, one short line each (<= 110 chars)." },
+    "signature_ttps": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "note", "source_refs"],
+        "properties": {
+          "technique": { "type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$", "description": "MITRE ATT&CK technique id when one fits." },
+          "name": { "type": "string", "description": "Technique name (<= 60 chars)." },
+          "note": { "type": "string", "description": "How THIS actor does it, concretely, with the tool/CVE where known (<= 220 chars)." },
+          "source_refs": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } }
+        }
+      }
+    },
+    "secops_takeaways": {
+      "type": "array", "minItems": 2, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["point", "why"],
+        "properties": {
+          "point": { "type": "string", "description": "A concrete defender action: what to detect, harden or prepare (<= 140 chars)." },
+          "why": { "type": "string", "description": "Which behaviour of this actor it counters (<= 200 chars)." },
+          "source_refs": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+        }
+      }
+    },
+    "known_tools": { "type": "array", "items": { "type": "string" }, "maxItems": 15, "description": "Named malware/tools publicly tied to the actor beyond our attack files." },
+    "attribution_note": { "type": "string", "description": "How solid the identification is and who made it; name disputes." },
+    "sources": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["title", "url", "type"],
+        "properties": {
+          "title": { "type": "string" }, "publisher": { "type": "string" }, "url": { "type": "string" },
+          "type": { "type": "string", "enum": ["government", "court-indictment", "vendor-report", "academic", "journalism", "company-disclosure", "book", "standards-body", "other"] },
+          "date": { "type": "string" }
+        }
+      }
+    }
+  }
+}

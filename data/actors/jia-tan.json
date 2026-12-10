@@ -1,0 +1,120 @@
+{
+  "id": "jia-tan",
+  "summary": "'Jia Tan' (GitHub JiaT75) is a pseudonym. Real identity, location and sponsor are unknown. Over about two and a half years the persona became co-maintainer of XZ Utils with help from sockpuppet accounts, then shipped a backdoor in releases 5.6.0 and 5.6.1 in 2024.",
+  "active": {
+    "first_seen": "2021-10",
+    "last_seen": "2024-03",
+    "status": "unknown",
+    "status_note": "Accounts stopped after the 29 March 2024 disclosure; no one has been charged or publicly attributed."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Open-source Linux software supply chain; the XZ Utils library used by sshd via systemd on major distributions.",
+  "specialization": [
+    "Patient social-engineering takeover of a single-maintainer open-source project",
+    "Hid the payload in binary test files and a release-only build script"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1195.001",
+      "name": "Maintainer takeover via sockpuppets",
+      "note": "Sockpuppets such as Jigar Kumar and Dennis Ens pressed Lasse Collin to add maintainers; Jia Tan then got commit access and release rights (2022-23).",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1195.001",
+      "name": "Release-only build-time injection",
+      "note": "The v5.6.0 and 5.6.1 tarballs contained a build-to-host.m4 not in git that decoded a payload from test .xz files at build.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1556",
+      "name": "Hook sshd through ifunc",
+      "note": "Payload replaced ifunc resolvers in liblzma and redirected sshd's RSA_public_decrypt, giving a key-holder pre-auth access.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1195.002",
+      "name": "Push distros to adopt the release",
+      "note": "Emailed Fedora and filed an Ubuntu bug asking xz be updated to 5.6.x; a sockpuppet did the same in Debian.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Track maintainer changes and sudden new release authors in critical dependencies; review the handover of single-maintainer projects.",
+      "why": "The compromise began with a maintainer takeover pushed by fake accounts.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Build from git source, and diff release tarballs against the repository tag.",
+      "why": "The malicious build-to-host.m4 existed only in the release tarballs.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Alert on sshd latency and CPU spikes, and run valgrind or ASan CI on pre-release distros.",
+      "why": "The backdoor was found because sshd logins were slow and valgrind errors appeared.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Use CISA's guidance: roll back to xz 5.4.6 and search for signs of compromise.",
+      "why": "The affected releases were 5.6.0 and 5.6.1 only.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "attribution_note": "No government or vendor has attributed it. Some analysts suggest a state actor (e.g. APT29, per Dave Aitel) but that is speculation. Name, time zone and git identities appear fabricated.",
+  "sources": [
+    {
+      "title": "Timeline of the xz open source attack",
+      "url": "https://research.swtch.com/xz-timeline",
+      "type": "other",
+      "publisher": "Russ Cox",
+      "date": "2024-04"
+    },
+    {
+      "title": "oss-security: backdoor in upstream xz/liblzma",
+      "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+      "type": "other",
+      "publisher": "Andres Freund / Openwall",
+      "date": "2024-03-29"
+    },
+    {
+      "title": "Reported supply chain compromise affecting XZ Utils (CVE-2024-3094)",
+      "url": "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094",
+      "type": "government",
+      "publisher": "CISA",
+      "date": "2024-03-29"
+    },
+    {
+      "title": "XZ Utils backdoor",
+      "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor",
+      "type": "other",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "XZ Utils backdoor (Lasse Collin)",
+      "url": "https://tukaani.org/xz-backdoor/",
+      "type": "company-disclosure",
+      "publisher": "Tukaani Project"
+    }
+  ]
+}

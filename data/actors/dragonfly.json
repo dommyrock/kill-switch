@@ -1,0 +1,200 @@
+{
+  "id": "dragonfly",
+  "summary": "Dragonfly (Energetic Bear, Berserk Bear, Static Tundra) is a Russian state-sponsored group that MITRE attributes to FSB Center 16. It began with espionage against defence, aviation and energy firms, and is known for trojanizing industrial control software and for patient credential theft. In December 2025 CERT Polska linked its infrastructure to destructive attacks on Polish energy sites.",
+  "active": {
+    "first_seen": "2010",
+    "last_seen": "2025-12",
+    "status": "active",
+    "status_note": "US indictment of three Center 16 officers unsealed March 2022; no arrests."
+  },
+  "motivation": [
+    "espionage",
+    "pre-positioning",
+    "sabotage"
+  ],
+  "targets": "Energy, ICS/SCADA vendors, defence, aviation and US/European government networks, mainly in the US, Europe and Turkey.",
+  "specialization": [
+    "Supply-chain attacks on ICS/SCADA vendors: Havex hidden in trojanized installers (2012-2014)",
+    "Watering holes on ICS and trade-press sites that harvest staff credentials",
+    "Forced-authentication credential theft over SMB (Word templates, .lnk icons)",
+    "Patient, hands-on-keyboard AD compromise using stock tools and valid accounts",
+    "Mass exploitation of edge devices (Citrix, Exchange, Fortinet, Exim) within months of disclosure"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1195.002",
+      "name": "Trojanized ICS vendor software (Havex)",
+      "note": "2012-2014: hid Havex (Backdoor.Oldrea) in downloads of ICS/SCADA vendors' software, so customers installed it themselves. Indictment counts 17,000+ infected devices.",
+      "source_refs": [
+        0,
+        5
+      ]
+    },
+    {
+      "technique": "T1189",
+      "name": "Watering holes on ICS and trade sites",
+      "note": "Altered header.php on compromised sites so visitors were sent to an attacker IP on port 445; about half the sites were ICS or critical-infrastructure trade publications.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "technique": "T1221",
+      "name": "SMB credential harvesting via templates and .lnk",
+      "note": "Word attachments fetch a remote template over SMB, and .lnk icon paths point to attacker servers; NTLM hashes are sent without any download. 2017 emails used Phishery.",
+      "source_refs": [
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Edge-device and mail-server exploitation",
+      "note": "2020 campaign against US state and local government and aviation: CVE-2019-19781 (Citrix), CVE-2020-0688 (Exchange), CVE-2018-13379 (FortiOS), CVE-2019-10149 (Exim), then CVE-2020-1472.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1199",
+      "name": "Compromise of trusted third parties first",
+      "note": "Breaches weaker suppliers and uses them as pivot points and malware repositories, then reaches the final target through VPN, RDP and Outlook Web Access.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1136.001",
+      "name": "Disguised local admin accounts",
+      "note": "Creates admin accounts named like backup, service or mail-admin accounts, hides them in the registry, and uses a scheduled task to log them out every 8 hours.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1003.003",
+      "name": "AD credential dumping",
+      "note": "Pulls ntds.dit from domain controllers with SecretsDump, uses Mimikatz and CrackMapExec, and runs Hydra brute force; clears Windows event logs and deletes tools afterwards.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1495",
+      "name": "Firmware and wiper attack on energy sites (2025)",
+      "note": "Poland, 29 Dec 2025: damaged firmware on RTUs and relays and ran wipers (DynoWiper, LazyWiper). CERT Polska linked infrastructure to this cluster; ESET says Sandworm.",
+      "source_refs": [
+        4
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Block outbound SMB (TCP 139/445, UDP 137) and WebDAV at the border; alert on any Office or Explorer process connecting to external port 445.",
+      "why": "Dragonfly steals NTLM hashes by making Office and Explorer authenticate to its servers via remote templates, .lnk icons and watering-hole redirects.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Search user profile shares and VDI home directories for .lnk files whose icon path is a UNC or external address.",
+      "why": "The .lnk icon trick fires just by browsing the folder and works in VDI; CISA lists this as a detection step for this actor.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Put edge devices (Citrix, Fortinet, Exchange, Exim) at the front of the patch queue and require MFA on VPN and OWA.",
+      "why": "Dragonfly scans for and exploits these exact products and then reuses valid VPN and Office 365 accounts.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Alert on new local admin accounts with service-style names, hidden-user registry changes, 8-hourly logoff tasks and Event ID 104 (log cleared).",
+      "why": "The actor plants disguised admin accounts and clears logs; CISA names Event ID 104 and new-account review as detections.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Verify ICS vendor installers and updates against hashes from the vendor's own channel; test them in an isolated host before OT use.",
+      "why": "The actor's signature move was hiding Havex in legitimate ICS vendor downloads and on vendor sites.",
+      "source_refs": [
+        0,
+        5
+      ]
+    },
+    {
+      "point": "Keep EDR on domain controllers and HMIs, offline firmware images and configs for RTUs and relays, and a tested restore path.",
+      "why": "In Poland EDR stopped the wiper at the CHP plant, while RTU and relay firmware was damaged and needed manual recovery.",
+      "source_refs": [
+        4
+      ]
+    }
+  ],
+  "known_tools": [
+    "Backdoor.Oldrea (Havex)",
+    "Trojan.Karagany",
+    "Backdoor.Goodor",
+    "Backdoor.Dorshel",
+    "Trojan.Heriplor",
+    "MCMD",
+    "Phishery",
+    "Shellter",
+    "Mimikatz",
+    "CrackMapExec",
+    "Impacket",
+    "PsExec"
+  ],
+  "attribution_note": "MITRE and the US DOJ (2022 indictment of three FSB officers in Military Unit 71330, Center 16) attribute it to the FSB. Symantec said in 2017 it could not confirm the origin. For the 2025 Poland attacks CERT Polska cites infrastructure overlap only and ESET attributes DynoWiper to Sandworm.",
+  "sources": [
+    {
+      "title": "Dragonfly, Group G0035",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0035/",
+      "type": "standards-body"
+    },
+    {
+      "title": "AA20-296A: Russian State-Sponsored APT Actor Compromises U.S. Government Targets",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-296a",
+      "type": "government",
+      "date": "2020-12"
+    },
+    {
+      "title": "TA17-293A: APT Activity Targeting Energy and Other Critical Infrastructure Sectors",
+      "publisher": "CISA / US-CERT",
+      "url": "https://www.cisa.gov/ncas/alerts/TA17-293A",
+      "type": "government",
+      "date": "2017-10"
+    },
+    {
+      "title": "Dragonfly: Western energy sector targeted by sophisticated attack group",
+      "publisher": "Symantec",
+      "url": "https://www.security.com/threat-intelligence/dragonfly-energy-sector-cyber-attacks",
+      "type": "vendor-report",
+      "date": "2017-10"
+    },
+    {
+      "title": "Incident report: energy sector, 29 December 2025",
+      "publisher": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
+      "type": "government",
+      "date": "2026-01"
+    },
+    {
+      "title": "DOJ unseals indictments of four Russian government officials for cyberattacks on energy companies",
+      "publisher": "The Record",
+      "url": "https://therecord.media/doj-unseals-indictments-of-four-russian-govt-officials-for-cyberattacks-on-energy-companies/",
+      "type": "journalism",
+      "date": "2022-03"
+    }
+  ]
+}

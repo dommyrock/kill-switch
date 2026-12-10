@@ -1,0 +1,132 @@
+{
+  "id": "rhysida",
+  "summary": "A financially motivated ransomware-as-a-service operation that appeared in May 2023. Affiliates log in with stolen credentials, steal data, encrypt systems and then threaten to publish or auction the data. It is best known for the British Library attack of October 2023, and CISA says open-source reports see overlap with Vice Society, which is not confirmed.",
+  "active": {
+    "first_seen": "2023-05",
+    "last_seen": "2025-04",
+    "status": "active",
+    "status_note": "Latest documented investigations in the CISA advisory run to Dec 2024 (advisory updated April 2025). Leak-site trackers (not cited) report continued posts into 2026. No arrests or takedown found."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Education, healthcare, manufacturing, IT and government organisations in the US, Europe and elsewhere; opportunistic rather than sector-bound.",
+  "specialization": [
+    "Walks in through VPNs and remote services that lack MFA, using valid credentials",
+    "Double extortion with data auctions on a Tor leak site, with a Bitcoin starting bid",
+    "Uses built-in tools (PsExec, PowerShell, RDP) so there is little custom malware",
+    "Encryptor injects into processes and deletes itself after encrypting"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1078",
+      "name": "VPN login with valid credentials",
+      "note": "Authenticates to internal VPN access points with compromised credentials, in organisations without MFA by default; Gootloader was also used at times for initial access.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1570",
+      "name": "PsExec and RDP for lateral movement",
+      "note": "PsExec is used heavily for remote execution, with mstsc (RDP), PuTTY and AnyDesk for access. AzCopy and StorageExplorer were added to the toolkit in 2025.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1003.003",
+      "name": "NTDS.dit dumping",
+      "note": "Uses secretsdump and ntdsutil for domain credentials, and PowerView and PowerShell/ISE for discovery. wevtutil is used to clear event logs.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1562.004",
+      "name": "PortStarter backdoor opens firewall ports",
+      "note": "Go-based PortStarter modifies firewall settings and opens ports to command-and-control servers.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "ChaCha20/RSA-4096 encryptor with process injection",
+      "note": "Encrypts files with ChaCha20 and a 4096-bit RSA key, adds .rhysida, injects into running processes and deletes itself. Drops a PDF note, CriticalBreachDetected, pointing to a Tor portal.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1657",
+      "name": "Data auction and leak",
+      "note": "Threatens to publish stolen data; at the British Library it copied about 600GB, auctioned it from 20 BTC after the Library refused to pay, then dumped it.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Require phishing-resistant MFA on every VPN, webmail and remote-access path, especially terminal servers used by partners and admins.",
+      "why": "Rhysida walks in with valid credentials where MFA is absent, and the British Library intrusion went via a terminal server without MFA.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Limit PowerShell to admins, log it for 180 days, and alert on PsExec and ntdsutil or secretsdump use from non-admin hosts.",
+      "why": "It relies on built-in tools such as PsExec and PowerShell and dumps NTDS.dit, so these are the most visible signs.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Watch for firewall changes that open new inbound ports and for wevtutil log clearing on servers.",
+      "why": "PortStarter edits firewall settings to open ports to its C2, and the crew clears event logs.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Keep offline, immutable, tested backups and a plan for legacy systems you could not rebuild.",
+      "why": "The encryptor deletes itself and the group destroyed servers at the British Library; some legacy systems were never restored.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Rhysida ransomware",
+    "PortStarter",
+    "Gootloader",
+    "PsExec",
+    "PowerView",
+    "secretsdump",
+    "AnyDesk",
+    "AzCopy"
+  ],
+  "attribution_note": "Identified by its own leak site and by CISA/FBI/MS-ISAC advisory AA23-319A; the British Library's review names Rhysida because it claimed the attack. CISA says open-source reporting sees overlaps with Vice Society (DEV-0832) but does not confirm they are the same group. Affiliates are not identified.",
+  "sources": [
+    {
+      "title": "#StopRansomware: Rhysida Ransomware (AA23-319A)",
+      "publisher": "CISA / FBI / MS-ISAC",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a",
+      "type": "government",
+      "date": "2023-11-15 (updated 2025-04-30)"
+    },
+    {
+      "title": "Learning lessons from the cyber-attack: British Library cyber incident review",
+      "publisher": "British Library",
+      "url": "https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf",
+      "type": "company-disclosure",
+      "date": "2024-03-08"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "russian-business-network",
+  "summary": "The Russian Business Network (RBN) was a St. Petersburg hosting network that Spamhaus and VeriSign called one of the worst cybercrime hosts. It served spam, phishing and malware operators, and is alleged to be behind the MPack kit and the Storm botnet. It is not a registered company and its owners are known only by nicknames.",
+  "active": {
+    "first_seen": "2006",
+    "last_seen": "2008",
+    "status": "unknown",
+    "status_note": "Researchers said it went quiet; whether it closed is unconfirmed, and the group's name was also applied to successors."
+  },
+  "motivation": [
+    "financial"
+  ],
+  "targets": "Not a targeting actor: it sold hosting to criminals who attack consumers and businesses worldwide.",
+  "specialization": [
+    "Bulletproof hosting for spam, phishing, malware and DDoS operators",
+    "Affiliate-style services for criminals (alleged MPack kit and fake anti-spyware)"
+  ],
+  "signature_ttps": [
+    {
+      "name": "Bulletproof hosting of malware and phishing",
+      "note": "Sold hosting to spammers, phishers and malware operators, reportedly for about $600 a month; the host rather than the malware is the common thread.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1498",
+      "name": "DDoS, then sell anti-DDoS hosting",
+      "note": "Per the RBNExploit blog (2008), affiliates attacked sites whose owners discussed DDoS on forums, then pitched paid protection of up to $2,000 a month. Single-source claim.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "name": "Alleged role in Georgia 2008 attacks",
+      "note": "Wikipedia says the Georgia DDoS may have been outsourced to RBN; unproven. The Georgia articles opened for this profile do not name RBN.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Block or score traffic by hosting ASN and block-list reputation (e.g. Spamhaus), not only by single IPs, and recheck as space moves.",
+      "why": "RBN's value to criminals was a network of hosts that moved between addresses; blocking one IP does little.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Treat an unsolicited anti-DDoS offer arriving during or after an attack as a red flag; do not buy from it.",
+      "why": "The reported scheme was attack first, then sell protection hosting to the same victims.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "MPack (alleged origin)",
+    "Storm botnet (alleged)",
+    "MalwareAlarm fake anti-spyware"
+  ],
+  "attribution_note": "Identity of RBN operators is not publicly established. Claims come from vendors, Spamhaus and bloggers, mostly via secondary sources; the 'Flyman' leader and political-connection reports are alleged only.",
+  "sources": [
+    {
+      "title": "Russian hosting network running a protection racket, researcher says",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/1586704/russian-hosting-network-running-a-protection-racket-researcher-says.html",
+      "type": "journalism",
+      "date": "2008-02"
+    },
+    {
+      "title": "Russian Business Network",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Russian_Business_Network",
+      "type": "other"
+    },
+    {
+      "title": "The inner workings of the Russian Business Network",
+      "publisher": "WhoisXML API via CircleID",
+      "url": "https://circleid.com/posts/20221007-the-inner-workings-of-the-russian-business-network",
+      "type": "vendor-report",
+      "date": "2022-10"
+    }
+  ]
+}

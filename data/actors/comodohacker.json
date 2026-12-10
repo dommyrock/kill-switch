@@ -1,0 +1,99 @@
+{
+  "id": "comodohacker",
+  "summary": "A self-described 21-year-old Iranian who posted on Pastebin claiming the March 2011 Comodo reseller breach and the DigiNotar breach later that year. DigiNotar led to 531 rogue certificates, a *.google.com certificate used against about 300,000 mostly Iranian IPs, and DigiNotar's bankruptcy. Whether he acted alone or for Iran is unproven.",
+  "active": {
+    "first_seen": "2011-03",
+    "last_seen": "2011-09",
+    "status": "unknown",
+    "status_note": "No documented activity after Sept 2011; identity never publicly confirmed."
+  },
+  "motivation": [
+    "notoriety",
+    "influence"
+  ],
+  "targets": "Certificate authorities and resellers (Comodo, DigiNotar; claimed GlobalSign and StartCom attempts) to mint certificates for Google, Yahoo, Skype and others.",
+  "specialization": [
+    "Compromising certificate authorities or their resellers to issue rogue certificates",
+    "Certificates aimed at man-in-the-middle interception of Iranian web users"
+  ],
+  "signature_ttps": [
+    {
+      "name": "Compromise a CA reseller account to issue certificates",
+      "note": "Comodo (15 Mar 2011): a reseller account was used to create a new user and order 9 certificates for 7 domains (Google, Yahoo, Skype, Mozilla, Live). The actor says he found credentials by decompiling a DLL.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Full CA compromise via a weak flat network",
+      "note": "At DigiNotar all CA servers shared one Windows domain; a brute-forceable password, no antivirus, Cain & Abel plus custom scripts. A script carried the signature 'Janam Fadaye Rahbar', also seen at Comodo.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "name": "Rogue wildcard certificate for MITM",
+      "note": "A *.google.com certificate drew OCSP requests from about 300,000 unique IPs, over 99% in Iran, between 4 and 29 Aug 2011.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "CAs and resellers: MFA on RA accounts, alerts on new RA users and on issuance for high-value domains, and a separate domain for CA servers.",
+      "why": "One reseller account was enough at Comodo, and at DigiNotar a single domain credential opened every CA server.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Monitor Certificate Transparency logs and use pinning or CAA records for your high-value domains; revoke and alert on unknown issuers.",
+      "why": "Rogue certificates for Google, Yahoo, Skype and Mozilla were only noticed by users or logs, not by the domain owners.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "CAs: central tamper-proof logging and AV on CA hosts.",
+      "why": "Fox-IT found no antivirus, no central logging and deleted logs, so DigiNotar could not tell what had been issued.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "attribution_note": "Identified only by his own Pastebin posts; the alias 'Ich Sun' is in our registry but I found it in none of the sources opened. Comodo called the March 2011 attack 'likely to be a state-driven attack'. Robert Graham found the lone-hacker story credible while F-Secure's Hypponen doubted a loner could do it. Fox-IT linked DigiNotar to Comodo only by shared script text. State involvement is not established.",
+  "sources": [
+    {
+      "title": "Comodo fraud incident report (update 31 March 2011)",
+      "publisher": "Comodo",
+      "url": "https://www.comodo.com/Comodo-Fraud-Incident-2011-03-23.html",
+      "type": "company-disclosure",
+      "date": "2011-03"
+    },
+    {
+      "title": "DigiNotar Operation Black Tulip: interim report",
+      "publisher": "Fox-IT (via DigiNotar / VASCO SEC filing)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm",
+      "type": "vendor-report",
+      "date": "2011-09-05"
+    },
+    {
+      "title": "Security researchers split on whether 'ComodoHacker' is the real deal",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/2744084/solo-iranian-hacker-takes-credit-for-comodo-certificate-attack.html",
+      "type": "journalism",
+      "date": "2011-03"
+    },
+    {
+      "title": "Comodo hacker claims credit for DigiNotar attack",
+      "publisher": "PCWorld",
+      "url": "https://www.pcworld.com/article/482542/comodo_hacker_claims_credit_for_diginotar_attack.html",
+      "type": "journalism",
+      "date": "2011-09"
+    }
+  ]
+}

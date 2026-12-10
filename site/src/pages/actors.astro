@@ -1,0 +1,284 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Attackers" page="actors">
+  <div class="wrap av">
+    <div class="head">
+      <div>
+        <h2 id="h-actors">ATTACKERS</h2>
+        <p>Who is behind the attacks in this index: what each group specialises in, the techniques it repeats, and what a security team should watch for.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Attacker type" id="types">
+        <span class="kicker">TYPE</span>
+        <button class="chip" data-k="all" aria-pressed="true">ALL</button>
+        <button class="chip" data-k="state" aria-pressed="false">STATE</button>
+        <button class="chip" data-k="criminal" aria-pressed="false">CRIMINAL</button>
+        <button class="chip" data-k="hacktivist" aria-pressed="false">HACKTIVIST</button>
+        <button class="chip" data-k="individual" aria-pressed="false">INDIVIDUAL</button>
+      </div>
+    </div>
+
+    <div class="ag">
+      <aside class="panel ag-l" aria-label="Attacker list">
+        <div class="ag-q">
+          <label class="sr" for="aq">Search attackers</label>
+          <input id="aq" type="search" placeholder="search attackers: name, alias, country, tool…" autocomplete="off" />
+          <span class="pix ag-n" id="ag-n" aria-live="polite"></span>
+        </div>
+        <nav id="ag-list" class="ag-list"></nav>
+      </aside>
+      <section class="ag-d" id="ag-d" aria-labelledby="h-ag" tabindex="-1"></section>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+  .wrap.av { max-width: 1480px; width: 100%; margin: 0 auto; padding: 28px 24px 64px; display: flex; flex-direction: column; gap: 20px; }
+  .av .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; justify-content: space-between; }
+  .av .head h2 { margin: 0; font: 600 26px var(--f-title); color: #fff; }
+  .av .head p { margin: 6px 0 0; font-size: 13px; color: var(--text-dim); max-width: 720px; }
+  .av .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ag { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .ag { grid-template-columns: 1fr; } .ag-l { position: static !important; max-height: 420px !important; } }
+  .ag-l { position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; min-height: 0; }
+  .ag-q { padding: 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .ag-q input { width: 100%; background: rgba(13,13,13,.9); border: 1px solid var(--line-2); color: #fff; font: 14px var(--f-body); padding: 9px 12px; min-height: 40px; }
+  .ag-q input:focus { outline: 1px solid var(--sig-hot); }
+  .ag-n { font-size: 15px; color: var(--text-mute); }
+  .ag-list { overflow-y: auto; min-height: 0; }
+  .ag-g { font: 11px var(--f-display); letter-spacing: .08em; color: var(--sig-hot); padding: 12px 14px 4px; border-bottom: 1px solid #141414; }
+  .ag-r { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 7px 14px; border-bottom: 1px solid #141414; text-decoration: none; color: inherit; }
+  .ag-r:hover { background: #140808; }
+  .ag-r.sel { background: #1d0806; box-shadow: inset 3px 0 0 var(--sig-hot); }
+  .ag-r .nm { font-size: 13px; color: #ececec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ag-r .mt { font: 15px var(--f-pixel); color: #858585; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ag-r .ct { font: 24px var(--f-num); color: var(--sig-hot); min-width: 22px; text-align: right; }
+  .ag-empty { padding: 14px; font: 16px var(--f-pixel); color: var(--text-mute); }
+
+  .ag-d { display: flex; flex-direction: column; gap: 22px; min-width: 0; outline: none; scroll-margin-top: 12px; }
+  .ag-d .panel { padding: 18px 20px; }
+  .ah { display: flex; flex-direction: column; gap: 8px; }
+  .ah h2 { margin: 0; font: 600 32px var(--f-title); color: #fff; }
+  .ah .al { font: 17px var(--f-pixel); color: var(--text-dim); margin: 0; }
+  .ah .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font: 15px var(--f-pixel); color: #ddd; border: 1px solid #444; padding: 1px 7px; background: #0d0d0d; text-decoration: none; }
+  a.tag { color: var(--sig-hot); border-color: var(--line-2); }
+  a.tag:hover { color: #fff; border-color: var(--sig); }
+  .tag.hot { border-color: var(--sig); color: #ffb3ad; }
+  .ag-d p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #d6d6d6; }
+  .ag-d .lead { font-size: 16px; max-width: 900px; }
+  .stats4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2px; }
+  .stats4 div { background: rgba(13,13,13,.85); padding: 10px 14px; }
+  .stats4 b { display: block; font: 30px/1 var(--f-num); color: var(--sig-hot); }
+  .stats4 span { font: 11px var(--f-display); letter-spacing: .06em; color: var(--text-dim); }
+  .blk { display: flex; flex-direction: column; gap: 12px; }
+  .blk h3 { margin: 0; font: 11px var(--f-display); letter-spacing: .1em; color: var(--sig-hot); }
+  .blk h3 small { color: var(--text-mute); letter-spacing: .04em; margin-left: 8px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+  .spec { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .spec li { font-size: 15px; color: #e4e4e4; padding-left: 18px; position: relative; line-height: 1.4; }
+  .spec li::before { content: '▸'; position: absolute; left: 0; color: var(--sig-hot); }
+  .ops { margin: 0; padding: 0; list-style: none; counter-reset: op; display: flex; flex-direction: column; gap: 12px; }
+  .ops li { counter-increment: op; position: relative; padding-left: 46px; }
+  .ops li::before { content: counter(op, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 32px; height: 24px; display: grid; place-items: center; font: 19px/1 var(--f-num); color: #fff; background: var(--sig); }
+  .ops b { display: block; font-weight: 400; font-size: 16px; color: #fff; line-height: 1.35; }
+  .ops span { display: block; font-size: 13.5px; color: var(--text-dim); margin-top: 3px; line-height: 1.45; }
+  .ttp { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .ttp li { border-left: 2px solid #3a3a3a; padding: 2px 0 2px 12px; }
+  .ttp .tn { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 15px; color: #fff; }
+  .ttp .tn a { font: 15px var(--f-pixel); color: var(--sig-hot); text-decoration: none; }
+  .ttp .tn a:hover { color: #fff; }
+  .ttp p { font-size: 13.5px !important; color: #bdbdbd !important; margin-top: 2px !important; }
+  sup.rf { font: 13px var(--f-pixel); color: var(--text-mute); margin-left: 3px; }
+  .reuse { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .reuse li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font: 16px var(--f-pixel); color: var(--text-mute); }
+  .reuse li a { color: #d0d0d0; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .reuse li a:hover { color: #fff; }
+  .bars2 { display: grid; grid-template-columns: max-content 1fr max-content; gap: 5px 10px; align-items: center; font: 16px var(--f-pixel); color: #cfcfcf; }
+  .bars2 i { display: block; height: 10px; background: var(--sig); min-width: 2px; }
+  .bars2 em { font-style: normal; color: var(--text-mute); }
+  .atk { display: flex; flex-direction: column; }
+  .atk a { display: grid; grid-template-columns: 30px 52px 1fr auto; gap: 10px; align-items: center; padding: 7px 4px; border-bottom: 1px solid #161616; text-decoration: none; color: #e6e6e6; font-size: 14px; }
+  .atk a:hover { background: #140808; }
+  .atk .tier { width: 26px; height: 26px; font-size: 15px; }
+  .atk .y { font: 20px var(--f-num); color: var(--text-mute); }
+  .atk .s { font: 22px var(--f-num); color: var(--sig-hot); }
+  .src { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-dim); }
+  .src a { color: #cfcfcf; }
+  .src a:hover { color: #fff; }
+  .note2 { font: 16px var(--f-pixel) !important; color: var(--text-mute) !important; }
+</style>
+
+<script>
+  import { loadData, esc, setStats, fmtUsd } from '../scripts/data.js';
+
+  const [d, AG] = await Promise.all([loadData(), fetch('/actors.json').then((r) => r.json())]);
+  const A = d.attacks;
+  setStats(A);
+  const TK = d.tk || {};
+  const C = d.countries || {};
+  const byAttack = new Map(A.map((a: any) => [a.id, a]));
+  const TIER_ORDER: Record<string, number> = { S: 0, A: 1, B: 2, C: 3 };
+  const cname = (c: string) => (C[c] ? C[c][0] : c);
+  const tname = (id: string) => (TK[id]?.[0] || id);
+  const isCve = (id: string) => /^CVE-/i.test(id) || (TK[id] && TK[id][1] === 'cve');
+  const pretty = (s: string) => s.replace(/-/g, ' ');
+  const yr = (s?: string) => (s ? s.slice(0, 4) : '');
+
+  // every attacker in the index, with its attacks and patterns derived from our own attack files
+  const actors = AG.map((r: any) => {
+    const atks = A.filter((a: any) => a.ac.includes(r.id)).sort((p: any, q: any) => p.y - q.y);
+    const kind = r.type === 'nation-state' || r.type === 'state-affiliated' ? 'state' : r.type;
+    const toolsSeen = new Map<string, string[]>();
+    atks.forEach((a: any) => [...a.tl, ...a.v].forEach((t: string) => { if (!toolsSeen.has(t)) toolsSeen.set(t, []); if (!toolsSeen.get(t)!.includes(a.id)) toolsSeen.get(t)!.push(a.id); }));
+    const count = (xs: string[]) => { const m = new Map<string, number>(); xs.forEach((x) => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((p, q) => q[1] - p[1]); };
+    return {
+      ...r, kind, atks, toolsSeen,
+      tactics: count(atks.flatMap((a: any) => a.ch.map((s: any) => s[1]))),
+      layers: count(atks.flatMap((a: any) => a.ly)),
+      cats: count(atks.flatMap((a: any) => a.ct)),
+      targets: count(atks.flatMap((a: any) => a.tc.filter((t: any) => t[1] === 'p').map((t: any) => t[0]))),
+      search: [r.name, r.id, r.unit, r.mitre_group, r.sponsor_country, cname(r.sponsor_country || ''), ...(r.aliases || []),
+        ...atks.map((a: any) => a.n), ...[...toolsSeen.keys()].map(tname), ...(r.profile?.known_tools || [])].filter(Boolean).join(' | ').toLowerCase(),
+    };
+  }).sort((p: any, q: any) => q.atks.length - p.atks.length || p.name.localeCompare(q.name));
+  const byId = new Map(actors.map((x: any) => [x.id, x]));
+
+  let kind = 'all', query = '', selected = '';
+  const listEl = document.getElementById('ag-list')!, detEl = document.getElementById('ag-d')!;
+
+  const GROUPS: [string, (x: any) => boolean][] = [
+    ['STATE & STATE-LINKED', (x) => x.kind === 'state'],
+    ['CRIMINAL', (x) => x.kind === 'criminal'],
+    ['HACKTIVIST', (x) => x.kind === 'hacktivist'],
+    ['INDIVIDUALS', (x) => x.kind === 'individual'],
+    ['UNATTRIBUTED', (x) => !['state', 'criminal', 'hacktivist', 'individual'].includes(x.kind)],
+  ];
+  const visible = () => actors.filter((x: any) => (kind === 'all' || x.kind === kind) && (!query || x.search.includes(query)));
+  const range = (p: string, q: string) => (!q || p === q ? p : `${p}–${q}`);
+  const span = (x: any) => { const a = x.profile?.active; if (a?.first_seen) return range(yr(a.first_seen), a.last_seen === 'ongoing' ? 'now' : yr(a.last_seen)); return x.atks.length ? range(String(x.atks[0].y), String(x.atks[x.atks.length - 1].y)) : ''; };
+
+  function renderList() {
+    const v = visible();
+    document.getElementById('ag-n')!.textContent = `${v.length} of ${actors.length} attackers${query ? ` match “${query}”` : ''}`;
+    listEl.innerHTML = GROUPS.map(([label, f]) => {
+      const xs = v.filter(f);
+      return xs.length ? `<div class="ag-g">${label} · ${xs.length}</div>` + xs.map((x: any) => `<a class="ag-r${x.id === selected ? ' sel' : ''}" href="#${x.id}" data-id="${x.id}"><div style="min-width:0"><div class="nm">${esc(x.name)}</div><div class="mt">${esc([x.sponsor_country, pretty(x.type || ''), span(x)].filter(Boolean).join(' · '))}</div></div><span class="ct" title="attacks in this index">${x.atks.length}</span></a>`).join('') : '';
+    }).join('') || `<div class="ag-empty">No attacker matches. Try an alias (Fancy Bear), a country (Iran) or a tool (Mimikatz).</div>`;
+  }
+
+  function render(x: any) {
+    const p = x.profile;
+    const src = p?.sources || [];
+    const refs = (rs?: number[]) => (rs || []).filter((i) => src[i]).map((i) => `<sup class="rf" title="${esc(src[i].title)}">[${i + 1}]</sup>`).join('');
+    const maxTier = x.atks.reduce((m: string, a: any) => (TIER_ORDER[a.t] < TIER_ORDER[m] ? a.t : m), 'C');
+    const loss = x.atks.reduce((s: number, a: any) => s + (a.loss || 0), 0);
+    const reused = [...x.toolsSeen].filter(([, ids]) => ids.length >= 2).sort((p, q) => q[1].length - p[1].length);
+    const tacMax = x.tactics[0]?.[1] || 1;
+    const atkLink = (id: string) => { const a = byAttack.get(id); return `<a href="/tiers#${id}">${esc(a ? `${a.n.split(/[(:]/)[0].trim()} '${String(a.y).slice(2)}` : id)}</a>`; };
+    const mitre = x.mitre_group ? `<a class="tag" href="https://attack.mitre.org/groups/${esc(x.mitre_group)}/" target="_blank" rel="noopener">MITRE ${esc(x.mitre_group)} ↗</a>` : '';
+    const act = p?.active;
+
+    detEl.innerHTML = `
+      <div class="panel ah">
+        <h2 id="h-ag">${esc(x.name)}</h2>
+        ${x.aliases?.length ? `<p class="al">a.k.a. ${esc(x.aliases.join(' · '))}</p>` : ''}
+        <div class="meta">
+          <span class="tag hot">${esc(pretty(x.type || 'unknown').toUpperCase())}</span>
+          ${x.sponsor_country ? `<span class="tag">${esc(cname(x.sponsor_country))}</span>` : ''}
+          ${x.unit ? `<span class="tag">${esc(x.unit)}</span>` : ''}
+          ${act ? `<span class="tag">active ${esc(act.first_seen)} → ${esc(act.last_seen || '?')}${act.status ? ` · ${esc(act.status)}` : ''}</span>` : ''}
+          ${mitre}
+        </div>
+        ${act?.status_note ? `<p class="note2">${esc(act.status_note)}</p>` : ''}
+        ${p ? `<p class="lead">${esc(p.summary)}</p>` : `<p class="note2">${x.kind === 'unknown' || x.id.includes('unknown') ? 'A placeholder for attacks with no firm attribution. The patterns below come from those attacks.' : 'Profile not written yet. The patterns below come from the attacks in this index.'}</p>`}
+        ${p?.targets ? `<p><span class="kicker">TARGETS&nbsp;</span> ${esc(p.targets)}</p>` : ''}
+      </div>
+
+      <div class="stats4">
+        <div><b>${x.atks.length}</b><span>ATTACKS IN INDEX</span></div>
+        <div><b>${maxTier}</b><span>WORST TIER</span></div>
+        <div><b>${loss ? fmtUsd(loss).replace(' est.', '') : '—'}</b><span>KNOWN LOSSES (EST.)</span></div>
+        <div><b>${x.atks.length ? `${x.atks[0].y}${x.atks[x.atks.length - 1].y !== x.atks[0].y ? `–${String(x.atks[x.atks.length - 1].y).slice(2)}` : ''}` : '—'}</b><span>YEARS IN INDEX</span></div>
+      </div>
+
+      ${p ? `<div class="two">
+        <div class="blk"><h3>SPECIALISES IN</h3><ul class="spec">${p.specialization.map((s: string) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+        <div class="blk"><h3>SECOPS KEY POINTS</h3><ol class="ops">${p.secops_takeaways.map((t: any) => `<li><b>${esc(t.point)}${refs(t.source_refs)}</b><span>${esc(t.why)}</span></li>`).join('')}</ol></div>
+      </div>` : ''}
+
+      <div class="panel blk">
+        <h3>REPEATED PATTERNS <small>from ${x.atks.length} attack${x.atks.length === 1 ? '' : 's'} in this index</small></h3>
+        <div class="two">
+          <div class="blk">
+            <h3>${reused.length ? 'TOOLS &amp; EXPLOITS USED MORE THAN ONCE' : 'TOOLS &amp; EXPLOITS SEEN'}</h3>
+            ${reused.length
+              ? `<ul class="reuse">${reused.map(([t, ids]) => `<li><span class="tag${isCve(t) ? ' hot' : ''}">${esc(tname(t))}</span> ${ids.length}× · ${ids.map(atkLink).join(', ')}</li>`).join('')}</ul>`
+              : x.toolsSeen.size ? `<div class="meta" style="display:flex;flex-wrap:wrap;gap:6px">${[...x.toolsSeen.keys()].map((t) => `<span class="tag${isCve(t) ? ' hot' : ''}">${esc(tname(t))}</span>`).join('')}</div>` : `<p class="note2">No named tools recorded.</p>`}
+          </div>
+          <div class="blk">
+            <h3>HOW THEY OPERATE <small>steps per tactic</small></h3>
+            ${x.tactics.length ? `<div class="bars2">${x.tactics.slice(0, 9).map(([t, n]: [string, number]) => `<span>${esc(pretty(t))}</span><i style="width:${Math.round((100 * n) / tacMax)}%"></i><em>${n}</em>`).join('')}</div>` : '<p class="note2">No step-by-step chain recorded.</p>'}
+          </div>
+        </div>
+        <div class="two">
+          <div class="blk"><h3>LAYERS HIT</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${x.layers.map(([l, n]: [string, number]) => `<span class="tag">${esc(l)}${n > 1 ? ` ×${n}` : ''}</span>`).join('')}</div></div>
+          <div class="blk"><h3>PRIMARY TARGETS &amp; GOALS</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${x.targets.slice(0, 10).map(([c, n]: [string, number]) => `<span class="tag">${esc(cname(c))}${n > 1 ? ` ×${n}` : ''}</span>`).join('')}${x.cats.map(([c, n]: [string, number]) => `<span class="tag hot">${esc(c)}${n > 1 ? ` ×${n}` : ''}</span>`).join('')}</div></div>
+        </div>
+      </div>
+
+      ${p?.signature_ttps?.length ? `<div class="blk"><h3>SIGNATURE TECHNIQUES <small>publicly documented</small></h3><ul class="ttp">${p.signature_ttps.map((t: any) => `<li><div class="tn">${esc(t.name)}${t.technique ? ` <a href="https://attack.mitre.org/techniques/${esc(t.technique.replace('.', '/'))}/" target="_blank" rel="noopener">${esc(t.technique)} ↗</a>` : ''}${refs(t.source_refs)}</div><p>${esc(t.note)}</p></li>`).join('')}</ul></div>` : ''}
+
+      ${p?.known_tools?.length ? `<div class="blk"><h3>OTHER KNOWN TOOLING</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${p.known_tools.map((t: string) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div>` : ''}
+
+      <div class="blk"><h3>ATTACKS IN THIS INDEX <small>click for the step-by-step chain</small></h3>
+        <div class="atk">${x.atks.map((a: any) => `<a href="/tiers#${a.id}"><span class="tier t-${a.t}">${a.t}</span><span class="y">${a.y}</span><span>${esc(a.n)}</span><span class="s">${a.s}</span></a>`).join('')}</div>
+      </div>
+
+      ${p?.attribution_note ? `<div class="blk"><h3>ATTRIBUTION</h3><p>${esc(p.attribution_note)}</p></div>` : ''}
+      ${src.length ? `<div class="blk"><h3>SOURCES</h3><ol class="src">${src.map((s: any) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.publisher ? ` · ${esc(s.publisher)}` : ''}${s.date ? ` · ${esc(s.date)}` : ''}</li>`).join('')}</ol></div>` : ''}
+    `;
+  }
+
+  function select(id: string, scroll: boolean, focus = false) {
+    const x = byId.get(id);
+    if (!x) return;
+    selected = id;
+    if (location.hash.slice(1) !== id) history.replaceState(null, '', `#${id}`);
+    listEl.querySelectorAll('.ag-r.sel').forEach((r) => r.classList.remove('sel'));
+    const row = listEl.querySelector(`.ag-r[data-id="${id}"]`);
+    row?.classList.add('sel');
+    row?.scrollIntoView({ block: 'nearest' });
+    render(x);
+    if (scroll && detEl.getBoundingClientRect().top < 0) detEl.scrollIntoView({ block: 'start' });
+    if (focus) detEl.focus({ preventScroll: true });
+  }
+
+  let qTimer = 0;
+  document.getElementById('aq')!.addEventListener('input', (e) => {
+    clearTimeout(qTimer);
+    qTimer = window.setTimeout(() => { query = (e.target as HTMLInputElement).value.trim().toLowerCase(); renderList(); }, 80);
+  });
+  document.getElementById('aq')!.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    query = (e.target as HTMLInputElement).value.trim().toLowerCase(); renderList();
+    const v = visible(); const first = GROUPS.flatMap(([, f]) => v.filter(f))[0]; // the top row as listed (grouped by type)
+    if (first) select(first.id, true, true);
+  });
+  document.getElementById('types')!.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button'); if (!b) return;
+    kind = b.dataset.k!;
+    document.querySelectorAll('#types button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  });
+  listEl.addEventListener('click', (e) => {
+    const r = (e.target as Element).closest('a.ag-r') as HTMLElement | null;
+    const m = e as MouseEvent;
+    if (!r || m.button !== 0 || m.metaKey || m.ctrlKey || m.shiftKey || m.altKey) return;
+    e.preventDefault();
+    select(r.dataset.id!, true, true);
+  });
+  renderList();
+  select(location.hash.length > 1 && byId.has(location.hash.slice(1)) ? location.hash.slice(1) : actors[0].id, location.hash.length > 1);
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== selected && byId.has(id)) select(id, true); });
+</script>

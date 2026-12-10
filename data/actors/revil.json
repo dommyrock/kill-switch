@@ -1,0 +1,146 @@
+{
+  "id": "revil",
+  "summary": "REvil (Sodinokibi, GOLD SOUTHFIELD) was a Russia-based ransomware-as-a-service operation that recruited affiliates on underground forums and ran the back end. It is known for the JBS attack and the Kaseya VSA supply-chain attack of July 2021. US officials said it collected more than $200M in ransoms before arrests and the Russian FSB raid of January 2022.",
+  "active": {
+    "first_seen": "2019",
+    "last_seen": "2022",
+    "status": "disbanded",
+    "status_note": "Went dark July 2021, returned September 2021, servers seized; FSB detained 14 people in Jan 2022. Leak sites reused by former members (Medibank 2022). MITRE dates GOLD SOUTHFIELD to at least 2018."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Large companies and MSPs worldwide; JBS (food), Kaseya customers (IT services), later health insurers.",
+  "specialization": [
+    "Supply-chain ransomware through MSP management tools (Kaseya VSA)",
+    "Affiliate programme with a core team supplying the locker, payment site and leak blog",
+    "Big-game ransom demands: $11M paid by JBS, $70M demanded for Kaseya",
+    "Data theft with leak threats from early 2020"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1199",
+      "name": "Trusted-relationship attacks through MSPs",
+      "note": "Breached managed service providers and pushed ransomware to their customers; the Kaseya VSA attack hit about 1,500 downstream businesses.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1072",
+      "name": "Fake 'hot-fix' pushed from VSA server",
+      "note": "Uploaded base64 dropper agent.crt, then issued a 'Kaseya VSA Agent Hot-fix' procedure that ran agent.exe on managed endpoints.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1574.002",
+      "name": "DLL side-loading via Defender binary",
+      "note": "agent.exe drops a legitimate MsMpEng.exe plus malicious mpsvc.dll in the same folder; the signed binary loads the REvil DLL.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1219",
+      "name": "Remote-management tools for access",
+      "note": "Used exposed RDP and the ConnectWise Control cloud RMM tool to reach and deploy to victim machines.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploiting Oracle WebLogic",
+      "note": "Used Oracle WebLogic vulnerabilities in internet-facing servers for initial access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1195.002",
+      "name": "Software supply-chain web compromise",
+      "note": "Backdoored installers via a strategic web compromise of a site hosting Italian WinRAR.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Do not expose RMM/VSA servers to the internet; require MFA and IP allow-lists on them.",
+      "why": "REvil turned Kaseya VSA into a push channel to every MSP customer.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Alert when an RMM agent procedure spawns certutil, agent.exe or MsMpEng.exe outside Program Files.",
+      "why": "The Kaseya chain decoded agent.crt and sideloaded mpsvc.dll via a Defender binary.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Hunt for ConnectWise Control and other RMM tools you did not deploy; restrict RDP to VPN with MFA.",
+      "why": "REvil affiliates used RMM tools and exposed RDP for access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "MSPs: keep offline backups per customer and a plan to shut VSA-style servers down within minutes.",
+      "why": "Kaseya told customers to shut servers down; the payload spread within hours on 2 July 2021.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "Sodinokibi/REvil locker",
+    "ConnectWise Control",
+    "Cobalt Strike",
+    "PowerShell loaders"
+  ],
+  "attribution_note": "FBI attributed JBS to REvil on 2 June 2021. DOJ charged Yaroslav Vasinskyi (Kaseya) and Yevgeniy Polyanin in Nov 2021; State offered up to $10M for REvil leaders. Whether the 2022 Medibank leak site was current REvil or former members is unclear.",
+  "sources": [
+    {
+      "title": "GOLD SOUTHFIELD, Group G0115",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0115/",
+      "type": "standards-body"
+    },
+    {
+      "title": "US charges Kaseya hacker and seizes $6M from REvil ransomware gang",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2021/11/08/us-charges-kaseya-hacker-and-seizes-6m-from-revil-ransomware-gang",
+      "type": "journalism",
+      "date": "2021-11-08"
+    },
+    {
+      "title": "Kaseya exploit and another supply chain ransomware attack",
+      "publisher": "SonicWall",
+      "url": "https://sonicwall.com/blog/kaseya-exploit-and-another-supply-chain-ransomware-attack",
+      "type": "vendor-report",
+      "date": "2021-07"
+    },
+    {
+      "title": "DarkSide ransomware gang quits after servers, bitcoin stash seized",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2021/05/darkside-ransomware-gang-quits-after-servers-bitcoin-stash-seized/",
+      "type": "journalism",
+      "date": "2021-05-14"
+    },
+    {
+      "title": "FSB arrests REvil ransomware gang members",
+      "publisher": "The Record",
+      "url": "https://therecord.media/fsb-raids-revil-ransomware-gang-members/",
+      "type": "journalism",
+      "date": "2022-01-14"
+    }
+  ]
+}

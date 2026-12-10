@@ -1,0 +1,172 @@
+{
+  "id": "apt28",
+  "summary": "APT28 (Fancy Bear, Forest Blizzard) is run by GRU Unit 26165 (85th Main Special Service Center). It steals credentials and email from governments, militaries, defence and logistics firms and political organisations. It is best known for the 2016 DNC and DCCC hacks and keeps adapting, from router DNS hijacking to LLM-assisted malware.",
+  "active": {
+    "first_seen": "2004",
+    "last_seen": "ongoing",
+    "status": "active",
+    "status_note": "UK NCSC documented router DNS hijacking campaigns running from 2024 into 2026."
+  },
+  "motivation": [
+    "espionage",
+    "influence",
+    "military"
+  ],
+  "targets": "Governments, militaries, defence, logistics and transport firms supporting Ukraine, political parties, sports bodies and media in NATO states and Ukraine.",
+  "specialization": [
+    "Credential theft at scale: spraying, phishing pages, NTLM relay and AiTM",
+    "Hack-and-leak operations against political and sporting bodies",
+    "Hijacking SOHO routers and VPN/Tor to proxy traffic near the target",
+    "Persistent mailbox collection in Exchange and Microsoft cloud accounts",
+    "Tracking Western aid shipments through logistics and IP cameras"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1110.003",
+      "name": "Password spraying and brute force",
+      "note": "LDAP and webmail spraying with rotated IPs via Tor and commercial VPNs; MITRE notes spraying from a Kubernetes cluster.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1566.002",
+      "name": "Credential phishing pages",
+      "note": "Links to fake login pages imitating government bodies and Western cloud email, with some voice phishing posing as IT staff.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit mail and client software",
+      "note": "Roundcube CVE-2020-12641, CVE-2020-35730, CVE-2021-44026; Outlook NTLM leak CVE-2023-23397; WinRAR CVE-2023-38831; Exchange CVE-2020-0688.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1557",
+      "name": "Router DNS hijacking and AiTM",
+      "note": "Compromised TP-Link and MikroTik routers to set DHCP DNS to actor-run dnsmasq servers, redirecting Outlook and Microsoft login lookups for AiTM token theft (2024-2026).",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1003.003",
+      "name": "Credential dumping from AD",
+      "note": "ntdsutil and vssadmin to copy NTDS.dit, reg save of SAM/SYSTEM/SECURITY, LSASS MiniDump, Responder for NBT-NS poisoning.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1528",
+      "name": "OAuth token theft malware",
+      "note": "AUTHENTIC ANTICS shows a fake Microsoft login window, steals credentials and OAuth tokens and mails data out without leaving Sent-folder traces.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "technique": "T1542.001",
+      "name": "UEFI rootkit",
+      "note": "LoJax, a UEFI rootkit, plus the Downdelph bootkit, for persistence that survives reinstall.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Block outbound SMB/WebDAV and NTLM to the internet, patch CVE-2023-23397 and plan to disable NTLM.",
+      "why": "APT28 abuses Outlook NTLM leakage and Responder-style relay for credentials.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "point": "Alert on spraying patterns across LDAP, OWA and Entra sign-ins, including from Tor/VPN ranges, and require phishing-resistant MFA.",
+      "why": "APT28 sprays passwords through Tor, VPNs and rotating infrastructure before phishing.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Never expose router management interfaces; flag clients receiving DNS servers outside your resolvers and restrict DNS egress to approved resolvers.",
+      "why": "APT28 rewrote DHCP DNS on SOHO routers to hijack Outlook and Microsoft login lookups.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Audit OAuth consents and mailbox rules, and alert on mail sent through APIs that is missing from the Sent folder.",
+      "why": "AUTHENTIC ANTICS persists via OAuth tokens and silently emails data out.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "Detect ntdsutil/vssadmin shadow-copy use and reg save of SAM/SYSTEM on non-admin hosts.",
+      "why": "APT28 extracts NTDS.dit and registry hives for offline cracking.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Patch and lock down IP cameras at logistics sites: no default credentials, authenticated RTSP, no UPnP.",
+      "why": "In 2025 APT28 sent RTSP requests to cameras near border crossings to watch aid shipments.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "X-Agent / CHOPSTICK",
+    "Zebrocy",
+    "Drovorub",
+    "LoJax",
+    "Downdelph",
+    "Responder",
+    "AUTHENTIC ANTICS",
+    "LAMEHUG",
+    "CORESHELL",
+    "reGeorg",
+    "Koadic",
+    "XTunnel"
+  ],
+  "attribution_note": "UK NCSC assesses APT28 is almost certainly GRU Unit 26165; MITRE and CISA agree. US DOJ indictments of 2018 name the officers (not opened for this profile).",
+  "sources": [
+    {
+      "title": "APT28, G0007",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0007/",
+      "type": "standards-body"
+    },
+    {
+      "title": "AA25-141A: Russian GRU targeting Western logistics entities and technology companies",
+      "publisher": "CISA and partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a",
+      "type": "government",
+      "date": "2025-05"
+    },
+    {
+      "title": "APT28 exploit routers to enable DNS hijacking operations",
+      "publisher": "UK NCSC",
+      "url": "https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-dns-hijacking-operations",
+      "type": "government",
+      "date": "2026-04-07"
+    },
+    {
+      "title": "UK calls out Russian military intelligence use of espionage tool (AUTHENTIC ANTICS)",
+      "publisher": "UK NCSC",
+      "url": "https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool",
+      "type": "government",
+      "date": "2025-07-18"
+    }
+  ]
+}

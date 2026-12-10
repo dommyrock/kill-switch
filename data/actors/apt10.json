@@ -1,0 +1,150 @@
+{
+  "id": "apt10",
+  "summary": "APT10 (menuPass, Stone Panda) is a Chinese espionage group that US prosecutors link to the MSS Tianjin State Security Bureau through the front company Huaying Haitai. It is best known for Operation Cloud Hopper: breaching managed IT service providers to reach their clients in many countries.",
+  "active": {
+    "first_seen": "2006",
+    "last_seen": "2018",
+    "status": "unknown",
+    "status_note": "Two members indicted in December 2018; MITRE lists later tooling (SodaMaster, HUI Loader) and Pulse Secure use, so activity under other names is possible."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Managed service providers and their clients in healthcare, defence, aerospace, finance, biotech, energy and government, with a focus on Japan.",
+  "specialization": [
+    "Using MSP trust and shared admin accounts to hop into client networks",
+    "DLL side-loading to launch Mimikatz, PwDump6 and implants",
+    "Staging stolen data inside MSP or other victim networks before exfiltration",
+    "Custom RATs (RedLeaves, ChChes, UPPERCUT) alongside PlugX and QuasarRAT"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1199",
+      "name": "Trusted Relationship (MSP abuse)",
+      "note": "Compromised MSPs and used their remote administration access and shared valid accounts to enter client networks; DOJ says 45+ US tech firms were hit.",
+      "source_refs": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "technique": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "note": "Initial access via phishing with malicious documents; moved from Poison Ivy and PlugX to bespoke malware in 2016.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1574.001",
+      "name": "DLL Side-Loading",
+      "note": "Side-loads DLLs to launch Mimikatz, PwDump6 and UPPERCUT, and uses search-order hijacking.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1003",
+      "name": "OS Credential Dumping",
+      "note": "Dumps credentials incl. LSA secrets and NTDS to gain admin accounts usable across MSP and client domains.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1074.002",
+      "name": "Remote Data Staging",
+      "note": "Stages data on MSP or other victim systems, as TAR/RAR multi-part encrypted archives, often in the Recycle Bin.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1210",
+      "name": "Exploitation of Remote Services",
+      "note": "Later activity used Pulse Secure VPN (T1190) and ZeroLogon for access and lateral movement per MITRE.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "MSPs: separate admin credentials per client, require MFA and jump hosts for client access, and log all client-facing sessions.",
+      "why": "APT10 reused MSP and client accounts to hop between environments.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Clients: restrict MSP access by source, time and scope; alert on MSP accounts used outside change windows.",
+      "why": "The MSP connection is the intrusion path, so its use must be monitored.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Hunt for signed binaries loading unsigned DLLs from user-writable paths, and archives in the Recycle Bin or MSP staging servers.",
+      "why": "DLL side-loading and Recycle Bin staging are documented APT10 habits.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on large outbound transfers from MSP-managed hosts and on RAR/TAR multi-volume creation by service accounts.",
+      "why": "Stolen data is archived and staged before being moved out.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "PlugX",
+    "RedLeaves",
+    "ChChes",
+    "QuasarRAT",
+    "UPPERCUT",
+    "HUI Loader",
+    "SodaMaster",
+    "Poison Ivy",
+    "Mimikatz",
+    "PwDump6"
+  ],
+  "attribution_note": "DOJ indicted Zhu Hua and Zhang Shilong in December 2018 (allegations); the allied governments attributed to the MSS. PwC UK and BAE Systems exposed Cloud Hopper in 2017. China denies it.",
+  "sources": [
+    {
+      "title": "menuPass / APT10 (G0045)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0045/",
+      "type": "standards-body"
+    },
+    {
+      "title": "APT10 - Operation Cloud Hopper",
+      "publisher": "BAE Systems",
+      "url": "https://www.baesystems.com/en-uk/insight/apt10-operation-cloud-hopper",
+      "type": "vendor-report",
+      "date": "2017-04"
+    },
+    {
+      "title": "China-based hacking crew pokes holes in UK firms and drains data",
+      "publisher": "The Register",
+      "url": "https://www.theregister.com/2017/04/04/chinese_hackers_target_msps/",
+      "type": "journalism",
+      "date": "2017-04-04"
+    },
+    {
+      "title": "DOJ indicts two Chinese nationals for APT10 group cyberattacks",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/searchsecurity/news/252454897/DOJ-indicts-two-Chinese-nationals-for-APT10-group-cyberattacks",
+      "type": "journalism",
+      "date": "2018-12"
+    }
+  ]
+}

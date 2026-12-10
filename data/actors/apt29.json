@@ -1,0 +1,182 @@
+{
+  "id": "apt29",
+  "summary": "APT29 (Cozy Bear, Midnight Blizzard, NOBELIUM) is Russia's Foreign Intelligence Service (SVR). It runs patient, quiet espionage against governments, think tanks and tech suppliers. It is known for the SolarWinds supply-chain compromise and for abusing cloud identity: SAML forging, OAuth apps and dormant accounts.",
+  "active": {
+    "first_seen": "2008",
+    "last_seen": "ongoing",
+    "status": "active",
+    "status_note": "Microsoft disclosed a Jan 2024 breach of its own corporate email by this group."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Governments, diplomatic bodies, think tanks, research institutes and technology and IT suppliers in Europe, NATO states and the US.",
+  "specialization": [
+    "Supply-chain compromise of trusted software (SolarWinds Orion)",
+    "Forging SAML tokens and abusing federation trust for cloud access",
+    "Abusing cloud identity: OAuth apps, service principals and dormant accounts",
+    "Low-and-slow password spraying through residential proxies",
+    "Long-term mailbox collection with minimal malware on disk"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1195.002",
+      "name": "Supply chain compromise",
+      "note": "SUNBURST was inserted into the Orion build and shipped in signed updates (Mar-Jun 2020); the actor then picked a small set of victims for hands-on work.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "technique": "T1606.002",
+      "name": "Forge SAML tokens",
+      "note": "Used escalated AD rights to take the SAML signing certificate and forged tokens trusted by mail, file and BI services; also added federation trusts to authenticate outside the owner's view.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "technique": "T1110.003",
+      "name": "Password spraying low and slow",
+      "note": "Few attempts per account against a legacy test tenant account without MFA (Microsoft, 2023); targets service accounts and dormant accounts that cannot use MFA.",
+      "source_refs": [
+        3,
+        1
+      ]
+    },
+    {
+      "technique": "T1078.004",
+      "name": "Abuse dormant and service accounts",
+      "note": "Logged into inactive accounts of former staff, including via the password reset process after incident response, and used stolen system-issued tokens.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1098.001",
+      "name": "Malicious OAuth apps and service principals",
+      "note": "Created OAuth apps and granted Exchange Online full_access_as_app, then read mail over EWS; added credentials to existing service principals for Graph access.",
+      "source_refs": [
+        3,
+        2
+      ]
+    },
+    {
+      "technique": "T1621",
+      "name": "MFA fatigue and device enrollment",
+      "note": "Sent repeated MFA prompts until approved, then registered an actor-controlled device in the tenant.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1090",
+      "name": "Residential proxy networks",
+      "note": "Routes logins through residential IP ranges with high turnover so IP-based blocking and hunting fail.",
+      "source_refs": [
+        3,
+        1
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit edge devices",
+      "note": "Exploited Pulse Secure CVE-2019-11510, Citrix CVE-2019-19781, FortiGate CVE-2018-13379, Zimbra CVE-2019-9670 and Exchange CVE-2020-0688.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Create canary service accounts that nothing legitimate uses and alert on any sign-in or token use.",
+      "why": "APT29 sprays and abuses service accounts that cannot use MFA.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Inventory federation trusts and the AD FS token-signing certificate; alert on new trusts and on SAML tokens with long or exact-second lifetimes.",
+      "why": "APT29 forged SAML tokens and added federation trusts during SolarWinds.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Audit apps and service principals with full_access_as_app, EWS.AccessAsUser.All or ApplicationImpersonation; use RBAC for Applications.",
+      "why": "APT29 created OAuth apps with full_access_as_app to read mail over EWS.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "point": "Disable accounts of leavers promptly, review dormant accounts, and restrict device enrollment to authorized devices.",
+      "why": "APT29 reused dormant accounts and enrolled its own device after MFA fatigue.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Hunt on user agent changes, token anomalies and Graph/EWS volume rather than source IPs; keep logs 180 days.",
+      "why": "Residential proxies make IP indicators useless; CISA advises 180-day log retention.",
+      "source_refs": [
+        3,
+        2
+      ]
+    },
+    {
+      "point": "Isolate orchestration software like Orion in a management enclave, strip its cloud permissions and block unneeded outbound traffic.",
+      "why": "SUNBURST beaconed from a trusted monitoring server that held broad privileges.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "SUNBURST",
+    "SUNSPOT",
+    "TEARDROP",
+    "Raindrop",
+    "GoldMax",
+    "FoggyWeb",
+    "EnvyScout",
+    "BoomBox",
+    "HAMMERTOSS",
+    "MiniDuke",
+    "CosmicDuke",
+    "WellMess",
+    "AADInternals"
+  ],
+  "attribution_note": "The US government formally attributed SolarWinds to the SVR in April 2021 (CISA AA20-352A, updated); Microsoft, UK NCSC and MITRE agree. Mandiant tracked the intrusion as UNC2452 before merging it with APT29.",
+  "sources": [
+    {
+      "title": "APT29, G0016",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0016/",
+      "type": "standards-body"
+    },
+    {
+      "title": "AA24-057A: SVR cyber actors adapt tactics for initial cloud access",
+      "publisher": "CISA and partners",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-057a",
+      "type": "government",
+      "date": "2024-02"
+    },
+    {
+      "title": "AA20-352A: Advanced persistent threat compromise of government agencies, critical infrastructure and private sector",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a",
+      "type": "government",
+      "date": "2020-12 (updated 2021-04)"
+    },
+    {
+      "title": "Midnight Blizzard: guidance for responders on nation-state attack",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/",
+      "type": "vendor-report",
+      "date": "2024-01-25"
+    }
+  ]
+}

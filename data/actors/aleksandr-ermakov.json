@@ -1,0 +1,85 @@
+{
+  "id": "aleksandr-ermakov",
+  "summary": "Aleksandr Ermakov is a Russian national sanctioned in January 2024 by Australia, the US and the UK for a pivotal role in the 2022 Medibank breach. Treasury says he is believed linked to REvil. He denied involvement in an email to Recorded Future News.",
+  "active": {
+    "first_seen": "2022-10",
+    "last_seen": "2024-01",
+    "status": "unknown",
+    "status_note": "Sanctioned Jan 2024 (US EO 13694); whereabouts unknown."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Medibank, the Australian health insurer (9.7 million customers); no other victims are named in the sanction notices.",
+  "specialization": [
+    "Data theft and leak-site extortion rather than file encryption",
+    "Reported REvil-linked operator (aliases blade_runner, Gustave Dore per The Record)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1078",
+      "name": "Stolen contractor credentials to a VPN with no MFA",
+      "note": "Per the OAIC, an infostealer on a contractor's home PC yielded Medibank admin passwords used on the GlobalProtect VPN. Allegation about the gang, not proven for Ermakov.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1567",
+      "name": "Bulk exfiltration and publication",
+      "note": "About 520 GB taken; data on 9.7 million people was posted on a dark-web leak site after Medibank refused the ransom.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Require MFA on every remote-access path, including contractor VPN accounts, and block password-only logins.",
+      "why": "The Medibank VPN accepted a stolen username and password with no second factor.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Keep work and personal browser profiles apart and forbid syncing work passwords to home PCs; deploy EDR on contractor devices.",
+      "why": "Credentials reached the attackers via an infostealer on a contractor's home computer that synced a work profile.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Triage and escalate alerts on new admin activity and large outbound transfers within hours.",
+      "why": "Medibank received alerts that were not triaged while 520 GB left the network.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "attribution_note": "Named by Australia, the US (OFAC) and the UK on 23-24 January 2024; Treasury says the actors are 'believed' linked to REvil. Whether he personally gained access or only published data is not stated in the notices.",
+  "sources": [
+    {
+      "title": "United States, Australia, and the United Kingdom sanction Russian cyber actor responsible for the Medibank hack",
+      "publisher": "US Treasury (OFAC)",
+      "url": "https://home.treasury.gov/news/press-releases/jy2041",
+      "type": "government",
+      "date": "2024-01-23"
+    },
+    {
+      "title": "UK, US and Australia sanction Russian Aleksandr Ermakov over Medibank hack",
+      "publisher": "The Record",
+      "url": "https://therecord.media/uk-us-australia-sanction-russian-ermakov-medibank",
+      "type": "journalism",
+      "date": "2024-01"
+    },
+    {
+      "title": "Medibank hack: Australian government report on MFA",
+      "publisher": "The Record",
+      "url": "https://therecord.media/medibank-hack-australian-government-report-mfa",
+      "type": "journalism"
+    }
+  ]
+}

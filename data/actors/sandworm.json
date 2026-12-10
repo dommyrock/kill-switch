@@ -1,0 +1,174 @@
+{
+  "id": "sandworm",
+  "summary": "Sandworm is a unit of Russian military intelligence (GRU Unit 74455, Main Center for Special Technologies). It runs destructive and disruptive operations, mainly against Ukraine, plus espionage and influence work. It caused Ukraine's 2015 and 2016 blackouts, NotPetya (2017) and the Olympic Destroyer attack (2018), and Mandiant elevated it to APT44 in 2024.",
+  "active": {
+    "first_seen": "2009",
+    "last_seen": "ongoing",
+    "status": "active",
+    "status_note": "MITRE dates activity to at least 2009; Mandiant says it is still active worldwide as APT44."
+  },
+  "motivation": [
+    "sabotage",
+    "military",
+    "espionage",
+    "influence"
+  ],
+  "targets": "Ukrainian energy, telecom, government and logistics first; also energy, shipping, telecom and government in the US, Europe, Central Asia and the Middle East.",
+  "specialization": [
+    "Wipers and fake ransomware used for state sabotage (NotPetya, CaddyWiper, Prestige)",
+    "Attacks on power grids: Industroyer, Industroyer2 and direct breaker commands via MicroSCADA",
+    "Supply-chain compromise of update channels and trusted software (M.E.Doc)",
+    "Timing destructive operations to coincide with Russian military action in Ukraine",
+    "Mass exploitation of internet-facing servers to build access for later use (BadPilot subgroup)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1195.002",
+      "name": "Supply chain compromise",
+      "note": "Replaced a legitimate M.E.Doc accounting-software update with a malicious one to deliver NotPetya (2017). Trojanized installers were also staged on forums.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit public-facing applications",
+      "note": "BadPilot subgroup exploits Exchange (CVE-2021-34473), Zimbra (CVE-2022-41352), OpenFire, TeamCity (CVE-2023-42793), ScreenConnect (CVE-2024-1709) and FortiClient EMS (CVE-2023-48788). Older: Exim, GE Cimplicity.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "technique": "T1484.001",
+      "name": "Wiper deployment via Group Policy",
+      "note": "In 2022 pushed CaddyWiper to Ukrainian hosts from a domain controller using Group Policy and the TANKTRAP tool. Prestige ransomware deleted backup catalogs and shadow copies.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "name": "ICS: direct breaker commands",
+      "note": "Industroyer (2016) and Industroyer2 (2022) speak grid protocols; in 2022 MicroSCADA's scilc.exe sent breaker commands. Malicious ISO auto-run on a SCADA VM gave access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1219",
+      "name": "Legitimate remote access tools and Tor",
+      "note": "Installs Atera Agent and Splashtop through exploited ScreenConnect or FortiClient EMS servers (since 2024). ShadowLink is a Tor hidden service with OpenSSH, often forwarding RDP.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1003",
+      "name": "Credential theft and webmail harvesting",
+      "note": "Mimikatz, renamed procdump and reg.exe for LSASS and hives; rogue JavaScript on OWA sign-in pages to harvest credentials. Rclone for exfiltration.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "technique": "T1505.001",
+      "name": "MS-SQL abuse",
+      "note": "In the 2016 intrusion abused xp_cmdshell, stored procedures and linked-server logins; BadPilot activity also shows xp_cmdshell abuse in SQL Server.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on new or edited GPOs that create immediate scheduled tasks or startup scripts, and on executables copied from a DC's SYSVOL to many hosts.",
+      "why": "Sandworm pushed CaddyWiper domain-wide through Group Policy from a compromised domain controller.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Block unapproved remote-management tools with AppLocker and alert on Atera or Splashtop installs spawned by ScreenConnect or FortiClient EMS.",
+      "why": "BadPilot uses exploited ScreenConnect/FortiClient EMS servers to drop Atera and Splashtop for persistence.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Patch internet-facing Exchange, Zimbra, TeamCity, ScreenConnect, OpenFire and FortiClient EMS within days and keep an external-asset inventory.",
+      "why": "BadPilot mass-exploits these named CVEs to gain access at global scale and holds it for later use.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Keep tested offline backups and a restore plan for AD, SQL and ICS engineering stations; the wipers also destroy shadow copies and backup catalogs.",
+      "why": "Sandworm wipers (NotPetya, CaddyWiper, Prestige) are built for destruction, not ransom; Prestige deletes backup catalogs.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "In OT, allow IEC 60870-5-104 and MicroSCADA command traffic only from known HMI hosts; disable ISO auto-mount and auto-run on SCADA VMs.",
+      "why": "The 2022 grid attack used an ISO auto-run on a SCADA VM and scilc.exe to send breaker commands.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Monitor SQL Server for xp_cmdshell enablement and child processes of sqlservr.exe.",
+      "why": "Sandworm has used xp_cmdshell for execution in both 2016 and BadPilot-era intrusions.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "BlackEnergy",
+    "KillDisk",
+    "Industroyer / CRASHOVERRIDE",
+    "Industroyer2",
+    "CaddyWiper",
+    "AcidRain / AcidPour",
+    "Prestige",
+    "Cyclops Blink",
+    "LocalOlive",
+    "ShadowLink",
+    "GOGETTER",
+    "Neo-REGEORG",
+    "Impacket"
+  ],
+  "attribution_note": "Attributed to GRU Unit 74455 by MITRE (G0034), CISA (AA22-110A names it GTsST) and Mandiant (APT44); US DOJ indicted six officers in Oct 2020 (page could not be opened for this profile). Microsoft tracks it as Seashell Blizzard.",
+  "sources": [
+    {
+      "title": "Sandworm Team, G0034",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0034/",
+      "type": "standards-body"
+    },
+    {
+      "title": "APT44: Unearthing Sandworm",
+      "publisher": "Google Threat Intelligence / Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/apt44-unearthing-sandworm",
+      "type": "vendor-report",
+      "date": "2024-04"
+    },
+    {
+      "title": "The BadPilot campaign: Seashell Blizzard subgroup conducts multiyear global access operation",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/02/12/the-badpilot-campaign-seashell-blizzard-subgroup-conducts-multiyear-global-access-operation/",
+      "type": "vendor-report",
+      "date": "2025-02-12"
+    },
+    {
+      "title": "AA22-110A: Russian state-sponsored and criminal cyber threats to critical infrastructure",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-110a",
+      "type": "government",
+      "date": "2022-04"
+    }
+  ]
+}

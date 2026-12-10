@@ -1,0 +1,171 @@
+{
+  "id": "handala",
+  "summary": "Handala (Handala Hack) is the current main persona of Void Manticore, a group that Check Point and MITRE assess works for Iran's MOIS. It combines wiper attacks with hack-and-leak, doxxing and threats, and moved from Israel to US enterprises in 2026. It claimed the March 2026 Stryker attack, and the DOJ seized its leak sites as MOIS infrastructure.",
+  "active": {
+    "first_seen": "2023",
+    "last_seen": "2026-03",
+    "status": "active",
+    "status_note": "Domains seized by the DOJ on 19 Mar 2026; the site came back within a day and new domains were reported."
+  },
+  "motivation": [
+    "sabotage",
+    "influence",
+    "hacktivism"
+  ],
+  "targets": "Israeli organisations, Albanian government, and from 2026 US enterprises such as Stryker; also Iranian dissidents and journalists with doxxing and threats.",
+  "specialization": [
+    "Hands-on-keyboard destruction: several wipers run in parallel from a domain controller",
+    "Abuse of admin tooling (Group Policy, Intune) to wipe at scale",
+    "Hack-and-leak and psychological operations under a hacktivist label",
+    "Often inherits access that a more skilled partner (Scarred Manticore) already holds"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1078",
+      "name": "Compromised VPN accounts",
+      "note": "Heavy use of valid VPN credentials, brute force against VPN gateways and targeting of IT/service providers; logins came from commercial VPN nodes with default DESKTOP-/WIN- hostnames.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1021.001",
+      "name": "Manual RDP and NetBird for reach",
+      "note": "Operators work by hand over RDP and install NetBird on several hosts so they can reach machines not exposed externally; at least five attacker machines were active at once.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1484.001",
+      "name": "Group Policy to push wipers",
+      "note": "Pushes four wiping methods at once via Group Policy logon scripts and scheduled tasks from a domain controller; the Handala Wiper is not written to affected disks.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1485",
+      "name": "Data destruction, VeraCrypt and manual deletion",
+      "note": "Handala Wiper (file overwrite plus MBR wipe), a likely AI-assisted PowerShell wiper, VeraCrypt on system drives, and operators deleting files or VMs over RDP.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1651",
+      "name": "Cloud admin command: Intune remote wipe",
+      "note": "Stryker (11 Mar 2026): reportedly a stolen admin account created a new Global Administrator and used Intune wipe on about 80,000 devices with no malware. Stryker confirms no malware; the mechanism comes from one unnamed source.",
+      "source_refs": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Hack-and-leak and doxxing",
+      "note": "Posts data and names of about 190 people tied to the Israeli government, claims big data hauls, and emailed death threats with bounties to dissidents (DOJ affidavit).",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Enable Intune Multi Admin Approval for wipes, script and app deployment and RBAC changes; use PIM and phishing-resistant MFA for Global Admins.",
+      "why": "CISA's post-Stryker guidance: Handala-style attackers wipe devices with legitimate MDM commands, not malware.",
+      "source_refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "point": "Alert in Entra/Intune audit logs on a new Global Administrator, role assignment from a fresh account, or bulk device wipe actions.",
+      "why": "The Stryker wipe reportedly started with a new Global Admin and a mass wipe command in a three-hour window.",
+      "source_refs": [
+        4,
+        3
+      ]
+    },
+    {
+      "point": "Alert on new or edited GPOs, logon scripts and scheduled tasks created from domain controllers, especially .bat files pushed domain-wide.",
+      "why": "Handala distributes its wipers through Group Policy logon scripts and scheduled tasks.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Put MFA and failed-login alerting on VPN, audit IT-provider accounts, and flag installs of NetBird or other overlay VPN tools on servers.",
+      "why": "Access starts with compromised VPN or provider credentials, and NetBird is used to reach hosts behind the edge.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Keep offline, tested backups and a rebuild plan for endpoints and domain controllers; watch for VeraCrypt on servers.",
+      "why": "The group runs several wipers and VeraCrypt in parallel, so cleaning one mechanism does not restore the system.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Pre-plan a response to inflated leak claims: Handala claimed 200,000+ devices and 50 TB where reporting shows about 80,000 devices.",
+      "why": "Claims are part of the psychological operation and may be exaggerated; verify before notifying.",
+      "source_refs": [
+        4,
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Handala Wiper",
+    "Handala PowerShell Wiper",
+    "NetBird",
+    "VeraCrypt",
+    "ADRecon",
+    "BiBi Wiper",
+    "CL Wiper",
+    "Karma Shell",
+    "reGeorg",
+    "Mimikatz",
+    "Impacket"
+  ],
+  "attribution_note": "MOIS link assessed, not proven for each incident. The DOJ (19 Mar 2026) seized Handala domains as MOIS-controlled and cites an FBI affidavit (shared leak sites, Iranian IP ranges, common playbook), and notes the 11 Mar medtech claim without naming Stryker. Check Point calls Handala a persona of MOIS-affiliated Void Manticore and cites public reporting of a MOIS counter-terrorism division link. MITRE G1055 agrees. SecurityWeek calls the Stryker link a 'widely held view', not a confirmed attribution.",
+  "sources": [
+    {
+      "title": "Justice Department disrupts Iranian cyber-enabled psychological operations",
+      "publisher": "US Department of Justice",
+      "url": "https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations",
+      "type": "government",
+      "date": "2026-03-19"
+    },
+    {
+      "title": "Handala Hack: unveiling the group's modus operandi",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2026/handala-hack-unveiling-groups-modus-operandi/",
+      "type": "vendor-report",
+      "date": "2026-03-12"
+    },
+    {
+      "title": "Void Manticore, Group G1055",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G1055/",
+      "type": "standards-body"
+    },
+    {
+      "title": "CISA urges endpoint management system hardening after cyberattack against US organization",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/03/18/cisa-urges-endpoint-management-system-hardening-after-cyberattack-against-us-organization",
+      "type": "government",
+      "date": "2026-03-18"
+    },
+    {
+      "title": "Attack on Stryker's Microsoft environment wiped employee devices without malware",
+      "publisher": "Security Affairs",
+      "url": "https://securityaffairs.com/189545/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html",
+      "type": "journalism",
+      "date": "2026-03"
+    }
+  ]
+}

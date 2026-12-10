@@ -41,6 +41,7 @@ function validate(node, v, at, errs) {
   }
   if (Array.isArray(v)) {
     if (node.minItems && v.length < node.minItems) errs.push(`${at}: needs >= ${node.minItems} items`);
+    if (node.maxItems !== undefined && v.length > node.maxItems) errs.push(`${at}: needs <= ${node.maxItems} items`);
     if (node.items) v.forEach((x, i) => validate(node.items, x, `${at}[${i}]`, errs));
   }
   if (typeOf(v) === 'object' && node.properties) {
@@ -101,13 +102,33 @@ for (const f of files) {
   attacks.push(a);
 }
 
+// attacker profiles: data/actors/<id>.json (schema/actor-profile.schema.json)
+const profileSchema = readJSON('schema/actor-profile.schema.json');
+const profDir = path.join(ROOT, 'data/actors');
+const profiles = {};
+for (const f of fs.existsSync(profDir) ? fs.readdirSync(profDir).filter((x) => x.endsWith('.json')).sort() : []) {
+  let p;
+  try { p = JSON.parse(fs.readFileSync(path.join(profDir, f), 'utf8')); }
+  catch (e) { errors.push(`actors/${f}: invalid JSON — ${e.message}`); continue; }
+  const errs = [];
+  validate(profileSchema, p, p.id || f, errs);
+  if (p.id && `${p.id}.json` !== f) errs.push(`id "${p.id}" does not match filename`);
+  if (actorRegistry && !actorRegistry[p.id]) errs.push(`id "${p.id}" not in actors.json`);
+  const n = (p.sources || []).length;
+  const refs = [...(p.signature_ttps || []), ...(p.secops_takeaways || [])].flatMap((x) => x.source_refs || []);
+  refs.forEach((r) => { if (r >= n) errs.push(`source_refs ${r} out of range (${n} sources)`); });
+  (p.sources || []).forEach((s, i) => { if (!/^https?:\/\//.test(s.url)) errs.push(`sources[${i}].url: not a URL`); });
+  errors.push(...errs.map((e) => `actors/${f}: ${e}`));
+  profiles[p.id] = p;
+}
+
 // relation targets must exist
 const ids = new Set(attacks.map((a) => a.id));
 for (const a of attacks) for (const r of a.relations || []) if (!ids.has(r.target)) warnings.push(`${a.id}: relation → unknown attack "${r.target}"`);
 
 for (const w of warnings) console.warn('WARN ', w);
 for (const e of errors) console.error('ERROR', e);
-console.log(`${files.length} files, ${errors.length} errors, ${warnings.length} warnings`);
+console.log(`${files.length} files, ${Object.keys(profiles).length} attacker profiles, ${errors.length} errors, ${warnings.length} warnings`);
 if (errors.length) process.exit(1);
 if (CHECK_ONLY) process.exit(0);
 

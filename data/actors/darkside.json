@@ -1,0 +1,106 @@
+{
+  "id": "darkside",
+  "summary": "DarkSide was a Russian-speaking ransomware-as-a-service launched around August 2020 that went after large, high-revenue companies. An affiliate hit Colonial Pipeline in May 2021, triggering a US fuel crisis. The operators said their servers and funds were seized and shut the programme on 13-14 May 2021.",
+  "active": {
+    "first_seen": "2020-08",
+    "last_seen": "2021-05",
+    "status": "disbanded",
+    "status_note": "Announced closure after losing servers and funds, May 2021. Press widely linked successor BlackMatter; none of the pages opened here confirm that, Intel 471 only expected regrouping."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Large, high-revenue organisations, mostly in the US and Europe; it claimed to avoid hospitals, schools, non-profits and governments.",
+  "specialization": [
+    "Ransomware-as-a-service with vetted affiliates and a published rule list",
+    "Double extortion with a public name-and-shame blog",
+    "Salsa20 plus RSA encryption with fast file encryption",
+    "Tor-based, multi-hop C2 and negotiation infrastructure"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Phishing, public-facing apps and remote services",
+      "note": "Affiliates get in with phishing, exploited internet-facing applications, or remote services and VDI accounts.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1133",
+      "name": "RDP for persistence",
+      "note": "Uses Remote Desktop to stay in the network after the first foothold.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1090.003",
+      "name": "Cobalt Strike over Tor",
+      "note": "Primary C2 over Tor with multi-hop proxying; Cobalt Strike also observed.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "Encrypt and threaten to leak",
+      "note": "Salsa20 and RSA encryption; a DLL deletes volume shadow copies; stolen data is threatened with publication.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Enforce MFA on every VPN, VDI and remote account, including legacy ones.",
+      "why": "The Colonial Pipeline intrusion used a legacy VPN account without MFA.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Block inbound connections from Tor exit nodes and known Cobalt Strike servers; alert on Tor from servers.",
+      "why": "CISA says DarkSide C2 runs over Tor and Cobalt Strike.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Segment IT and OT and rehearse running operations manually if IT is down.",
+      "why": "Colonial shut the pipeline pre-emptively after the IT intrusion.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Allow-list applications and block execution from AppData/LocalAppData.",
+      "why": "CISA lists this as a countermeasure to DarkSide payloads.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "DarkSide locker (Windows/Linux)",
+    "Cobalt Strike"
+  ],
+  "attribution_note": "FBI confirmed DarkSide for Colonial Pipeline on 10 May 2021. The affiliate who ran the intrusion was not identified. DarkSide claimed to be apolitical. Mapping to Carbon Spider is an overlap, not a firm link.",
+  "sources": [
+    {
+      "title": "DarkSide Ransomware: Best Practices (AA21-131A)",
+      "publisher": "CISA/FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a",
+      "type": "government",
+      "date": "2021-05-11"
+    },
+    {
+      "title": "DarkSide ransomware gang quits after servers, bitcoin stash seized",
+      "publisher": "KrebsOnSecurity",
+      "url": "https://krebsonsecurity.com/2021/05/darkside-ransomware-gang-quits-after-servers-bitcoin-stash-seized/",
+      "type": "journalism",
+      "date": "2021-05-14"
+    }
+  ]
+}

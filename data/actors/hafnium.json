@@ -1,0 +1,188 @@
+{
+  "id": "hafnium",
+  "summary": "HAFNIUM (Microsoft now tracks it as Silk Typhoon) is a China-based espionage actor that US prosecutors say was tasked by officers of the Shanghai State Security Bureau of the MSS and worked through contractor firms. It is best known for the ProxyLogon Exchange zero-days of early 2021, and since late 2024 for abusing stolen API keys at IT and cloud vendors to reach their customers.",
+  "active": {
+    "first_seen": "2020-02",
+    "last_seen": "2025-03",
+    "status": "active",
+    "status_note": "Alleged contractor Xu Zewei was arrested in Italy in July 2025 and extradited to the US on 25 April 2026; co-defendant Zhang Yu remains at large."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "US research universities, law firms, think tanks, defence contractors and NGOs; since 2024 IT, PAM and cloud-management vendors and their government customers.",
+  "specialization": [
+    "Fast weaponisation of edge and server zero-days (Exchange, Citrix NetScaler, PAN-OS, Ivanti)",
+    "Mailbox theft at scale from Exchange and, later, via Microsoft Graph and EWS",
+    "Supply-chain pivoting: stolen vendor API keys give access to the vendor's downstream customers",
+    "Hides behind short-lease US VPS and compromised Cyberoam, Zyxel and QNAP devices"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "note": "Chained four Exchange zero-days (CVE-2021-26855, -26857, -26858, -27065) in 2021; later PAN-OS CVE-2024-3400, Citrix CVE-2023-3519 and Ivanti CVE-2025-0282.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1505.003",
+      "name": "Web Shell",
+      "note": "Dropped ASPX web shells (e.g. help.aspx, one.aspx) in aspnet_client and the Exchange OWA auth folder; MITRE also lists China Chopper and SIMPLESEESHARP.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1003.001",
+      "name": "LSASS Memory",
+      "note": "Dumped LSASS with Procdump, compressed loot with 7-Zip into ZIPs, and exfiltrated to MEGA. Later also dumped AD and Key Vault secrets.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1114.002",
+      "name": "Remote Email Collection",
+      "note": "Exported mailboxes with Exchange PowerShell snap-ins in 2021; since 2024 reads mail, OneDrive and SharePoint through Microsoft Graph and EWS.",
+      "source_refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "technique": "T1199",
+      "name": "Trusted Relationship",
+      "note": "Since late 2024 uses API keys and credentials stolen from PAM, cloud app and cloud data-management vendors to reach their customers' tenants.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1098",
+      "name": "Account Manipulation",
+      "note": "Adds its own secrets to already consented Entra apps and service principals, creates look-alike apps, and targets Entra Connect servers.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1110.003",
+      "name": "Password Spraying",
+      "note": "Sprays and also uses corporate passwords leaked on public repositories such as GitHub for first access.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1071.001",
+      "name": "Web Protocols (Covenant C2)",
+      "note": "Uses the open-source Covenant framework and Nishang/PowerCat reverse shells, run from leased US VPS.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on UMWorkerProcess.exe/w3wp.exe on Exchange writing .aspx files or spawning cmd/PowerShell; sweep aspnet_client and OWA auth dirs.",
+      "why": "HAFNIUM's Exchange foothold is an ASPX web shell written by Exchange worker processes.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Alert on new secrets or credentials added to service principals and on new Entra apps; review all apps holding EWS or Graph mail permissions.",
+      "why": "Silk Typhoon adds its own credentials to consented apps and reads mail via Graph/EWS.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Rotate API keys held by PAM, RMM and cloud-backup vendors on vendor breach notice; restrict key use by source IP and monitor admin resets.",
+      "why": "Stolen vendor API keys are the 2024-25 route into downstream customers.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "point": "Patch internet-facing VPN, firewall and Exchange within days, then hunt for pre-patch compromise; after Ivanti patching end persistent sessions.",
+      "why": "This actor weaponises zero-days first, so patching does not remove access already gained.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "point": "Hunt for procdump LSASS dumps, archives in C:\\ProgramData, and outbound traffic to MEGA from servers.",
+      "why": "Credential dumping with Procdump and 7-Zip staging then MEGA exfiltration are documented HAFNIUM steps.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "China Chopper",
+    "ASPXSpy",
+    "SIMPLESEESHARP",
+    "SPORTSBALL",
+    "Covenant",
+    "Nishang",
+    "PowerCat",
+    "Impacket",
+    "Tarrask"
+  ],
+  "attribution_note": "Microsoft attributed with high confidence (March 2021). In July 2021 the US and allies attributed the Exchange campaign to MSS-affiliated actors. DOJ (July 2025) alleges Xu Zewei and Zhang Yu worked for Shanghai Powerock under Shanghai State Security Bureau direction. China denies it. Charges are allegations.",
+  "sources": [
+    {
+      "title": "HAFNIUM (G0125)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0125/",
+      "type": "standards-body"
+    },
+    {
+      "title": "HAFNIUM targeting Exchange Servers with 0-day exploits",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/",
+      "type": "vendor-report",
+      "date": "2021-03-02"
+    },
+    {
+      "title": "Silk Typhoon targeting IT supply chain",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/03/05/silk-typhoon-targeting-it-supply-chain/",
+      "type": "vendor-report",
+      "date": "2025-03-05"
+    },
+    {
+      "title": "Justice Department announces arrest of prolific Chinese state-sponsored contract hacker",
+      "publisher": "US DOJ",
+      "url": "https://justice.gov/opa/pr/justice-department-announces-arrest-prolific-chinese-state-sponsored-contract-hacker",
+      "type": "court-indictment",
+      "date": "2025-07"
+    },
+    {
+      "title": "Guidance for preventing, detecting and hunting for CVE-2021-44228 Log4j 2 exploitation",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2021/12/11/guidance-for-preventing-detecting-and-hunting-for-cve-2021-44228-log4j-2-exploitation/",
+      "type": "vendor-report",
+      "date": "2021-12-11"
+    },
+    {
+      "title": "Italy extradites Chinese cyber-espionage suspect to US",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/4/28/italy-extradites-alleged-chinese-cyber-espionage-suspect-to-us",
+      "type": "journalism",
+      "date": "2026-04-28"
+    }
+  ]
+}

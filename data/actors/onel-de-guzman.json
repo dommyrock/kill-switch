@@ -1,0 +1,76 @@
+{
+  "id": "onel-de-guzman",
+  "summary": "Onel de Guzman was a student at AMA Computer College in Manila who is credited with the ILOVEYOU worm of May 2000. His thesis proposal for a password-stealing program had been rejected. In 2020 he told journalist Geoff White he wrote it; in 2000 he refused to say whether he did. Charges were dropped because the Philippines had no suitable law.",
+  "active": {
+    "first_seen": "2000",
+    "last_seen": "2000",
+    "status": "unknown",
+    "status_note": "Charges dropped in 2000; never convicted."
+  },
+  "motivation": [
+    "financial"
+  ],
+  "targets": "Windows users with Outlook or Windows Script Host, spreading by email worldwide; first released to Philippine mailing lists.",
+  "specialization": [
+    "Social-engineering worm: a love-letter lure and a script attachment disguised as a text file",
+    "Combined mass mailing with a password-stealing trojan download"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1036.007",
+      "name": "Disguised script attachment",
+      "note": "VBScript worm sent as LOVE-LETTER-FOR-YOU.TXT.vbs; Windows hid the .vbs extension, so it looked like a text file.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1534",
+      "name": "Mass mailing to the address book",
+      "note": "Mailed itself to contacts in the Windows address book and also spread over IRC channels.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1485",
+      "name": "Overwriting user files",
+      "note": "Replaced script and image files with copies of itself and tried to download a password-stealing trojan (WIN-BUGSFIX.exe).",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Block script attachments (.vbs, .js, .wsf) at the mail gateway and show file extensions on endpoints.",
+      "why": "The worm relied on a hidden double extension and the user double-clicking a .vbs file.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert when one host sends mail to many contacts in a short time.",
+      "why": "Each infection mailed the address book, so outbound mail volume is the earliest signal.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "attribution_note": "Suspected after professors linked his rejected thesis to the worm and ISPs traced it to his phone line (CBS, 2000). He refused to say he wrote it then; he admitted it in 2020 (Geoff White, as reported by Wikipedia).",
+  "sources": [
+    {
+      "title": "ILOVEYOU",
+      "url": "https://en.wikipedia.org/wiki/ILOVEYOU",
+      "type": "other",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "Love Bug Suspect Off The Hook",
+      "url": "https://www.cbsnews.com/news/love-bug-suspect-off-the-hook/",
+      "type": "journalism",
+      "publisher": "CBS News",
+      "date": "2000-08"
+    }
+  ]
+}

@@ -45,7 +45,16 @@ const countries = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, [v.na
 // tooling id -> [display name, kind] for every tool/exploit/CVE id referenced by attacks
 const tk = {};
 rd('dist/tools.json').forEach((t) => { tk[t.id] = [t.name, t.kind]; });
-rd('dist/vulnerabilities.json').forEach((v) => { tk[v.id] = [v.name, 'cve']; });
-const out = { attacks, countries, tk, matrix: rd('dist/layer-category-matrix.json') };
+rd('dist/vulnerabilities.json').forEach((v) => { tk[v.id] = [v.name || v.id, 'cve']; });
+// attacker registry, compact for search: id -> [name, type, sponsor country, aliases]
+const REG = rd('data/shared/actors.json').actors;
+const used = new Set(attacks.flatMap((a) => a.ac));
+const ag = Object.fromEntries(Object.values(REG).filter((r) => used.has(r.id)).map((r) => [r.id, [r.name, r.type || '', r.sponsor_country || '', r.aliases || []]]));
+const out = { attacks, countries, tk, ag, matrix: rd('dist/layer-category-matrix.json') };
+// full attacker profiles for /actors (separate file so other pages don't pay for it)
+const profDir = path.join(ROOT, 'data/actors');
+const prof = fs.existsSync(profDir) ? Object.fromEntries(fs.readdirSync(profDir).filter((f) => f.endsWith('.json')).map((f) => { const p = rd(`data/actors/${f}`); return [p.id, p]; })) : {};
+const actorsOut = Object.values(REG).filter((r) => used.has(r.id)).map((r) => ({ ...r, profile: prof[r.id] || null }));
+fs.writeFileSync(path.join(here, '../public/actors.json'), JSON.stringify(actorsOut));
 fs.writeFileSync(path.join(here, '../public/data.json'), JSON.stringify(out));
-console.log(`public/data.json: ${attacks.length} attacks`);
+console.log(`public/data.json: ${attacks.length} attacks · public/actors.json: ${actorsOut.length} attackers, ${Object.keys(prof).length} profiles`);

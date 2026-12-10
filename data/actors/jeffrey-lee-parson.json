@@ -1,0 +1,67 @@
+{
+  "id": "jeffrey-lee-parson",
+  "summary": "Jeffrey Lee Parson was a Minnesota teenager who modified the Blaster worm and released the Blaster-B variant in August 2003. He pleaded guilty in 2004 to intentionally damaging a protected computer. He was not the author of the original Blaster, which has never been identified.",
+  "active": {
+    "first_seen": "2003",
+    "last_seen": "2003",
+    "status": "arrested",
+    "status_note": "Pleaded guilty Aug 2004; sentenced Jan 2005 to 18 months in prison, 3 years supervised release and 100 hours community service."
+  },
+  "motivation": [
+    "notoriety"
+  ],
+  "targets": "Internet-connected Windows PCs; the variant pointed a DDoS at Microsoft's Windows Update site.",
+  "specialization": [
+    "Copy-and-modify of an existing worm, not new exploit development",
+    "Reused the Blaster DCOM RPC worm with a new filename (teekids.exe)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1498",
+      "name": "Modified worm variant of Blaster",
+      "note": "Blaster-B dropped teekids.exe instead of msblast.exe and ran a DDoS against a Microsoft Windows Update site; functionally equal to the original.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch internet-facing Windows RPC/DCOM and block TCP 135 at the perimeter.",
+      "why": "Blaster variants all rode the same DCOM RPC flaw; a one-line copy of an existing worm was enough to reach tens of thousands of PCs.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Watch endpoints for a known worm's file names and run keys, but also alert on RPC crash loops.",
+      "why": "A renamed binary (teekids.exe) evaded name-only checks while behaviour stayed identical.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "attribution_note": "Charged and convicted by the US DOJ for Blaster-B only. Victim counts were disputed: he admitted taking over 50 computers; prosecutors said 48,000+ were hit (Reuters via The Register); his defence said fewer.",
+  "sources": [
+    {
+      "title": "Blaster-B creator sentenced to prison",
+      "url": "https://www.infoworld.com/article/2217466/blaster-b-creator-sentenced-to-prison.html",
+      "type": "journalism",
+      "publisher": "InfoWorld",
+      "date": "2005-01"
+    },
+    {
+      "title": "Blaster kiddie pleads guilty",
+      "url": "https://www.theregister.com/2004/08/12/blaster_kiddie_pleads_guilty/",
+      "type": "journalism",
+      "publisher": "The Register",
+      "date": "2004-08-12"
+    },
+    {
+      "title": "Jeffrey Lee Parson",
+      "url": "https://en.wikipedia.org/wiki/Jeffrey_Lee_Parson",
+      "type": "other",
+      "publisher": "Wikipedia"
+    }
+  ]
+}

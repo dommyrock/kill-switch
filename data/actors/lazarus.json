@@ -1,0 +1,207 @@
+{
+  "id": "lazarus",
+  "summary": "Lazarus Group is the common label for North Korean state hacking run by the Reconnaissance General Bureau (RGB). It is an umbrella: ATT&CK keeps APT38/BlueNoroff (bank and crypto theft) and Andariel (South Korea, defence and ransomware) as separate groups, and the US government calls the crypto-theft cluster TraderTraitor. It is known for the Sony wiper, the Bangladesh Bank SWIFT heist, WannaCry and billion-dollar crypto thefts.",
+  "active": {
+    "first_seen": "2009",
+    "last_seen": "ongoing",
+    "status": "active",
+    "status_note": "Funds the regime through theft; FBI attributed the Bybit theft (Feb 2025) to TraderTraitor."
+  },
+  "motivation": [
+    "financial",
+    "espionage",
+    "sabotage"
+  ],
+  "targets": "Crypto exchanges, DeFi and fintech firms, banks and SWIFT endpoints worldwide; South Korean government and companies; defence, aerospace, nuclear and healthcare targets.",
+  "specialization": [
+    "Large-scale crypto theft by compromising developers, admins and signing workflows",
+    "Fake job-offer lures (Operation Dream Job) aimed at engineers and system administrators",
+    "SWIFT and banking-system manipulation to hide fraudulent transfers (APT38)",
+    "Destructive wipers used for disruption or to cover theft",
+    "Fast exploitation of public-facing servers by the Andariel sub-cluster (e.g. TeamCity, Log4Shell)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566.002",
+      "name": "Fake job offers as spearphishing lures",
+      "note": "Operation Dream Job sent OneDrive links and Office attachments with fake job offers; TraderTraitor targets crypto staff, often admins and DevOps, with recruiter-style lures.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "technique": "T1195.002",
+      "name": "Trojanized crypto-trading apps",
+      "note": "TraderTraitor ships cross-platform Electron/Node.js apps (DAFOM, TokenAIS, CryptAIS, AlticGO, Esilet, CreAI Deck) whose 'update' function pulls the Manuscrypt RAT.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "technique": "T1574.001",
+      "name": "DLL side-loading through signed Windows binaries",
+      "note": "Diamond Sleet planted DSROLE.dll next to wsmprovhost.exe and Version.dll next to clip.exe; ATT&CK also lists dfrgui.exe side-loading.",
+      "source_refs": [
+        0,
+        5
+      ]
+    },
+    {
+      "technique": "T1565.001",
+      "name": "SWIFT record and message manipulation",
+      "note": "APT38 altered SWIFT transaction records, messages sent to the printer and PDF reports so fraudulent transfers stayed hidden for longer.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1561.002",
+      "name": "Disk-structure wipers",
+      "note": "SHARPKNOT overwrote the MBR; BOOTWRECK (APT38) wipes then reboots; WhiskeyAlfa overwrote the first 64MB of each drive.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploiting public-facing servers",
+      "note": "Diamond Sleet and Onyx Sleet exploited JetBrains TeamCity CVE-2023-42793 from Oct 2023; Andariel scans for new CVEs and drops web shells (Log4Shell, Citrix, MOVEit, ActiveMQ).",
+      "source_refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "technique": "T1136.001",
+      "name": "Rogue look-alike admin accounts",
+      "note": "Onyx Sleet created a local admin named 'krtbgt' (imitating KRBTGT) after TeamCity exploitation, then used it for RDP and LSASS dumping.",
+      "source_refs": [
+        5
+      ]
+    },
+    {
+      "technique": "T1657",
+      "name": "Financial theft via stolen keys and fraud",
+      "note": "Steals private keys or abuses signing flows to push fraudulent blockchain transactions; FBI says Bybit (~US$1.5B, Feb 2025) was TraderTraitor and urges blocking its laundering addresses.",
+      "source_refs": [
+        3,
+        4
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Treat recruiter files and 'test projects' as hostile on dev, admin and signer machines; alert on Electron/Node apps spawning shells.",
+      "why": "TraderTraitor and Dream Job lure engineers with fake jobs and trojanized crypto apps whose update routine downloads Manuscrypt.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "point": "Alert when wsmprovhost.exe, clip.exe or dfrgui.exe load DLLs (DSROLE.dll, Version.dll) from outside System32.",
+      "why": "Diamond Sleet repeatedly side-loads payloads through these signed Windows binaries.",
+      "source_refs": [
+        0,
+        5
+      ]
+    },
+    {
+      "point": "Patch and monitor CI/CD and internet-facing app servers; hunt for new local admins named like built-ins (e.g. krtbgt).",
+      "why": "Onyx Sleet and Diamond Sleet exploited TeamCity within weeks; Andariel mass-checks fresh CVEs and drops web shells.",
+      "source_refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "point": "Alert on LSASS access by ProcDump/Dumpert and on vssadmin or registry-hive copies of NTDS.dit.",
+      "why": "Andariel uses Mimikatz, ProcDump and Dumpert and copies NTDS.dit after landing on a web server.",
+      "source_refs": [
+        6
+      ]
+    },
+    {
+      "point": "Make signers verify the transaction contents on a separate device; block FBI-listed laundering addresses at exchange and RPC level.",
+      "why": "TraderTraitor steals by tampering with what signers see, then swaps funds across many addresses and chains within days.",
+      "source_refs": [
+        4
+      ]
+    },
+    {
+      "point": "Isolate SWIFT servers; reconcile messages against an independent source, not only local printouts or PDFs.",
+      "why": "APT38 tampered with SWIFT records, printer output and PDF reports to delay discovery.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "known_tools": [
+    "Manuscrypt",
+    "AppleJeus",
+    "DRATzarus",
+    "SHARPKNOT",
+    "BOOTWRECK",
+    "Hermes ransomware",
+    "Bankshot",
+    "ForestTiger",
+    "RollSling",
+    "FeedLoad",
+    "HazyLoad",
+    "TigerRAT",
+    "MagicRAT",
+    "NukeSped",
+    "KaosRAT"
+  ],
+  "attribution_note": "Attribution to the RGB comes from ATT&CK and US government advisories (FBI on Bybit, CISA on TraderTraitor and Andariel). The name is an umbrella over units that share tooling and infrastructure: APT38/BlueNoroff (finance), TraderTraitor (crypto theft), Andariel (RGB 3rd Bureau: military espionage, ransomware, South Korea). ATT&CK calls Andariel a subset of Lazarus; CISA lists APT38, BlueNoroff and Stardust Chollima as TraderTraitor aliases, while vendors map the clusters differently. North Korea denies the operations.",
+  "sources": [
+    {
+      "title": "Lazarus Group, G0032",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0032/",
+      "type": "standards-body"
+    },
+    {
+      "title": "APT38, G0082",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0082/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Andariel, G0138",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0138/",
+      "type": "standards-body"
+    },
+    {
+      "title": "TraderTraitor: North Korean State-Sponsored APT Targets Blockchain Companies (AA22-108A)",
+      "publisher": "CISA/FBI/Treasury",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a",
+      "type": "government",
+      "date": "2022-04-18"
+    },
+    {
+      "title": "North Korea Responsible for $1.5 Billion Bybit Hack (PSA)",
+      "publisher": "FBI IC3",
+      "url": "https://www.ic3.gov/psa/2025/psa250226",
+      "type": "government",
+      "date": "2025-02-26"
+    },
+    {
+      "title": "Multiple North Korean threat actors exploiting the TeamCity CVE-2023-42793 vulnerability",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/10/18/multiple-north-korean-threat-actors-exploiting-the-teamcity-cve-2023-42793-vulnerability/",
+      "type": "vendor-report",
+      "date": "2023-10-18"
+    },
+    {
+      "title": "North Korean Andariel Group (AA24-207A)",
+      "publisher": "CISA/FBI/NSA et al.",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-207a",
+      "type": "government",
+      "date": "2024-07-25"
+    }
+  ]
+}

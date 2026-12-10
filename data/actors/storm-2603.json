@@ -1,0 +1,146 @@
+{
+  "id": "storm-2603",
+  "summary": "Storm-2603 is a ransomware-focused group that Microsoft assesses with moderate confidence to be China-based, with no established link to other Chinese actors. It exploited SharePoint 'ToolShell' in July 2025 and pushed Warlock ransomware via Group Policy; earlier it also used LockBit Black. It is known for DLL side-loading, driver-based antivirus killing and a custom C2 framework.",
+  "active": {
+    "first_seen": "2024",
+    "last_seen": "2025-08",
+    "status": "unknown",
+    "status_note": "Microsoft saw Warlock deployment from 2025-07-18; no later public confirmation found."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Internet-facing SharePoint servers in dozens of countries; earlier cases in Asia-Pacific and Latin America.",
+  "specialization": [
+    "Mass exploitation of SharePoint to steal ASP.NET MachineKeys",
+    "Pushes ransomware domain-wide through Group Policy Objects",
+    "Deploys several ransomware families (LockBit Black, Warlock) in one intrusion",
+    "Kills security tools with a signed vulnerable driver (BYOVD)",
+    "Custom AK47 C2 framework with DNS and HTTP backdoors"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "SharePoint ToolShell exploitation",
+      "note": "Exploits CVE-2025-53770/53771 and drops spinstall0.aspx, which runs commands under w3wp.exe and steals the machine keys.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "Disable Defender via registry and services",
+      "note": "Abuses services.exe to switch off Microsoft Defender through registry edits before running tools.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1003.001",
+      "name": "LSASS dumping and lateral movement",
+      "note": "Runs Mimikatz against LSASS, then moves with PsExec and Impacket over WMI; SharpHostInfo is used for host recon.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1484.001",
+      "name": "Ransomware pushed via Group Policy",
+      "note": "Modifies GPOs to distribute Warlock ransomware; Microsoft saw this from 18 July 2025 and earlier use of Warlock and LockBit.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1574.001",
+      "name": "DLL side-loading of ransomware",
+      "note": "A legitimate binary (7z.exe, clink_x86.exe, MpCmdRun.exe) loads a malicious DLL that starts Warlock or LockBit Black, started by MSI installers and batch files.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1068",
+      "name": "BYOVD antivirus killer",
+      "note": "'Antivirus Terminator' (VMToolsEng.exe) installs a signed vulnerable driver as a service and sends IOCTLs to kill security processes.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1071.004",
+      "name": "AK47 C2 over DNS and HTTP",
+      "note": "Check Point ties two backdoors to AK47: DNS tunneling with XOR/hex data in subdomains, and HTTP POST with JSON; both run commands via cmd.exe.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Enable AMSI Full Mode and Defender on SharePoint servers; hunt for spinstall*.aspx in LAYOUTS and rotate machine keys, then iisreset",
+      "why": "Storm-2603 enters via ToolShell, and stolen MachineKeys survive patching.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on GPO changes that create scheduled tasks or copy executables, and restrict who can edit domain-linked GPOs",
+      "why": "Storm-2603 distributes Warlock ransomware to the whole domain through modified Group Policy.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Turn on tamper protection, block loading of vulnerable drivers (Microsoft blocklist/HVCI) and alert on new kernel-driver services",
+      "why": "Its Antivirus Terminator tool kills EDR using a signed vulnerable driver installed as a service.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "point": "Alert on 7z.exe, MpCmdRun.exe or similar tools running from odd directories and loading unsigned DLLs; monitor DNS for long hex-encoded subdomains",
+      "why": "Ransomware is side-loaded through these binaries and AK47 DNS tunnels C2 through 63-byte hex subdomain labels.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Enable LSA protection and Credential Guard; alert on PsExec and Impacket WMI execution from servers",
+      "why": "It dumps LSASS with Mimikatz and moves laterally with PsExec and Impacket before ransomware.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Warlock (x2anylock) ransomware",
+    "LockBit Black",
+    "Antivirus Terminator",
+    "AK47 C2 (ak47dns, ak47http)",
+    "Mimikatz",
+    "PsExec",
+    "Impacket",
+    "SharpHostInfo",
+    "xd.exe reverse proxy"
+  ],
+  "attribution_note": "Microsoft's China-based assessment is moderate confidence and it found no links to other Chinese actors. Check Point's report on earlier operations does not itself establish a China link. Palo Alto Unit 42 tracks overlapping activity as CL-CRI-1040 and could not confirm Warlock and X2anylock are the same strain (not opened here). Check Point misspells the name once as 'Storm-2306'.",
+  "sources": [
+    {
+      "title": "Disrupting active exploitation of on-premises SharePoint vulnerabilities",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/",
+      "type": "vendor-report",
+      "date": "2025-07-22"
+    },
+    {
+      "title": "Before ToolShell: Exploring Storm-2603's Previous Ransomware Operations",
+      "publisher": "Check Point Research",
+      "url": "https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/",
+      "type": "vendor-report",
+      "date": "2025-07-31"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "robert-morris",
+  "summary": "Robert Tappan Morris was a Cornell graduate student who released the first Internet worm on 2 November 1988. He said he wanted to gauge the size of the Internet. A flaw in the worm's reinfection logic made it overload thousands of hosts. He was the first person convicted under the 1986 Computer Fraud and Abuse Act.",
+  "active": {
+    "first_seen": "1988",
+    "last_seen": "1988",
+    "status": "arrested",
+    "status_note": "Convicted 1990 under 18 U.S.C. 1030; sentenced to 3 years' probation, 400 hours of community service and a fine; conviction upheld on appeal in 1991."
+  },
+  "motivation": [
+    "research-accident"
+  ],
+  "targets": "Unix (BSD VAX and Sun-3) hosts on the early Internet, mainly universities, research labs and military research sites in the US.",
+  "specialization": [
+    "Single self-replicating program chaining four unrelated entry methods on BSD Unix",
+    "Spread by trust relationships and weak passwords as well as software bugs"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "Exploit sendmail DEBUG mode and fingerd overflow",
+      "note": "Used sendmail's debug command to run commands remotely, and a gets() buffer overflow in fingerd (4.3BSD VAX only) to run a small bootstrap program.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1021",
+      "name": "Abuse of trusted-host rsh/rexec",
+      "note": "Hopped to machines listed in /etc/hosts.equiv, .rhosts and .forward files of cracked accounts, posing as a legitimate user.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1110.002",
+      "name": "Password guessing with a built-in word list",
+      "note": "Tried blank, username-derived and name-based passwords plus a 432-word dictionary against /etc/passwd entries.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Remove host-based trust (hosts.equiv, .rhosts) and require per-user authentication between servers.",
+      "why": "The worm moved between machines through trusted-host logins without needing a password or an exploit.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Disable debug and verbose modes in network daemons and audit exposed legacy services.",
+      "why": "Its first entry was sendmail's DEBUG command, a feature left enabled in production.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Test any self-propagating or scanning code only in an isolated lab, and add a hard cap on copies.",
+      "why": "A deliberately weakened reinfection check caused repeated copies and the resource exhaustion, not the payload.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "Morris worm (Internet Worm)"
+  ],
+  "attribution_note": "Confirmed by federal prosecution and conviction (1990, affirmed by the 2nd Circuit in 1991). Morris said it was not meant to cause damage.",
+  "sources": [
+    {
+      "title": "Morris worm",
+      "url": "https://en.wikipedia.org/wiki/Morris_worm",
+      "type": "other",
+      "publisher": "Wikipedia"
+    },
+    {
+      "title": "RFC 1135: The Helminthiasis of the Internet",
+      "url": "https://www.rfc-editor.org/rfc/rfc1135",
+      "type": "standards-body",
+      "publisher": "IETF / J. Reynolds",
+      "date": "1989-12"
+    }
+  ]
+}

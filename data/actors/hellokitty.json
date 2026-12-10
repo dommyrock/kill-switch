@@ -1,0 +1,79 @@
+{
+  "id": "hellokitty",
+  "summary": "A ransomware operation that appeared around late 2020 and was named after a mutex in its code. It went after large companies with double extortion (CD Projekt Red, CEMIG), and is the family researchers linked to the 2021 Transnet attack. Its developer leaked the source and builder in October 2023, and the brand came back in 2024 as HelloGookie.",
+  "active": {
+    "first_seen": "2020-11",
+    "last_seen": "2024-04",
+    "status": "rebranded",
+    "status_note": "Source code and builder leaked on the XSS forum in Oct 2023 by 'kapuchin0' (Gookee), which effectively ended the operation. It returned in 2024 as HelloGookie with a new leak site; no ongoing attacks were seen by April 2024."
+  },
+  "motivation": ["financial", "extortion"],
+  "targets": "Large companies and critical infrastructure, including a Brazilian power utility, a Polish games studio and (by researcher attribution) a South African port operator.",
+  "specialization": [
+    "Double extortion with threats to leak or sell stolen source code and documents",
+    "Adds DDoS against victim websites when they refuse to pay",
+    "Ransomware kills a long list of processes and services before encrypting",
+    "Windows and Linux builds, with ransom scaled to the victim's size"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1190",
+      "name": "SonicWall flaw or stolen credentials",
+      "note": "Initial access reported through SonicWall flaws such as CVE-2021-20016, or through compromised credentials, before data theft and encryption.",
+      "source_refs": [1]
+    },
+    {
+      "technique": "T1489",
+      "name": "Mass process and service kills",
+      "note": "On start the ransomware terminates 1,706 processes and shuts down 57 services so files can be encrypted; a 'HelloKittyMutex' mutex prevents a second instance.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1490",
+      "name": "Shadow copies deleted through WMI",
+      "note": "Removes Volume Shadow Copies using Windows Management Instrumentation before encryption.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1486",
+      "name": "Encryption with varied schemes",
+      "note": "Versions use AES-256 with RSA-2048, AES-128 with NTRU, and a Linux build with AES-256 and ECDH. Ransom note file name read_me_unlock.txt was unique to it in Emsisoft's view.",
+      "source_refs": [0]
+    },
+    {
+      "technique": "T1498",
+      "name": "DDoS against non-paying victims",
+      "note": "The group stole documents before encrypting, then threatened leaks, and launched DDoS attacks on victims' websites if they would not pay.",
+      "source_refs": [1]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Put MFA and a patch SLA on SonicWall and other VPN appliances, and treat unpatched appliances as compromised until checked.",
+      "why": "Entry was reported through SonicWall vulnerabilities such as CVE-2021-20016 and stolen credentials.",
+      "source_refs": [1]
+    },
+    {
+      "point": "Alert on WMI shadow-copy deletion and on a burst of dozens of service stops on a server.",
+      "why": "The ransomware stops 1,706 processes and 57 services and deletes shadow copies right before encrypting.",
+      "source_refs": [0]
+    },
+    {
+      "point": "Detect by behaviour, not hash: the 2020 builder is public, so rebuilt variants can differ from known samples.",
+      "why": "The source code and builder leaked in Oct 2023, so anyone can compile new builds, and the brand reappeared as HelloGookie.",
+      "source_refs": [1, 2]
+    },
+    {
+      "point": "Keep source code and crown-jewel repositories in separate, MFA-gated, monitored stores, and plan for a leak or auction of that data.",
+      "why": "CD Projekt Red source code was stolen, threatened with sale, then leaked later even though the studio refused to pay.",
+      "source_refs": [0, 2]
+    }
+  ],
+  "known_tools": ["HelloKitty ransomware (Windows)", "HelloKitty Linux build", "HelloGookie (2024 rebrand)"],
+  "attribution_note": "The family is identified by malware analysis (Emsisoft by mutex and note name); there is no government attribution for Transnet, where researchers cited a ransom note pointing to 'Death Kitty'. Emsisoft says DeathRansom is an earlier strain of unclear relation, so the 'Death Kitty' alias in our registry is uncertain. Security Affairs says FBI's Nov 2021 flash alert also calls it FiveHands; Mandiant's FIVEHANDS/UNC2447 report could not be opened and is not cited. The developer is named Guki (TechRadar) or Gookee/kapuchin0 (Security Affairs).",
+  "sources": [
+    { "title": "HelloKitty ransomware group likely responsible for CD Projekt attack, here's why", "publisher": "Emsisoft", "url": "https://www.emsisoft.com/en/blog/37783/hellokitty-ransomware-group-likely-responsible-for-cd-projekt-attack-heres-why/", "type": "vendor-report", "date": "2021-02" },
+    { "title": "The source code of the 2020 variant of HelloKitty ransomware was leaked on a cybercrime forum", "publisher": "Security Affairs", "url": "https://securityaffairs.com/152182/malware/hellokitty-ransomware-source-code-leaked.html", "type": "journalism", "date": "2023-10-09" },
+    { "title": "Dead ransomware HelloKitty reanimates in rebrand and releases CD Projekt and Cisco data", "publisher": "TechRadar", "url": "https://www.techradar.com/pro/security/dead-ransomware-hellokitty-reanimates-in-rebrand-and-releases-cd-projekt-and-cisco-data", "type": "journalism", "date": "2024-04-22" }
+  ]
+}

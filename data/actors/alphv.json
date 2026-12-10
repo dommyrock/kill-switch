@@ -1,0 +1,159 @@
+{
+  "id": "alphv",
+  "summary": "ALPHV (BlackCat) was a Rust-based ransomware-as-a-service that first appeared in November 2021 and ran with high-skill affiliates, including Scattered Spider. It hit Change Healthcare and MGM/Caesars. The FBI disrupted it in December 2023, and in March 2024 the operators staged a fake law-enforcement seizure and kept an affiliate's share of a reported $22M payment.",
+  "active": {
+    "first_seen": "2021-11",
+    "last_seen": "2024-03",
+    "status": "disbanded",
+    "status_note": "FBI decryptor and site seizure 19 Dec 2023; ALPHV 'unseized' and lifted affiliate rules; exit scam March 2024 after Change Healthcare payment. Experts expected a rebrand; none confirmed in sources opened."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Healthcare, critical manufacturing, government, schools and hospitality, mainly in the US; healthcare was most hit after Dec 2023.",
+  "specialization": [
+    "Affiliates who phone help desks and talk their way to credentials and MFA resets",
+    "One locker for Windows, Linux and VMware ESXi",
+    "Data-theft-only extortion when encryption was not needed",
+    "Highly customisable Rust locker sold with a leak site and affiliate panel"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566.004",
+      "name": "Help-desk vishing and SMS",
+      "note": "Affiliates research staff, then call or text pretending to be IT/help desk to get credentials or a password reset.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1557",
+      "name": "Adversary-in-the-middle MFA theft",
+      "note": "Uses Evilginx2 to capture passwords, MFA codes and session cookies.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1219",
+      "name": "Remote access and tunnelling tools",
+      "note": "AnyDesk, Splashtop, Mega sync, Plink and ngrok for access; Brute Ratel C4 and Cobalt Strike beacons; Metasploit to create an 'aadmin' account.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "Killing security tools",
+      "note": "POORTRY and STONESTOP terminate EDR/AV processes before encryption.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "Exfiltration to Mega and Dropbox",
+      "note": "Copies data to Mega.nz or Dropbox, clears Exchange logs; some affiliates only steal and extort.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "Cross-platform encryption incl. VMware",
+      "note": "Rust locker for Windows, Linux and VMware; deletes shadow copies with vssadmin/wmic/bcdedit and wipes VM snapshots.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Require callback to a known number and manager approval for help-desk MFA/password resets.",
+      "why": "ALPHV affiliates impersonate staff by phone or SMS to reset credentials.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Use phishing-resistant MFA (FIDO2/WebAuthn) on VPN, Citrix and SSO.",
+      "why": "Evilginx2 steals session cookies and one-time codes; push/OTP MFA does not stop it.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on AnyDesk, Splashtop, Plink, ngrok and Metasploit-created accounts like 'aadmin'.",
+      "why": "These are the remote access and tunnelling tools named in AA23-353A.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on vssadmin/wmic/bcdedit use and snapshot deletion on ESXi hosts; keep immutable backups off the domain.",
+      "why": "The locker deletes shadow copies and VM snapshots before encrypting.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Monitor egress to Mega.nz and Dropbox from servers.",
+      "why": "ALPHV exfiltrates there before encryption and may extort without a locker.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Do not plan around paying: keep tested restores and decide on a no-pay stance early.",
+      "why": "ALPHV kept an affiliate's share of the Change Healthcare payment in a March 2024 exit scam.",
+      "source_refs": [
+        3
+      ]
+    }
+  ],
+  "known_tools": [
+    "ALPHV/BlackCat locker",
+    "Evilginx2",
+    "Brute Ratel C4",
+    "Cobalt Strike",
+    "Metasploit",
+    "POORTRY",
+    "STONESTOP",
+    "Plink",
+    "ngrok",
+    "AnyDesk"
+  ],
+  "attribution_note": "CISA/FBI advisory AA23-353A and MITRE (S1068) describe the tooling. Change Healthcare attribution rests on UnitedHealth testimony and ALPHV's own claim; the $22M figure comes from blockchain tracing, not confirmed by the victim.",
+  "sources": [
+    {
+      "title": "#StopRansomware: ALPHV Blackcat (AA23-353A)",
+      "publisher": "CISA/FBI",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a",
+      "type": "government",
+      "date": "2024-02-27"
+    },
+    {
+      "title": "BlackCat, Software S1068",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/software/S1068/",
+      "type": "standards-body"
+    },
+    {
+      "title": "FBI leads Alphv/BlackCat takedown, decrypts victims' data",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/cybersecurity/news/366564014/FBI-leads-Alphv-BlackCat-takedown-decrypts-victims-data",
+      "type": "journalism",
+      "date": "2023-12-19"
+    },
+    {
+      "title": "Europol, DOJ and NCA deny involvement in Alphv/BlackCat takedown",
+      "publisher": "The Record",
+      "url": "https://therecord.media/europol-doj-nca-deny-involvement-in-alphv-blackcat-ransomware-takedown",
+      "type": "journalism",
+      "date": "2024-03"
+    }
+  ]
+}

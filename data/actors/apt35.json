@@ -1,0 +1,173 @@
+{
+  "id": "apt35",
+  "summary": "APT35 (Charming Kitten, Mint Sandstorm, formerly Phosphorus) is an Iranian state-sponsored group that MITRE assesses works likely for the IRGC. It runs long-term espionage built on heavy social engineering against officials, academics, journalists and dissidents, and pairs it with very fast exploitation of newly published bugs. The US DOJ indicted three IRGC-tasked hackers in 2024 for a hack-and-leak aimed at a US presidential campaign.",
+  "active": {
+    "first_seen": "2014",
+    "last_seen": "ongoing",
+    "status": "active"
+  },
+  "motivation": [
+    "espionage",
+    "influence",
+    "pre-positioning"
+  ],
+  "targets": "Government and military staff, academics, journalists, think tanks, dissidents and defense firms in the US, Europe, Israel and the Middle East; some US critical infrastructure in 2021-22.",
+  "specialization": [
+    "Long-running spearphishing through fake personas on LinkedIn, WhatsApp and email",
+    "Weaponises public proof-of-concept exploits for enterprise software within days",
+    "Mailbox theft and credential harvesting from hijacked or look-alike accounts",
+    "Hack-and-leak against political targets (2024 DOJ indictment)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566.003",
+      "name": "Spearphishing via Service",
+      "note": "Fake LinkedIn and WhatsApp personas build trust before a credential-harvesting link; DOJ also describes fake email accounts posing as officials and relatives.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit Public-Facing Application (Log4Shell)",
+      "note": "Began mass scanning for Log4Shell four days after disclosure using a public JNDI exploit kit from GitHub, then dropped the CharmPower PowerShell backdoor.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Same-day weaponisation of n-days",
+      "note": "A subgroup exploited Zoho ManageEngine CVE-2022-47966 on the day its PoC appeared and IBM Aspera Faspex CVE-2022-47986 within five days (Microsoft, 2023).",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "technique": "T1003.001",
+      "name": "LSASS Memory dumping",
+      "note": "Dumps LSASS with Task Manager, Mimikatz or rundll32 comsvcs.dll MiniDump, then reuses domain admin accounts for lateral movement with Impacket and RDP.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1136.001",
+      "name": "Local Account creation for RDP",
+      "note": "Creates a local account named 'help' and enables the built-in DefaultAccount, adds it to admin and RDP groups and opens RDP with netsh.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1102.002",
+      "name": "Web services for command and control",
+      "note": "Drokbk and Soldier read C2 addresses from a README in a GitHub repo; other chains use webhook.site, SSH tunnels or Amazon S3.",
+      "source_refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "technique": "T1567",
+      "name": "Exfiltration over Telegram API",
+      "note": "Sends stolen data out through the Telegram API; also exports mailboxes with New-MailboxExportRequest and collects PST files.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "Data Encrypted for Impact (BitLocker, DiskCryptor)",
+      "note": "Has encrypted victim disks with the legitimate tools BitLocker and DiskCryptor rather than custom ransomware.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Patch or virtually patch internet-facing ManageEngine, Aspera, Exchange, FortiOS and Java apps within 24-48 hours of a public PoC.",
+      "why": "APT35 exploited CVE-2022-47966 the day the PoC was published and Log4Shell within four days of disclosure.",
+      "source_refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "point": "Alert on rundll32 calling comsvcs.dll MiniDump, new local accounts named 'help', and DefaultAccount being enabled or added to RDP groups.",
+      "why": "These are the group's documented credential-theft and persistence steps after initial access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Flag servers that contact api.telegram.org, webhook.site or fetch README files from GitHub repos; block them on server segments.",
+      "why": "APT35 uses Telegram for exfiltration and GitHub or webhook.site for C2 lookups.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Give journalists, policy staff and campaign or think-tank users phishing-resistant MFA and a way to report LinkedIn or WhatsApp approaches.",
+      "why": "The group builds long fake-persona conversations and cloned login pages before asking for credentials.",
+      "source_refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "point": "Alert on traffic on ports 4443 and 10151 and on FRP or Plink tunnels from servers.",
+      "why": "MITRE lists these non-standard ports and tunneling tools (FRP, Plink) for the group's RDP-over-tunnel access.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "CharmPower",
+    "PowerLess",
+    "DownPaper",
+    "Drokbk",
+    "Soldier",
+    "FRP",
+    "Plink",
+    "Impacket",
+    "Mimikatz",
+    "Pupy"
+  ],
+  "attribution_note": "MITRE assesses Magic Hound/APT35 as likely working for the IRGC. Microsoft tracks the same activity as Mint Sandstorm (ex-Phosphorus) and describes a subgroup that is faster at exploitation. In Sept 2024 the DOJ indicted Jalili, Aghamiri and Balaghi as IRGC-tasked actors; CyberScoop reports Google tied that activity to the IRGC-linked group APT42, so vendors split or merge the APT35/APT42 clusters differently.",
+  "sources": [
+    {
+      "title": "Magic Hound, Group G0059",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0059/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Iran-linked APT35 group exploits Log4Shell flaw (citing Check Point research)",
+      "publisher": "Security Magazine",
+      "url": "https://www.securitymagazine.com/articles/96897-iran-linked-apt35-group-exploits-log4shell-flaw",
+      "type": "journalism",
+      "date": "2022-01"
+    },
+    {
+      "title": "Nation-state threat actor Mint Sandstorm refines tradecraft to attack high-value targets",
+      "publisher": "Microsoft Threat Intelligence",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/04/18/nation-state-threat-actor-mint-sandstorm-refines-tradecraft-to-attack-high-value-targets/",
+      "type": "vendor-report",
+      "date": "2023-04-18"
+    },
+    {
+      "title": "Iranians charged in Trump campaign hack",
+      "publisher": "CyberScoop",
+      "url": "https://cyberscoop.com/iranians-charged-in-trump-campaign-hack/",
+      "type": "journalism",
+      "date": "2024-09-27"
+    }
+  ]
+}

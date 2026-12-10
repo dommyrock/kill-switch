@@ -1,0 +1,140 @@
+{
+  "id": "xenotime",
+  "summary": "XENOTIME (TEMP.Veles) is the group behind TRITON, the malware that attacked Schneider Triconex safety systems at a Saudi petrochemical plant in 2017. Mandiant tied it to the Russian Ministry of Defense institute CNIIHM. Dragos calls it the only group known to deliberately target industrial safety systems.",
+  "active": {
+    "first_seen": "2014",
+    "last_seen": "2018",
+    "status": "unknown",
+    "status_note": "Dragos says it remains active but gives no date; its last dated activity on the page is the 2018 compromise of ICS vendors."
+  },
+  "motivation": [
+    "sabotage",
+    "pre-positioning"
+  ],
+  "targets": "Oil and gas and electric utilities in the Middle East and North America, plus ICS vendors and manufacturers.",
+  "specialization": [
+    "Attacking safety instrumented systems (SIS) that prevent explosions",
+    "Moving from IT through jump boxes and weak OT firewalls into plant networks",
+    "Heavily tests and tweaks open-source tools against antivirus in a private lab",
+    "Compromising ICS vendors for supply-chain reach to asset owners"
+  ],
+  "signature_ttps": [
+    {
+      "name": "Manipulate safety controllers",
+      "note": "TRITON downloaded control logic to Triconex SIS controllers via program append and sent unauthorized commands; a failed-safe trip shut the plant down.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1078",
+      "name": "Valid VPN accounts and web shells",
+      "note": "Used compromised VPN accounts and web shells on Outlook Exchange servers, then RDP jump boxes and poorly configured OT firewalls to reach the plant.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1027",
+      "name": "Modified open-source tools",
+      "note": "Re-tested cryptcat variants against AV from 2014 to 2017 and customized WMImplant for lateral movement; also PLINK SSH tunnels.",
+      "source_refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "technique": "T1003",
+      "name": "Credential dumping",
+      "note": "Mimikatz and the custom SecHack tool, replayed over PsExec.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1546.012",
+      "name": "IFEO persistence and masquerading",
+      "note": "Image File Execution Options keys; CATRUNNER task named ProgramDataUpdater; files renamed like Windows update or Schneider files.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1111",
+      "name": "SMS code redirection",
+      "note": "Changed phone numbers on accounts to redirect text-message login codes to attacker-controlled sites.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Segment the SIS network with its own firewall and no IT-reachable engineering workstations; alert on any RDP or SMB into SIS engineering stations.",
+      "why": "TRITON reached Triconex controllers through IT jump boxes and misconfigured OT firewalls.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Keep Triconex key switches in RUN and alert on any controller mode change or program download.",
+      "why": "TRITON downloads logic through program append, a controller-level action that should never occur outside maintenance."
+    },
+    {
+      "point": "Hunt for IFEO registry keys on servers and XML-defined scheduled tasks named like ProgramDataUpdater.",
+      "why": "XENOTIME persists through IFEO entries and scheduled tasks installed from XML.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Require MFA on VPN and review web shells on Exchange; do not rely on SMS codes alone.",
+      "why": "The group used compromised VPN accounts, Exchange web shells and redirected SMS codes.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Vet vendor remote access and notify ICS suppliers to rotate credentials after any vendor breach.",
+      "why": "Dragos reports XENOTIME compromised ICS vendors and manufacturers in 2018.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "TRITON / TRISIS / HatMan",
+    "CATRUNNER",
+    "WMImplant",
+    "cryptcat",
+    "PLINK",
+    "SecHack",
+    "PsExec",
+    "Mimikatz"
+  ],
+  "attribution_note": "Mandiant (Oct 2018) assessed with high confidence the activity was supported by CNIIHM but said it has no direct evidence CNIIHM built TRITON; our triton-2017 file's 'confirmed' relies also on later US Treasury and DOJ actions I could not open.",
+  "sources": [
+    {
+      "title": "TEMP.Veles, G0088",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0088/",
+      "type": "standards-body"
+    },
+    {
+      "title": "TRITON attribution: Russian government-owned lab most likely built custom intrusion tools",
+      "publisher": "FireEye / Mandiant",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/triton-attribution-russian-government-owned-lab-most-likely-built-tools",
+      "type": "vendor-report",
+      "date": "2018-10"
+    },
+    {
+      "title": "XENOTIME",
+      "publisher": "Dragos",
+      "url": "https://www.dragos.com/threat/xenotime/",
+      "type": "vendor-report"
+    }
+  ]
+}

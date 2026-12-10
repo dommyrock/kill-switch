@@ -1,0 +1,128 @@
+{
+  "id": "equation-group",
+  "summary": "Equation Group is Kaspersky's name for a very sophisticated espionage group active from the early 2000s, known for hard-drive firmware implants and air-gap-jumping tools. Researchers link it to NSA's Tailored Access Operations, but no government has confirmed it. Its tool set was partly leaked by the Shadow Brokers in 2016-2017.",
+  "active": {
+    "first_seen": "2001",
+    "last_seen": "2013",
+    "status": "unknown",
+    "status_note": "Kaspersky saw a C&C registered in 2001; newest leaked files date from June 2013. Tools were exposed in 2015-2017."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Government and diplomatic bodies, telecoms, aerospace, energy, nuclear research, military, banks and encryption developers, mostly outside the US.",
+  "specialization": [
+    "Reprogramming hard-drive firmware to persist below the operating system",
+    "Mapping and bridging air-gapped networks with USB-based C2",
+    "Early use of zero-days later seen in Stuxnet",
+    "Modular implant frameworks with plugin systems and strong encryption"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1542.002",
+      "name": "Hard-drive firmware implants",
+      "note": "Module nls_933w.dll can reprogram firmware of over a dozen drive brands (Seagate, WD, Toshiba, Maxtor, IBM), surviving reinstalls; tools first query drive details.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1091",
+      "name": "USB-based C2 and air-gap mapping (Fanny)",
+      "note": "The Fanny worm mapped air-gapped networks and moved data in and out with a USB-based command channel.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1203",
+      "name": "Zero-days ahead of Stuxnet",
+      "note": "Fanny used the Stuxnet LNK exploit and the MS09-025 privilege escalation before Stuxnet did, so the group had them earlier.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1564.005",
+      "name": "Encrypted virtual file system in the registry",
+      "note": "Implants keep their files in an encrypted virtual file system stored in the Windows Registry.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "technique": "T1480.001",
+      "name": "Environmental keying of payloads",
+      "note": "Payload delivery is keyed to the target environment, so captured samples do not run elsewhere.",
+      "source_refs": [
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "After a confirmed intrusion on high-value hosts, replace the drives instead of reimaging; do not reuse them.",
+      "why": "Equation's drive firmware implant survives OS reinstalls and is invisible to host scanners.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Hunt for unusually large registry values or hives holding encrypted blobs; alert on odd writes under HKLM\\Software.",
+      "why": "Implants hide an encrypted virtual file system in the registry.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Log every removable-device insertion on air-gapped networks and block LNK auto-handling; review USB use between networks.",
+      "why": "Fanny used USB as its C2 channel to exchange data with air-gapped hosts.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Prioritise patching of leaked NSA-era exploits (SMBv1, Cisco ASA, Fortinet, Juniper) and retire exposed legacy firewalls.",
+      "why": "The Shadow Brokers published Equation tools such as EternalBlue and EXTRABACON, usable by anyone.",
+      "source_refs": [
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "EquationLaser",
+    "DoubleFantasy",
+    "TripleFantasy",
+    "Fanny",
+    "GrayFish",
+    "EquationDrug",
+    "EternalBlue (leaked)",
+    "EXTRABACON (leaked)",
+    "DanderSpritz (leaked)",
+    "FuzzBunch (leaked)"
+  ],
+  "attribution_note": "Vendor-assessed, not officially acknowledged. Kaspersky named the group and tied it to the Stuxnet and Flame developers (shared zero-days) but never named a country; ATT&CK likewise states none. The NSA/TAO link rests on researcher findings: Shadow Brokers leak matching Kaspersky's analysis, NSA codewords (STRAITACID, STRAITSHOOTER) in samples, US-hours timestamps, and F-Secure's match to an ANT-catalog item. Two anonymous ex-NSA staff told Reuters the analysis was correct. China's CVERC/Qihoo 360 (2022) allege later TAO use; these are unverified allegations.",
+  "sources": [
+    {
+      "title": "Equation Group: Questions and Answers",
+      "publisher": "Kaspersky",
+      "url": "https://securelist.com/the-equation-group/68750/",
+      "type": "vendor-report",
+      "date": "2015-02"
+    },
+    {
+      "title": "Equation, G0020",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0020/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Equation Group",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Equation_Group",
+      "type": "other"
+    }
+  ]
+}

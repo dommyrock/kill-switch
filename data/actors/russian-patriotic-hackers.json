@@ -1,0 +1,132 @@
+{
+  "id": "russian-patriotic-hackers",
+  "summary": "'Patriotic hackers' is a label for loosely organised Russian volunteers who attacked Estonia in 2007 and Georgia in 2008 after political and military events. They coordinated on forums such as StopGeorgia.ru and, in Estonia, around the pro-Kremlin Nashi movement. Whether the Kremlin directed them is unproven.",
+  "active": {
+    "first_seen": "2007",
+    "last_seen": "2008",
+    "status": "unknown",
+    "status_note": "A label for ad hoc crowds, not a stable group; documented activity here is 2007-2008."
+  },
+  "motivation": [
+    "hacktivism",
+    "influence"
+  ],
+  "targets": "Government, bank, media and ISP websites of states in dispute with Russia (Estonia, Georgia).",
+  "specialization": [
+    "Crowd-sourced DDoS organised on Russian-language forums",
+    "Timing floods to political or military events, with advance rehearsal",
+    "Operating in parallel with criminal botnets that hit harder than volunteers could"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1498",
+      "name": "Forum-coordinated volunteer DDoS",
+      "note": "StopGeorgia.ru kept a scoreboard of targets and pushed DoSHTTP to volunteers; Nashi activist Goloskokov claimed a DDoS on Estonia with friends.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1583.005",
+      "name": "Criminal botnets alongside volunteers",
+      "note": "US-CCU found Georgia botnets closely tied to organised crime; Shadowserver counted six. Estonian experts say peak attacks needed specialists, not volunteers.",
+      "source_refs": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1491.002",
+      "name": "Defacement and pre-emptive takedowns",
+      "note": "Defaced Georgian foreign ministry and National Bank sites with an altered image of President Saakashvili; downed hacker.ge and warez.ge first to pre-empt retaliation.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "name": "Attacks timed to political and military events",
+      "note": "Estonia: peak on 9 May 2007. Georgia: a July test flood, then the first concerted attack at 14:00 GMT on 8 August 2008 as Russian tanks entered South Ossetia.",
+      "source_refs": [
+        0,
+        4
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Arrange upstream DDoS scrubbing and a contact with the ISP and national CERT before a political flashpoint, and test them.",
+      "why": "These crowds strike on a schedule set by events (Victory Day, the invasion), often after a visible test flood.",
+      "source_refs": [
+        0,
+        4
+      ]
+    },
+    {
+      "point": "Rate-limit and WAF-filter HTTP floods, especially repeated requests for nonexistent pages, and put key sites behind a CDN.",
+      "why": "The Georgia tooling was HTTP-based and altered to request nonexistent pages, which is cheaper than ICMP floods.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Watch public Russian-language forums and target scoreboards for your domains during a dispute.",
+      "why": "The campaigns were openly organised, with published target lists and tool downloads.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Prepare an offline fallback for banking and government services, since banks cut connectivity for days.",
+      "why": "Georgia's National Bank cut its Internet link for 10 days; Estonian banks spent heavily on defences.",
+      "source_refs": [
+        1,
+        4
+      ]
+    }
+  ],
+  "known_tools": [
+    "DoSHTTP",
+    "Forum-distributed ping and .bat flood scripts"
+  ],
+  "attribution_note": "Estonia: no hard evidence of Kremlin direction, though Estonian officials cited circumstantial evidence. Georgia: US-CCU found civilians with little direct government involvement but close coordination with the military. Russia denied involvement.",
+  "sources": [
+    {
+      "title": "The cyber dimension of Russia's attack on Georgia",
+      "publisher": "Jamestown Foundation",
+      "url": "https://jamestown.org/the-cyber-dimension-of-russias-attack-on-georgia/",
+      "type": "other",
+      "date": "2008"
+    },
+    {
+      "title": "Georgia cyberattacks linked to Russian organized crime",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/1554815/georgia-cyberattacks-linked-to-russian-organized-crime.html",
+      "type": "journalism",
+      "date": "2009"
+    },
+    {
+      "title": "Russian group's claims reopen debate on Estonian cyberattacks",
+      "publisher": "RFE/RL",
+      "url": "https://www.rferl.org/a/Russian_Groups_Claims_Reopen_Debate_On_Estonian_Cyberattacks_/1564694.html",
+      "type": "journalism",
+      "date": "2009"
+    },
+    {
+      "title": "Analysis of the 2007 cyber attacks against Estonia from the information warfare perspective",
+      "publisher": "Rain Ottis, CCDCOE",
+      "url": "https://ccdcoe.org/library/publications/analysis-of-the-2007-cyber-attacks-against-estonia-from-the-information-warfare-perspective",
+      "type": "academic",
+      "date": "2008"
+    },
+    {
+      "title": "Estonia blamed Russia for backing 2007 cyberattacks, says leaked cable",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/1549581/estonia-blamed-russia-for-backing-2007-cyberattacks-says-leaked-cable.html",
+      "type": "journalism",
+      "date": "2010-12"
+    }
+  ]
+}

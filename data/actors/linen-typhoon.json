@@ -1,0 +1,157 @@
+{
+  "id": "linen-typhoon",
+  "summary": "Linen Typhoon (APT27, Emissary Panda, LuckyMouse, Iron Tiger) is a Chinese state-linked espionage group focused on stealing intellectual property and government data. It is known for web-shell and drive-by access, DLL side-loaded backdoors such as PlugX and HyperBro, and credential theft. In 2025 Microsoft named it among the actors exploiting SharePoint 'ToolShell'.",
+  "active": {
+    "first_seen": "2012",
+    "last_seen": "2025-07",
+    "status": "active",
+    "status_note": "Two alleged APT27 members were charged by the US in March 2025 and remain at large."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "Government, defense, aerospace, technology, energy, manufacturing, gambling and human rights organizations, worldwide.",
+  "specialization": [
+    "Web shells (China Chopper, ASPXSpy) on internet-facing servers",
+    "DLL side-loading backdoors: PlugX, HyperBro, SysUpdate, RCSession",
+    "OS credential dumping and domain-wide lateral movement",
+    "Reuse of fresh public exploits rather than its own zero-days",
+    "Data staging in RAR archives before exfiltration"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1505.003",
+      "name": "Web shell",
+      "note": "Drops China Chopper and ASPXSpy/ASPXTool on compromised web servers for persistent access.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1190",
+      "name": "Exploit public-facing application",
+      "note": "Uses published exploits for internet-facing servers; Microsoft names it among the July 2025 SharePoint ToolShell exploiters.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1574.001",
+      "name": "DLL side-loading",
+      "note": "Runs backdoors such as PlugX, HyperBro, RCSession and SysUpdate by placing a malicious DLL beside a legitimate signed executable.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1003",
+      "name": "OS credential dumping",
+      "note": "Uses Mimikatz, gsecdump, pwdump and Windows Credential Editor to harvest hashes and passwords from LSASS and the SAM.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1560.002",
+      "name": "Archive collected data with RAR",
+      "note": "Stages stolen data locally or on a remote host and compresses it with RAR before exfiltration.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1195.002",
+      "name": "Software supply chain compromise",
+      "note": "MITRE lists supply-chain and trusted-relationship access among initial-access routes; also strategic web compromise (drive-by).",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1567.002",
+      "name": "Exfiltration to cloud storage",
+      "note": "MITRE lists cloud storage as an exfiltration path, which blends stolen data with normal web traffic.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on w3wp.exe spawning cmd.exe or powershell.exe, and scan web roots for new .aspx files with China Chopper or ASPXSpy signatures",
+      "why": "Web shells are this group's standard foothold on exposed servers, including SharePoint in 2025.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Detect signed binaries loading unsigned DLLs from user-writable or unexpected paths, especially from ProgramData and temp folders",
+      "why": "PlugX, HyperBro, RCSession and SysUpdate are all launched via DLL side-loading, which evades hash-based antivirus.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Enable LSA protection and Credential Guard, and alert on LSASS access from non-system processes",
+      "why": "The group relies on Mimikatz, gsecdump and similar tools after landing on a server, then uses stolen accounts to move.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "After patching SharePoint, rotate ASP.NET machine keys and restart IIS; do not treat the patch as the end of the response",
+      "why": "Stolen keys let forged ViewState payloads run after the patch; Microsoft lists key rotation as required containment.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "point": "Put internet-facing collaboration and web servers behind authentication gateways and monitor egress of large RAR archives",
+      "why": "APT27 reuses new public exploits for exposed servers and stages data in RAR archives before exfiltration.",
+      "source_refs": [
+        0,
+        2
+      ]
+    }
+  ],
+  "known_tools": [
+    "China Chopper",
+    "ASPXSpy",
+    "PlugX",
+    "HyperBro",
+    "HTTPBrowser",
+    "SysUpdate",
+    "RCSession",
+    "gh0st RAT",
+    "ZxShell",
+    "Cobalt Strike",
+    "Mimikatz",
+    "Impacket"
+  ],
+  "attribution_note": "Microsoft names Linen Typhoon and ties it to ToolShell. The US charged two alleged APT27 members (Yin Kecheng, Zhou Shuai) in March 2025; the FBI says APT27 overlaps with Silk Typhoon. Vendors differ on alias grouping (Emissary Panda, LuckyMouse, Iron Tiger, TG-3390, Bronze Union).",
+  "sources": [
+    {
+      "title": "APT27, Linen Typhoon, Emissary Panda (G0027)",
+      "publisher": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/groups/G0027/",
+      "type": "standards-body"
+    },
+    {
+      "title": "Disrupting active exploitation of on-premises SharePoint vulnerabilities",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/",
+      "type": "vendor-report",
+      "date": "2025-07-22"
+    },
+    {
+      "title": "Risky Bulletin: US indicts i-Soon and APT27 hackers",
+      "publisher": "Risky Business",
+      "url": "https://news.risky.biz/risky-bulletin-us-indicts-i-soon-and-apt27-hackers/",
+      "type": "journalism",
+      "date": "2025-03-06"
+    }
+  ]
+}

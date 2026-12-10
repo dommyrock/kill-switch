@@ -1,0 +1,118 @@
+{
+  "id": "doppel-spider",
+  "summary": "Doppel Spider is CrowdStrike's name for the criminal group behind DoppelPaymer, a fork of Evil Corp's BitPaymer ransomware that appeared in April 2019. It ran big-game ransom attacks on Pemex, hospitals and local governments, and its Dridex 'DoppelDridex' fork was used for access. German and Ukrainian police raided core members in February 2023.",
+  "active": {
+    "first_seen": "2019-04",
+    "last_seen": "2023-02",
+    "status": "dormant",
+    "status_note": "Police raids in Germany and Ukraine on 28 Feb 2023 (Europol, FBI). CrowdStrike also links the Grief locker to this actor. No confirmed convictions in sources opened."
+  },
+  "motivation": [
+    "financial",
+    "extortion"
+  ],
+  "targets": "Healthcare, emergency services, education, government and industry; Pemex, Kia Motors America, City of Torrance and others.",
+  "specialization": [
+    "Big-game hunting with ransom demands of 2 to 100 BTC in early cases",
+    "Dridex 2.0 / Emotet access, then manual lateral movement",
+    "Kernel-driver tools that kill backup and security processes",
+    "Per-victim Tor payment portals (Pemex had its own)"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1566",
+      "name": "Emotet and Dridex-based initial access",
+      "note": "Europol says DoppelPaymer used Emotet to get in; Malwarebytes saw a modified Dridex 2.0 for access and lateral movement.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "technique": "T1016",
+      "name": "Network discovery with built-ins",
+      "note": "Parses `arp -a` and combines it with nslookup results to find other hosts.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1562.001",
+      "name": "ProcessHacker kernel driver to kill defences",
+      "note": "Bundles ProcessHacker and its driver with a stager DLL loaded by search-order hijacking; kills processes on CRC32-hashed lists (backup, DB, mail, AV).",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1486",
+      "name": "AES plus RSA-2048 encryption, .locked",
+      "note": "256-bit AES with a 2048-bit RSA key, PKCS#7 padding, files renamed .locked; note points to a Tor portal with countdown and BTC address.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Alert on ProcessHacker or other signed-driver loads that terminate EDR, backup or SQL services.",
+      "why": "The locker ships ProcessHacker and its kernel driver to kill processes by hash.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Alert on unsigned DLLs loaded by a legitimate binary copied into a temp or user directory.",
+      "why": "The stager DLL is loaded through DLL search order hijacking.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Block Office macro and Emotet-style attachments; hunt Dridex/Emotet infections before they become ransomware.",
+      "why": "DoppelPaymer relied on Emotet and Dridex 2.0 for access.",
+      "source_refs": [
+        0,
+        2
+      ]
+    },
+    {
+      "point": "Keep backups offline and test restores.",
+      "why": "The locker targets backup processes and the payments are demanded in BTC with a countdown.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "DoppelPaymer",
+    "DoppelDridex",
+    "Grief",
+    "Emotet",
+    "Dridex 2.0",
+    "ProcessHacker (abused)"
+  ],
+  "attribution_note": "CrowdStrike says DoppelPaymer is a fork of BitPaymer, whose developers (Indrik Spider/Evil Corp) are a separate group. Police raids in 2023 did not publish names beyond Europol's statement.",
+  "sources": [
+    {
+      "title": "DoppelPaymer ransomware and Dridex 2",
+      "publisher": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/doppelpaymer-ransomware-and-dridex-2/",
+      "type": "vendor-report",
+      "date": "2019-12"
+    },
+    {
+      "title": "Doppel Spider",
+      "publisher": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/adversaries/doppel-spider",
+      "type": "vendor-report"
+    },
+    {
+      "title": "DoppelPaymer ransomware group disrupted by FBI and European police agencies",
+      "publisher": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/pl/blog/news/2023/03/doppelpaymer-ransomware-group-disrupted-by-fbi-and-european-police-agencies",
+      "type": "vendor-report",
+      "date": "2023-03"
+    }
+  ]
+}

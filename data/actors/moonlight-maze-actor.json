@@ -1,0 +1,99 @@
+{
+  "id": "moonlight-maze-actor",
+  "summary": "Moonlight Maze is the name of an intrusion campaign, not a named group. Operators traced to Russian IP space broke into US military, NASA, Energy Department and university systems from about 1996. Kaspersky and King's College London suggest, as a working hypothesis only, that its tooling is an ancestor of Turla.",
+  "active": {
+    "first_seen": "1996",
+    "last_seen": "1999",
+    "status": "unknown",
+    "status_note": "Operators abandoned the UK relay in March 1999; a later toolkit, Storm Cloud, may have continued."
+  },
+  "motivation": [
+    "espionage"
+  ],
+  "targets": "US Pentagon, NASA, Department of Energy, research labs and universities running Solaris and IRIX.",
+  "specialization": [
+    "Manual, operator-at-keyboard intrusion of Unix hosts",
+    "Relaying stolen data through chains of compromised hosts to hide the origin",
+    "Early use of covert-channel backdoors (LOKI2-based) and sniffers"
+  ],
+  "signature_ttps": [
+    {
+      "technique": "T1040",
+      "name": "Sniffers on compromised Unix hosts",
+      "note": "Planted promiscuous-mode sniffers on Solaris and IRIX hosts to capture credentials; the sniffers also logged the attackers' own sessions.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "technique": "T1090.003",
+      "name": "Multi-hop relay through hacked servers",
+      "note": "Routed access and loot through compromised hosts, e.g. the UK Solaris server HRTest, which later became a monitoring point for investigators.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "technique": "T1095",
+      "name": "LOKI2-based covert-channel backdoor",
+      "note": "Backdoor built on the open-source LOKI2 (1996); scripts and tasking files in /var/tmp told many nodes what to collect and where to send it.",
+      "source_refs": [
+        0,
+        1
+      ]
+    }
+  ],
+  "secops_takeaways": [
+    {
+      "point": "Hunt Unix servers for interfaces in promiscuous mode and for unexpected tasking or script files in /var/tmp.",
+      "why": "The operators ran sniffers and drove many compromised nodes with tasking files staged in /var/tmp.",
+      "source_refs": [
+        0
+      ]
+    },
+    {
+      "point": "Restrict server egress and alert on ICMP or DNS-style covert-channel traffic from hosts that should not originate it.",
+      "why": "Their backdoor was LOKI2-based; Penquin Turla, a possible descendant, still used LOKI2-style channels.",
+      "source_refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "point": "Send keystroke and session logs of admin access off-host to a monitoring system.",
+      "why": "Logs on the HRTest relay gave investigators six months of visibility; the attackers' own sniffer logs were kept there.",
+      "source_refs": [
+        0
+      ]
+    }
+  ],
+  "known_tools": [
+    "LOKI2 (modified)",
+    "Open-source sniffers",
+    "Penquin Turla (possible descendant)"
+  ],
+  "attribution_note": "The US DoD traced the activity to a mainframe in the former Soviet Union; the sponsor was never publicly identified and Russia denied involvement. The Turla link is a hypothesis; the researchers call a firm conclusion premature.",
+  "sources": [
+    {
+      "title": "Penquin's Moonlit Maze",
+      "publisher": "Kaspersky (Securelist)",
+      "url": "https://securelist.com/penquins-moonlit-maze/77883/",
+      "type": "vendor-report",
+      "date": "2017-04"
+    },
+    {
+      "title": "The hunt for the dawn of APTs: a 20-year-old attack that remains relevant",
+      "publisher": "Kaspersky",
+      "url": "https://www.kaspersky.com/about/press-releases/the-hunt-for-the-dawn-of-apts-a-20-year-old-attack-that-remains-relevant",
+      "type": "vendor-report",
+      "date": "2017-04"
+    },
+    {
+      "title": "Cyber War! Warnings: Moonlight Maze",
+      "publisher": "PBS Frontline",
+      "url": "https://www.pbs.org/wgbh/pages/frontline/shows/cyberwar/warnings/",
+      "type": "journalism"
+    }
+  ]
+}
